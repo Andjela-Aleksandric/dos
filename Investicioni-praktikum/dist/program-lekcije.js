@@ -7,7 +7,7 @@ const stepSection = (sourceKey, title, steps, widget, questions = [], refs = [])
 const uvodSections = [
   stepSection('p1-sistem', 'Organizacioni sistem, odluka i vremenski uređeni podaci', {
     context: [
-      'Dinamika organizacionih sistema posmatra organizaciju — preduzeće, banku, portfolio, pa i tržište u celini — kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili kurs valute predstavlja izlaz takvog sistema, odnosno zbir odluka hiljada učesnika koji reaguju na informacije i na kretanje same cene.',
+      'Dinamika organizacionih sistema posmatra organizaciju, bilo da je reč o preduzeću, banci, portfoliju ili tržištu u celini, kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili kurs valute predstavlja izlaz takvog sistema, odnosno zbir odluka hiljada učesnika koji reaguju na informacije i na kretanje same cene.',
       'Zbog toga je ceo kurs organizovan oko jednog centralnog pitanja, a to je kako iz vremenski uređenih podataka doneti proverljivu odluku. Najpre upoznajemo podatke kroz statistiku i pretprocesiranje, zatim sistem u kome odluka nastaje na finansijskim tržištima, potom alate za izvođenje signala pomoću tehničke, fundamentalne i analize sentimenta, i na kraju postupak kojim odluku pretvaramo u pravilo, merimo i dokumentujemo.'
     ],
     theory: [
@@ -78,7 +78,7 @@ const uvodSections = [
     ],
     task: 'Podesite težine tako da pobedi akcija B, zatim promenite operator u minimum. Objasnite zašto se poredak promenio i koji operator biste branili pred investicionim odborom.'
   }, 'agregacija', [
-    q('Koji operator modeluje „neophodan uslov” — alternativa je dobra koliko i njen najslabiji kriterijum?', ['Maksimum', 'Minimum', 'Aritmetička sredina', 'Težinska suma'], 1, 'Minimum je nekompenzatoran operator jer jedan slab kriterijum određuje celu ocenu.'),
+    q('Koji operator modeluje „neophodan uslov”, odnosno pravilo po kome je alternativa dobra koliko i njen najslabiji kriterijum?', ['Maksimum', 'Minimum', 'Aritmetička sredina', 'Težinska suma'], 1, 'Minimum je nekompenzatoran operator jer jedan slab kriterijum određuje celu ocenu.'),
     q('Po čemu se OWA razlikuje od težinske sume?', ['Ne zahteva normalizaciju', 'Težine se dodeljuju poziciji u sortiranom nizu, ne kriterijumu', 'Uvek daje veću ocenu', 'Radi samo sa dva kriterijuma'], 1, 'OWA prvo sortira vrednosti, pa težine zavise od ranga vrednosti.'),
     q('Zašto se ponekad koristi normalizacija na [0,1; 0,9]?', ['Da bi rezultat bio u procentima', 'Da operatori poput proizvoda ne dobiju čistu nulu', 'Da se uklone outlieri', 'Da se smanji broj atributa'], 1, 'Nula u proizvodu poništava sve ostale kriterijume.')
   ])
@@ -341,7 +341,7 @@ const forexSections = [
     theory: [
       'Valutni par izražava cenu bazne valute u kotacionoj, tako da EUR/USD = 1,0850 znači da 1 evro košta 1,0850 dolara. Trgovati se može u oba smera, putem kupovine bazne valute (BUY) ili njene prodaje (SELL). Broker kotira dve cene, pri čemu je Bid cena po kojoj vi prodajete (broker kupuje od vas), a Ask cena po kojoj vi kupujete, gde uvek važi Ask > Bid. Njihova razlika je spred, koji predstavlja prihod brokera i vaš neposredni trošak.',
       'Osnovna ideja trgovine je kupiti po niskoj Ask ceni, sačekati rast i prodati po višoj Bid ceni. Dobit se realizuje tek zatvaranjem pozicije, dok je tokom trajanja pozicije samo nerealizovana. Upravo pitanja kada je Ask dovoljno nizak, kada je Bid dovoljno visok, koliko čekati i kada se povući čine suštinu analize i pravila trgovanja.',
-      'Pip je osnovna jedinica promene kursa i za većinu parova predstavlja četvrtu decimalu (0,0001), dok za parove sa japanskim jenom predstavlja drugu decimalu (0,01), a mnogi brokeri prikazuju i petu decimalu (pipetu). Standardni lot iznosi 100.000 jedinica bazne valute (mini 10.000, mikro 1.000). Pošto su pojedinačne promene kursa male, ali česte, profit se ostvaruje velikom nominalnom vrednošću, zbog čega brokeri nude leveridž — pri leveridžu 1:X kupovna moć je X puta veća od uloženih sredstava, odnosno margine.'
+      'Pip je osnovna jedinica promene kursa i za većinu parova predstavlja četvrtu decimalu (0,0001), dok za parove sa japanskim jenom predstavlja drugu decimalu (0,01), a mnogi brokeri prikazuju i petu decimalu (pipetu). Standardni lot iznosi 100.000 jedinica bazne valute (mini 10.000, mikro 1.000). Pošto su pojedinačne promene kursa male, ali česte, profit se ostvaruje velikom nominalnom vrednošću, zbog čega brokeri nude leveridž, pa je pri leveridžu 1:X kupovna moć je X puta veća od uloženih sredstava, odnosno margine.'
     ],
     formulas: [
       ['Spred', 'spred = Ask − Bid', 'u pipsima: (Ask − Bid) / pip'],
@@ -471,7 +471,7 @@ const sveceSections = [
     theory: [
       'Telo sveće iznosi |C − O|, a boja ili popunjenost pokazuje smer, pa je sveća sa C > O rastuća (bela ili zelena), a sveća sa C < O opadajuća (crna ili crvena). Gornja senka iznosi H − max(O, C), donja min(O, C) − L, a ukupan raspon H − L. Odnos tela i raspona pokazuje „ubeđenost“ tržišta, pa dugo telo ukazuje na dominaciju jedne strane, a kratko telo sa dugim senkama na neodlučnost.',
       'Kod doji sveće važi O = C, odnosno u praksi |C − O| ≤ tolerancija. Gravestone doji ima O = C = L i H > L, što znači da je cena tokom perioda bila samo iznad otvaranja i vratila se. Dragonfly doji ima O = C = H i H > L, pa je cena bila samo ispod otvaranja. Long-legged doji ima O = C i duge, približno jednake senke, a four-price doji O = H = L = C. Marubozu nema senke. Kod rastuće varijante važi O = L i C = H, a kod opadajuće O = H i C = L. Otvaranje i zatvaranje jesu na krajevima raspona, dok redosled kretanja unutar sveće ostaje nepoznat.',
-      'Hammer i hanging man imaju isti oblik — malo telo pri vrhu i donju senku bar dvostruko dužu od tela — ali se razlikuju po kontekstu, jer se hammer javlja posle pada kao potencijalni zaokret naviše, dok se hanging man javlja posle rasta. Isto važi za inverted hammer i shooting star, što potvrđuje da oblik bez konteksta trenda nije signal.'
+      'Hammer i hanging man imaju isti oblik, malo telo pri vrhu i donju senku bar dvostruko dužu od tela, ali se razlikuju po kontekstu, jer se hammer javlja posle pada kao potencijalni zaokret naviše, dok se hanging man javlja posle rasta. Isto važi za inverted hammer i shooting star, što potvrđuje da oblik bez konteksta trenda nije signal.'
     ],
     formulas: [
       ['Telo', 'B = |C − O|'],
@@ -591,7 +591,7 @@ const sentimentStep = stepSection('p10-sentiment', 'Merenje sentimenta i kontrar
 /* ===== Merenje performansi ===== */
 const performanseSections = [
   stepSection('p11-merila', 'Profit, profitni faktor, uspešnost i drawdown', {
-    context: ['Dve strategije mogu završiti sa istim profitom, a da do njega stignu potpuno različitim putem — jedna mirno, a druga kroz pad od 40%. Merenje performansi zato odgovara na pitanje koliko je strategija zaradila po jedinici preuzetog rizika i koliko je dobijeni rezultat statistički pouzdan.'],
+    context: ['Dve strategije mogu završiti sa istim profitom, a da do njega stignu potpuno različitim putem, jedna mirno, a druga kroz pad od 40%. Merenje performansi zato odgovara na pitanje koliko je strategija zaradila po jedinici preuzetog rizika i koliko je dobijeni rezultat statistički pouzdan.'],
     theory: [
       'Neto profit jednak je razlici ukupnih prihoda i ukupnih rashoda, odnosno bruto dobiti i bruto gubitka. Profitni faktor je odnos zbira pozitivnih ishoda i apsolutnog zbira negativnih ishoda. Ako je u svaki ishod uračunat trošak, PF > 1 znači da je rezultat u tom periodu bio pozitivan. PF = 1,5 znači da je zbir dobitaka 1,5 puta veći od zbira gubitaka. Uspešnost (win rate) je udeo dobitnih naloga, ali sama po sebi ne govori ništa bez odnosa prosečnog dobitka i prosečnog gubitka.',
       'Drawdown predstavlja pad stanja računa od prethodnog vrha do kasnijeg dna, dok je maksimalni drawdown najveći takav pad u posmatranom periodu, izražen apsolutno (USD) ili procentualno u odnosu na vrh. Relativni drawdown u procentima ključan je za psihološku i finansijsku izdržljivost strategije, jer pad od 50% zahteva naknadni rast od čak 100% za potpuni oporavak.',

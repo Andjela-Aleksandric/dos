@@ -928,3 +928,14 @@ body[data-modul] .pg-route-title{color:var(--mod)}
   .hero h1{font-size:clamp(2.25rem,10vw,3.2rem)}
   .metric output{font-size:1.15rem}
 }
+/* Zaglavlje uvek na vrhu i dugme za povratak na vrh */
+.top{position:sticky;top:0;z-index:60;box-shadow:0 6px 18px #031a2a2e}
+html{scroll-padding-top:92px}
+@media(min-width:701px){.outline{top:88px;max-height:calc(100vh - 104px)}}
+.to-top{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:70;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--dark);color:#fff;box-shadow:0 8px 22px #031a2a40,inset 0 0 0 2px #0edbac55;opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);transition:opacity .3s ease,transform .3s cubic-bezier(.22,.8,.3,1),visibility .3s,background .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#0b4569;transform:translateY(-3px)}
+.to-top:hover svg{animation:to-top-nudge .6s ease}
+@keyframes to-top-nudge{40%{transform:translateY(-3px)}}
+@media(max-width:700px){.top .wrap{min-height:56px}html{scroll-padding-top:72px}.to-top{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.to-top,.to-top:hover svg{transition:none;animation:none}}
