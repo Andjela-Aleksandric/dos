@@ -282,7 +282,7 @@ const praksaSlucaj2 = {};
   window.addEventListener('scroll', () => { if (tip) tip.hidden = true; }, {passive: true});
 })();
 
-/* Prelazi sekcija: svaka sekcija dela lekcije ulazi u vidno polje sa blagim pomeranjem, a marker na formulama se „povlači“ preko teksta. */
+/* Prelazi sekcija pri ulasku u vidno polje. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -293,7 +293,7 @@ const praksaSlucaj2 = {};
     });
   }, {rootMargin: '0px 0px 40px 0px', threshold: 0});
   const watch = root => {
-    root.querySelectorAll?.('.pg-step:not([data-rv]), .pg-case:not([data-rv]), .pg-extra-example:not([data-rv]), .pg-reading:not([data-rv]), .pg-formulas:not([data-rv])').forEach(el => {
+    root.querySelectorAll?.('.pg-step:not([data-rv]), .pg-case:not([data-rv]), .pg-extra-example:not([data-rv]), .pg-reading:not([data-rv])').forEach(el => {
       el.dataset.rv = '1';
       if (reduce) el.classList.add('is-in'); else io.observe(el);
     });

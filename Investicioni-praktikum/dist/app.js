@@ -172,6 +172,14 @@ function renderLesson(lesson,topic) {
       <a class="cta" href="${next?'#'+next:'#materijali'}">${next?esc(course.find(l=>l.id===next).title)+' →':'Svi moduli'}</a>
     </nav>`;
 
+  if (CSS.supports('appearance: base-select') && CSS.supports('selector(::picker(select))')) {
+    byId('sadrzaj').querySelectorAll('select').forEach(select => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.append(document.createElement('selectedcontent'));
+      select.prepend(button);
+    });
+  }
   byId('lesson-chapter')?.addEventListener('change',event=>{location.hash=event.currentTarget.value;});
   lesson.sections.forEach((item,i)=>{
     const key = sectionKey(lesson,i);
