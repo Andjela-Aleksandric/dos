@@ -396,8 +396,8 @@ select:disabled{opacity:1;cursor:default;border-color:#d1d8dd;background-color:#
 .pg-formulas{display:grid;gap:8px;margin:14px 0}
 .pg-formula{display:grid;grid-template-columns:min(32%,230px) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 12px;border-radius:9px;background:#f2f5f7;border:1px solid var(--line)}
 .pg-formula span{font-weight:700;color:#304655;font-size:.9rem}
-.pg-formula mark{font-family:"Cambria Math",Georgia,serif;font-size:1.04rem;color:var(--ink)}
-.pg-formula mark,.pg-formula small,.paper-expression,.paper-line{text-align:center;overflow-wrap:anywhere}
+.pg-formula-expression{font-family:"Cambria Math",Georgia,serif;font-size:1.04rem;color:var(--ink)}
+.pg-formula-expression,.pg-formula small,.paper-expression,.paper-line{text-align:center;overflow-wrap:anywhere}
 .pg-formula small{grid-column:2;color:var(--muted)}
 .pg-guided{margin:10px 0 0;padding-left:22px;display:grid;gap:6px;max-width:78ch}
 .pg-guided li::marker{font-weight:800;color:var(--green)}
@@ -652,13 +652,18 @@ canvas.pg-draggable{touch-action:none}
 .pg-practice p{margin:0 0 10px}
 .pg-practice p:last-child{margin-bottom:0}
 
-/* Podvlačenje prati tekst svakog reda formule. */
+/* Marker se iscrtava posebno iza teksta svakog reda. */
 .pg-formula mark,.paper-expression mark,.paper-line mark,mark.hl,.formula{
-  text-decoration:underline #efd459 .2em;
-  text-underline-offset:.14em;
-  text-decoration-skip-ink:none
+  display:inline;
+  padding-inline:.2em;
+  background:
+    linear-gradient(174deg,transparent 17%,#ffcb302e 42%,#ffcb3012 76%,transparent 94%) center 94% / 98% .56em no-repeat,
+    linear-gradient(101deg,#ffe36128 0%,#ffe05bc7 4%,#ffec82c9 38%,#ffe05ccf 94%,#ffe36136 100%) center 86% / 100% .72em no-repeat;
+  border-radius:.35em .6em .35em .5em / .25em .4em .35em .5em;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone
 }
-.formula{display:inline-block;background-color:transparent;font-family:"Cambria Math",Georgia,serif;font-weight:600}
+.formula{font-family:"Cambria Math",Georgia,serif;font-weight:600}
 .pg-step h3{display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:2px solid #e3edf5}
 .pg-step h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--mint)}
 .pg-step>*:not(h3){margin-left:0!important;max-width:100%!important}

@@ -1238,11 +1238,21 @@ function pgStepList(blocks,key) {
 }
 /* ---------- Dopuna: detaljnija teorija, formule, dodatni primeri i tumačenje rezultata ---------- */
 function dopunaDeo(k) { return (typeof dopuna !== 'undefined' && dopuna[k]) || {}; }
+function renderFormulaRows(formulas = []) {
+  if (!formulas.length) return '';
+  const rows = formulas.map(([name, expression, note]) => `
+    <div class="pg-formula">
+      <span>${esc(name)}</span>
+      <div class="pg-formula-expression"><mark>${esc(expression)}</mark></div>
+      ${note ? `<small>${esc(note)}</small>` : ''}
+    </div>`).join('');
+  return `<div class="pg-formulas">${rows}</div>`;
+}
+
 function dopunaTeorija(k) {
   const d = dopunaDeo(k);
   const paras = (d.teorija || []).map(p => `<p>${esc(p)}</p>`).join('');
-  const f = (d.formule || []).map(([name, expr, note]) => `<div class="pg-formula"><span>${esc(name)}</span><mark>${esc(expr)}</mark>${note ? `<small>${esc(note)}</small>` : ''}</div>`).join('');
-  return paras + (f ? `<div class="pg-formulas">${f}</div>` : '');
+  return paras + renderFormulaRows(d.formule);
 }
 function dopunaPrimer(k) {
   const pr = dopunaDeo(k).primer;
@@ -1257,12 +1267,12 @@ function dopunaCitanje(k) {
 function renderSteps(item, key) {
   const st = item.steps;
   const paras = xs => (xs || []).map(p => `<p>${esc(p)}</p>`).join('');
-  const formulas = (st.formulas || []).map(([name, f, note]) => `<div class="pg-formula"><span>${esc(name)}</span><mark>${esc(f)}</mark>${note ? `<small>${esc(note)}</small>` : ''}</div>`).join('');
+  const formulas = renderFormulaRows(st.formulas);
   const guided = st.guided ? `<ol class="pg-guided">${st.guided.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : '';
   const widget = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].render(key.replace('/', '-') + '-' + j) : '').join('');
   return pgStepList([
     ['Ideja', paras(st.context)],
-    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + (formulas ? `<div class="pg-formulas">${formulas}</div>` : '') + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
+    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
     ['U praksi', renderSlucaj(item.sourceKey) + paras(st.practice)]
