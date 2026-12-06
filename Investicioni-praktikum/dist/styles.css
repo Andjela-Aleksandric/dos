@@ -462,7 +462,7 @@ a:hover{color:var(--dark)}
 .site-header-logo{display:flex;align-items:center;min-height:44px;width:clamp(68px,18vw,88px);flex:none}
 .site-header-logo img{display:block;width:100%;height:auto}
 .site-header-department{color:inherit;text-decoration:none;font-size:clamp(.8rem,2.5vw,1rem);line-height:1.3;font-weight:700;text-align:start;text-wrap:balance}
-.site-header-department:hover{text-decoration:underline}
+.site-header-department:is(:hover,:focus-visible){color:var(--mint);text-decoration:underline}
 .site-header-department:focus-visible{outline-color:var(--mint)}
 .brand{letter-spacing:.01em}
 .mark{background:var(--mint)}.mark i{background:var(--dark)}
