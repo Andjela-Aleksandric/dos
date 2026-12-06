@@ -1146,28 +1146,27 @@ stepWidgets.optimizacija2d = {
 const pgDocItems = [
   ['1. Teorijske osnove', 'Opis svih korišćenih koncepata (indikatori, obrasci, statističke veličine), formule i reference.'],
   ['2.1 Verbalni opis modela', 'Rečima: kada strategija otvara BUY/SELL, kada zatvara, koliko pozicija istovremeno, kolika je količina (lot).'],
-  ['2.2 Matematički / logički model', 'Uslovi ulaza i izlaza kao formule ili pseudokod; pretpostavke izvršenja (cena, spred, redosled TP/SL).'],
+  ['2.2 Matematički / logički model', 'Uslovi ulaza i izlaza zapisani kao formule ili pseudokod, uz pretpostavke izvršenja (cena, spred, redosled TP i SL).'],
   ['2.3 Algoritam / dijagram toka', 'Dijagram: nova cena → ima li pozicije → uslovi → otvaranje/zatvaranje.'],
   ['3.1 Parametri optimizacije', 'Koji parametri se optimizuju, interval i korak (npr. SL = −800 : 100 : −500).'],
   ['3.2 Podaci za optimizaciju', 'Instrument, vremenski interval, perioda bara (M15, H4, D1), izvor podataka i spred.'],
-  ['3.3 Rezultati optimizacije', '2D mape zavisnosti dva parametra; tabele 5 najboljih kombinacija po profitu, profitnom faktoru i drawdown-u %; broj transakcija; obrazloženje izbora.'],
+  ['3.3 Rezultati optimizacije', 'Dvodimenzionalne mape zavisnosti dva parametra, tabele pet najboljih kombinacija po profitu, profitnom faktoru i drawdown-u u procentima, broj transakcija i obrazloženje izbora.'],
   ['4.1 Podaci za test', 'Period posle optimizacionog perioda, najmanje 500 perioda, više instrumenata (npr. EUR/USD i USD/JPY).'],
   ['4.2 Rezultati testa', 'Grafik ulazaka i izlazaka, kriva stanja računa, izveštaj platforme i komentar.'],
-  ['5. Kod strategije', 'Prilog sa kodom (jezik po izboru predmeta); ovde se ocenjuje logika, ne sintaksa.'],
+  ['5. Kod strategije', 'Prilog sa kodom, u jeziku po izboru predmeta, pri čemu se ocenjuje logika, a ne sintaksa.'],
   ['6. Literatura', 'Svi citirani radovi, knjige i sajtovi.']
 ];
 stepWidgets.dokumentacija = {
   render: key => `<section class="ta-lab pg-lab" id="pg-${key}">
-    <div class="ta-heading"><h3>Kontrolna lista seminarskog rada i šablon</h3><span>dokumentacija</span></div>
-    <ul class="pg-checklist">${pgDocItems.map(([t, d], i) => `<li><label><input type="checkbox" data-doc="${i}"> <strong>${esc(t)}</strong> - ${esc(d)}</label></li>`).join('')}</ul>
-    <p class="micro" data-progress></p>
+    <div class="ta-heading"><h3>Struktura seminarskog rada i šablon</h3><span>dokumentacija</span></div>
+    <ul class="pg-doc-outline">${pgDocItems.map(([t, d]) => `<li><strong>${esc(t)}</strong> - ${esc(d)}</li>`).join('')}</ul>
     <div class="pg-controls">
       <label class="pg-control">Naziv strategije<input type="text" data-tpl="name" value="Trend i doji"></label>
       <label class="pg-control">Instrumenti<input type="text" data-tpl="inst" value="EUR/USD, USD/JPY"></label>
       <label class="pg-control">Perioda bara<input type="text" data-tpl="tf" value="M15"></label>
       <label class="pg-control">Optimizacija (od-do)<input type="text" data-tpl="opt" value="1.1.2019. - 31.12.2020."></label>
       <label class="pg-control">Test (od-do)<input type="text" data-tpl="test" value="1.1.2021. - 30.6.2021."></label>
-      <label class="pg-control">Parametri (naziv = od : korak : do)<input type="text" data-tpl="par" value="n = 10 : 1 : 20; x = 0 : 1 : 10; TP = 400 : 50 : 1000; SL = −1000 : 50 : −400"></label>
+      <label class="pg-control">Parametri (naziv = od : korak : do)<input type="text" data-tpl="par" value="n = 10 : 1 : 20, x = 0 : 1 : 10, TP = 400 : 50 : 1000, SL = −1000 : 50 : −400"></label>
     </div>
     <textarea class="pg-template" data-out rows="14" aria-label="Generisani šablon dokumentacije" readonly></textarea>
     <div class="ta-controls"><button type="button" class="secondary" data-copy>Kopirajte šablon</button></div>
@@ -1175,12 +1174,6 @@ stepWidgets.dokumentacija = {
   </section>`,
   bind: key => {
     const root = byId('pg-' + key);
-    const boxes = [...root.querySelectorAll('[data-doc]')];
-    boxes.forEach(b => {
-      b.checked = progress.answers['dok/' + b.dataset.doc] === true;
-      b.addEventListener('change', () => { progress.answers['dok/' + b.dataset.doc] = b.checked; saveProgress(); count(); });
-    });
-    const count = () => { root.querySelector('[data-progress]').textContent = boxes.filter(b => b.checked).length + ' od ' + boxes.length + ' delova dokumentacije je označeno kao završeno (čuva se u ovom pregledaču).'; };
     const fill = () => {
       const v = Object.fromEntries([...root.querySelectorAll('[data-tpl]')].map(i => [i.dataset.tpl, i.value]));
       root.querySelector('[data-out]').value = `Seminarski rad - strategija „${v.name}”
@@ -1189,15 +1182,15 @@ Početni kapital: 100.000 USD
 1. Teorijske osnove
    - Indikatori i obrasci: … (formula, referenca)
 2. Model
-   2.1 Verbalni opis: strategija otvara BUY kada …, SELL kada …, zatvara kada …; najviše jedna pozicija; fiksan lot.
-   2.2 Logički model: BUY ⇔ (uslov 1) ∧ (uslov 2); izlaz ⇔ P/L ≥ TP ∨ P/L ≤ SL
+   2.1 Verbalni opis: strategija otvara BUY kada …, SELL kada …, zatvara kada …, uz najviše jednu poziciju i fiksan lot.
+   2.2 Logički model: BUY ⇔ (uslov 1) ∧ (uslov 2), izlaz ⇔ P/L ≥ TP ∨ P/L ≤ SL
    2.3 Dijagram toka: (slika)
 3. Optimizacija
    3.1 Parametri: ${v.par}
-   3.2 Podaci: ${v.inst}; perioda ${v.tf}; period ${v.opt}
-   3.3 Rezultati: 2D mape; top 5 po profitu, profitnom faktoru i drawdown-u %; broj transakcija; izabrana kombinacija i zašto
+   3.2 Podaci: ${v.inst}, perioda ${v.tf}, period ${v.opt}
+   3.3 Rezultati: 2D mape, pet najboljih kombinacija po profitu, profitnom faktoru i drawdown-u u %, broj transakcija, izabrana kombinacija i obrazloženje izbora
 4. Testiranje
-   4.1 Podaci: ${v.inst}; perioda ${v.tf}; period ${v.test} (posle optimizacije, ≥ 500 perioda)
+   4.1 Podaci: ${v.inst}, perioda ${v.tf}, period ${v.test} (posle optimizacije, ≥ 500 perioda)
    4.2 Rezultati: grafik ulazaka/izlazaka, kriva stanja računa, izveštaj, komentar
 5. Kod strategije (prilog)
 6. Literatura`;
@@ -1208,7 +1201,7 @@ Početni kapital: 100.000 USD
       try { await navigator.clipboard.writeText(root.querySelector('[data-out]').value); st.textContent = 'Šablon je kopiran.'; }
       catch { root.querySelector('[data-out]').select(); st.textContent = 'Tekst je označen - kopirajte ga ručno.'; }
     });
-    count(); fill();
+    fill();
     return () => {};
   }
 };
@@ -1250,7 +1243,25 @@ function pgFlowchart() {
 function pgStepList(blocks,key) {
   const list=blocks.filter(([,inner])=>inner && inner.trim());
   return `<div class="pg-steps">${list.map(([title,inner],i)=>`<section class="pg-step" aria-labelledby="step-${key}-${i}">
-    <h3 id="step-${key}-${i}"><span class="pg-step-num">${i+1}</span>${esc(title)}</h3>${inner}</section>`).join('')}</div>`;
+    <h3 id="step-${key}-${i}">${esc(title)}</h3>${inner}</section>`).join('')}</div>`;
+}
+/* ---------- Dopuna: detaljnija teorija, formule, dodatni primeri i tumačenje rezultata ---------- */
+function dopunaDeo(k) { return (typeof dopuna !== 'undefined' && dopuna[k]) || {}; }
+function dopunaTeorija(k) {
+  const d = dopunaDeo(k);
+  const paras = (d.teorija || []).map(p => `<p>${esc(p)}</p>`).join('');
+  const f = (d.formule || []).map(([name, expr, note]) => `<div class="pg-formula"><span>${esc(name)}</span><mark>${esc(expr)}</mark>${note ? `<small>${esc(note)}</small>` : ''}</div>`).join('');
+  return paras + (f ? `<div class="pg-formulas">${f}</div>` : '');
+}
+function dopunaPrimer(k) {
+  const pr = dopunaDeo(k).primer;
+  if (!pr) return '';
+  return `<div class="pg-extra-example"><h4>${esc(pr.naslov || 'Još jedan primer')}</h4>${pr.uvod ? `<p>${esc(pr.uvod)}</p>` : ''}<ol>${pr.koraci.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${pr.zakljucak ? `<p>${esc(pr.zakljucak)}</p>` : ''}</div>`;
+}
+function dopunaCitanje(k) {
+  const c = dopunaDeo(k).citanje;
+  if (!c?.length) return '';
+  return `<div class="pg-reading"><h4>Kako da čitate rezultat</h4><ul>${c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
 function renderSteps(item, key) {
   const st = item.steps;
@@ -1261,11 +1272,10 @@ function renderSteps(item, key) {
   const pitfalls = st.pitfalls ? `<ul class="pg-pitfalls">${st.pitfalls.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
   return pgStepList([
     ['Ideja', paras(st.context)],
-    ['Pojmovi i formule', paras(st.theory) + (formulas ? `<div class="pg-formulas">${formulas}</div>` : '') + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
-    ['Primer korak po korak', paras(st.exampleIntro) + guided],
-    ['Isprobajte', paras(st.experiment) + widget],
-    ['U praksi i česte greške', paras(st.practice) + pitfalls],
-    ['Zadatak za vežbu', st.task ? `<p class="practical">${esc(st.task)}</p>` : '']
+    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + (formulas ? `<div class="pg-formulas">${formulas}</div>` : '') + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
+    ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
+    ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
+    ['U praksi i česte greške', paras(st.practice) + pitfalls]
   ], key);
 }
 function bindSteps(item, key) {

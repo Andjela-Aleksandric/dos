@@ -48,7 +48,6 @@ function route() {
   return {lesson,sectionId,anchor,hash};
 }
 function renderSidebar(activeTopic,hash) {
-  const count = course.filter(isComplete).length;
   const sidebar=byId('program');
   const expanded=new Set([...sidebar.querySelectorAll('details[open]')].map(item=>item.dataset.topic));
   const mobileOpen=sidebar.classList.contains('menu-open');
@@ -68,17 +67,15 @@ function renderSidebar(activeTopic,hash) {
               const lesson=course.find(item=>item.id===id);
               const active=id===current;
               const part=hash.split('/')[1]||'c1';
-              const parts=active&&lesson.sections.length>1?`<ol class="pg-side-parts">${lesson.sections.map((item,i)=>{
+              const parts=active&&lesson.sections.length>1?`<ul class="pg-side-parts">${lesson.sections.map((item,i)=>{
                 const done=progress.passed[item.sourceKey]===true;
-                return `<li><a href="#${sectionKey(lesson,i)}" ${part==='c'+(i+1)?'aria-current="step"':''} class="${done?'done':''}"><span class="pg-side-dot">${done?'✓':i+1}</span>${esc(item.title)}</a></li>`;
-              }).join('')}</ol>`:'';
-              return `<li class="${active?'is-active':''}"><a href="#${id}" ${active?'aria-current="page"':''}><span class="pg-side-n">${n+1}</span>${esc(lesson.title)}${isComplete(lesson)?' <span aria-label="Završeno">✓</span>':''}</a>${parts}</li>`;
+                return `<li><a href="#${sectionKey(lesson,i)}" ${part==='c'+(i+1)?'aria-current="step"':''}>${esc(item.title)}</a></li>`;
+              }).join('')}</ul>`:'';
+              return `<li class="${active?'is-active':''}"><a href="#${id}" ${active?'aria-current="page"':''}>${esc(lesson.title)}</a>${parts}</li>`;
             }).join('')}
           </ul>
         </details>
       `).join('')}</div></nav>
-      <p class="micro outline-progress">${count} od ${course.length} lekcija završeno
-      <progress class="progress" max="${course.length}" value="${count}" aria-label="Završene lekcije"></progress></p>
     </div>`;
   sidebar.scrollTop=position;
   sidebar.querySelector('.sidebar-toggle').addEventListener('click',event=>{
@@ -146,22 +143,20 @@ function renderLesson(lesson,topic) {
   const total=lesson.sections.length;
   byId('sadrzaj').innerHTML = `
     <header class="panel lesson-header">
-     ${topic?`<p class="lesson-module">${esc(topic.title)} · lekcija ${index+1} od ${lessons.length}</p>`:''}
+     ${topic?`<p class="lesson-module">${esc(topic.title)}</p>`:''}
      <h2>${esc(lesson.title)}</h2><p class="lead">${esc(lesson.intro)}</p>
+     <p class="pg-howto">Svaki deo lekcije vodi kroz isti tok: najpre ideja i pojmovi, zatim rešen primer, simulacija u kojoj možete sami da isprobate postupak, i, na kraju, primena u praksi sa čestim greškama na koje treba obratiti pažnju.</p>
     </header>
     ${total>1?`<nav class="panel pg-route" aria-label="Tok lekcije">
-      <p class="pg-route-title">Tok lekcije · ${total} ${total<5?'dela':'delova'}</p>
-      <ol class="pg-stepper">${lesson.sections.map((item,i)=>`<li><a href="#${sectionKey(lesson,i)}" data-part="${sectionKey(lesson,i)}"><span class="pg-dot">${progress.passed[item.sourceKey]?'✓':i+1}</span><span class="pg-route-name">${esc(item.title)}</span></a></li>`).join('')}</ol>
+      <p class="pg-route-title">Delovi lekcije</p>
+      <ul class="pg-stepper">${lesson.sections.map((item,i)=>`<li><a href="#${sectionKey(lesson,i)}" data-part="${sectionKey(lesson,i)}"><span class="pg-route-name">${esc(item.title)}</span></a></li>`).join('')}</ul>
     </nav>`:''}
     <div class="panel lesson-content">
     ${lesson.sections.map((item,i)=>{
       const key = sectionKey(lesson,i);
       return `<section class="lesson-chapter jump-target" data-chapter="${key}" id="section-${key}" tabindex="-1">
-        ${total>1?`<p class="pg-kicker">Deo ${i+1} od ${total}</p>`:''}
         <h2>${esc(item.title)}</h2>
         ${item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
-        <label class="chapter-completion"><input type="checkbox" data-completed="${key}" ${progress.passed[item.sourceKey]?'checked':''}> Označite ovaj deo kao pređen</label>
-        ${i===total-1?`<div class="lesson-project"><h3>Završni zadatak lekcije</h3><p>${esc(lesson.project)}</p></div>`:''}
         ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
           ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}">← ${esc(lesson.sections[i-1].title)}</a>`:'<span></span>'}
           ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}">${esc(lesson.sections[i+1].title)} →</a>`:''}
@@ -180,17 +175,6 @@ function renderLesson(lesson,topic) {
   byId('lesson-chapter')?.addEventListener('change',event=>{location.hash=event.currentTarget.value;});
   lesson.sections.forEach((item,i)=>{
     const key = sectionKey(lesson,i);
-    const completion = document.querySelector(`[data-completed="${key}"]`);
-    function setComplete(done) {
-      completion.checked=done;
-      progress.passed[item.sourceKey]=done;
-      saveProgress();
-      const dot=document.querySelector(`[data-part="${key}"] .pg-dot`);
-      if (dot) dot.textContent=done?'✓':String(i+1);
-      const {hash}=route();
-      renderSidebar(topicForMaterial(hash),hash);
-    }
-    completion.addEventListener('change',()=>setComplete(completion.checked));
     if (item.steps) {
       lessonCleanup.push(...bindSteps(item,key));
       return;
@@ -213,15 +197,19 @@ function renderClassicSteps(item,key) {
   const blocks=[];
   if (item.pythonTerm) {
     blocks.push(['Ideja', text+renderAcademicNotes(item.sourceKey)]);
-    blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)]);
+    const extra=dopunaTeorija(item.sourceKey);
+    if (extra) blocks.push(['Pojmovi i formule', extra+dopunaPrimer(item.sourceKey)]);
+    blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)+dopunaCitanje(item.sourceKey)]);
   } else {
     blocks.push(['Ideja', text]);
-    const theory=renderAcademicNotes(item.sourceKey)+renderLessonFormula(item.sourceKey,key);
+    const lessonFormula=renderLessonFormula(item.sourceKey,key);
+    const duplicateLine=dopunaDeo(item.sourceKey).formule?.length&&lessonFormula.startsWith('<p class="paper-line">');
+    const theory=dopunaTeorija(item.sourceKey)+renderAcademicNotes(item.sourceKey)+(duplicateLine?'':lessonFormula);
     if (theory.trim()) blocks.push(['Pojmovi i formule', theory]);
-    blocks.push(['Primer korak po korak', `<p class="practical">${esc(item.example)}</p>${item.table?renderTable(item.table,item.title):''}`]);
+    blocks.push(['Primer korak po korak', `<p class="practical">${esc(item.example)}</p>${item.table?renderTable(item.table,item.title):''}${dopunaPrimer(item.sourceKey)}`]);
     const lab=[renderChart(item.chart,key),renderLab(item.lab,key),item.marketLab?renderMarketLab():'',item.bookLab?renderBookLab(key):'',
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
-    if (lab.trim()) blocks.push(['Isprobajte', lab]);
+    if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
     const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
     blocks.push(['U praksi i česte greške', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<p class="callout"><strong>Na šta treba obratiti pažnju:</strong> ${esc(item.trap)}</p>`]);
     if (item.notes) blocks.push(['Vaš zaključak', renderNotes(item.sourceKey)]);

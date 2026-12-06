@@ -639,3 +639,23 @@ canvas.pg-draggable{touch-action:none}
 .pg-practice{border-left:3px solid var(--mint);padding:2px 0 2px 16px;margin:0 0 14px}
 .pg-practice p{margin:0 0 10px}
 .pg-practice p:last-child{margin-bottom:0}
+
+/* Formule podvučene žutim markerom */
+.pg-formula mark,.paper-expression mark,mark.hl,.formula{background:linear-gradient(180deg,transparent 52%,#ffe45c 52%,#ffe45c 90%,transparent 90%);padding:0 4px;border-radius:2px;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.formula{display:inline-block;background-color:transparent;font-family:"Cambria Math",Georgia,serif;font-weight:600}
+.paper-expression mark{background:linear-gradient(180deg,transparent 50%,#ffe45c 50%,#ffe45c 92%,transparent 92%)}
+.pg-step h3{display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:2px solid #e3edf5}
+.pg-step h3::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--mint)}
+.pg-step>*:not(h3){margin-left:0!important;max-width:100%!important}
+.pg-steps{gap:26px}
+.pg-howto{font-size:.95rem;color:#c9dbe8;margin-top:10px;max-width:46rem}
+.pg-reading{margin-top:16px;padding:14px 18px;border-radius:10px;background:#fffbea;border:1px solid #f3e3a0}
+.pg-reading h4{margin:0 0 6px;font-size:.95rem;color:#5c4a00}
+.pg-reading ul{margin:0;padding-left:20px}
+.pg-reading li{margin:4px 0}
+.pg-extra-example{margin-top:16px;padding:14px 18px;border-radius:10px;background:#f4f8fb;border:1px solid #d9e6f0}
+.pg-extra-example h4{margin:0 0 6px;font-size:.95rem;color:var(--dark)}
+.pg-extra-example ol{margin:6px 0 0;padding-left:22px}
+.pg-stepper,.pg-side-parts,.pg-card-lessons{list-style:none}
+.pg-card-lessons li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:9px;vertical-align:middle}
+.pg-doc-outline{margin:10px 0 16px;padding-left:20px}.pg-doc-outline li{margin:6px 0;line-height:1.55}

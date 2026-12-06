@@ -357,7 +357,7 @@ const strategyRules = {
   ma:{label:'SMA 5 / 20 · praćenje trenda', description:'Ulaz kada je SMA(5) iznad SMA(20), a izlaz kada se vrati na SMA(20) ili ispod nje.'},
   rsi:{label:'RSI(14) · povratak ka proseku', description:'Ulaz kada RSI(14) padne ispod praga za ulaz, a izlaz kada poraste iznad praga za izlaz.'},
   bands:{label:'Bollinger trake · povratak ka proseku', description:'Ulaz kada cena zatvori ispod donje trake SMA(20) − k × s, a izlaz pri zatvaranju iznad SMA(20).'},
-  rsi2:{label:'RSI(2) · kratkoročni pad', description:'Ulaz kada RSI(2) padne ispod praga, a izlaz pri zatvaranju iznad SMA(5); početno je uključen i trend filter SMA(200).'},
+  rsi2:{label:'RSI(2) · kratkoročni pad', description:'Ulaz kada RSI(2) padne ispod praga, a izlaz pri zatvaranju iznad SMA(5), uz početno uključen trend filter SMA(200).'},
   candle:{label:'Sveće · hammer ili engulfing uz potvrdu', description:'Ulaz kada sveća koja sledi posle hammer ili bullish engulfing formacije zatvori iznad maksimuma formacije, a izlaz pri zatvaranju ispod njenog minimuma ili iznad SMA(20).'}
 };
 

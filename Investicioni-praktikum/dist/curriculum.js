@@ -41,7 +41,7 @@ const dosExercises = {
   },
   scale:{
     title:'Min-max na novom podatku',variables:{cena:130, minimum:80, maksimum:120},starter:'cena - minimum',
-    prompt:'Skalirajte cenu granicama izračunatim na trening skupu; rezultat može biti veći od 1.',
+    prompt:'Skalirajte cenu granicama izračunatim na trening skupu, imajući na umu da rezultat može biti veći od 1.',
     solution:'(cena - minimum) / (maksimum - minimum)',hint:'Od cene oduzmite minimum, a rezultat podelite rasponom.',
     cases:[[130,80,120,1.25],[90,80,120,0.25],[50,60,100,-0.25]]
   },
@@ -53,7 +53,7 @@ const dosExercises = {
   },
   drawdown:{
     title:'Pad od prethodnog vrha',variables:{vrh:120,vrednost:90},starter:'vrednost - vrh',
-    prompt:'Izrazite pad kao relativnu promenu; za prikazane vrednosti rezultat iznosi −0.25.',
+    prompt:'Izrazite pad kao relativnu promenu. Za prikazane vrednosti rezultat iznosi −0.25.',
     solution:'vrednost / vrh - 1',hint:'Tekuću vrednost podelite vrhom, a zatim oduzmite 1.',
     cases:[[120,90,-0.25],[80,80,0],[105,84,-0.2]]
   },
@@ -66,7 +66,7 @@ const dosExercises = {
   grid:{
     title:'Izbor skora na treningu',variables:{trening:[0.4,0.8,0.6],test:[0.9,0.2,0.7]},starter:'max(test)',
     prompt:'Izračunajte najbolji skor na osnovu trening rezultata, pri čemu pozicije u listama odgovaraju periodima 10, 20 i 40.',
-    solution:'max(trening)',hint:'Izaberite maksimum iz liste trening rezultata; rezultati testa posmatraju se tek nakon izbora.',
+    solution:'max(trening)',hint:'Izaberite maksimum iz liste trening rezultata, a rezultate testa pogledajte tek nakon izbora.',
     cases:[[[0.4,0.8,0.6],[0.9,0.2,0.7],0.8],[[0.2,0.1,0.3],[1,0.2,0.2],0.3],[[-0.5,-0.3,-0.4],[0.6,0.9,1],-0.3]]
   }
 };

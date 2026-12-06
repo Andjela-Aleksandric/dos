@@ -68,15 +68,15 @@ function renderLessonFormula(section,key) {
 function renderMaterialHub() {
   return `<section class="material-section" id="materijali" tabindex="-1">
     <h2>Moduli kursa</h2>
-    <p class="lead pg-hub-lead">Kurs ima tri modula koja idu jedan za drugim. Svaka lekcija je podeljena na delove, a svaki deo prati iste korake: ideja, pojmovi i formule, primer, isprobaj, praksa i zadatak. Napredak se čuva u ovom pregledaču.</p>
+    <p class="lead pg-hub-lead">Kurs je organizovan u tri modula koji se nadovezuju jedan na drugi. Prvi modul uvodi podatke i statističke alate, drugi objašnjava kako tržišta funkcionišu i kako se analiziraju, a treći te alate povezuje u strategiju koja se testira, optimizuje i dokumentuje. Svaka lekcija podeljena je na delove, a svaki deo vodi kroz isti tok, od ideje i formula, preko rešenih primera i simulacije sa tumačenjem rezultata, do primene u praksi.</p>
     <div class="topic-grid">${materialTopics.map(topic=>`
       <article class="topic-card" data-theme="${topic.id}">
         <a class="topic-entry" href="#${topic.lessons[0]}" aria-label="Otvori modul ${esc(topic.title)}">
           <span class="topic-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="pg-terms">Modul ${materialTopics.indexOf(topic)+1} · ${topic.lessons.length} lekcija</span>
+          <span class="pg-terms">${topic.lessons.length} ${topic.lessons.length<5?'lekcije':'lekcija'}</span>
           <h3>${esc(topic.title)}</h3>
           <p>${esc(topic.intro)}</p>
-          <ol class="pg-card-lessons">${topic.lessons.map(id=>`<li>${esc(course.find(l=>l.id===id).title)}</li>`).join('')}</ol>
+          <ul class="pg-card-lessons">${topic.lessons.map(id=>`<li>${esc(course.find(l=>l.id===id).title)}</li>`).join('')}</ul>
           <span class="topic-action">Otvorite modul</span>
         </a>
       </article>`).join('')}</div>
