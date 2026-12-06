@@ -126,7 +126,7 @@ const statistikaSections = [
       'Mnoge statističke metode pretpostavljaju normalnu raspodelu, ali dnevni prinosi akcija i valuta po pravilu imaju deblje repove, pa se padovi od 4 do 5 standardnih devijacija dešavaju znatno češće nego što normalna raspodela predviđa.'
     ],
     theory: [
-      'Aritmetička sredina osetljiva je na ekstremne vrednosti i asimetriju raspodele, pa je medijana, odnosno 50. percentil, robusnija mera centra. Standardna devijacija uzorka, koja se računa deljenjem sa n − 1 (Beselova korekcija), opisuje rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja: kvartili Q₁, Q₂ i Q₃ dele ih na četiri dela, a percentil P₉₀ označava vrednost na kojoj ili ispod koje se nalazi oko 90% opažanja, pri čemu tačna vrednost zavisi od izabranog načina interpolacije.',
+      'Aritmetička sredina osetljiva je na ekstremne vrednosti i asimetriju raspodele, pa je medijana, odnosno 50. percentil, robusnija mera centra. Standardna devijacija uzorka, koja se računa deljenjem sa n − 1 (Beselova korekcija), opisuje rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja, pa kvartili Q₁, Q₂ i Q₃ dele podatke na četiri dela, a percentil P₉₀ označava vrednost na kojoj ili ispod koje se nalazi oko 90% opažanja, pri čemu tačna vrednost zavisi od izabranog načina interpolacije.',
       'Asimetrija (skewness) je standardizovani treći centralni moment, dok je spljoštenost (kurtosis) četvrti. Četvrti stepen snažno naglašava velika odstupanja od sredine. Za normalnu raspodelu asimetrija iznosi 0, a spljoštenost 3, odnosno višak spljoštenosti je 0. Histogram prikazuje empirijsku raspodelu, a box plot kvartile, medijanu i moguće outliere izvan ograda Q₁ − 1,5·IQR i Q₃ + 1,5·IQR.',
       'Testovi normalnosti polaze od nulte hipoteze H₀ da podaci potiču iz normalne raspodele. Šapiro-Vilkov test pogodan je za manje uzorke, Jarque-Bera test zasniva se na asimetriji i spljoštenosti i često se koristi za finansijske podatke, a Kolmogorov-Smirnov test poredi empirijsku i teorijsku funkciju raspodele. Ako su parametri normalne raspodele procenjeni iz istog uzorka, klasični Kolmogorov-Smirnov test zahteva prilagođenu kalibraciju. Pri unapred zadatom nivou od 5% odbacujemo H₀ kada je p < 0,05. Veća p-vrednost samo znači da nemamo dovoljno dokaza protiv te hipoteze.'
     ],
@@ -156,11 +156,11 @@ const statistikaSections = [
     q('Koja mera centra je robusnija na ekstremne vrednosti?', ['Aritmetička sredina', 'Medijana', 'Standardna devijacija', 'Maksimum'], 1, 'Medijana zavisi od položaja, ne od veličine ekstremnih vrednosti.'),
     q('Pozitivan višak spljoštenosti dnevnih prinosa znači da…', ['ekstremni dani su češći nego kod normalne raspodele', 'prinosi su uvek pozitivni', 'raspodela je savršeno simetrična', 'σ precenjuje rizik velikih gubitaka'], 0, 'Debeli repovi znače više verovatnoće u ekstremima, zbog čega σ potcenjuje rizik.')
   ]),
-  stepSection('p2-pokretni', 'Lokalni trend: pokretni prosek i pokretna medijana', {
+  stepSection('p2-pokretni', 'Lokalni trend, pokretni prosek i pokretna medijana', {
     context: ['Šum otežava uočavanje trenda, pa pokretni prozor izglađuje seriju tako što svaku tačku zamenjuje sažetkom poslednjih k opažanja. Pokretni prosek je zbog toga osnova velikog broja tehničkih indikatora, uključujući SMA, EMA, MACD, Bollinger trake i Envelope.'],
     theory: [
       'Pokretni prosek MAₜ je aritmetička sredina poslednjih k vrednosti. Izglađuje kratkoročna kolebanja, ali reaguje na outliere i kasni približno (k − 1)/2 perioda za linearnim trendom. Pokretna medijana MMₜ je medijana prozora - robusnija na ekstremne vrednosti i skokove, ali „stepenasta” i teža za analitičku obradu.',
-      'Eksponencijalni pokretni prosek (EMA) daje veću težinu novijim opažanjima: EMAₜ = α xₜ + (1 − α) EMAₜ₋₁, uz α = 2/(k + 1). Manje kasni od SMA istog perioda, ali duže „pamti” stari šok (težine opadaju geometrijski, nikada ne postaju nula).',
+      'Eksponencijalni pokretni prosek (EMA) daje veću težinu novijim opažanjima i računa se kao EMAₜ = α xₜ + (1 − α) EMAₜ₋₁, uz α = 2/(k + 1). Manje kasni od SMA istog perioda, ali duže „pamti” stari šok (težine opadaju geometrijski, nikada ne postaju nula).',
       'Izbor dužine prozora k je kompromis. Mali prozor verno prati seriju, ali propušta i šum, dok veliki daje glatku krivu, ali kasni i odseca vrhove ciklusa. Za prvih k − 1 tačaka prosek nije definisan.'
     ],
     formulas: [
@@ -173,7 +173,7 @@ const statistikaSections = [
       'Pokretni prosek iznosi MA₃ = (10 + 11 + 12)/3 = 11, zatim MA₄ = (11 + 12 + 40)/3 = 21, MA₅ = 21,67 i MA₆ = 22,33.',
       'Pokretna medijana iznosi MM₃ = 11, zatim MM₄ = medijana(11, 12, 40) = 12, MM₅ = 13 i MM₆ = 14.',
       'Jedan skok (40) podigao je prosek tri uzastopna puta za ~10 jedinica, dok medijana nije reagovala.',
-      'Pitanje koje sebi postavljamo: da li je 40 greška u podacima ili stvarni događaj? Izbor metode izglađivanja zavisi od odgovora.'
+      'Pre izbora metode morate da odgovorite na pitanje da li je vrednost 40 greška u podacima ili stvarni događaj. Izbor metode izglađivanja zavisi od odgovora.'
     ],
     experiment: ['Povećajte skok i veličinu prozora i uporedite RMSE i najveći otklon posle skoka za pokretni prosek i medijanu. Zatim uključite EMA i posmatrajte koliko brže reaguje na promenu nagiba.'],
     practice: ['U tehničkoj analizi pokretni prosek se koristi kao filter trenda (cena iznad MA(200) - uzlazni režim), kao dinamička podrška/otpor i u presecima kraćeg i dužeg proseka. U obradi signala, na primer kod praćenja pokreta, koristi se i za filtriranje šuma pre detekcije karakterističnih tačaka.'],
@@ -425,7 +425,7 @@ const algoritamskoSections = [
       'Ako je Pozicija = 1, proveravamo isključivo izlaz, pa čim je P/L iznad TP ili ispod SL, zatvaramo poziciju i vraćamo Pozicija = 0, bez otvaranja novih ulaza dok je pozicija aktivna.'
     ],
     experiment: ['Pomerajte bar po bar i čitajte stanje automata i dnevnik događaja. Uporedite tri pravila ulaza i proverite kako spred menja zbir u pipsima.'],
-    practice: ['Pre programiranja bilo koje platforme pravilo se zapisuje kao u dokumentaciji seminarskog rada: verbalni opis, logički model i dijagram toka. Ako dva člana tima iz opisa ne mogu da dobiju iste naloge na istim podacima, opis nije dovoljno precizan.'],
+    practice: ['Pre programiranja na bilo kojoj platformi pravilo se zapisuje kao u dokumentaciji seminarskog rada, kroz verbalni opis, logički model i dijagram toka. Ako dva člana tima iz opisa ne mogu da dobiju iste naloge na istim podacima, opis nije dovoljno precizan.'],
     pitfalls: ['Korišćenje zatvaranja tekućeg bara u uslovu koji se proverava na početku bara.', 'Nedefinisano ponašanje kada su TP i SL dodirnuti u istom baru.', 'Više otvorenih pozicija zbog nedostatka promenljive stanja.', 'Pragovi u pipsima koji ne odgovaraju broju decimala instrumenta.'],
     task: 'Zapišite pseudokod za presek MA(5) i MA(20) sa izlazom na TP/SL i najviše jednom pozicijom. Zatim u simulaciji pronađite prvi bar na kome bi se otvorila pozicija i proverite da li vaš pseudokod daje isti bar.'
   }, 'automat', [
@@ -466,7 +466,7 @@ const sveceSections = [
   stepSection('p7-anatomija', 'Anatomija sveće i jednosvećni obrasci', {
     context: [
       'Japanska sveća sažima jedan period u četiri cene: otvaranje (O), maksimum (H), minimum (L) i zatvaranje (C). Tehnička analiza polazi od pretpostavke da se odnos ponude i tražnje i psihologija učesnika vide u obliku sveća i njihovih nizova. Da bismo obrazac ispitali ili automatizovali, vizuelni opis moramo pretvoriti u merljive uslove nad O, H, L, C.',
-      'Prvi korak je upravo merenje: visina tela, visina senke, i oznaka kada telo pređe zadati prag. Zatim su definisane vrste doji i marubozu sveća.'
+      'Prvi korak je upravo merenje, odnosno određivanje visine tela i senki i označavanje sveća čije telo pređe zadati prag. Zatim su definisane vrste doji i marubozu sveća.'
     ],
     theory: [
       'Telo sveće iznosi |C − O|, a boja ili popunjenost pokazuje smer, pa je sveća sa C > O rastuća (bela ili zelena), a sveća sa C < O opadajuća (crna ili crvena). Gornja senka iznosi H − max(O, C), donja min(O, C) − L, a ukupan raspon H − L. Odnos tela i raspona pokazuje „ubeđenost“ tržišta, pa dugo telo ukazuje na dominaciju jedne strane, a kratko telo sa dugim senkama na neodlučnost.',
@@ -489,7 +489,7 @@ const sveceSections = [
     ],
     experiment: ['Koristite dugmad sa obrascima, pa pomerajte O, H, L, C i toleranciju. Pratite kada se klasifikacija menja i koliko je granica osetljiva.'],
     practice: ['Sveća pruža informaciju o odnosu snaga u jednom periodu, a ne samostalan signal, pa potvrdu daju sledeća sveća (na primer zatvaranje ispod tela shooting stara) i položaj u odnosu na podršku, otpor i trend.'],
-    pitfalls: ['Stroga jednakost decimalnih cena u definiciji doji-ja.', 'Tumačenje hammera bez prethodnog pada.', 'Ista tolerancija u pipsima za različite vremenske okvire i instrumente (M1 i D1 imaju potpuno različite raspone).'],
+    pitfalls: ['Stroga jednakost decimalnih cena u definiciji doji-ja.', 'Tumačenje hammer sveće bez prethodnog pada.', 'Ista tolerancija u pipsima za različite vremenske okvire i instrumente (M1 i D1 imaju potpuno različite raspone).'],
     task: 'Napravite sveću koja je doji pri toleranciji 5%, ali ne i pri 2%. Zatim zapišite pravilo prepoznavanja shooting stara uslovima nad O, H, L, C i trendom prethodna tri bara.'
   }, 'svece', [
     q('O = C = H i H > L. Koja je to sveća?', ['Gravestone doji', 'Dragonfly doji', 'White marubozu', 'Four-price doji'], 1, 'Cena je bila samo ispod otvaranja i vratila se - duga donja senka.'),
@@ -516,7 +516,7 @@ const sveceSections = [
       'Da poluširina približnog intervala bude manja od 3,9 pipsa, uz s = 22 i nezavisne ishode potrebno je najmanje 128 slučajeva, jer je (2 · 22/3,9)² ≈ 127,3. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'
     ],
     experiment: ['Menjajte toleranciju doji sveće, broj barova N i horizont ishoda, pri čemu pratite broj slučajeva i širinu intervala poverenja. Zatim promenite seriju (seme) i proverite da li obrazac koji je delovao uspešno zadržava svoju prednost i na novim podacima.'],
-    practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada: hipoteza → pravilo sa unapred zadatim pragom → poređenje uslovnog i bezuslovnog ishoda → test na drugom periodu. Tek obrazac koji preživi ovu proveru ulazi u strategiju.'],
+    practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada, u kome se od hipoteze dolazi do pravila sa unapred zadatim pragom, zatim se uslovni ishod poredi sa bezuslovnim, a pravilo se na kraju testira na drugom periodu. Tek obrazac koji preživi ovu proveru ulazi u strategiju.'],
     pitfalls: ['Zaključak iz nekoliko upečatljivih primera na grafikonu.', 'Podešavanje tolerancije dok obrazac „ne proradi”.', 'Poređenje bez osnove (bezuslovnog proseka).', 'Ignorisanje spreda kada je efekat nekoliko pipsa.'],
     task: 'Pronađite kombinaciju (x, N, h) gde obrazac izgleda profitabilno, a zatim promenite seme serije tri puta. Zapišite koliko puta je efekat ostao istog znaka i šta to govori o obrascu.'
   }, 'skener', [
@@ -537,8 +537,8 @@ const oscilatoriSections = [
     formulas: [
       ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)'],
       ['Envelope', 'gornja = MA · (1 + p),  donja = MA · (1 − p)'],
-      ['Stohastik %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL, HH: najniži minimum i najviši maksimum n barova'],
-      ['Stohastik %D', '%D = SMA_m(%K)', 'usporeni: %K se prethodno izgladi sa 3']
+      ['Stochastic %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL, HH: najniži minimum i najviši maksimum n barova'],
+      ['Stochastic %D', '%D = SMA_m(%K)', 'usporeni: %K se prethodno izgladi sa 3']
     ],
     note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona. U silaznom trendu to može trajati više barova, pa sam prag ne potvrđuje preokret. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
     exampleIntro: ['Sledeća strategija kombinuje više indikatora, a njena logika može se rekonstruisati na sledeći način:'],
@@ -548,10 +548,10 @@ const oscilatoriSections = [
       'Izlaz iz pozicije nastupa na nivou TP ili SL.',
       'Pre testiranja treba uočiti da je BUY uslov kontra-trend strategija (kupovina tokom pada), dok je SELL zasnovan na prekupljenosti koja u snažnom trendu može potrajati, pa pravila nisu simetrična i moraju se testirati odvojeno.'
     ],
-    experiment: ['Prebacujte indikatore i menjajte periode. Posebno uočite koliko preseka MA nastaje u bočnom delu serije i koliko dugo stohastik ostaje u zonama tokom trenda.'],
-    practice: ['Oscilatori (stohastik, RSI) rade bolje u bočnom tržištu, dok indikatori trenda (presek MA) rade bolje u trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski signal prihvata samo u smeru dužeg trenda, na primer BUY na preprodatosti samo kada je cena iznad MA(200).'],
-    pitfalls: ['Presek definisan samo uslovom na tekućem baru (stanje umesto događaja).', 'Prodaja čim stohastik pređe 80 u snažnom trendu.', 'Envelope sa istim p za mirne i burne periode.', 'Kombinovanje mnogo indikatora bez testa svakog dela.'],
-    task: 'Zapišite potpuno pravilo „stohastik presek ispod 20 u smeru MA(50)” sa ulazom na otvaranju sledećeg bara i izlazom na TP/SL. Prebrojte u simulaciji koliko signala daje svaki deo pravila odvojeno.'
+    experiment: ['Prebacujte indikatore i menjajte periode. Posebno uočite koliko preseka MA nastaje u bočnom delu serije i koliko dugo Stochastic ostaje u zonama tokom trenda.'],
+    practice: ['Oscilatori (Stochastic, RSI) rade bolje u bočnom tržištu, dok indikatori trenda (presek MA) rade bolje u trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski signal prihvata samo u smeru dužeg trenda, na primer BUY na preprodatosti samo kada je cena iznad MA(200).'],
+    pitfalls: ['Presek definisan samo uslovom na tekućem baru (stanje umesto događaja).', 'Prodaja čim Stochastic pređe 80 u snažnom trendu.', 'Envelope sa istim p za mirne i burne periode.', 'Kombinovanje mnogo indikatora bez testa svakog dela.'],
+    task: 'Zapišite potpuno pravilo „Stochastic presek ispod 20 u smeru MA(50)” sa ulazom na otvaranju sledećeg bara i izlazom na TP/SL. Prebrojte u simulaciji koliko signala daje svaki deo pravila odvojeno.'
   }, 'oscilatori', [
     q('Zašto BUY presek zahteva uslov i na prethodnom baru?', ['Da bude sporiji', 'Da se detektuje događaj preseka, a ne samo stanje', 'Zbog spreda', 'Nije potrebno'], 1, 'Bez prethodnog bara signal bi se ponavljao na svakom baru trenda.'),
     q('%K = 90 znači…', ['cena je 90% iznad proseka', 'zatvaranje je blizu vrha raspona poslednjih n barova', 'RSI je 90', 'prodaj'], 1, '%K meri položaj zatvaranja u rasponu.'),
@@ -565,7 +565,7 @@ const sentimentStep = stepSection('p10-sentiment', 'Merenje sentimenta i kontrar
   theory: [
     'Podaci o sentimentu prikupljaju se iz više izvora, među kojima su ankete investitora (udeo optimista i pesimista), tržišni pokazatelji (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podaci o pozicioniranju velikih i malih učesnika na terminskim tržištima, kao i analiza teksta iz vesti i sa društvenih mreža primenom obrade prirodnog jezika.',
     'Kontrarijanski princip podrazumeva da se ekstremni sentiment tumači suprotno, pa se euforija posmatra kao rizik pada, a strah kao prilika za kupovinu, dok u srednjoj zoni sentiment ne nosi korisnu informaciju. Pošto ekstremi mogu trajati dugo, sentiment se koristi kao filter ili opis okruženja, a ne kao precizan okidač za ulaz.',
-      'Da bismo pokazatelje u različitim jedinicama sabrali, standardizujemo ih u odnosu na sopstvenu istoriju (z-skor) i usklađujemo znak (veći put/call znači više straha). To je ista logika agregacije kao u uvodnoj lekciji: normalizacija, smer kriterijuma i operator.'
+      'Da bismo pokazatelje u različitim jedinicama sabrali, standardizujemo ih u odnosu na sopstvenu istoriju (z-skor) i usklađujemo znak (veći put/call znači više straha). To je ista logika agregacije kao u uvodnoj lekciji, zasnovana na normalizaciji, smeru kriterijuma i izboru operatora.'
   ],
   formulas: [
     ['Bull-bear razlika', 'S = %optimista − %pesimista'],
@@ -625,7 +625,7 @@ const performanseSections = [
 /* ===== Strategije ===== */
 const strategijaSections = [
   stepSection('p12-trenddoji', 'Kompletna strategija „Trend i doji”', {
-    context: ['Primer seminarskog rada spaja elemente iz cele druge polovine kursa: pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju - opis, model, optimizaciju i test - kao šablon za sopstveni rad.'],
+    context: ['Primer seminarskog rada spaja elemente iz cele druge polovine kursa, pa pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju - opis, model, optimizaciju i test - kao šablon za sopstveni rad.'],
     theory: [
       'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja za određivanje trenda, pa ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se pojavi doji sa tolerancijom x, smatra se da je trend prekinut i otvara se pozicija suprotna trendu, odnosno BUY posle silaznog i SELL posle uzlaznog trenda. Istovremeno je otvorena najviše jedna pozicija. U našoj simulaciji toleranciju doji sveće, udaljenost cilja i udaljenost stopa dosledno merimo u pipsima. Pozicija koja je i dalje otvorena na kraju testnog prozora zatvara se po modelovanoj kotaciji tog zatvaranja.',
       'Parametri strategije su n (period proseka), x (tolerancija doji sveće), TP i SL. U primeru rada optimizovani su na intervalima x = 0 : 1 : 10, n = 10 : 1 : 20, TP = 400 : 50 : 1000 i SL = −400 : −50 : −1000 (kako su zabeleženi u radu), na paru EUR/USD, vremenskom okviru M15 i periodu od 18 meseci. Puna mreža sadrži 13 · 13 · 11 · 11 = 20.449 mogućih kombinacija. Rad navodi genetsku pretragu i 253 profitabilna rezultata. Veličina mreže sama po sebi ne pokazuje koliko je jedinstvenih kombinacija algoritam zaista ocenio.',
@@ -703,14 +703,14 @@ const dokumentacijaSections = [
     exampleIntro: ['Kako izgleda dobro obrazloženje izbora parametara:'],
     guided: [
       'Loše obrazloženje bilo bi napisati da smo izabrali TP = 500, SL = −450, x = 0 i n = 11 samo zato što daju najveći profit.',
-      'Bolje je napisati: „Mape TP/x i TP/n pokazuju da je strategija stabilno profitabilna za TP = 500 i x = 0, nezavisno od n u opsegu od 10 do 12, pa biramo n = 11 iz sredine platoa. Kombinacija ima 24 transakcije, što je malo, pa rezultat proveravamo na dva dodatna valutna para.“',
+      'Bolje je napisati sledeće. „Mape TP/x i TP/n pokazuju da je strategija stabilno profitabilna za TP = 500 i x = 0, nezavisno od n u opsegu od 10 do 12, pa biramo n = 11 iz sredine platoa. Kombinacija ima 24 transakcije, što je malo, pa rezultat proveravamo na dva dodatna valutna para.“',
       'Test se sprovodi na periodu odmah posle optimizacije, na najmanje 500 barova, uz isti spred i isti lot, pri čemu se u izveštaju prikazuju i neuspesi.',
       'U komentaru je potrebno navesti ograničenja, poput malog broja naloga ili oslanjanja na jedan režim tržišta, kao i konkretna unapređenja.'
     ],
     experiment: ['Označite delove dokumentacije koje ste završili (čuva se u pregledaču) i generišite šablon sa sopstvenim podacima.'],
     practice: ['Dokumentacija je ujedno i alat za samoproveru, jer pisanje verbalnog opisa često otkriva nepreciznost pravila, dok tabela parametara pokazuje da li je optimizovano previše parametara u odnosu na broj raspoloživih naloga.'],
     pitfalls: ['Rezultati optimizacije predstavljeni kao rezultati testa.', 'Nedostaje broj transakcija uz merila.', 'Test na periodu koji se preklapa sa optimizacijom.', 'Dijagram toka koji ne odgovara kodu.', 'Literatura bez citata u tekstu.'],
-    task: 'Napišite delove 2.1 i 3.1 za svoju strategiju (ili za presek MA iz lekcije o indikatorima) i proverite ih kontrolnom listom. Razmenite opis sa kolegom: da li bi iz njega dobio iste naloge?'
+    task: 'Napišite delove 2.1 i 3.1 za svoju strategiju (ili za presek MA iz lekcije o indikatorima) i proverite ih kontrolnom listom. Razmenite opis sa kolegom i proverite da li bi iz njega dobio iste naloge.'
   }, 'dokumentacija', [
     q('Koliko najmanje perioda treba da obuhvati test prema uputstvu?', ['50', '100', '500', '10.000'], 2, 'Uputstvo traži minimum 500 perioda posle optimizacionog perioda.'),
     q('Po kojim kriterijumima se prikazuje 5 najboljih kombinacija?', ['Samo profit', 'Profit, profitni faktor i drawdown %', 'Broj naloga', 'Spred'], 1, 'Tri tabele - po profitu, PF i drawdown-u %.')

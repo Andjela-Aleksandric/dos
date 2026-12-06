@@ -16,8 +16,8 @@ Object.assign(praksaSlucaj2, {
     ispravno: {naslov: 'Zaštita za prve dane krize', tekst: 'Deo portfolija se drži u gotovini ili kratkim državnim zapisima, koji ne padaju u šoku likvidnosti. Zlato ostaje zaštita za duži horizont.'},
     tok: [
       {i: 3, naslov: 'Mirno tržište', tekst: 'Akcije i zlato se kreću gotovo nezavisno, kao što pokazuje istorijska korelacija.'},
-      {i: 5, naslov: 'Šok likvidnosti', tekst: 'Akcije padaju 14%, a zlato 7%. Korelacija u ovim nedeljama je pozitivna, jer svi prodaju ono što je likvidno.'},
-      {i: 8, naslov: 'Zaštita se vraća', tekst: 'Kada se tržište smiri, zlato raste iznad početne vrednosti. Ko je morao da ga proda u petoj nedelji, propustio je taj oporavak.'},
+      {i: 5, naslov: 'Šok likvidnosti', tekst: 'Akcije padaju 14%, a zlato 7%, pa je korelacija u ovim nedeljama pozitivna, jer učesnici prodaju sve što je likvidno.'},
+      {i: 8, naslov: 'Zaštita se vraća', tekst: 'Kada se tržište smiri, zlato raste iznad početne vrednosti, a investitor koji je morao da ga proda u petoj nedelji propušta taj oporavak.'},
       {i: 10, naslov: 'Pravilo', tekst: 'Za svaku zaštitu proverite kako se ponašala u najgorim nedeljama prošlih kriza, a ne samo kakva je prosečna korelacija.'}
     ]
   },
@@ -36,9 +36,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Ekstrem kao stvaran događaj', tekst: 'Model vidi dnevni pad od 75% i procenjuje ogromnu volatilnost, a strategija praćenja trenda prodaje akciju koja zapravo raste.'},
     ispravno: {naslov: 'Provera korporativnih događaja', tekst: 'Svaku dnevnu promenu veću od 30% uporedite sa kalendarom podela i dividendi. Posle prilagođavanja serija je glatka, a rast se jasno vidi.'},
     tok: [
-      {i: 4, naslov: 'Pre podele', tekst: 'Cena raste sa 392 na 400 dinara.'},
-      {i: 5, naslov: 'Dan podele', tekst: 'Neprilagođena serija pada na 101. Ako je ne proverite, z vrednost ovog dana je veća od 20.'},
-      {i: 8, naslov: 'Posle provere', tekst: 'Prilagođena serija pokazuje rast od 8% za osam dana. U Pythonu koristite kolonu prilagođene cene ili sami podelite stare cene faktorom podele.'}
+      {i: 4, naslov: 'Pre podele', tekst: 'Pre podele cena akcije raste sa 392 na 400 dinara.'},
+      {i: 5, naslov: 'Dan podele', tekst: 'Neprilagođena serija pada na 101, pa bi ovaj dan, ako ga ne proverite, imao z vrednost veću od 20.'},
+      {i: 8, naslov: 'Posle provere', tekst: 'Prilagođena serija pokazuje rast od 8% za osam dana. U Pythonu zato koristite kolonu prilagođene cene ili sami podelite cene pre podele faktorom podele.'}
     ]
   },
   'p5-nalozi': {
@@ -53,13 +53,13 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Limit daleko od tržišta', tekst: 'Ušteda od 2% na ceni je bila važnija od samog ulaza. Trgovac na kraju kupuje po 530, 8% iznad limita.'},
     ispravno: {naslov: 'Limit prema razlogu ulaza', tekst: 'Kada je razlog ulaza nova informacija, limit se postavlja tik iznad trenutne ponude ili se koristi tržišni nalog za deo pozicije.'},
     tok: [
-      {i: 1, naslov: 'Odluka', tekst: 'Cena je 500, a nalog je postavljen na 490.'},
-      {i: 3, naslov: 'Najbliže limitu', tekst: 'Dnevno dno je 498,5, i dalje 8,5 dinara iznad limita.'},
-      {i: 8, naslov: 'Propuštena prilika', tekst: 'Cena je 530. Pre slanja limita zapitajte se koliko bi vas koštalo da nalog uopšte ne bude izvršen.'}
+      {i: 1, naslov: 'Odluka', tekst: 'U trenutku odluke cena je 500, a limitirani nalog za kupovinu postavljen je na 490.'},
+      {i: 3, naslov: 'Najbliže limitu', tekst: 'Najniža dnevna cena iznosi 498,5, što je i dalje 8,5 dinara iznad limita, pa nalog ostaje neizvršen.'},
+      {i: 8, naslov: 'Propuštena prilika', tekst: 'Cena je porasla na 530, pa pre slanja limitiranog naloga uvek procenite koliko bi vas koštalo da nalog uopšte ne bude izvršen.'}
     ]
   },
   'p7-anatomija': {
-    naslov: 'Šuting star na vrhu raspona',
+    naslov: 'Shooting star na vrhu raspona',
     situacija: 'Posle rasta od 92 do 100 pojavljuje se sveća sa dugom gornjom senkom i malim telom pri dnu. Trgovac koji drži poziciju razmišlja da li da proda.',
     vizual: {
       tip: 'svece', jedinica: 'din.',
@@ -71,10 +71,10 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Ignorisanje upozorenja', tekst: 'Trgovac vidi zelenu sveću i zaključuje da je dan bio dobar za kupce. Drži poziciju bez stopa i gubi sav dobitak iz poslednje dve sveće.'},
     ispravno: {naslov: 'Stop ispod sveće', tekst: 'Stop se pomera tik ispod dna sveće, na 98,7. Kada naredna sveća zatvori niže, pozicija se zatvara sa očuvanim dobitkom.'},
     tok: [
-      {i: 4, naslov: 'Rast', tekst: 'Četiri sveće zatvaraju blizu maksimuma, kupci jasno vode.'},
-      {i: 5, naslov: 'Shooting star', tekst: 'Maksimum 102,6, zatvaranje 99,3. Gornja senka je skoro šest puta duža od tela.'},
-      {i: 6, naslov: 'Potvrda', tekst: 'Zatvaranje 97,3 je ispod dna prethodne sveće, pa se stop aktivira oko 98,7.'},
-      {i: 8, naslov: 'Ishod', tekst: 'Cena pada na 94,4. Izlaz na potvrdi sačuvao je oko 4,3 dinara po akciji.'}
+      {i: 4, naslov: 'Rast', tekst: 'Četiri sveće se zatvaraju blizu svojih maksimuma, pa kupci jasno vode tržište.'},
+      {i: 5, naslov: 'Shooting star', tekst: 'Cena tokom perioda dostiže 102,6, a zatvara se na 99,3, pa je gornja senka oko jedanaest puta duža od tela.'},
+      {i: 6, naslov: 'Potvrda', tekst: 'Naredna sveća se zatvara na 97,3, ispod dna prethodne sveće, pa se stop aktivira oko 98,7.'},
+      {i: 8, naslov: 'Ishod', tekst: 'Cena pada na 94,4, pa je izlaz na potvrdi sačuvao oko 4,3 dinara po akciji.'}
     ]
   },
   '2-3/c2': {
@@ -90,10 +90,10 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Odbacivanje svih obrazaca', tekst: 'Posle loših iskustava sa obrascima u bočnom kretanju trgovac ih potpuno ignoriše i propušta jasan signal.'},
     ispravno: {naslov: 'Obrazac plus kontekst', tekst: 'Prethodni pad, poznata podrška i potvrda narednom svećom zajedno daju ulaz sa stopom ispod 80 i rizikom od oko 4%.'},
     tok: [
-      {i: 4, naslov: 'Pad do podrške', tekst: 'Četiri opadajuće sveće dovode cenu do 81.'},
-      {i: 5, naslov: 'Engulfing', tekst: 'Telo od 80,8 do 83,9 obuhvata prethodnu sveću, a dno 80,1 drži podršku.'},
-      {i: 6, naslov: 'Ulaz', tekst: 'Zatvaranje 85,2 iznad maksimuma engulfing sveće je potvrda. Ulaz oko 85, stop 79,8.'},
-      {i: 8, naslov: 'Ishod', tekst: 'Cena 88,2, dobitak 3,2 uz rizik 5,2. Obrazac ima vrednost samo tamo gde postoji kretanje koje može da preokrene.'}
+      {i: 4, naslov: 'Pad do podrške', tekst: 'Četiri opadajuće sveće spuštaju cenu do 81.'},
+      {i: 5, naslov: 'Engulfing', tekst: 'Telo sveće od 80,8 do 83,9 obuhvata telo prethodne sveće, a najniža cena od 80,1 ostaje iznad podrške.'},
+      {i: 6, naslov: 'Ulaz', tekst: 'Zatvaranje na 85,2, iznad maksimuma engulfing sveće, potvrđuje obrazac, pa se ulazi oko 85 sa stopom na 79,8.'},
+      {i: 8, naslov: 'Ishod', tekst: 'Cena dostiže 88,2, pa je dobitak 3,2 uz rizik od 5,2. Obrazac ima vrednost samo tamo gde postoji kretanje koje može da preokrene.'}
     ]
   },
   '2-5/c1': {
@@ -109,11 +109,11 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Kupovina na prvoj senci', tekst: 'Kupovina na prvoj dugoj senci, uz stop odmah ispod nje, ima rizik da se stop pogodi na narednom testu nivoa.'},
     ispravno: {naslov: 'Čekanje izlaska iz zone', tekst: 'Ulaz posle zatvaranja iznad maksimuma tri sveće, na 75, sa stopom ispod 68,5. Rizik je veći, ali je verovatnoća znatno bolja.'},
     tok: [
-      {i: 3, naslov: 'Pad', tekst: 'Tri jake opadajuće sveće, prodavci vode.'},
-      {i: 4, naslov: 'Prvo odbijanje', tekst: 'Dno 68,6, zatvaranje 71,9. Kupci su se pojavili ispod 70.'},
-      {i: 6, naslov: 'Treće odbijanje', tekst: 'Tri dana zaredom cena se vraća iznad 70. Prodavci ne uspevaju da je zadrže niže.'},
-      {i: 7, naslov: 'Potvrda', tekst: 'Zatvaranje 75,1 iznad cele zone. Ovo je trenutak za ulaz.'},
-      {i: 10, naslov: 'Ishod', tekst: 'Cena 79,1, dobitak oko 4 dinara uz rizik od 6,5. Na sledećem otporu blizu 80 razmislite o delimičnom izlazu.'}
+      {i: 3, naslov: 'Pad', tekst: 'Tri snažne opadajuće sveće pokazuju da prodavci vode tržište.'},
+      {i: 4, naslov: 'Prvo odbijanje', tekst: 'Cena pada do 68,6, a zatvara se na 71,9, što pokazuje da su se ispod 70 pojavili kupci.'},
+      {i: 6, naslov: 'Treće odbijanje', tekst: 'Tri dana zaredom cena se vraća iznad 70, jer prodavci ne uspevaju da je zadrže niže.'},
+      {i: 7, naslov: 'Potvrda', tekst: 'Zatvaranje na 75,1, iznad cele zone, predstavlja trenutak za ulaz.'},
+      {i: 10, naslov: 'Ishod', tekst: 'Cena dostiže 79,1, pa je dobitak oko 4 dinara uz rizik od 6,5. Na sledećem otporu, blizu 80, razmotrite delimičan izlaz.'}
     ]
   },
   '2-1/c2': {
@@ -129,10 +129,10 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Kupovina na povratku', tekst: 'Trgovac misli da je pad bio preteran i kupuje kada cena dođe do 49,8. Cena se odbija od 50 i pada na 43,6.'},
     ispravno: {naslov: 'Promena uloge nivoa', tekst: 'Probijena podrška se tretira kao otpor. Povratak do 50 je mesto za izlaz iz preostalih pozicija ili za prodaju sa stopom iznad 51.'},
     tok: [
-      {i: 5, naslov: 'Podrška drži', tekst: 'Dva testa nivoa 50 i oba se završavaju odbijanjem.'},
-      {i: 6, naslov: 'Proboj', tekst: 'Zatvaranje na 47 posle loših vesti.'},
-      {i: 9, naslov: 'Test odozdo', tekst: 'Cena se vraća do 49,8 i ne prelazi 50. Mnogi koji su kupili iznad 50 sada prodaju na nuli.'},
-      {i: 12, naslov: 'Ishod', tekst: 'Cena pada na 43,6. Na grafikonu zato označavajte i nivoe koji su probijeni, jer oni često menjaju ulogu.'}
+      {i: 5, naslov: 'Podrška drži', tekst: 'Cena dva puta testira nivo od 50 i oba puta se odbija naviše.'},
+      {i: 6, naslov: 'Proboj', tekst: 'Posle loših vesti cena se zatvara na 47 i probija podršku.'},
+      {i: 9, naslov: 'Test odozdo', tekst: 'Cena se vraća do 49,8, ali ne prelazi 50, jer mnogi koji su kupili iznad tog nivoa sada prodaju čim izađu na nulu.'},
+      {i: 12, naslov: 'Ishod', tekst: 'Cena pada na 43,6, pa na grafikonu označavajte i probijene nivoe, jer oni često menjaju ulogu.'}
     ]
   },
   '2-2/c2': {
@@ -150,30 +150,30 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Gledanje samo cene', tekst: 'Novi vrh cene deluje kao potvrda trenda, pa trgovac ne pomera stop i vraća veći deo dobiti.'},
     ispravno: {naslov: 'Divergencija plus probijeno dno', tekst: 'Divergencija je upozorenje, a izlaz sledi kada cena probije poslednje dno na 117. Tako se izlazi oko 117 umesto na 106.'},
     tok: [
-      {i: 4, naslov: 'Prvi vrh', tekst: 'Cena 121, RSI 79.'},
-      {i: 7, naslov: 'Drugi vrh', tekst: 'Cena 128, RSI samo 66. Ovo je divergencija, pa podignite stop ispod dna od 117.'},
-      {i: 9, naslov: 'Potvrda', tekst: 'Cena pada na 119, a sledećeg dana probija 117. Pozicija se zatvara.'},
-      {i: 12, naslov: 'Ishod', tekst: 'Cena 106. Izlaz na potvrdi sačuvao je oko 11 dinara po akciji.'}
+      {i: 4, naslov: 'Prvi vrh', tekst: 'Cena dostiže prvi vrh na 121, a RSI je na 79.'},
+      {i: 7, naslov: 'Drugi vrh', tekst: 'Cena pravi viši vrh na 128, a RSI dostiže samo 66, što je divergencija, pa stop podignite ispod dna od 117.'},
+      {i: 9, naslov: 'Potvrda', tekst: 'Cena pada na 119, a sledećeg dana probija 117, pa se pozicija zatvara.'},
+      {i: 12, naslov: 'Ishod', tekst: 'Cena pada na 106, pa je izlaz na potvrdi sačuvao oko 11 dinara po akciji.'}
     ]
   },
   'p8-oscilatori': {
-    naslov: 'Stohastik u bočnom rasponu',
-    situacija: 'Akcija se tri meseca kreće između 40 i 46 dinara. Trgovac koristi stohastik za ulaze na krajevima raspona.',
+    naslov: 'Stochastic u bočnom rasponu',
+    situacija: 'Akcija se tri meseca kreće između 40 i 46 dinara. Trgovac koristi Stochastic za ulaze na krajevima raspona.',
     vizual: {
       tip: 'linije', jedinica: 'vrednost', xIme: 'Nedelja', x: ['1', '', '3', '', '5', '', '7', '', '9', ''],
       serije: [
         {ime: 'Cena', uloga: 'osnova', vrednosti: [43, 41, 40.4, 42.5, 45.2, 45.8, 43.6, 40.8, 41.6, 44.4]},
-        {ime: 'Stohastik', uloga: 'ispravno', vrednosti: [45, 22, 12, 48, 84, 90, 52, 15, 28, 74]}
+        {ime: 'Stochastic', uloga: 'ispravno', vrednosti: [45, 22, 12, 48, 84, 90, 52, 15, 28, 74]}
       ],
       nivoi: [{y: 20, tekst: 'zona 20'}, {y: 80, tekst: 'zona 80'}],
       opis: 'U rasponu bez trenda oscilator radi upravo ono za šta je napravljen.'
     },
     greska: {naslov: 'Isti alat i u trendu', tekst: 'Kada se raspon jednom probije, isti signali počinju da daju gubitke, a trgovac nastavlja jer je alat ranije radio.'},
-    ispravno: {naslov: 'Pravilo za raspon i izlaz', tekst: 'Kupovina kada stohastik izađe iznad 20 blizu 40, prodaja blizu 46. Ako se cena zatvori van raspona, strategija se pauzira.'},
+    ispravno: {naslov: 'Pravilo za raspon i izlaz', tekst: 'Kupovina kada Stochastic izađe iznad 20 blizu 40, prodaja blizu 46. Ako se cena zatvori van raspona, strategija se pauzira.'},
     tok: [
-      {i: 3, naslov: 'Dno raspona', tekst: 'Cena 40,4, stohastik 12.'},
-      {i: 4, naslov: 'Kupovina', tekst: 'Stohastik izlazi iznad 20, pa se kupuje na 42,5 sa stopom ispod 39,5.'},
-      {i: 6, naslov: 'Prodaja', tekst: 'Stohastik 90, cena 45,8 blizu vrha raspona. Dobitak 3,3 dinara.'},
+      {i: 3, naslov: 'Dno raspona', tekst: 'Cena je na dnu raspona, na 40,4, a Stochastic na 12.'},
+      {i: 4, naslov: 'Kupovina', tekst: 'Stochastic izlazi iznad 20, pa se kupuje na 42,5 sa stopom ispod 39,5.'},
+      {i: 6, naslov: 'Prodaja', tekst: 'Stochastic dostiže 90, a cena 45,8, blizu vrha raspona, pa se pozicija zatvara sa dobitkom od 3,3 dinara.'},
       {i: 10, naslov: 'Pravilo', tekst: 'Oscilator koristite u rasponu, a pre svakog ulaza proverite da li raspon i dalje postoji.'}
     ]
   },
@@ -191,9 +191,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Prodaja na naslovu', tekst: 'Investitor prodaje akciju zbog pada dobiti, ne gledajući da je pad posledica računovodstvenog troška.'},
     ispravno: {naslov: 'Čitanje sva tri izveštaja', tekst: 'Razlika između CFO i dobiti potiče od amortizacije. Fabrika radi i donosi novac, pa je pad cene prilika, a ne upozorenje.'},
     tok: [
-      {i: 2, naslov: 'Pad dobiti', tekst: 'Dobit 34, CFO 55. Razlika potiče od amortizacije nove investicije.'},
-      {i: 3, naslov: 'Rast gotovine', tekst: 'CFO / dobit = 2. Proverite da li je razlika iz nenovčanih troškova, kao ovde, ili iz jednokratnih priliva.'},
-      {i: 4, naslov: 'Oporavak', tekst: 'Dobit raste na 36 i tržište menja mišljenje.'}
+      {i: 2, naslov: 'Pad dobiti', tekst: 'Dobit pada na 34, a novčani tok iz poslovanja raste na 55, pri čemu razlika potiče od amortizacije nove investicije.'},
+      {i: 3, naslov: 'Rast gotovine', tekst: 'Novčani tok je dvostruko veći od dobiti, pa proverite da li razlika potiče od nenovčanih troškova, kao u ovom slučaju, ili od jednokratnih priliva.'},
+      {i: 4, naslov: 'Oporavak', tekst: 'Dobit raste na 36 i tržište menja procenu kompanije.'}
     ]
   },
   '1-2/c1': {
@@ -211,9 +211,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'P/E na vrhuncu dobiti', tekst: 'Kupovina na P/E od 5 je kupovina po najvišoj ceni ciklusa. Kada dobit padne, cena pada više od 50%.'},
     ispravno: {naslov: 'Normalizovana dobit', tekst: 'Za ciklične kompanije koristite prosečnu dobit kroz ceo ciklus ili cenu u odnosu na knjigovodstvenu vrednost.'},
     tok: [
-      {i: 2, naslov: 'Rast ciklusa', tekst: 'Dobit raste brže od cene, pa P/E pada.'},
-      {i: 3, naslov: 'Vrh', tekst: 'P/E 5 izgleda povoljno, a cena je na maksimumu.'},
-      {i: 5, naslov: 'Dno ciklusa', tekst: 'Dobit je skoro nestala, P/E je 28 i akcija izgleda skupo upravo kada je najjeftinija.'},
+      {i: 2, naslov: 'Rast ciklusa', tekst: 'Dobit raste brže od cene akcije, pa P/E opada.'},
+      {i: 3, naslov: 'Vrh', tekst: 'P/E od 5 izgleda povoljno, iako je cena na svom maksimumu.'},
+      {i: 5, naslov: 'Dno ciklusa', tekst: 'Dobit je gotovo nestala, pa P/E raste na 28 i akcija izgleda skupo upravo kada je najjeftinija.'},
       {i: 6, naslov: 'Pravilo', tekst: 'Kod cikličnih kompanija tumačite P/E obrnuto i uvek proverite u kom delu ciklusa je sektor.'}
     ]
   },
@@ -232,9 +232,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Test bez spreda', tekst: 'Bruto test pokazuje 45 pipsa mesečno i deluje kao stabilna strategija.'},
     ispravno: {naslov: 'Trošak u svakom nalogu', tekst: 'Sa uračunatim spredom ostaje 9 pipsa, a uz proklizavanje od 0,3 pipsa rezultat je nula.'},
     tok: [
-      {i: 1, naslov: 'Bruto', tekst: '30 naloga · 1,5 pipsa = 45 pipsa.'},
-      {i: 2, naslov: 'Trošak', tekst: '30 · 1,2 = 36 pipsa spreda.'},
-      {i: 3, naslov: 'Neto', tekst: 'Ostaje 9 pipsa. Kod strategija sa malim dobitkom po nalogu trošak je presudan, pa ga uvek testirajte i sa nešto većom vrednošću od uobičajene.'}
+      {i: 1, naslov: 'Bruto', tekst: 'Trideset naloga sa prosečnim dobitkom od 1,5 pipsa daje bruto rezultat od 45 pipsa mesečno.'},
+      {i: 2, naslov: 'Trošak', tekst: 'Spred od 1,2 pipsa na trideset naloga odnosi 36 pipsa.'},
+      {i: 3, naslov: 'Neto', tekst: 'Ostaje samo 9 pipsa, pa kod strategija sa malim dobitkom po nalogu trošak postaje presudan i treba ga testirati i sa vrednošću nešto većom od uobičajene.'}
     ]
   },
   'p11-merila': {
@@ -248,9 +248,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Odustajanje posle niza gubitaka', tekst: 'Posle tri gubitka zaredom trgovac menja strategiju i propušta upravo dobitni nalog koji nadoknađuje sve.'},
     ispravno: {naslov: 'Ocena prema očekivanju', tekst: 'E = 0,35 · 150 − 0,65 · 50 = 20 dinara po nalogu. Niz gubitaka je očekivan deo ove strategije.'},
     tok: [
-      {i: 3, naslov: 'Dva gubitka', tekst: 'Račun 900, a psihološki pritisak raste.'},
+      {i: 3, naslov: 'Dva gubitka', tekst: 'Posle dva gubitka račun je na 900, a psihološki pritisak raste.'},
       {i: 4, naslov: 'Veliki dobitak', tekst: 'Jedan nalog donosi 150 i vraća račun iznad početka.'},
-      {i: 10, naslov: 'Obrazac se ponavlja', tekst: 'Tri gubitka pa dobitak, račun 1.150.'},
+      {i: 10, naslov: 'Obrazac se ponavlja', tekst: 'Posle novog niza gubitaka jedan dobitak podiže račun na 1.150.'},
       {i: 14, naslov: 'Pravilo', tekst: 'Pre početka izračunajte koliko gubitaka zaredom je očekivano za vašu uspešnost i ne menjajte strategiju pre te granice.'}
     ]
   },
@@ -269,9 +269,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Fiksan broj akcija', tekst: 'Rizik po nalogu zavisi od toga koja je akcija izabrana, pa jedan nalog može da odnese više nego četiri prethodna.'},
     ispravno: {naslov: 'Rizik kao polazna tačka', tekst: 'Broj akcija = (1% računa) / (2 · ATR). Svaki nalog tada nosi isti rizik.'},
     tok: [
-      {i: 1, naslov: 'Mirna akcija', tekst: 'ATR je mali, gubitak do stopa 0,6% računa.'},
-      {i: 2, naslov: 'Volatilna akcija', tekst: 'Isti broj akcija, ali ATR četiri puta veći, pa je rizik 2,4%.'},
-      {i: 3, naslov: 'Prilagođena pozicija', tekst: 'Sa oko 420 akcija rizik je 1%. Računajte veličinu pre svakog naloga, a ne jednom za sve.'}
+      {i: 1, naslov: 'Mirna akcija', tekst: 'Kod mirne akcije ATR je mali, pa gubitak do stopa iznosi 0,6% računa.'},
+      {i: 2, naslov: 'Volatilna akcija', tekst: 'Isti broj akcija volatilne akcije, čiji je ATR četiri puta veći, nosi rizik od 2,4% računa.'},
+      {i: 3, naslov: 'Prilagođena pozicija', tekst: 'Sa oko 420 akcija rizik pada na 1%, pa veličinu pozicije računajte pre svakog naloga, a ne jednom za sve.'}
     ]
   },
   'p10-sentiment': {
@@ -289,10 +289,10 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Prodaja zajedno sa svima', tekst: 'Investitor prodaje u petoj nedelji, na dnu, jer vesti deluju sve gore.'},
     ispravno: {naslov: 'Plan za ekstremni strah', tekst: 'Unapred određen deo gotovine se ulaže u delovima kada indeks straha pređe 45 i počne da opada.'},
     tok: [
-      {i: 4, naslov: 'Strah raste', tekst: 'Indeks pada 16%, strah 48.'},
-      {i: 5, naslov: 'Vrh', tekst: 'Strah 52, indeks 80. Prodaja ovde zaključava gubitak.'},
+      {i: 4, naslov: 'Strah raste', tekst: 'Berzanski indeks pada 16%, a indeks straha raste na 48.'},
+      {i: 5, naslov: 'Vrh', tekst: 'Indeks straha dostiže 52, a berzanski indeks 80, pa prodaja u ovom trenutku zaključava gubitak.'},
       {i: 6, naslov: 'Prvi znak', tekst: 'Strah pada na 40, pa je ovo trenutak za prvi deo kupovine.'},
-      {i: 10, naslov: 'Oporavak', tekst: 'Indeks je na 98. Plan napravljen pre krize je jedini koji se u krizi zaista sprovodi.'}
+      {i: 10, naslov: 'Oporavak', tekst: 'Berzanski indeks se vraća na 98, što pokazuje da se u krizi zaista sprovodi samo plan napravljen pre nje.'}
     ]
   },
   '3-3/c4': {
@@ -310,9 +310,9 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Stop koji se ne pomera', tekst: 'Sa stopom na 94 dobitak od 15 dinara se gotovo ceo vraća kada cena padne na 104.'},
     ispravno: {naslov: 'Pravilo pomeranja', tekst: 'Stop se pomera na najviše zatvaranje minus 6 dinara. Izlaz na 109 čuva 9 dinara dobitka.'},
     tok: [
-      {i: 3, naslov: 'Stop iznad ulaza', tekst: 'Stop je na 103, pa je nalog bez rizika gubitka.'},
-      {i: 6, naslov: 'Novi vrh', tekst: 'Cena 115, stop 109.'},
-      {i: 7, naslov: 'Izlaz', tekst: 'Cena pada na 108, stop se aktivira na 109.'},
+      {i: 3, naslov: 'Stop iznad ulaza', tekst: 'Stop je podignut na 103, iznad ulazne cene, pa nalog više ne može da završi gubitkom.'},
+      {i: 6, naslov: 'Novi vrh', tekst: 'Cena dostiže novi vrh na 115, a stop se pomera na 109.'},
+      {i: 7, naslov: 'Izlaz', tekst: 'Cena pada na 108, pa se stop aktivira na 109.'},
       {i: 8, naslov: 'Pravilo', tekst: 'Rastojanje stopa odredite unapred, na primer prema ATR-u, i stop pomerajte samo u smeru dobitka.'}
     ]
   }

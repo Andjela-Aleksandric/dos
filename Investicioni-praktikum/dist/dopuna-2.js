@@ -12,7 +12,7 @@ Object.assign(dopuna, {
       ['Realna stopa (Fišer)', '1 + r_real = (1 + r_nom) / (1 + π)', 'π je stopa inflacije']
     ],
     primer: {
-      naslov: 'Još jedan primer: ponuda sa isplatom za dve godine',
+      naslov: 'Ponuda sa isplatom za dve godine',
       uvod: 'Nudi vam se 120.000 dinara za dve godine ili 100.000 dinara danas, a zahtevani prinos iznosi 8% godišnje.',
       koraci: [
         'Sadašnja vrednost buduće isplate iznosi 120.000 / 1,08² = 120.000 / 1,1664 ≈ 102.881 dinar.',
@@ -40,7 +40,7 @@ Object.assign(dopuna, {
       ['Proklizavanje', 'slippage = P̄ − Ask', 'za tržišni nalog za kupovinu']
     ],
     primer: {
-      naslov: 'Još jedan primer: kupovina 500 akcija',
+      naslov: 'Kupovina 500 akcija',
       uvod: 'Na strani prodaje knjiga ima 200 akcija po 1.000, 200 po 1.005 i 400 po 1.015 dinara.',
       koraci: [
         'Prvih 200 akcija kupuje se po 1.000, sledećih 200 po 1.005, a poslednjih 100 po 1.015 dinara.',
@@ -68,7 +68,7 @@ Object.assign(dopuna, {
       ['Unakrsni član', 'R_str · R_kurs']
     ],
     primer: {
-      naslov: 'Još jedan primer: američka akcija u dinarima',
+      naslov: 'Američka akcija u dinarima',
       uvod: 'Akcija na američkoj berzi poraste 12% u dolarima, a dolar u istom periodu oslabi prema dinaru za 8%.',
       koraci: [
         'Prinos u dinarima iznosi 1,12 · 0,92 − 1 = 3,04%.',
@@ -96,7 +96,7 @@ Object.assign(dopuna, {
       ['Promena cene', 'ΔP / P ≈ −D* · Δy']
     ],
     primer: {
-      naslov: 'Još jedan primer: dvogodišnja obveznica',
+      naslov: 'Dvogodišnja obveznica',
       uvod: 'Obveznica nominalne vrednosti 1.000 isplaćuje kupon od 50 na kraju svake godine i dospeva za dve godine.',
       koraci: [
         'Pri prinosu od 5% cena iznosi 50/1,05 + 1.050/1,05² = 47,62 + 952,38 = 1.000.',
@@ -123,7 +123,7 @@ Object.assign(dopuna, {
       ['Nivo margine', 'nivo = kapital / iskorišćena margina · 100%']
     ],
     primer: {
-      naslov: 'Još jedan primer: pozicija od 0,5 lota',
+      naslov: 'Pozicija od 0,5 lota',
       uvod: 'Kupujete 0,5 lota EUR/USD po ceni Ask 1,0852, uz spred od 2 pipsa, leveridž 1:30 i račun od 5.000 USD.',
       koraci: [
         'Nominalna vrednost je 0,5 · 100.000 · 1,0852 = 54.260 USD.',
@@ -154,7 +154,7 @@ Object.assign(dopuna, {
       ['Proklizavanje', 'slippage = |cena izvršenja − nivo naloga|']
     ],
     primer: {
-      naslov: 'Još jedan primer: stop gubitka i vikend',
+      naslov: 'Stop gubitka i vikend',
       uvod: 'Imate kupljenu poziciju i Sell Stop na 1,0800, a tržište se u petak zatvara na 1,0830.',
       koraci: [
         'Tokom vikenda objavi se loša vest, pa se tržište u ponedeljak otvara na 1,0770.',
@@ -182,7 +182,7 @@ Object.assign(dopuna, {
       ['Procentualni nagib', 'nagib % = b / P̄ · 100']
     ],
     primer: {
-      naslov: 'Još jedan primer: tri vremenska okvira',
+      naslov: 'Tri vremenska okvira',
       koraci: [
         'Na nedeljnom grafikonu akcija u poslednjih godinu dana pravi više vrhove na 92, 98 i 105 i viša dna na 80, 86 i 93, pa je dugoročni trend rastući.',
         'Na dnevnom grafikonu poslednje dve nedelje cena pada sa 105 na 97, što je korekcija unutar rastućeg trenda.',
@@ -206,7 +206,7 @@ Object.assign(dopuna, {
       ['Raspon', 'raspon = H − L']
     ],
     primer: {
-      naslov: 'Još jedan primer: klasifikacija jedne sveće',
+      naslov: 'Klasifikacija jedne sveće',
       uvod: 'Sveća ima O = 50, H = 51, L = 44 i C = 50,6.',
       koraci: [
         'Telo je |50,6 − 50| = 0,6, a raspon 51 − 44 = 7.',
@@ -235,10 +235,10 @@ Object.assign(dopuna, {
       ['Potvrda posle doji', 'Cₜ₊₁ > max(Oₜ, Cₜ)', 'za preokret naviše']
     ],
     primer: {
-      naslov: 'Još jedan primer: engulfing sa i bez potvrde',
+      naslov: 'Engulfing sa i bez potvrde',
       koraci: [
         'Posle pada od 110 na 96, sveća ima O = 98 i C = 96, a naredna O = 95,5 i C = 99.',
-        'Telo druge sveće (95,5 do 99) obuhvata telo prve (96 do 98), pa je ispunjen uslov bikovskog engulfinga.',
+        'Telo druge sveće (95,5 do 99) obuhvata telo prve (96 do 98), pa je ispunjen uslov bikovskog engulfing obrasca.',
         'Ulaz na zatvaranju signalne sveće je po 99, a zaštitni nalog ispod minimuma obrasca, na primer 95.',
         'Ako se čeka potvrda, ulaz je tek kada sledeća sveća zatvori iznad 99, na primer po 100,5, pa je rizik do zaštitnog naloga veći za 1,5.'
       ],
@@ -260,7 +260,7 @@ Object.assign(dopuna, {
       ['Razlika u odnosu na osnovu', 'z = (Δ̄ₕ,obrazac − Δ̄ₕ,svi) / SE']
     ],
     primer: {
-      naslov: 'Još jedan primer: da li je razlika stvarna',
+      naslov: 'Da li je razlika stvarna',
       uvod: 'Doji posle tri opadajuća bara pojavio se 24 puta, a prosečna promena za 5 barova iznosi +6 pipsa uz standardnu devijaciju od 30 pipsa.',
       koraci: [
         'Standardna greška je 30 / √24 ≈ 6,1 pips.',
@@ -286,10 +286,10 @@ Object.assign(dopuna, {
     formule: [
       ['Filter proboja', 'Cₜ > Otpor · (1 + f)', 'f je, na primer, 0,5% ili 0,5 · ATR'],
       ['Lažni proboj', 'Hₜ > Otpor i Cₜ < Otpor'],
-      ['Zamena uloga', 'posle proboja: nova podrška ≈ stari otpor']
+      ['Zamena uloga', 'posle proboja nova podrška ≈ stari otpor']
     ],
     primer: {
-      naslov: 'Još jedan primer: dva pokušaja proboja',
+      naslov: 'Dva pokušaja proboja',
       koraci: [
         'Akcija se tri meseca kreće između 180 i 200 dinara, a 200 je testiran četiri puta.',
         'U prvom pokušaju maksimum dana dostiže 203, ali zatvaranje je na 197, pa je to lažni proboj, a kupci koji su ušli iznad 200 sada su u gubitku.',
@@ -315,7 +315,7 @@ Object.assign(dopuna, {
       ['Sličnost vrhova', '|Vrh₁ − Vrh₂| / Vrh₁ ≤ 2%']
     ],
     primer: {
-      naslov: 'Još jedan primer: projekcija posle glave i ramena',
+      naslov: 'Projekcija posle glave i ramena',
       koraci: [
         'Levo rame je na 140, glava na 152, desno rame na 141, a linija vrata na 130.',
         'Visina formacije je 152 − 130 = 22.',
@@ -341,7 +341,7 @@ Object.assign(dopuna, {
       ['Potvrda preokreta naniže', 'Cₜ < poslednje dno rastućeg trenda']
     ],
     primer: {
-      naslov: 'Još jedan primer: dnevnik jednog preokreta',
+      naslov: 'Dnevnik jednog preokreta',
       koraci: [
         'Sveće 1 do 3 su duge rastuće, sa zatvaranjima blizu maksimuma, pa je trend jak.',
         'Sveća 4 je rastuća, ali sa upola manjim telom i dugom gornjom senkom, što je prvi znak da prodavci vraćaju cenu.',
@@ -368,7 +368,7 @@ Object.assign(dopuna, {
       ['Težina cene stare k perioda', 'wₖ = α (1 − α)ᵏ']
     ],
     primer: {
-      naslov: 'Još jedan primer: reakcija na skok cene',
+      naslov: 'Reakcija na skok cene',
       uvod: 'Cena je dugo bila 100, pa su SMA(10) i EMA(10) oba jednaki 100. Danas cena skoči na 120.',
       koraci: [
         'SMA(10) postaje (9 · 100 + 120)/10 = 102.',
@@ -396,7 +396,7 @@ Object.assign(dopuna, {
       ['Medveđa divergencija', 'Vrh₂ > Vrh₁ cene i RSI₂ < RSI₁']
     ],
     primer: {
-      naslov: 'Još jedan primer: računanje RSI',
+      naslov: 'Računanje RSI',
       uvod: 'U poslednjih 14 dana bilo je 9 rastućih dana sa ukupnim rastom od 18 i 5 opadajućih dana sa ukupnim padom od 6.',
       koraci: [
         'Prosečan dobitak je 18/14 ≈ 1,29, a prosečan gubitak 6/14 ≈ 0,43.',
@@ -422,7 +422,7 @@ Object.assign(dopuna, {
       ['Histogram', 'Hist = MACD − Signal']
     ],
     primer: {
-      naslov: 'Još jedan primer: tri dana MACD-a',
+      naslov: 'Tri dana MACD-a',
       koraci: [
         'Prvog dana EMA(12) = 105,0 i EMA(26) = 103,0, pa je MACD = 2,0, a signal 1,6 i histogram 0,4.',
         'Drugog dana MACD = 2,2 i signal 1,7, pa histogram raste na 0,5 i zamah jača.',
@@ -449,7 +449,7 @@ Object.assign(dopuna, {
       ['Položaj u trakama', '%B = (C − donja) / (gornja − donja)']
     ],
     primer: {
-      naslov: 'Još jedan primer: %B i širina traka',
+      naslov: '%B i širina traka',
       uvod: 'SMA(20) iznosi 50, standardna devijacija 1,5, a cena zatvaranja 52,4.',
       koraci: [
         'Za k = 2 gornja traka je 53, a donja 47.',
@@ -477,7 +477,7 @@ Object.assign(dopuna, {
       ['Veličina pozicije', 'količina = (kapital · rizik %) / (m · ATR)']
     ],
     primer: {
-      naslov: 'Još jedan primer: pozicija prema ATR-u',
+      naslov: 'Pozicija prema ATR-u',
       uvod: 'Kapital iznosi 1.000.000 dinara, rizik po poziciji 1%, ATR(14) akcije 25 dinara, a ulaz po 1.200.',
       koraci: [
         'Zaštitni nalog na 2 · ATR je 1.200 − 50 = 1.150 dinara.',
@@ -495,15 +495,15 @@ Object.assign(dopuna, {
   },
   '2-5/c2': {
     teorija: [
-      'Tokom promene smera trenda indikatori iz različitih grupa reaguju u različitom trenutku. Oscilatori kao što su RSI i stohastik reaguju najranije, jer mere zamah, pa često pokazuju divergenciju pre nego što se cena okrene. Indikatori zasnovani na prosecima, kao što su MACD i preseci proseka, reaguju kasnije, ali uz manje lažnih signala.',
-      'Zbog toga se u praksi indikatori ne koriste pojedinačno, već kao niz upozorenja i potvrda. Rani indikator upozorava da trend slabi, cena potvrđuje promenu probojem nivoa, a spori indikator potvrđuje novi trend. Važno je izbeći da više indikatora iste vrste, na primer RSI i stohastik, smatrate nezavisnim potvrdama, jer mere gotovo istu stvar.'
+      'Tokom promene smera trenda indikatori iz različitih grupa reaguju u različitom trenutku. Oscilatori kao što su RSI i Stochastic reaguju najranije, jer mere zamah, pa često pokazuju divergenciju pre nego što se cena okrene. Indikatori zasnovani na prosecima, kao što su MACD i preseci proseka, reaguju kasnije, ali uz manje lažnih signala.',
+      'Zbog toga se u praksi indikatori ne koriste pojedinačno, već kao niz upozorenja i potvrda. Rani indikator upozorava da trend slabi, cena potvrđuje promenu probojem nivoa, a spori indikator potvrđuje novi trend. Važno je izbeći da više indikatora iste vrste, na primer RSI i Stochastic, smatrate nezavisnim potvrdama, jer mere gotovo istu stvar.'
     ],
     formule: [
       ['Redosled reakcije', 'oscilator → cena → MACD → presek proseka'],
       ['Korelacija indikatora', 'Corr(RSI, Stoh) obično > 0,8', 'nisu nezavisne potvrde']
     ],
     primer: {
-      naslov: 'Još jedan primer: hronologija promene smera',
+      naslov: 'Hronologija promene smera',
       koraci: [
         'Cena pravi novi vrh, ali RSI ostaje niži nego na prethodnom vrhu, što je divergencija i prvo upozorenje.',
         'Nekoliko dana kasnije cena probija poslednje dno, pa je preokret potvrđen na nivou cene.',
@@ -520,10 +520,10 @@ Object.assign(dopuna, {
   'p8-oscilatori': {
     teorija: [
       'Presek pokretnih proseka je trend-sledbenička metoda. Kada kraći prosek pređe iznad dužeg, kratkoročni zamah je postao jači od dugoročnog, pa se signal tumači kao početak rastućeg trenda. Envelope postavlja trake na fiksnom procentualnom rastojanju od proseka, pa zatvaranje izvan trake ukazuje na neuobičajeno udaljavanje cene od proseka.',
-      'Stohastički oscilator meri gde se trenutno zatvaranje nalazi u odnosu na raspon poslednjih n perioda. Vrednost blizu 100 znači da je zatvaranje blizu najvišeg nivoa raspona, a blizu 0 da je blizu najnižeg. Linija %D je prosek linije %K i služi kao signalna linija. Kao i RSI, stohastik je koristan u bočnom kretanju, a u jakom trendu može dugo ostati u ekstremnoj zoni.'
+      'Stohastički oscilator meri gde se trenutno zatvaranje nalazi u odnosu na raspon poslednjih n perioda. Vrednost blizu 100 znači da je zatvaranje blizu najvišeg nivoa raspona, a blizu 0 da je blizu najnižeg. Linija %D je prosek linije %K i služi kao signalna linija. Kao i RSI, Stochastic je koristan u bočnom kretanju, a u jakom trendu može dugo ostati u ekstremnoj zoni.'
     ],
     primer: {
-      naslov: 'Još jedan primer: računanje stohastika',
+      naslov: 'Računanje Stochastic-a',
       uvod: 'U poslednjih 14 dana maksimum je 1,1050, minimum 1,0900, a današnje zatvaranje 1,1020.',
       koraci: [
         'Raspon je 1,1050 − 1,0900 = 0,0150, odnosno 150 pipsa.',
@@ -531,13 +531,13 @@ Object.assign(dopuna, {
         '%K = 120/150 · 100 = 80, pa je zatvaranje u gornjoj petini raspona.',
         'Ako je %D, odnosno prosek poslednje tri vrednosti %K, jednak 85, a %K pada ispod njega, to je signal slabljenja zamaha.'
       ],
-      zakljucak: 'Stohastik ne govori da je cena previsoka, već samo gde je zatvaranje u odnosu na nedavni raspon, pa je informativniji kada se poklapa sa nivoima podrške ili otpora.'
+      zakljucak: 'Stochastic ne govori da je cena previsoka, već samo gde je zatvaranje u odnosu na nedavni raspon, pa je informativniji kada se poklapa sa nivoima podrške ili otpora.'
     },
     citanje: [
       'Na grafikonu cene označeni su signali izabranog indikatora, zeleni za kupovinu i crveni za prodaju, a brojači prikazuju koliko ih je bilo.',
       'Kod preseka proseka povećajte razliku između perioda i uočite da je preseka manje, ali da dolaze kasnije.',
       'Kod Envelope trake povećajte procenat i pratite kako broj zatvaranja izvan trake opada. Prag treba da odražava uobičajenu volatilnost instrumenta.',
-      'Kod stohastika pratite odnos %K i %D u zonama iznad 80 i ispod 20 i uporedite signale sa narednim kretanjem cene.',
+      'Kod Stochastic-a pratite odnos %K i %D u zonama iznad 80 i ispod 20 i uporedite signale sa narednim kretanjem cene.',
       'Promenite seme serije i proverite da li isti parametri daju sličan broj signala, jer nestabilan broj signala ukazuje na osetljivost na šum.'
     ]
   }

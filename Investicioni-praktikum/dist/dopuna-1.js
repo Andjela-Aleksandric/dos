@@ -14,7 +14,7 @@ Object.assign(dopuna, {
       ['Informacioni skup', 'Odlukaₜ = h(Iₜ), Iₜ = {podaci poznati do t}', 'odluka sme da koristi samo prošlost i sadašnjost']
     ],
     primer: {
-      naslov: 'Još jedan primer: zalihe u trgovinskom lancu',
+      naslov: 'Zalihe u trgovinskom lancu',
       uvod: 'Trgovinski lanac svake nedelje naručuje robu na osnovu stanja zaliha i očekivane prodaje.',
       koraci: [
         'Stanje sistema je količina robe na zalihama na kraju nedelje, na primer 500 komada.',
@@ -35,7 +35,7 @@ Object.assign(dopuna, {
       ['Odnos operatora', 'min(x) ≤ G(x) ≤ A(x) ≤ max(x)', 'važi za iste težine i normalizovane vrednosti']
     ],
     primer: {
-      naslov: 'Još jedan primer: izbor između dve akcije',
+      naslov: 'Izbor između dve akcije',
       uvod: 'Akcija A ima normalizovane ocene 0,9 za prinos i 0,2 za rizik, a akcija B ocene 0,6 i 0,6, uz jednake težine.',
       koraci: [
         'Težinska suma daje A = 0,5 · 0,9 + 0,5 · 0,2 = 0,55 i B = 0,5 · 0,6 + 0,5 · 0,6 = 0,60.',
@@ -61,7 +61,7 @@ Object.assign(dopuna, {
       ['Prinos portfolija', 'Rₚ = Σ wᵢ Rᵢ', 'važi za proste, ali ne i za log-prinose']
     ],
     primer: {
-      naslov: 'Još jedan primer: tri dana trgovanja',
+      naslov: 'Tri dana trgovanja',
       uvod: 'Cena akcije kreće se 200 → 210 → 189 → 198.',
       koraci: [
         'Prosti prinosi iznose 210/200 − 1 = 5%, 189/210 − 1 = −10% i 198/189 − 1 ≈ 4,76%.',
@@ -89,7 +89,7 @@ Object.assign(dopuna, {
       ['Istorijski VaR 95%', 'VaR = −P₅(prinosi)']
     ],
     primer: {
-      naslov: 'Još jedan primer: dve akcije sa istom volatilnošću',
+      naslov: 'Dve akcije sa istom volatilnošću',
       uvod: 'Akcije A i B imaju istu dnevnu standardnu devijaciju od 1,5%, ali akcija B ima višak spljoštenosti 6, a akcija A približno 0.',
       koraci: [
         'Po normalnom modelu dan sa padom većim od 4,5% (tri standardne devijacije) javlja se u oko 0,13% dana, odnosno otprilike jednom u tri godine.',
@@ -116,7 +116,7 @@ Object.assign(dopuna, {
       ['Približno kašnjenje MA', 'kašnjenje ≈ (k − 1)/2']
     ],
     primer: {
-      naslov: 'Još jedan primer: pogrešna cena u podacima',
+      naslov: 'Pogrešna cena u podacima',
       uvod: 'Serija cena glasi 50, 51, 50, 52, 510, 53, 52, pri čemu je 510 greška u unosu (umesto 51).',
       koraci: [
         'Pokretni prosek dužine 3 na petoj tački iznosi (50 + 52 + 510)/3 ≈ 204, pa jedna greška pravi lažni „skok“ koji traje tri perioda.',
@@ -144,7 +144,7 @@ Object.assign(dopuna, {
       ['Varijansa dva sredstva', 'σₚ² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂']
     ],
     primer: {
-      naslov: 'Još jedan primer: diverzifikacija dve akcije',
+      naslov: 'Diverzifikacija dve akcije',
       uvod: 'Dve akcije imaju godišnju volatilnost od 20%, a portfolio ih sadrži u jednakom odnosu.',
       koraci: [
         'Ako je korelacija 1, volatilnost portfolija iznosi √(0,25 · 0,04 + 0,25 · 0,04 + 2 · 0,25 · 1 · 0,04) = 20%, pa diverzifikacije nema.',
@@ -172,7 +172,7 @@ Object.assign(dopuna, {
       ['Ukupan rast', 'Vₙ = 100 · Π (1 + rₜ)']
     ],
     primer: {
-      naslov: 'Još jedan primer: anualizacija volatilnosti',
+      naslov: 'Anualizacija volatilnosti',
       koraci: [
         'Dnevna standardna devijacija prinosa iznosi 1,2%.',
         'Godišnja volatilnost je približno 1,2% · √252 ≈ 1,2% · 15,87 ≈ 19%.',
@@ -197,7 +197,7 @@ Object.assign(dopuna, {
       ['RMSE popune', 'RMSE = √( (1/m) Σ (x̂ₜ − xₜ)² )']
     ],
     primer: {
-      naslov: 'Još jedan primer: interpolacija i curenje informacija',
+      naslov: 'Interpolacija i curenje informacija',
       uvod: 'Cena zatvaranja u utorak nedostaje, a poznato je da je u ponedeljak bila 100, a u sredu 110.',
       koraci: [
         'Popunjavanje prethodnom vrednošću daje 100 za utorak, što je vrednost koja je u utorak zaista bila poznata.',
@@ -223,7 +223,7 @@ Object.assign(dopuna, {
       ['Winsorizacija', 'x̃ᵢ = min(max(xᵢ, donja), gornja)']
     ],
     primer: {
-      naslov: 'Još jedan primer: maskiranje kod z-skora',
+      naslov: 'Maskiranje kod z-skora',
       uvod: 'Serija ima 20 vrednosti oko 10, uz dve ekstremne vrednosti 40 i 42.',
       koraci: [
         'Sredina je zbog ekstrema pomerena na oko 13, a standardna devijacija naduvana na oko 9.',
@@ -246,7 +246,7 @@ Object.assign(dopuna, {
       'Najčešća metodološka greška je računanje parametara skaliranja na celom skupu podataka. Ako minimum, maksimum ili sredinu računate na podacima koji uključuju test period, model indirektno dobija informaciju o budućnosti. Ispravan postupak je da se parametri izračunaju isključivo na trening skupu i zatim primene, nepromenjeni, na test skup.'
     ],
     primer: {
-      naslov: 'Još jedan primer: curenje kroz standardizaciju',
+      naslov: 'Curenje kroz standardizaciju',
       uvod: 'Trening period ima prosečnu cenu 100 i standardnu devijaciju 5, a u test periodu cena raste na 130.',
       koraci: [
         'Ispravno skalirana test cena iznosi z = (130 − 100)/5 = 6, što jasno pokazuje da je cena izašla daleko iz istorijskog raspona.',
@@ -269,7 +269,7 @@ Object.assign(dopuna, {
       'U finansijama se PCA koristi za analizu kretanja kamatnih stopa i prinosa akcija. Kod krive prinosa prve tri komponente obično objašnjavaju više od 95% varijanse i tumače se kao nivo, nagib i zakrivljenost krive, dok kod akcija prva komponenta često predstavlja zajedničko kretanje celog tržišta.'
     ],
     primer: {
-      naslov: 'Još jedan primer: tri sektorska indeksa',
+      naslov: 'Tri sektorska indeksa',
       uvod: 'Analizirate dnevne prinose tri sektorska indeksa čije su međusobne korelacije oko 0,7.',
       koraci: [
         'Sopstvene vrednosti korelacione matrice iznose približno 2,4, 0,3 i 0,3.',
@@ -296,7 +296,7 @@ Object.assign(dopuna, {
       ['Primena na test', 'x′_test = (x_test − min_tr) / (max_tr − min_tr)']
     ],
     primer: {
-      naslov: 'Još jedan primer: redosled koraka',
+      naslov: 'Redosled koraka',
       koraci: [
         'Serija ima 300 dana, a granica treninga je dan 200.',
         'Praznine se popunjavaju prethodnom vrednošću, pa nijedna popuna ne koristi buduće dane.',

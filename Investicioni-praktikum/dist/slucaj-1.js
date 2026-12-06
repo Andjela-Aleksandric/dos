@@ -463,11 +463,11 @@ Object.assign(praksaSlucaj, {
   },
   '2-5/c2': {
     naslov: 'Dve potvrde koje su zapravo jedna',
-    situacija: 'Trgovac kupuje jer su i RSI i stohastik u zoni preprodatosti, pa smatra da ima dve nezavisne potvrde.',
+    situacija: 'Trgovac kupuje jer su i RSI i Stochastic u zoni preprodatosti, pa smatra da ima dve nezavisne potvrde.',
     vizual: {
       tip: 'stubovi', jedinica: 'korelacija',
       stavke: [
-        {oznaka: 'RSI i stohastik', vrednost: 0.88, uloga: 'greska'},
+        {oznaka: 'RSI i Stochastic', vrednost: 0.88, uloga: 'greska'},
         {oznaka: 'RSI i relativni obim', vrednost: 0.12, uloga: 'ispravno'}
       ],
       opis: 'Oscilatori zamaha mere gotovo istu stvar, pa njihova saglasnost ne donosi novu informaciju.'
@@ -477,17 +477,17 @@ Object.assign(praksaSlucaj, {
     pouka: 'Potvrda vredi samo ako nosi informaciju koju prvi indikator nema.'
   },
   'p8-oscilatori': {
-    naslov: 'Stohastik ispod 20 u padu',
-    situacija: 'Tržište je u jasnom padu, a trgovac kupuje svaki put kada stohastik padne ispod 20.',
+    naslov: 'Stochastic ispod 20 u padu',
+    situacija: 'Tržište je u jasnom padu, a trgovac kupuje svaki put kada Stochastic padne ispod 20.',
     vizual: {
       tip: 'linije', jedinica: '%K', xIme: 'Bar', x: ['1', '', '3', '', '5', '', '7', '', '9', ''],
-      serije: [{ime: 'Stohastik %K', uloga: 'osnova', vrednosti: [35, 18, 12, 22, 15, 9, 17, 8, 14, 11]}],
+      serije: [{ime: 'Stochastic %K', uloga: 'osnova', vrednosti: [35, 18, 12, 22, 15, 9, 17, 8, 14, 11]}],
       nivoi: [{y: 20, tekst: 'prag 20', uloga: 'greska'}],
       oznake: [{i: 1, serija: 0, tekst: 'kupovina', uloga: 'greska'}, {i: 5, serija: 0, tekst: 'opet kupovina', uloga: 'greska'}],
-      opis: 'U padu stohastik dugo ostaje nizak, pa svaki „signal“ kupovine dolazi usred kretanja naniže.'
+      opis: 'U padu Stochastic dugo ostaje nizak, pa svaki „signal“ kupovine dolazi usred kretanja naniže.'
     },
-    greska: {naslov: 'Kontra-trend bez filtera', tekst: 'Nizak stohastik tumači se kao jeftina cena, pa se kupuje više puta dok tržište nastavlja da pada.'},
-    ispravno: {naslov: 'Oscilator u smeru trenda', tekst: 'U padu se nizak stohastik ignoriše, a koristi se izlazak iznad 80 kao trenutak za prodaju u smeru trenda.'},
+    greska: {naslov: 'Kontra-trend bez filtera', tekst: 'Nizak Stochastic tumači se kao jeftina cena, pa se kupuje više puta dok tržište nastavlja da pada.'},
+    ispravno: {naslov: 'Oscilator u smeru trenda', tekst: 'U padu se nizak Stochastic ignoriše, a koristi se izlazak iznad 80 kao trenutak za prodaju u smeru trenda.'},
     pouka: 'Oscilatori najbolje rade u bočnom kretanju ili za ulaz u smeru trenda posle korekcije.'
   }
 });

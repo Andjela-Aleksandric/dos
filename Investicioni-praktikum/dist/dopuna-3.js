@@ -12,7 +12,7 @@ Object.assign(dopuna, {
       ['Odnos konverzije', 'CFO / neto dobit', 'dugoročno bi trebalo da bude blizu ili iznad 1']
     ],
     primer: {
-      naslov: 'Još jedan primer: dobit bez novca',
+      naslov: 'Dobit bez novca',
       uvod: 'Kompanija prijavljuje neto dobit od 50 miliona, amortizaciju od 10 miliona, rast potraživanja od 45 miliona i rast zaliha od 15 miliona.',
       koraci: [
         'CFO iznosi 50 + 10 − 45 − 15 = 0 miliona.',
@@ -41,7 +41,7 @@ Object.assign(dopuna, {
       ['Odnos ulaganja i amortizacije', 'CapEx / amortizacija', 'vrednost ispod 1 duže vreme znači podinvestiranje']
     ],
     primer: {
-      naslov: 'Još jedan primer: FCF prinos',
+      naslov: 'FCF prinos',
       uvod: 'Kompanija ima tržišnu kapitalizaciju od 2 milijarde evra, CFO od 180 miliona i CapEx od 60 miliona.',
       koraci: [
         'FCF iznosi 180 − 60 = 120 miliona evra.',
@@ -68,7 +68,7 @@ Object.assign(dopuna, {
       ['Pokriće duga', 'neto dug / EBITDA']
     ],
     primer: {
-      naslov: 'Još jedan primer: gotovina bez kredita',
+      naslov: 'Gotovina bez kredita',
       koraci: [
         'Gotovina na početku godine iznosi 40 miliona, a na kraju 55 miliona, što izgleda kao uspešna godina.',
         'FCF iznosi −25 miliona, a kompanija je uzela novi kredit od 50 miliona i isplatila dividendu od 10 miliona.',
@@ -90,7 +90,7 @@ Object.assign(dopuna, {
       ['Prinos zarade', 'E/P = EPS / cena', 'recipročna vrednost P/E']
     ],
     primer: {
-      naslov: 'Još jedan primer: dve kompanije u istoj grani',
+      naslov: 'Dve kompanije u istoj grani',
       koraci: [
         'Kompanija A ima cenu 80 i prognozirani EPS 4, pa je Forward P/E 20, a rast zarade iznosi 20%, pa je PEG 1.',
         'Kompanija B ima cenu 45 i EPS 3, pa je Forward P/E 15, a rast iznosi 5%, pa je PEG 3.',
@@ -118,7 +118,7 @@ Object.assign(dopuna, {
       ['Ekonomska dodata vrednost', 'EVA = (ROIC − WACC) · uloženi kapital']
     ],
     primer: {
-      naslov: 'Još jedan primer: rast koji uništava vrednost',
+      naslov: 'Rast koji uništava vrednost',
       koraci: [
         'Kompanija ima uloženi kapital od 500 miliona, ROIC od 7% i WACC od 9%.',
         'EVA iznosi (7% − 9%) · 500 = −10 miliona godišnje.',
@@ -143,7 +143,7 @@ Object.assign(dopuna, {
       ['Indeks potraživanja', 'DSRI = (Pot₁ / Prih₁) / (Pot₀ / Prih₀)', 'vrednost znatno iznad 1 je upozorenje']
     ],
     primer: {
-      naslov: 'Još jedan primer: DSO kroz dve godine',
+      naslov: 'DSO kroz dve godine',
       koraci: [
         'Prethodne godine prihodi su 300, a završna potraživanja 45. Pošto nemamo kreditnu prodaju ni prosečna potraživanja, koristimo približnu meru naplate 45/300 · 365 ≈ 55 dana.',
         'Ove godine prihodi su 330 (rast 10%), a potraživanja 75 (rast 67%), pa ista približna mera iznosi 75/330 · 365 ≈ 83 dana.',
@@ -168,7 +168,7 @@ Object.assign(dopuna, {
       ['Normalizovani P/E', 'P / prosečna EPS kroz ciklus']
     ],
     primer: {
-      naslov: 'Još jedan primer: koliki pad je već u ceni',
+      naslov: 'Koliki pad je već u ceni',
       uvod: 'Akcija vredi 50, očekivani slobodni novčani tok vlasnicima kapitala (FCFE) po akciji naredne godine iznosi 6, a zahtevani prinos na akciju 10%.',
       koraci: [
         'P/FCF iznosi oko 8,3, što izgleda vrlo jeftino.',
@@ -189,7 +189,7 @@ Object.assign(dopuna, {
       ['Kontrarijanski signal', 'S > 1,5 → oprez, S < −1,5 → prilika']
     ],
     primer: {
-      naslov: 'Još jedan primer: složeni indeks',
+      naslov: 'Složeni indeks',
       koraci: [
         'Bull-bear razlika iznosi +35, a istorijski prosek je +8 uz devijaciju 15, pa je z = 1,8.',
         'Put/call odnos iznosi 0,6, a prosek je 0,9 uz devijaciju 0,15, pa je z = −2, a sa obrnutim znakom +2.',
@@ -216,7 +216,7 @@ Object.assign(dopuna, {
       ['Kumulativni abnormalni prinos', 'CAR = Σₜ ARₜ']
     ],
     primer: {
-      naslov: 'Još jedan primer: dobra vest i pad cene',
+      naslov: 'Dobra vest i pad cene',
       koraci: [
         'Kompanija objavi rast dobiti od 12%, a konsenzus analitičara je 18%.',
         'Na dan objave akcija padne 4%, a tržište poraste 1%, pa je abnormalni prinos −5%.',
@@ -236,7 +236,7 @@ Object.assign(dopuna, {
       ['Najviša ulazna cena', 'E_max = (T + R_min · S) / (1 + R_min)']
     ],
     primer: {
-      naslov: 'Još jedan primer: granica ulaza',
+      naslov: 'Granica ulaza',
       uvod: 'Cilj je 60, zaštitni nalog 46, a minimalni prihvatljivi odnos nagrade i rizika 2.',
       koraci: [
         'Najviša ulazna cena je (60 + 2 · 46)/3 ≈ 50,67.',
@@ -263,7 +263,7 @@ Object.assign(dopuna, {
       ['Efekat dispozicije', 'PGR − PLR > 0']
     ],
     primer: {
-      naslov: 'Još jedan primer: analiza dnevnika',
+      naslov: 'Analiza dnevnika',
       koraci: [
         'U dnevniku je 40 pozicija, od kojih je 22 imalo dobitak, a 18 gubitak u nekom trenutku.',
         'Od 22 dobitne zatvoreno je 16 ranije od plana, a od 18 gubitnih samo 5 je zatvoreno na planiranom stopu, dok je 13 držano duže.',
@@ -284,7 +284,7 @@ Object.assign(dopuna, {
       ['Prelaz pri izlazu', 'KUPOVINA → RAVNO ako Bid ≥ ulaz + TP ili Bid ≤ ulaz − SL']
     ],
     primer: {
-      naslov: 'Još jedan primer: prolaz kroz pet barova',
+      naslov: 'Prolaz kroz pet barova',
       uvod: 'Prag d = 5 pipsa, TP = 20 i SL = 15 pipsa, a strategija je bez pozicije.',
       koraci: [
         'Bar 1 se otvara 7 pipsa iznad otvaranja prethodnog bara, pa automat prelazi u stanje KUPOVINA.',
@@ -313,7 +313,7 @@ Object.assign(dopuna, {
       ['Ukupni trošak spreda', 'trošak = broj naloga · spred · vrednost pipa']
     ],
     primer: {
-      naslov: 'Još jedan primer: razlika u pretpostavkama',
+      naslov: 'Razlika u pretpostavkama',
       koraci: [
         'Strategija ima 120 naloga, a u 15 barova i cilj od 20 i stop od 20 pipsa dostignuti su u istom baru.',
         'Optimistično, tih 15 naloga daje +300 pipsa, a konzervativno −300 pipsa, pa je razlika 600 pipsa.',
@@ -340,7 +340,7 @@ Object.assign(dopuna, {
       ['Razlika', 'Δ = r̄ posle signala − r̄ sve sesije']
     ],
     primer: {
-      naslov: 'Još jedan primer: tumačenje rezultata',
+      naslov: 'Tumačenje rezultata',
       koraci: [
         'Na 1.000 sesija signal sa pragom od 2% pojavio se 48 puta.',
         'Prosečan prinos naredne sesije posle signala je 0,35%, a prosek svih sesija 0,05%.',
@@ -366,7 +366,7 @@ Object.assign(dopuna, {
       ['Izloženost', 'udeo dana sa otvorenom pozicijom']
     ],
     primer: {
-      naslov: 'Još jedan primer: strategija protiv kupi i drži',
+      naslov: 'Strategija protiv kupi i drži',
       koraci: [
         'Kupi i drži u periodu donosi 24% uz najveći pad od 18%.',
         'MACD strategija donosi 15% uz najveći pad od 8% i izloženost od 55%.',
@@ -392,7 +392,7 @@ Object.assign(dopuna, {
       ['Odnos prinosa i pada', 'Calmar ≈ godišnji prinos / |najveći pad|']
     ],
     primer: {
-      naslov: 'Još jedan primer: isti cilj, različit put',
+      naslov: 'Isti cilj, različit put',
       koraci: [
         'Strategija A završava sa +30% uz najveći pad od 10% i 20 naloga.',
         'Strategija B završava sa +30% uz najveći pad od 35% i 140 naloga.',
@@ -417,7 +417,7 @@ Object.assign(dopuna, {
       ['Faktor oporavka', 'RF = NP / MDD']
     ],
     primer: {
-      naslov: 'Još jedan primer: visoka uspešnost, loš rezultat',
+      naslov: 'Visoka uspešnost, loš rezultat',
       koraci: [
         'Strategija ima uspešnost 80%, prosečan dobitak 50 USD i prosečan gubitak 250 USD.',
         'Očekivanje je 0,8 · 50 − 0,2 · 250 = 40 − 50 = −10 USD po nalogu.',
@@ -442,7 +442,7 @@ Object.assign(dopuna, {
       ['Degradacija', 'degradacija = 1 − rezultat_test / rezultat_opt']
     ],
     primer: {
-      naslov: 'Još jedan primer: optimizacija i test',
+      naslov: 'Optimizacija i test',
       koraci: [
         'Na optimizacionom periodu najbolja kombinacija daje 820 pipsa uz profitni faktor 1,9.',
         'Na test periodu iste dužine isti parametri daju 210 pipsa uz profitni faktor 1,2.',
@@ -469,7 +469,7 @@ Object.assign(dopuna, {
       ['Šarpov koeficijent', 'SR = r̄ / s · √252', 'dnevni prinosi posle troškova, bezrizična stopa 0']
     ],
     primer: {
-      naslov: 'Još jedan primer: koliko kombinacija je previše',
+      naslov: 'Koliko kombinacija je previše',
       koraci: [
         'Prozor Bollinger traka ima 4 vrednosti (10, 15, 20, 30), a koeficijent k takođe 4, pa mreža ima 16 kombinacija.',
         'Ako nijedna kombinacija nema stvarnu prednost, očekivani maksimum od 16 slučajnih rezultata je oko 1,8 standardnih devijacija iznad proseka, a kod mreže od 100 kombinacija čak oko 2,5.',
@@ -493,7 +493,7 @@ Object.assign(dopuna, {
       ['Višekriterijumski izbor', 'PF ≥ prag i broj naloga ≥ minimum']
     ],
     primer: {
-      naslov: 'Još jedan primer: vrh ili plato',
+      naslov: 'Vrh ili plato',
       koraci: [
         'Ćelija (SMA 14, tolerancija 2) daje 900 pipsa, a njenih osam suseda u proseku 150 pipsa.',
         'Ćelija (SMA 30, tolerancija 4) daje 620 pipsa, a susedi u proseku 560 pipsa.',
@@ -519,7 +519,7 @@ Object.assign(dopuna, {
       ['Korekcija za broj pokušaja', 'α_pojedinačno ≈ α / K', 'Bonferonijeva korekcija za K varijanti']
     ],
     primer: {
-      naslov: 'Još jedan primer: zapis jednog testa',
+      naslov: 'Zapis jednog testa',
       koraci: [
         'Podaci: EUR/USD, satni barovi, izvor i datum preuzimanja, kontrolni zbir datoteke.',
         'Pravilo: SMA(20) nad otvaranjem, doji tolerancija 2 pipsa, TP 30, SL 20, spred 1,5 pipsa.',
@@ -539,7 +539,7 @@ Object.assign(dopuna, {
       ['Odnos nagrade i rizika', 'R = G / L']
     ],
     primer: {
-      naslov: 'Još jedan primer: uticaj troška',
+      naslov: 'Uticaj troška',
       uvod: 'Dobitak iznosi 7,50, gubitak 3, a trošak po akciji 0,30.',
       koraci: [
         'Prag uspešnosti je (3 + 0,30)/(7,50 + 3) ≈ 31,4%.',
@@ -567,7 +567,7 @@ Object.assign(dopuna, {
       ['Kapital posle n gubitaka', 'Vₙ = V₀ · (1 − rizik %)ⁿ']
     ],
     primer: {
-      naslov: 'Još jedan primer: planirani i stvarni gubitak',
+      naslov: 'Planirani i stvarni gubitak',
       uvod: 'Kapital je 2.000.000 dinara, rizik 1%, ulaz 800 i stop 760 dinara.',
       koraci: [
         'Količina je 20.000 / 40 = 500 akcija.',
@@ -589,7 +589,7 @@ Object.assign(dopuna, {
       ['Veličina pozicije', 'Q = kapital · rizik % / (ulaz − stop)']
     ],
     primer: {
-      naslov: 'Još jedan primer: odluka u tri koraka',
+      naslov: 'Odluka u tri koraka',
       koraci: [
         'Procenjena vrednost akcije na osnovu FCF-a je 120, a cena 95, pa je margina sigurnosti oko 21%.',
         'Cena je na podršci kod 93, a RSI pokazuje bikovsku divergenciju, pa je ulaz po 95 sa stopom na 89 tehnički opravdan.',
@@ -605,7 +605,7 @@ Object.assign(dopuna, {
       'Najvažnije je jasno razdvojiti šta je određeno pre gledanja rezultata, a šta posle. Parametri izabrani na optimizacionom periodu, pravila izvršenja i kriterijum izbora moraju biti navedeni pre prikaza rezultata na testu, a ograničenja, kao što su kratak period, mali broj naloga ili pretpostavke o troškovima, treba otvoreno navesti, jer upravo ona određuju koliko se zaključcima može verovati.'
     ],
     primer: {
-      naslov: 'Još jedan primer: struktura rada',
+      naslov: 'Struktura rada',
       koraci: [
         'Uvod: problem, hipoteza i doprinos rada.',
         'Podaci: instrument, period, izvor, učestalost i postupak pretprocesiranja.',

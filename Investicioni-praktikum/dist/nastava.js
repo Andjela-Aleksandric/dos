@@ -130,7 +130,7 @@ const appliedNotes = {
  ],
  '2-5/c1':[
   ['Zajednički početak, dve putanje',[
-   'Na obe putanje najpre zabeležite maksimum i minimum signalne sveće. Prvi prolaz uradite bez dodatnog uslova obima, a u drugom zahtevajte relativni obim od najmanje 1,25 i dodatnih 0,25 ATR izvan granice. Ako je ATR 2,30, a maksimum hammera 99,60, viši prag iznosi 100,175, pa zatvaranje između 99,60 i 100,175 zadovoljava prvo pravilo, ali ne i drugo.',
+   'Na obe putanje najpre zabeležite maksimum i minimum signalne sveće. Prvi prolaz uradite bez dodatnog uslova obima, a u drugom zahtevajte relativni obim od najmanje 1,25 i dodatnih 0,25 ATR izvan granice. Ako je ATR 2,30, a maksimum hammer sveće 99,60, viši prag iznosi 100,175, pa zatvaranje između 99,60 i 100,175 zadovoljava prvo pravilo, ali ne i drugo.',
    'Posle laboratorije napravite tabelu sa tri kolone: prva potvrda, prva promena strukture i prva moguća cena izvršenja, a posebno upišite slučajeve u kojima je rok za potvrdu istekao. Ti slučajevi ulaze u evidenciju čak i kada vam je putanja sa potvrdom na grafikonu zanimljivija, jer bez njih procena uspešnosti postaje pristrasna.'
   ]]
  ],

@@ -385,7 +385,7 @@ const pgCriteria = [
   {name:'P/E', benefit:false}, {name:'Dnevni obim, mil.', benefit:true}
 ];
 stepWidgets.agregacija = {
-  render: key => pgShell(key, 'Agregacija kriterijuma: izbor akcije', 'višekriterijumsko odlučivanje', [
+  render: key => pgShell(key, 'Agregacija kriterijuma pri izboru akcije', 'višekriterijumsko odlučivanje', [
     ['range', 'w1', 'Težina · prinos', 0, 10, 1, 4, 'raw'], ['range', 'w2', 'Težina · volatilnost', 0, 10, 1, 3, 'raw'],
     ['range', 'w3', 'Težina · P/E', 0, 10, 1, 2, 'raw'], ['range', 'w4', 'Težina · obim', 0, 10, 1, 1, 'raw'],
     ['select', 'norm', 'Normalizacija', [['mm', 'Min-maks [0, 1]'], ['mm19', 'Min-maks [0,1; 0,9]'], ['max', 'Deljenje maksimumom']], 'mm'],
@@ -431,12 +431,12 @@ stepWidgets.agregacija = {
       ['Normalizovane težine', w.map(x => pgFix(x, 2)).join(' · ')],
       ['OWA težine po rangu', owaW.map(x => pgFix(x, 2)).join(' · ')],
       ['Najbolja alternativa', best], ['Poredak', order]
-    ]) + `<p class="ta-feedback">${s.op === 'min' ? 'Minimum je nekompenzatoran: alternativa je dobra koliko i njen najslabiji kriterijum. Visok prinos ne može da „plati” lošu likvidnost.' :
-      s.op === 'max' ? 'Maksimum modeluje dovoljan uslov: jedan odličan kriterijum je dovoljan. To je retko poželjno u investicionoj odluci jer ignoriše rizik.' :
+    ]) + `<p class="ta-feedback">${s.op === 'min' ? 'Minimum je nekompenzatoran operator, jer je alternativa dobra onoliko koliko je dobar njen najslabiji kriterijum. Visok prinos ne može da „plati” lošu likvidnost.' :
+      s.op === 'max' ? 'Maksimum modeluje dovoljan uslov, pa je za visoku ocenu dovoljan jedan odličan kriterijum. To je retko poželjno u investicionoj odluci jer ignoriše rizik.' :
       s.op === 'owa' ? 'OWA težine se dodeljuju poziciji u sortiranom nizu, a ne kriterijumu. Nizak orness približava OWA minimumu (pesimista), visok maksimumu (optimista). Težine kriterijuma ovde se ne koriste.' :
-      s.op === 'prod' ? 'Proizvod je t-norma: svaki slab kriterijum množenjem obara ocenu. Sa normalizacijom [0, 1] jedna nula poništava sve ostalo, zato se često koristi opseg [0,1; 0,9].' :
-      s.op === 'geo' ? 'Geometrijska sredina je delimično kompenzatorna: slab kriterijum se može nadoknaditi, ali skuplje nego kod težinske sume.' :
-      'Težinska suma je potpuno kompenzatorna: gubitak na jednom kriterijumu nadoknađuje se dobitkom na drugom u odnosu težina.'}</p>`;
+      s.op === 'prod' ? 'Proizvod pripada t-normama, pa svaki slab kriterijum množenjem obara ukupnu ocenu. Sa normalizacijom [0, 1] jedna nula poništava sve ostalo, zato se često koristi opseg [0,1; 0,9].' :
+      s.op === 'geo' ? 'Geometrijska sredina je delimično kompenzatorna, jer se slab kriterijum može nadoknaditi, ali po višoj ceni nego kod težinske sume.' :
+      'Težinska suma je potpuno kompenzatorna, jer se gubitak na jednom kriterijumu nadoknađuje dobitkom na drugom u odnosu koji određuju težine.'}</p>`;
   })
 };
 
@@ -603,19 +603,19 @@ stepWidgets.nedostajuci = {
       ['Volatilnost stvarna', pgPct(pgStd(rets.slice(1)), 2)], ['Volatilnost posle popune', pgPct(pgStd(fr), 2)],
       ['Koristi buduće podatke?', usesFuture ? 'Da - curenje' : 'Ne', usesFuture ? 'neg' : 'pos']
     ]) + `<p class="ta-feedback">${s.method === 'ffill' ? 'Prenos prethodne vrednosti koristi samo prošlost, ali pravi „ravne” dane sa prinosom 0 - to veštački smanjuje volatilnost, a sledeći stvarni dan dobija ceo nagomilani skok.' :
-      s.method === 'linear' ? 'Interpolacija daje najmanju grešku na istorijskom grafikonu, ali u trenutku praznine desna tačka još nije postojala: u backtestu bi to bilo curenje informacija iz budućnosti.' :
+      s.method === 'linear' ? 'Interpolacija daje najmanju grešku na istorijskom grafikonu, ali u trenutku praznine desna tačka još nije postojala, pa bi njeno korišćenje u backtestu značilo curenje informacija iz budućnosti.' :
       s.method === 'bfill' ? 'Prenos naredne vrednosti direktno ugrađuje budućnost u prošlost - u istorijskoj simulaciji strategije to je zabranjeno.' :
       s.method === 'drop' ? 'Brisanje redova je opravdano samo kada je nedostajanje malo i slučajno (MCAR). U seriji cena brisanje spaja dva udaljena dana u jedan „prinos”.' :
-      'Prosek ili medijana cele serije zanemaruju redosled i trend: popunjena tačka može biti daleko od susednih cena, a računa se iz celog uzorka, uključujući budućnost.'} ${s.pattern === 'mnar' ? 'Kod MNAR obrasca nedostaju upravo dani velikih padova - svaka popuna potcenjuje rizik jer je mehanizam nedostajanja vezan za samu vrednost.' : ''}</p>`;
+      'Prosek ili medijana cele serije zanemaruju redosled i trend, pa popunjena tačka može biti daleko od susednih cena, a pritom se računa iz celog uzorka, uključujući i budućnost.'} ${s.pattern === 'mnar' ? 'Kod MNAR obrasca nedostaju upravo dani velikih padova - svaka popuna potcenjuje rizik jer je mehanizam nedostajanja vezan za samu vrednost.' : ''}</p>`;
   })
 };
 
 /* P3 · Skaliranje bez curenja */
 stepWidgets.skaliranje = {
-  render: key => pgShell(key, 'Normalizacija i standardizacija: trening naspram testa', 'skaliranje', [
+  render: key => pgShell(key, 'Normalizacija i standardizacija na treningu i testu', 'skaliranje', [
     ['select', 'method', 'Transformacija', [['mm', 'Min-maks'], ['z', 'Z-skor (standardizacija)'], ['robust', 'Robusno: (x − medijana) / IQR'], ['max', 'Deljenje maksimumom']], 'mm'],
     ['range', 'split', 'Kraj trening perioda (dan)', 60, 160, 5, 120, 'raw'],
-    ['check', 'leak', 'Greška: parametri izračunati na celoj seriji', false]
+    ['check', 'leak', 'Parametri izračunati na celoj seriji (pogrešno)', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Skalirana serija"></canvas>
      ${pgLegend([['Skalirana serija', pgPalette.a], ['Trening period (osenčeno)', 'rgba(14,219,172,.35)']])}<div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
@@ -658,7 +658,7 @@ stepWidgets.outlieri = {
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['IQR označava', String(fI.filter(Boolean).length)], ['z-skor označava', String(fZ.filter(Boolean).length)], ['Robusni z (MAD) označava', String(fM.filter(Boolean).length)],
       ['Sredina pre / posle', pgFix(m, 2) + ' / ' + pgFix(pgMean(treated), 2)], ['s pre / posle', pgFix(sd, 2) + ' / ' + pgFix(pgStd(treated), 2)]
-    ]) + `<p class="ta-feedback">Z-skor koristi sredinu i standardnu devijaciju koje su i same pod uticajem ekstrema, pa dolazi do takozvanog maskiranja: što je outliera više, σ više raste i z-skor ih sve teže otkriva. Medijana i MAD, nasuprot tome, ostaju stabilni. Označena vrednost je signal da treba proveriti izvor podataka, a ne dokaz greške, jer je u finansijama ekstremni dan često sasvim stvaran i upravo najvažniji za procenu rizika.</p>`;
+    ]) + `<p class="ta-feedback">Z-skor koristi sredinu i standardnu devijaciju koje su i same pod uticajem ekstrema, pa dolazi do takozvanog maskiranja, kod koga σ raste sa brojem outliera, a z-skor ih zbog toga sve teže otkriva. Medijana i MAD, nasuprot tome, ostaju stabilni. Označena vrednost je signal da treba proveriti izvor podataka, a ne dokaz greške, jer je u finansijama ekstremni dan često sasvim stvaran i upravo najvažniji za procenu rizika.</p>`;
   })
 };
 
@@ -693,7 +693,7 @@ stepWidgets.forex = {
       ['Nominalna vrednost', num(Math.round(notionalUSD)) + ' USD'], ['Potrebna margina', num(Math.round(margin)) + ' USD', margin > s.balance ? 'neg' : ''],
       ['P/L pri pomeraju', pgFix(cur, 2) + ' USD', cur < 0 ? 'neg' : 'pos'], ['Promena računa', pgPct(cur / s.balance, 2), cur < 0 ? 'neg' : 'pos'],
       ['Nivo margine', margin ? pgPct(level, 0) : '-', level < 1 ? 'neg' : '']
-    ]) + `<p class="ta-feedback">${margin > s.balance ? 'Margina je veća od stanja računa - platforma ne bi dozvolila otvaranje ove pozicije. ' : ''}Pozicija se otvara po Ask (kupovina) a zatvara po Bid (prodaja) ceni, pa trgovina počinje sa gubitkom jednakim spredu: cena mora da se pomeri ${pgFix(s.spread, 1)} pipsa u vašu korist samo da biste bili na nuli. Leveridž menja potrebnu marginu, ali ne i vrednost pipa: isti pomeraj od ${s.move} pipsa daje isti iznos u USD, a relativno na uloženu marginu efekat je ${s.lev} puta jači.</p>`;
+    ]) + `<p class="ta-feedback">${margin > s.balance ? 'Margina je veća od stanja računa - platforma ne bi dozvolila otvaranje ove pozicije. ' : ''}Pozicija se otvara po Ask (kupovina) a zatvara po Bid (prodaja) ceni, pa trgovina počinje sa gubitkom jednakim spredu i cena mora da se pomeri ${pgFix(s.spread, 1)} pipsa u vašu korist samo da biste stigli do nule. Leveridž menja potrebnu marginu, ali ne i vrednost pipa, pa isti pomeraj od ${s.move} pipsa daje isti iznos u USD, dok je efekat u odnosu na uloženu marginu ${s.lev} puta jači.</p>`;
   })
 };
 
@@ -956,13 +956,13 @@ function pgStochastic(rows, kN, dN, slow) {
   return {k, d: smooth(k, dN)};
 }
 stepWidgets.oscilatori = {
-  render: key => pgShell(key, 'MA presek, Envelope i stohastički oscilator', 'presek proseka, Envelope i stohastik', [
+  render: key => pgShell(key, 'MA presek, Envelope i stohastički oscilator', 'presek proseka, Envelope i Stochastic', [
     ['select', 'view', 'Indikator', [['cross', 'Presek kraćeg i dužeg MA'], ['env', 'Envelope (MA ± p%)'], ['stoch', 'Stohastički oscilator %K / %D']], 'cross'],
     ['range', 'fast', 'Kraći MA / Envelope period', 3, 30, 1, 5, 'raw'],
     ['range', 'slow', 'Duži MA', 10, 60, 1, 20, 'raw'],
     ['range', 'env', 'Envelope odstupanje p, %', 0.05, 0.6, 0.05, 0.15, 'raw'],
-    ['range', 'kN', 'Stohastik %K period', 5, 21, 1, 14, 'raw'],
-    ['range', 'dN', 'Stohastik %D period', 2, 5, 1, 3, 'raw'],
+    ['range', 'kN', 'Stochastic %K period', 5, 21, 1, 14, 'raw'],
+    ['range', 'dN', 'Stochastic %D period', 2, 5, 1, 3, 'raw'],
     ['range', 'seed', 'Serija (seme)', 1, 30, 1, 3, 'raw']
   ], `<canvas class="ta-canvas" data-c aria-label="Cena i indikator"></canvas><div data-leg></div><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
@@ -993,7 +993,7 @@ stepWidgets.oscilatori = {
         if (st.k[i] > st.d[i] && st.k[i - 1] <= st.d[i - 1] && st.k[i] < 20) marks.push({i, y: st.k[i], type: 'up'});
         if (st.k[i] < st.d[i] && st.k[i - 1] >= st.d[i - 1] && st.k[i] > 80) marks.push({i, y: st.k[i], type: 'down'});
       }
-      panels.push({min: 0, max: 100, weight: 0.7, label: 'Stohastik', lines: [{values: st.k, color: pgPalette.a}, {values: st.d, color: pgPalette.b, dash: [4, 3]}],
+      panels.push({min: 0, max: 100, weight: 0.7, label: 'Stochastic', lines: [{values: st.k, color: pgPalette.a}, {values: st.d, color: pgPalette.b, dash: [4, 3]}],
         hlines: [{y: 80, label: '80'}, {y: 20, label: '20'}], zones: [{from: 80, to: 100, color: 'rgba(168,62,45,.07)'}, {from: 0, to: 20, color: 'rgba(32,99,66,.07)'}], markers: marks});
       legend = [['%K (usporeni, 3)', pgPalette.a], ['%D = SMA(' + s.dN + ') od %K', pgPalette.b], ['%K preseca %D naviše ispod 20', pgPalette.up], ['%K preseca %D naniže iznad 80', pgPalette.down]];
       const inOB = st.k.filter(v => v !== null && v > 80).length, inOS = st.k.filter(v => v !== null && v < 20).length;
@@ -1032,7 +1032,7 @@ stepWidgets.sentiment = {
       ['z · bull − bear', pgFix(z[0], 2)], ['z · put/call, obrnut znak', pgFix(z[1], 2)], ['z · volatilnost, obrnut znak', pgFix(z[2], 2)],
       ['Složeni skor', pgFix(comp, 2), comp > 1 ? 'neg' : comp < -1 ? 'pos' : ''],
       ['Tumačenje', comp > 1 ? 'Euforija - kontrarijanski oprez' : comp < -1 ? 'Strah - kontrarijanska prilika' : 'Neutralno']
-    ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski: kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje „gorivo“ tržišta, a ne tačan trenutak preokreta.</p>`;
+    ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski, jer kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje „gorivo“ tržišta, a ne tačan trenutak preokreta.</p>`;
   })
 };
 
@@ -1103,8 +1103,8 @@ stepWidgets.trenddoji = {
     const a = pgMetrics(tr.trades), b = pgMetrics(te.trades);
     const row = (name, m) => `<tr><th scope="row">${name}</th><td>${m.n}</td><td>${num(Math.round(m.net))}</td><td>${pgPF(m.pf)}</td><td>${pgPct(m.win, 0)}</td><td>${pgPct(m.mddPct, 2)}</td></tr>`;
     root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th>Period</th><th>Naloga</th><th>Profit, USD (1 lot)</th><th>Profitni faktor</th><th>Uspešnost</th><th>Drawdown %</th></tr></thead><tbody>${row('Optimizacija (1-' + s.split + ')', a)}${row('Test (' + (s.split + 1) + '-' + pgTDRows.length + ')', b)}</tbody></table>`;
-    root.querySelector('[data-f]').textContent = (a.n < 30 || b.n < 30 ? `Upozorenje: u jednom od perioda ima manje od 30 naloga, pa je rezultat pod snažnim uticajem slučaja. ` : '') +
-      `Uslov za BUY: SMA(${s.n}) nad otvaranjima tekućeg bara manji je od SMA pre 5 barova (silazni trend) i prethodni bar je doji sa tolerancijom ${pgFix(s.x, 1)} pipsa - očekujemo kraj trenda i otvaramo poziciju suprotnu trendu. SELL je simetričan. Jedna pozicija u svakom trenutku, fiksan lot (1 lot = 10 USD po pipsu), izlaz na TP ili SL, uz zatvaranje preostale pozicije na kraju prozora.`;
+    root.querySelector('[data-f]').textContent = (a.n < 30 || b.n < 30 ? `U jednom od perioda ima manje od 30 naloga, pa je rezultat pod snažnim uticajem slučaja. ` : '') +
+      `BUY pozicija se otvara kada je SMA(${s.n}) nad otvaranjima tekućeg bara manji od SMA pre 5 barova, što označava silazni trend, i kada je prethodni bar doji sa tolerancijom od ${pgFix(s.x, 1)} pipsa, jer tada očekujemo kraj trenda i otvaramo poziciju suprotnu njemu. Pravilo za SELL je simetrično. Strategija u svakom trenutku drži najviše jednu poziciju sa fiksnim lotom od 1 lota, odnosno 10 USD po pipsu, izlazi na TP ili SL i zatvara preostalu poziciju na kraju prozora.`;
   })
 };
 
@@ -1173,9 +1173,9 @@ stepWidgets.optimizacija2d = {
 /* P13 · Dokumentacija strategije: kontrolna lista i šablon */
 const pgDocItems = [
   ['1. Teorijske osnove', 'Opis svih korišćenih koncepata (indikatori, obrasci, statističke veličine), formule i reference.'],
-  ['2.1 Verbalni opis modela', 'Rečima: kada strategija otvara BUY/SELL, kada zatvara, koliko pozicija istovremeno, kolika je količina (lot).'],
+  ['2.1 Verbalni opis modela', 'Rečima se opisuje kada strategija otvara BUY ili SELL poziciju, kada je zatvara, koliko pozicija može biti otvoreno istovremeno i kolika je količina, odnosno lot.'],
   ['2.2 Matematički / logički model', 'Uslovi ulaza i izlaza zapisani kao formule ili pseudokod, uz pretpostavke izvršenja (cena, spred, redosled TP i SL).'],
-  ['2.3 Algoritam / dijagram toka', 'Dijagram: nova cena → ima li pozicije → uslovi → otvaranje/zatvaranje.'],
+  ['2.3 Algoritam / dijagram toka', 'Dijagram prikazuje tok od nove cene, preko provere da li postoji otvorena pozicija i provere uslova, do otvaranja ili zatvaranja pozicije.'],
   ['3.1 Parametri optimizacije', 'Koji parametri se optimizuju, interval i korak (npr. SL = −800 : 100 : −500).'],
   ['3.2 Podaci za optimizaciju', 'Instrument, vremenski interval, perioda bara (M15, H4, D1), izvor podataka i spred.'],
   ['3.3 Rezultati optimizacije', 'Dvodimenzionalne mape zavisnosti dva parametra, tabele pet najboljih kombinacija po profitu, profitnom faktoru i drawdown-u u procentima, broj transakcija i obrazloženje izbora.'],
