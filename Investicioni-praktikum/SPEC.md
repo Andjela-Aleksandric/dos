@@ -25,11 +25,11 @@ Komandu `open` pokrenite u drugom prozoru Terminala dok prvi služi stranicu. Py
 | `dist/fundamentals.js`, `dist/technical.js`, `dist/synthesis.js` | Nastavni sadržaj o finansijskim izveštajima, tehničkoj analizi i proceni rizika |
 | `dist/technical-lab.js`, `dist/tehnicka/` | Generisane OHLCV serije, grafikoni, tržišni scenariji, simulacije i dve PNG ilustracije |
 | `dist/curriculum.js`, `dist/python-lab.js` | Interaktivne vežbe, ograničeni evaluator izraza, izračunavanja u pregledaču i izvoz Python primera |
-| `dist/program-lekcije.js` | Delovi lekcija po koracima: ideja, pojmovi i formule, primer korak po korak, isprobajte, u praksi i česte greške |
+| `dist/program-lekcije.js` | Delovi lekcija po koracima: ideja, pojmovi i formule, primer korak po korak, isprobajte i u praksi |
 | `dist/hover.js` | Zajednički interaktivni sloj za sve grafikone: nišan, istaknute tačke i oblačić sa vrednostima pri prelasku mišem ili dodiru |
 | `dist/praksa.js` | Primeri primene u praksi za delove lekcija koji nisu pisani po koracima |
 | `dist/dopuna-1.js` … `dist/dopuna-3.js` | Za svaki od 57 delova: detaljnija teorija, formule označene žutim markerom, dodatni rešeni primer i uputstvo „Kako da čitate rezultat“ za simulacije |
-| `dist/slucaj-vizual.js`, `dist/slucaj-1.js`, `dist/slucaj-2.js` | Sekcija „U praksi i česte greške“: za svaki deo konkretan slučaj sa SVG vizualom, karticama „Česta greška“ i „Ispravan postupak“ koje ističu svoj deo grafikona, i poukom, kao i animirani prelazi sekcija pri skrolovanju |
+| `dist/slucaj-vizual.js`, `dist/slucaj-1.js`, `dist/slucaj-2.js`, `dist/slucaj-3.js`, `dist/slucaj-tok.js` | Sekcija „U praksi“: za svaki deo konkretan slučaj sa SVG vizualom (linije, stubovi ili uvećane sveće), prekidačem prikaza, klizačem vremena sa dugmetom „Pustite“ i očitavanjem vrednosti, karticama „Pogrešan pristup“ i „Ispravan postupak“ i analizom kroz vreme vezanom za tačke grafikona. `slucaj-3.js` dodaje drugi slučaj za odabrane delove, a `slucaj-tok.js` analizu kroz vreme za prve slučajeve. Pouka i lista čestih grešaka se ne prikazuju |
 | `dist/favicon.svg` | Ikonica sajta sa svećama |
 | `dist/program.js` | Prikaz delova po koracima, biblioteka grafikona na platnu i 20 simulacija (agregacija, statistika, ACF, korelacija, PCA, pretprocesiranje, FOREX i nalozi, automat strategije, model izvršenja, sveće i skener obrazaca, oscilatori, sentiment, performanse, „Trend i doji”, 2D optimizacija, dokumentacija) |
 | `../.github/workflows/pages.yml` | Objava foldera `dist` na GitHub Pages pri svakom push-u na `main` |
@@ -48,7 +48,7 @@ Gradivo prati plan predmeta, ali bez oznaka termina. Kurs ima tri modula i 13 le
 | Tržišta i analiza | `trzista`, `svece`, `indikatori`, `izvestaji`, `sentiment` |
 | Strategije, testiranje i dokumentacija | `algoritamsko`, `backtest`, `optimizacija`, `rizik`, `dokumentacija` |
 
-Svaki deo lekcije ima iste sekcije: ideja, pojmovi i formule, primer korak po korak, isprobajte (simulacija sa tumačenjem rezultata) i u praksi i česte greške. Sekcije se ne numerišu, a numerisane liste koriste se samo za stvarne korake postupka. Aplikacija nema polja za označavanje završenih lekcija ni zadatke za vežbu. U bočnom meniju se ispod otvorene lekcije vide svi njeni delovi, pa se između njih prelazi jednim klikom. Tekst je pisan akademskim stilom, obraćanjem sa „vi“, povezanim rečenicama bez tačke-zareza, a formule su označene žutim markerom koji se prostire samo ispod teksta formule. Natpisi o izvornim materijalima predmeta se ne prikazuju.
+Svaki deo lekcije ima iste sekcije: ideja, pojmovi i formule, primer korak po korak, isprobajte (simulacija sa tumačenjem rezultata) i u praksi. Sekcije se ne numerišu, a numerisane liste koriste se samo za stvarne korake postupka. Aplikacija nema polja za označavanje završenih lekcija ni zadatke za vežbu. U bočnom meniju se ispod otvorene lekcije vide svi njeni delovi, pa se između njih prelazi jednim klikom. Tekst je pisan akademskim stilom, obraćanjem sa „vi“, povezanim rečenicama bez tačke-zareza, a formule su označene žutim markerom koji se prostire samo ispod teksta formule. Natpisi o izvornim materijalima predmeta se ne prikazuju.
 
 Izgled prati vizuelni identitet FON-a: tamnoplava #032943, mint akcenat #0EDBAC, plava #0967A0, fontovi Crimson Pro i Inter.
 

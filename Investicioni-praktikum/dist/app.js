@@ -145,7 +145,7 @@ function renderLesson(lesson,topic) {
     <header class="panel lesson-header">
      ${topic?`<p class="lesson-module">${esc(topic.title)}</p>`:''}
      <h2>${esc(lesson.title)}</h2><p class="lead">${esc(lesson.intro)}</p>
-     <p class="pg-howto">Svaki deo lekcije vodi kroz isti tok: najpre ideja i pojmovi, zatim rešen primer, simulacija u kojoj možete sami da isprobate postupak, i, na kraju, primena u praksi sa čestim greškama na koje treba obratiti pažnju.</p>
+     <p class="pg-howto">Svaki deo lekcije vodi kroz isti tok: najpre ideja i pojmovi, zatim rešen primer, simulacija u kojoj možete sami da isprobate postupak, i, na kraju, primena u praksi kroz realne slučajeve koje možete da pratite korak po korak.</p>
     </header>
     ${total>1?`<nav class="panel pg-route" aria-label="Tok lekcije">
       <p class="pg-route-title">Delovi lekcije</p>
@@ -211,7 +211,7 @@ function renderClassicSteps(item,key) {
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
     if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
     const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
-    blocks.push(['U praksi i česte greške', `${renderSlucaj(item.sourceKey)}${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<p class="callout"><strong>Na šta treba obratiti pažnju:</strong> ${esc(item.trap)}</p>`]);
+    blocks.push(['U praksi', `${renderSlucaj(item.sourceKey)}${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}`]);
     if (item.notes) blocks.push(['Vaš zaključak', renderNotes(item.sourceKey)]);
   }
   return pgStepList(blocks,key);

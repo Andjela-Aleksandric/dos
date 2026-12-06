@@ -1269,13 +1269,12 @@ function renderSteps(item, key) {
   const formulas = (st.formulas || []).map(([name, f, note]) => `<div class="pg-formula"><span>${esc(name)}</span><mark>${esc(f)}</mark>${note ? `<small>${esc(note)}</small>` : ''}</div>`).join('');
   const guided = st.guided ? `<ol class="pg-guided">${st.guided.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : '';
   const widget = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].render(key.replace('/', '-') + '-' + j) : '').join('');
-  const pitfalls = st.pitfalls ? `<ul class="pg-pitfalls">${st.pitfalls.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
   return pgStepList([
     ['Ideja', paras(st.context)],
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + (formulas ? `<div class="pg-formulas">${formulas}</div>` : '') + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
-    ['U praksi i česte greške', renderSlucaj(item.sourceKey) + paras(st.practice) + pitfalls]
+    ['U praksi', renderSlucaj(item.sourceKey) + paras(st.practice)]
   ], key);
 }
 function bindSteps(item, key) {
