@@ -44,7 +44,7 @@ const course = [
   combinedLesson('svece','Sveće, trend i obrasci',
     'Kako se trend prepoznaje na grafikonu, šta nam govore pojedinačne sveće i njihove kombinacije i kako statistički proveravamo da li obrazac zaista ima prediktivnu vrednost.',[
     {...originalChapter('2-1/c1'),title:'Trend, nivoi i vremenski okvir', addedTheory:[
-      'Podršku i otpor posmatrajte kao zone, a ne kao precizne linije, i pre provere zapišite da li proboj zahteva samo dodir ili zatvaranje izvan zone. Pri promeni vremenskog okvira koristite isključivo završene sveće: u sredu je, na primer, poznata sveća prethodne nedelje, dok zatvaranje tekuće nedelje još nije poznato.'
+      'Podršku i otpor posmatrajte kao zone, a ne kao precizne linije, i pre provere zapišite da li proboj zahteva samo dodir ili zatvaranje izvan zone. Pri promeni vremenskog okvira koristite isključivo završene sveće, tako da je u sredu, na primer, poznata sveća prethodne nedelje, dok zatvaranje tekuće nedelje još nije poznato.'
     ]},
     sveceSections[0], originalChapter('2-3/c2'), sveceSections[1],
     originalChapter('2-1/c2'), originalChapter('2-3/c3'), originalChapter('2-5/c1')

@@ -1,7 +1,7 @@
 const materialTopics = [
   {
     id:'osnove', title:'Podaci i statistika', terms:'P1-P3 · V2-V3',
-    intro:'Polazna tačka kursa su podaci koji teku kroz vreme: odlučivanje na osnovu više kriterijuma, statistička analiza vremenskih serija i priprema podataka, uz prateće Python vežbe.',
+    intro:'Polazna tačka kursa su podaci koji teku kroz vreme, pa ovaj modul obuhvata odlučivanje na osnovu više kriterijuma, statističku analizu vremenskih serija i pripremu podataka, uz prateće Python vežbe.',
     lessons:['uvod','statistika','pretprocesiranje']
   },
   {

@@ -118,13 +118,15 @@ const praksaSlucaj2 = {};
     return items.length ? `<ul class="pg-case-legend">${items.map(([u, t]) => `<li class="r-${u}"><span style="background:${BOJE[u]}"></span>${e(t)}</li>`).join('')}</ul>` : '';
   }
   function svg(v) {
-    W = v.tip === 'svece' ? 760 : 560;
-    H = v.tip === 'svece' ? 330 : 240;
+    const mob = window.innerWidth < 600;
+    W = v.tip === 'svece' ? (mob ? 430 : 760) : (mob ? 400 : 560);
+    H = v.tip === 'svece' ? (mob ? 330 : 330) : (mob ? 290 : 240);
     return svgOnly(v) + legenda(v);
   }
   function svgOnly(v, t) {
-    W = v.tip === 'svece' ? 760 : 560;
-    H = v.tip === 'svece' ? 330 : 240;
+    const mob = window.innerWidth < 600;
+    W = v.tip === 'svece' ? (mob ? 430 : 760) : (mob ? 400 : 560);
+    H = v.tip === 'svece' ? (mob ? 330 : 330) : (mob ? 290 : 240);
     LIM = t ?? Infinity;
     const body = v.tip === 'stubovi' ? stubovi(v) : v.tip === 'svece' ? svece(v) : linije(v);
     LIM = Infinity;
@@ -230,6 +232,15 @@ const praksaSlucaj2 = {};
       box.querySelector(`.pg-case-switch button[data-pin="${pin}"]`)?.click();
     }
   });
+  function placeTip(ev) {
+    if (!tip || tip.hidden) return;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = ev.clientX + 14, top = ev.clientY + 14;
+    if (left + tw > window.innerWidth - 8) left = ev.clientX - tw - 14;
+    if (top + th > window.innerHeight - 8) top = ev.clientY - th - 14;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
   document.addEventListener('pointerover', ev => {
     const card = ev.target.closest?.('.pg-case-card');
     if (card) focus(card, true);
@@ -240,13 +251,25 @@ const praksaSlucaj2 = {};
       t.innerHTML = `<strong>${e(a)}</strong>${b ? `<span class="chart-tip-row">${e(b)}</span>` : ''}${c ? `<span class="chart-tip-row">${e(c)}</span>` : ''}`;
       t.hidden = false;
       el.classList.add('on');
+      placeTip(ev);
+    }
+  });
+  document.addEventListener('pointerdown', ev => {
+    const el = ev.target.closest?.('.pg-case-svg [data-tip]');
+    if (el) {
+      const [a, b, c] = el.dataset.tip.split('|');
+      const t = tipEl();
+      t.innerHTML = `<strong>${e(a)}</strong>${b ? `<span class="chart-tip-row">${e(b)}</span>` : ''}${c ? `<span class="chart-tip-row">${e(c)}</span>` : ''}`;
+      t.hidden = false;
+      el.classList.add('on');
+      placeTip(ev);
+    } else if (tip && !tip.hidden) {
+      tip.hidden = true;
     }
   });
   document.addEventListener('pointermove', ev => {
     if (!tip || tip.hidden || !ev.target.closest?.('.pg-case-svg [data-tip]')) return;
-    const tw = tip.offsetWidth;
-    tip.style.left = Math.min(window.innerWidth - tw - 8, ev.clientX + 14) + 'px';
-    tip.style.top = (ev.clientY + 14) + 'px';
+    placeTip(ev);
   });
   document.addEventListener('pointerout', ev => {
     const card = ev.target.closest?.('.pg-case-card');
@@ -268,7 +291,7 @@ const praksaSlucaj2 = {};
     entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     });
-  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.06});
+  }, {rootMargin: '0px 0px 40px 0px', threshold: 0});
   const watch = root => {
     root.querySelectorAll?.('.pg-step:not([data-rv]), .pg-case:not([data-rv]), .pg-extra-example:not([data-rv]), .pg-reading:not([data-rv]), .pg-formulas:not([data-rv])').forEach(el => {
       el.dataset.rv = '1';

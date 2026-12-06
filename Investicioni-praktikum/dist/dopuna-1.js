@@ -22,7 +22,7 @@ Object.assign(dopuna, {
         'Povratna sprega postoji zato što niske zalihe navode menadžera da naruči više, a visoke da naruči manje, što je stabilizujuća sprega.',
         'Ako se porudžbina isporučuje sa kašnjenjem od dve nedelje, menadžer koji reaguje samo na trenutno stanje može da naruči previše, pa zalihe počinju da osciluju, što je klasičan primer dinamike sistema sa kašnjenjem.'
       ],
-      zakljucak: 'Isti obrazac važi i na tržištu: kašnjenje između informacije i reakcije stvara oscilacije cene, pa je razumevanje vremenske strukture podataka preduslov za svaku analizu.'
+      zakljucak: 'Isti obrazac važi i na tržištu, gde kašnjenje između informacije i reakcije stvara oscilacije cene, zbog čega je razumevanje vremenske strukture podataka preduslov za svaku analizu.'
     }
   },
   'p1-agregacija': {
@@ -65,7 +65,7 @@ Object.assign(dopuna, {
       uvod: 'Cena akcije kreće se 200 → 210 → 189 → 198.',
       koraci: [
         'Prosti prinosi iznose 210/200 − 1 = 5%, 189/210 − 1 = −10% i 198/189 − 1 ≈ 4,76%.',
-        'Zbir prostih prinosa je −0,24%, ali stvarni ukupni prinos je 198/200 − 1 = −1%, jer se prinosi moraju množiti: 1,05 · 0,90 · 1,0476 − 1 ≈ −1%.',
+        'Zbir prostih prinosa iznosi −0,24%, ali stvarni ukupni prinos iznosi 198/200 − 1 = −1%, jer se prinosi moraju množiti kao 1,05 · 0,90 · 1,0476 − 1 ≈ −1%.',
         'Log-prinosi iznose 0,0488, −0,1054 i 0,0465, a njihov zbir −0,0101 = ln(198/200), pa sabiranje ovde daje tačan rezultat.',
         'Aritmetički prosek prostih prinosa (−0,08%) precenjuje prosečan rast, dok geometrijski prosek (≈ −0,33% dnevno) tačno opisuje stvarnu putanju kapitala.'
       ],
@@ -254,7 +254,7 @@ Object.assign(dopuna, {
         'Model treniran na takvim podacima „zna“ da će cene porasti, jer je informacija iz test perioda ugrađena u parametre skaliranja.',
         'Rezultat na testu izgleda bolje nego što bi bio u stvarnosti, gde budući podaci nisu dostupni.'
       ],
-      zakljucak: 'Pravilo je jednostavno: sve što se uči, uči se samo na treningu, uključujući i parametre pripreme podataka.'
+      zakljucak: 'Pravilo je jednostavno i nalaže da se sve što se uči iz podataka uči isključivo na trening skupu, uključujući i parametre pripreme podataka.'
     },
     citanje: [
       'Osenčeni deo grafikona je trening period, a ostatak je test. Linija prikazuje skaliranu seriju.',
@@ -288,7 +288,7 @@ Object.assign(dopuna, {
   },
   'termin-3': {
     teorija: [
-      'Python vežba iz pretprocesiranja sprovodi ceo postupak pripreme na jednoj seriji: najpre se popunjavaju praznine, zatim se serija hronološki deli na trening i test, i na kraju se transformacije uče na treningu i primenjuju na test. U pandas biblioteci to odgovara metodama ffill ili interpolate, zatim podeli po indeksu i na kraju ručnom računanju parametara na trening delu.',
+      'Python vežba iz pretprocesiranja sprovodi ceo postupak pripreme na jednoj seriji, pri čemu se najpre popunjavaju praznine, zatim se serija hronološki deli na trening i test, i na kraju se transformacije uče na treningu i primenjuju na test. U pandas biblioteci to odgovara metodama ffill ili interpolate, zatim podeli po indeksu i na kraju ručnom računanju parametara na trening delu.',
       'Važno je da se redosled koraka poštuje, jer zamena redosleda, na primer skaliranje pre podele, unosi curenje informacija koje se kasnije teško otkriva.'
     ],
     formule: [

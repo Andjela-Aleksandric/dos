@@ -39,7 +39,7 @@ const praksaTok = {
   'p3-nedostajuci': [
     {i: 1, naslov: 'Test sa interpolacijom', tekst: 'Popunjeni dani nose informaciju iz narednog dana, pa strategija deluje kao da unapred zna smer i ostvaruje 14% godišnje.'},
     {i: 2, naslov: 'Test bez budućih podataka', tekst: 'Kada se praznina popuni poslednjom poznatom cenom, rezultat pada na 6%.'},
-    {i: 3, naslov: 'Stvarnost', tekst: 'U stvarnom trgovanju strategija ostvaruje 5,5%, vrlo blizu ispravnog testa. Pravilo: u svakom testu proverite da li se neka vrednost računa iz podataka posle trenutka odluke.'}
+    {i: 3, naslov: 'Stvarnost', tekst: 'U stvarnom trgovanju strategija ostvaruje 5,5%, što je vrlo blizu ispravnog testa, pa u svakom testu uvek proverite da li se neka vrednost računa iz podataka posle trenutka odluke.'}
   ],
   'p3-outlieri': [
     {i: 1, naslov: 'Posle brisanja', tekst: 'Ako se uklone svi dani sa |z| > 3, VaR 99% iznosi 2,8% i deluje kao umeren rizik.'},
@@ -78,7 +78,7 @@ const praksaTok = {
   ],
   'p5-forex': [
     {i: 1, naslov: 'Pozicija od 5 lotova', tekst: 'Jedan pips vredi 50 USD, pa pad od 100 pipsa, manje od 1% kursa, odnosi 5.000 USD, ceo račun.'},
-    {i: 2, naslov: 'Pozicija od 0,5 lota', tekst: 'Jedan pips vredi 5 USD, pa isti pad košta 500 USD, odnosno 10% računa. Veličinu računajte kao: dozvoljeni gubitak / (pipsi do stopa · vrednost pipa po lotu).'}
+    {i: 2, naslov: 'Pozicija od 0,5 lota', tekst: 'Jedan pips vredi 5 USD, pa isti pad košta 500 USD, odnosno 10% računa, zbog čega se veličina pozicije uvek računa kao količnik dozvoljenog gubitka i proizvoda broja pipsa do stopa i vrednosti pipa po lotu.'}
   ],
   'p5-nalozi': [
     {i: 3, naslov: 'Zatvaranje u petak', tekst: 'Cena je 1,0830, a stop je na 1,0800, pa planirani gubitak iznosi 30 pipsa.'},
@@ -89,7 +89,7 @@ const praksaTok = {
     {i: 5, naslov: 'Rastući trend', tekst: 'Dnevne cene prave više vrhove i viša dna, od 92 do 105.'},
     {i: 8, naslov: 'Korekcija', tekst: 'Cena pada na 97. Na satnom grafikonu to izgleda kao jak pad, ali na dnevnom je dno i dalje iznad prethodnog dna od 92.'},
     {i: 9, naslov: 'Ulaz uz trend', tekst: 'Prvi dan rasta posle korekcije je bolji ulaz, sa stopom ispod 97.'},
-    {i: 12, naslov: 'Ishod', tekst: 'Trend se nastavlja do 109. Pravilo: smer određujte na višem okviru, a niži koristite samo za trenutak ulaza.'}
+    {i: 12, naslov: 'Ishod', tekst: 'Trend se nastavlja do 109, što potvrđuje da smer uvek treba određivati na višem vremenskom okviru, a niži koristiti samo za trenutak ulaza.'}
   ],
   'p7-anatomija': [
     {i: 4, naslov: 'Četiri rastuće sveće', tekst: 'Kupci dominiraju, zatvaranja su blizu maksimuma.'},
@@ -128,7 +128,7 @@ const praksaTok = {
   ],
   '2-2/c1': [
     {i: 1, naslov: 'Brzi prosek', tekst: '46 naloga godišnje, uz spred od 0,2% po nalogu, troškovi iznose oko 9%, pa je rezultat −4%.'},
-    {i: 2, naslov: 'Sporiji prosek', tekst: 'EMA(30) daje 9 naloga i +6% posle troškova. Pravilo: period proseka birajte prema trendu koji pratite i uvek testirajte posle troškova.'}
+    {i: 2, naslov: 'Sporiji prosek', tekst: 'EMA(30) daje 9 naloga i +6% posle troškova, pa period proseka uvek birajte prema trendu koji pratite i obavezno testirajte posle uračunatih troškova.'}
   ],
   '2-2/c2': [
     {i: 3, naslov: 'RSI prelazi 70', tekst: 'Trgovac prodaje na 72, jer smatra da je cena previsoka.'},
@@ -201,7 +201,7 @@ const praksaTok = {
     {i: 3, naslov: 'Reakcija', tekst: 'Abnormalni prinos −5%. Pre reakcije na vest uvek pronađite konsenzus analitičara.'}
   ],
   '3-3/c1': [
-    {i: 1, naslov: 'Plan', tekst: 'Ulaz 50, cilj 60, stop 46: rizik 4 za dobitak 10.'},
+    {i: 1, naslov: 'Plan', tekst: 'Pri ulazu na 50, cilju na 60 i stopu na 46, planirani rizik iznosi 4 za potencijalni dobitak od 10.'},
     {i: 2, naslov: 'Granica', tekst: 'Za minimalni odnos 2, najviša ulazna cena je 50,67.'},
     {i: 3, naslov: 'FOMO ulaz', tekst: 'Po 56 rizik je 10, a mogući dobitak 4. Ako nemate novi argument za viši cilj, propustite ulaz.'}
   ],
@@ -229,7 +229,7 @@ const praksaTok = {
     {i: 8, naslov: 'Kraj', tekst: '124 naspram 115, ali sa padom od 18% naspram 8%. Odnos prinosa i pada je bolji za strategiju.'}
   ],
   'termin-11': [
-    {i: 1, naslov: 'Bruto', tekst: 'Strategija B pre troškova: 30%.'},
+    {i: 1, naslov: 'Bruto', tekst: 'Strategija B pre troškova ostvaruje 30%.'},
     {i: 2, naslov: 'Neto B', tekst: '140 naloga · 0,1% = 14 p.p. troškova, pa ostaje 16%.'},
     {i: 3, naslov: 'Neto A', tekst: '20 naloga · 0,1% = 2 p.p., pa ostaje 28%.'}
   ],

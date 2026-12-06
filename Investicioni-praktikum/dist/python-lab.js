@@ -23,8 +23,8 @@ const pyLabs = {
     title:'Da li se cena oporavlja posle većeg pada?',
     question:'Prag zadajemo unapred. Šta ostaje od ideje o oporavku kada promenimo prag ili uračunamo trošak?',
     theory:[
-      'Najpre proveravamo samu hipotezu: izdvajamo dane u kojima je zatvaranje palo više od zadatog praga i računamo prosečan prinos naredne sesije. Signal i ishod u tabeli imaju odvojene kolone, jer ih ne saznajemo u isto vreme. Prosečan ishod uvek čitajte zajedno sa brojem signala, jer jedan ili dva slučaja lako mogu promeniti zaključak.',
-      'Zatim hipotezu pretvaramo u pravilo: signal izračunat na zatvaranju t otvara poziciju na otvaranju t + 1. U ovoj vežbi poziciju držimo do sledećeg otvaranja, a pri uzastopnim signalima ostajemo u poziciji, pri čemu se trošak naplaćuje pri svakom ulasku i izlasku. Na kraju perioda otvorenu poziciju vrednujemo bez prinudne prodaje. Tako razdvajamo pitanje prosečnog ishoda signala od pitanja koliko bi vredela strategija zasnovana na njemu.'
+      'Najpre proveravamo samu hipotezu tako što izdvajamo dane u kojima je zatvaranje palo više od zadatog praga i računamo prosečan prinos naredne sesije. Signal i ishod u tabeli imaju odvojene kolone, jer ih ne saznajemo u isto vreme. Prosečan ishod uvek čitajte zajedno sa brojem signala, jer jedan ili dva slučaja lako mogu promeniti zaključak.',
+      'Zatim hipotezu pretvaramo u pravilo po kome signal izračunat na zatvaranju t otvara poziciju na otvaranju t + 1. U ovoj vežbi poziciju držimo do sledećeg otvaranja, a pri uzastopnim signalima ostajemo u poziciji, pri čemu se trošak naplaćuje pri svakom ulasku i izlasku. Na kraju perioda otvorenu poziciju vrednujemo bez prinudne prodaje, čime razdvajamo pitanje prosečnog ishoda signala od pitanja koliko bi vredela strategija zasnovana na njemu.'
     ],
     steps:'Smanjite prag sa 2% na 1% i pre pokretanja procenite da li će broj signala porasti. Zatim izaberite scenario nastavka pada i objasnite zašto isti signal može dati suprotan ishod.',
     controls:[['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[3,'Bočni raspon']]],['threshold','Pad veći od',[0.5,1,1.5,2,3],1],['fee','Trošak po nalogu · bp',[0,5,10,25],10]],
@@ -51,7 +51,7 @@ const pyLabs = {
     title:'Pretraga po mreži i pošten test',
     question:'Koji prozor i koja širina traka daju najbolji Šarpov koeficijent na ranijim podacima?',
     theory:[
-      'Menjamo dva parametra Bollinger traka: broj sesija u prozoru i koeficijent k. Za svaku kombinaciju simuliramo pravilo i računamo Šarpov koeficijent nakon troškova, pri čemu bezrizičnu stopu u ovom primeru postavljamo na nulu, a dnevni količnik sredine i standardne devijacije anualizujemo množenjem sa √252.',
+      'Menjamo dva parametra Bollinger traka, broj sesija u prozoru i koeficijent k. Za svaku kombinaciju simuliramo pravilo i računamo Šarpov koeficijent nakon troškova, pri čemu bezrizičnu stopu u ovom primeru postavljamo na nulu, a dnevni količnik sredine i standardne devijacije anualizujemo množenjem sa √252.',
       'Cene pre početka testa smemo koristiti za računanje prozora, jer su u tom trenutku već poznate, ali poslednji interval treninga mora se završiti pre otvaranja kojim počinje test. Parametre biramo isključivo na treningu, zamrzavamo najbolju kombinaciju i tek tada merimo rezultat na testu. Obratite pažnju i na susedne ćelije mreže: slične ocene oko maksimuma ukazuju na stabilan izbor, dok jedan usamljen vrh ukazuje na slučajnost.'
     ],
     steps:'Pokrenite pretragu i pronađite najbolju kombinaciju i dve susedne, zapišite šta očekujete na testu, a zatim ga otkrijte. Svaka promena postavki predstavlja novi eksperiment, a ako ste isti test već videli, za novu nezavisnu proveru potreban vam je kasniji period.',
