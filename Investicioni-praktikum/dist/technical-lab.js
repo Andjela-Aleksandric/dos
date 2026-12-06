@@ -476,7 +476,10 @@ function bindStrategyLab() {
   let previousScenario=null, rows, indicators;
   const numeric=(name,fallback)=>{
     const e=get(name);
-    return Math.min(Number(e.max),Math.max(Number(e.min),Number.isFinite(e.valueAsNumber)?e.valueAsNumber:fallback));
+    const v=Number(e.value);
+    if (!Number.isFinite(v)) return fallback;
+    const lo=e.min!==undefined&&e.min!==''?Number(e.min):-Infinity, hi=e.max!==undefined&&e.max!==''?Number(e.max):Infinity;
+    return Math.min(hi,Math.max(lo,v));
   };
   function draw() {
     root.querySelectorAll('canvas').forEach((canvas,i)=>drawStrategyChart(canvas,...dataForCharts[i]));
