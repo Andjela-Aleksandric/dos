@@ -1,0 +1,113 @@
+const materialTopics = [
+  {
+    id:'osnove', title:'Podaci i statistika', terms:'P1-P3 · V2-V3',
+    intro:'Odakle krećemo kada imamo podatke koji teku kroz vreme: odluka sa više kriterijuma, statistika serija i priprema podataka, uz Python vežbe.',
+    lessons:['uvod','statistika','pretprocesiranje']
+  },
+  {
+    id:'analiza', title:'Tržišta i analiza', terms:'P4-P10 · V4-V9',
+    intro:'Kako nastaje cena, šta nam govore sveće i indikatori, kako čitamo finansijske izveštaje i raspoloženje tržišta.',
+    lessons:['trzista','svece','indikatori','izvestaji','sentiment']
+  },
+  {
+    id:'strategije', title:'Strategije, testiranje i dokumentacija', terms:'P6, P11-P13 · V10-V13',
+    intro:'Od pravila koje može da izvrši računar, preko backtesta, performansi i optimizacije, do rizika i seminarskog rada.',
+    lessons:['algoritamsko','backtest','optimizacija','rizik','dokumentacija']
+  }
+];
+
+function topicForMaterial(hash) {
+  const id=coursePath(hash).split('/')[0];
+  return materialTopics.find(topic=>topic.lessons.includes(id));
+}
+
+const interactiveFormulas = {
+  return:{name:'Dnevni prinos', expression:'r = (Pₜ − Pₜ₋₁) / Pₜ₋₁', fixed:'Prethodna cena Pₜ₋₁ = 100',
+    label:'Današnja cena Pₜ', min:80,max:120,initial:107,
+    work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunaj prinos u Pythonu','#statistika/c5/vezba-return']},
+  rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:'RS = prosečan dobitak / prosečan gubitak',
+    label:'Odnos RS',min:0,max:6,step:0.1,initial:3,
+    work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Prati RSI na grafikonu','#svece/c7']},
+  bands:{name:'Bolindžerove trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:'SMA = 100, standardna devijacija s = 2',
+    label:'Multiplikator k',min:0.5,max:4,step:0.1,initial:2,
+    work:x=>`100 ± ${num(x)} × 2 daje ${num(100-x*2)} i ${num(100+x*2)}`,link:['Isprobaj strategiju sa trakama','#backtest/c2']},
+  drawdown:{name:'Pad od prethodnog vrha',expression:'Pad = trenutna vrednost / prethodni vrh − 1',
+    fixed:'Prethodni vrh portfolija = 120',label:'Trenutna vrednost portfolija',min:60,max:120,initial:90,
+    work:x=>`${num(x)} / 120 − 1 = ${num((x/120-1)*100)}%`,link:['Izračunaj pad u Pythonu','#backtest/c3/vezba-drawdown']}
+};
+
+function renderHeroCandles() {
+  const ohlc=[
+    [31,41,23,36],[36,46,30,42],[42,55,36,48],[48,54,31,36],
+    [36,43,21,29],[29,40,15,36],[37,52,31,47],[47,62,43,59],
+    [59,73,54,66],[66,78,58,62],[62,87,60,80],[80,96,73,90],
+    [90,99,80,86],[86,100,82,95]
+  ];
+  byId('hero-candles').innerHTML=ohlc.map(([o,h,l,c],i)=>`<span class="sheet-candle ${c<o?'red':''} ${i===5?'picked':''}" style="--low:${l}%;--range:${h-l}%;--size:${(Math.abs(c-o)/(h-l))*100}%;--body-base:${((Math.min(o,c)-l)/(h-l))*100}%;--step:${i}"><i></i></span>`).join('');
+}
+
+function renderLessonFormula(section,key) {
+  if (section==='2-2/c2') return renderFormulaCalculator('rsi','formula-'+key+'/formule');
+  if (section==='2-2/c4') return renderFormulaCalculator('bands','formula-'+key+'/formule');
+  if (section==='2-5/c3') {
+    return `<nav class="step-nav" aria-label="Formule za simulaciju">
+      <a href="#indikatori/c4/formule">Formula za Bolindžerove trake</a>
+      <a href="#backtest/c3/formule">Formula za pad od vrha</a>
+    </nav>`;
+  }
+  const notes={
+    '2-2':['EMAₜ = α × Cₜ + (1 − α) × EMAₜ₋₁','RSI = 100 − 100 / (1 + RS)','MACD = EMA(12) − EMA(26)','Donja / gornja traka = SMA ± k × s','TR = max(H − L, |H − Cₜ₋₁|, |L − Cₜ₋₁|)'],
+    '2-3':['Telo = |C − O| · senka dole = min(O, C) − L'],
+    '2-5':['Telo = |C − O| · raspon = H − L','Histogram = MACD − signal']
+  };
+  const [lesson,chapter]=section.split('/c');
+  const line=notes[lesson]?.[Number(chapter)-1];
+  return line?`<p class="paper-line"><mark>${line}</mark></p>`:'';
+}
+
+function renderMaterialHub() {
+  return `<section class="material-section" id="materijali" tabindex="-1">
+    <h2>Moduli kursa</h2>
+    <p class="lead pg-hub-lead">Kurs ima tri modula koja idu jedan za drugim. Svaka lekcija je podeljena na delove, a svaki deo prati iste korake: ideja, pojmovi i formule, primer, isprobaj, praksa i zadatak. Napredak se čuva u ovom pregledaču.</p>
+    <div class="topic-grid">${materialTopics.map(topic=>`
+      <article class="topic-card" data-theme="${topic.id}">
+        <a class="topic-entry" href="#${topic.lessons[0]}" aria-label="Otvori modul ${esc(topic.title)}">
+          <span class="topic-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="pg-terms">Modul ${materialTopics.indexOf(topic)+1} · ${topic.lessons.length} lekcija</span>
+          <h3>${esc(topic.title)}</h3>
+          <p>${esc(topic.intro)}</p>
+          <ol class="pg-card-lessons">${topic.lessons.map(id=>`<li>${esc(course.find(l=>l.id===id).title)}</li>`).join('')}</ol>
+          <span class="topic-action">Otvori modul</span>
+        </a>
+      </article>`).join('')}</div>
+  </section>`;
+}
+
+function renderFormulaCalculator(key,id) {
+  const f=interactiveFormulas[key];
+  const inputId=id+'-input';
+  return `<section class="paper-calculator jump-target" id="${id}" data-calculator="${key}" tabindex="-1">
+    <h3>Formula · ${f.name}</h3>
+    <p class="paper-expression"><mark>${f.expression}</mark></p>
+    <p>${f.fixed}</p>
+    <div class="formula-controls">
+      <label for="${inputId}">${f.label}</label><span data-formula-value aria-hidden="true">${num(f.initial)}</span>
+      <input type="range" id="${inputId}" min="${f.min}" max="${f.max}" step="${f.step??1}" value="${f.initial}">
+    </div>
+    <output for="${inputId}">${f.work(f.initial)}</output>
+    <a href="${f.link[1]}">${f.link[0]}</a>
+  </section>`;
+}
+
+function bindFormulaCalculators() {
+  document.querySelectorAll('[data-calculator]').forEach(panel=>{
+    const {work}=interactiveFormulas[panel.dataset.calculator];
+    const input=panel.querySelector('input');
+    const value=panel.querySelector('[data-formula-value]');
+    const result=panel.querySelector('output');
+    input.addEventListener('input',()=>{
+      value.textContent=num(input.valueAsNumber);
+      result.textContent=work(input.valueAsNumber);
+    });
+  });
+}

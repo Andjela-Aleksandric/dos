@@ -1,0 +1,417 @@
+const byId = id => document.getElementById(id);
+const storageKey = 'investicioni-praktikum-course-v2';
+const format = new Intl.NumberFormat('sr-Latn-RS',{maximumFractionDigits:3});
+const chartColors = ['#206342','#644b8a','#156b8c','#993c38'];
+let observer;
+let navigationInitialized = false;
+
+function escapeHtml(value) {
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+}
+const esc = escapeHtml;
+const num = value => format.format(value);
+
+function readProgress() {
+  const empty = {answers:{},passed:{},notes:{},last:null};
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.answers && saved.passed && saved.notes) return saved;
+    const old = JSON.parse(localStorage.getItem('investicioni-praktikum-lekcija-1-v1') || '{}');
+    const draft = [old.cfo,old.cash,old.analysis].filter(value => typeof value === 'string' && value.trim());
+    if (draft.length) empty.notes['1-1/c4'] = draft.join('\n\n');
+  } catch { /* The course remains usable without browser storage. */ }
+  return empty;
+}
+
+const progress = readProgress();
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(progress));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function sectionKey(lesson,i) {
+  return lesson.id + '/c' + (i+1);
+}
+function sectionCount(lesson) {
+  return lesson.sections.filter(item=>progress.passed[item.sourceKey]===true).length;
+}
+function isComplete(lesson) {
+  return sectionCount(lesson) === lesson.sections.length;
+}
+function route() {
+  const hash=coursePath(location.hash.slice(1));
+  const [lessonId,sectionId,anchor]=hash.split('/');
+  const lesson=course.find(item=>item.id===lessonId);
+  return {lesson,sectionId,anchor,hash};
+}
+function renderSidebar(activeTopic,hash) {
+  const count = course.filter(isComplete).length;
+  const sidebar=byId('program');
+  const expanded=new Set([...sidebar.querySelectorAll('details[open]')].map(item=>item.dataset.topic));
+  const mobileOpen=sidebar.classList.contains('menu-open');
+  const position=sidebar.scrollTop;
+  const current=hash.split('/')[0];
+  sidebar.innerHTML = `
+    <div class="sidebar-heading">
+      <h2>Sadržaj kursa</h2>
+      <button type="button" class="sidebar-toggle" aria-controls="sidebar-contents" aria-expanded="${mobileOpen}">Moduli i lekcije</button>
+    </div>
+    <div id="sidebar-contents">
+      <nav aria-label="Moduli i lekcije"><div class="sidebar-modules">${materialTopics.map(topic=>`
+        <details data-topic="${topic.id}" ${topic===activeTopic||expanded.has(topic.id)?'open':''}>
+          <summary>${esc(topic.title)}</summary>
+          <ul class="module-side-links">
+            ${topic.lessons.map((id,n)=>{
+              const lesson=course.find(item=>item.id===id);
+              return `<li><a href="#${id}" ${id===current?'aria-current="page"':''}><span class="pg-side-n">${n+1}</span>${esc(lesson.title)}${isComplete(lesson)?' <span aria-label="Završeno">✓</span>':''}</a></li>`;
+            }).join('')}
+          </ul>
+        </details>
+      `).join('')}</div></nav>
+      <p class="micro outline-progress">${count} od ${course.length} lekcija završeno
+      <progress class="progress" max="${course.length}" value="${count}" aria-label="Završene lekcije"></progress></p>
+    </div>`;
+  sidebar.scrollTop=position;
+  sidebar.querySelector('.sidebar-toggle').addEventListener('click',event=>{
+    event.currentTarget.setAttribute('aria-expanded',String(sidebar.classList.toggle('menu-open')));
+  });
+}
+
+function renderHome() {
+  byId('sadrzaj').innerHTML = renderMaterialHub();
+}
+
+function renderTable(data,caption) {
+  return `<div class="table-wrap"><table aria-label="${esc(caption)}"><thead><tr>${data.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>i===0?`<th scope="row">${esc(item)}</th>`:`<td>${esc(item)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderChart(chart,key) {
+  if (!chart) return '';
+  if (chart.items) {
+    const min = Math.min(0,...chart.items.map(x=>x[1]));
+    const max = Math.max(0,...chart.items.map(x=>x[1]));
+    const span = max-min || 1;
+    return `<figure class="visual"><figcaption>${esc(chart.label)} ${chart.unit?`<small> · ${esc(chart.unit)}</small>`:''}</figcaption>
+      ${chart.items.map(([label,value])=>`<div class="bar-item"><span>${esc(label)}</span><span class="bar-bg" aria-hidden="true"><span class="bar-part ${value<0?'down':''}" style="left:${(Math.min(0,value)-min)/span*100}%;width:${Math.abs(value)/span*100}%"></span></span><span class="bar-value">${num(value)}</span></div>`).join('')}
+    </figure>`;
+  }
+  const isLine = chart.type==='line';
+  const data = isLine
+    ? {headers:[chart.x,...chart.series.map(x=>x.name)],rows:chart.series[0].values.map((_,i)=>[i+1,...chart.series.map(x=>num(x.values[i]))])}
+    : {headers:['Sveća','Otvaranje','Maksimum','Minimum','Zatvaranje'],rows:chart.rows.map((row,i)=>[i+1,...row.map(num)])};
+  const legend = isLine
+    ? chart.series.map((x,i)=>[x.name,chartColors[i]]).concat(chart.guides.map(x=>[x.name+' '+num(x.value),'#59666e']))
+    : [['C ≥ O','#206342'],['C < O','#a83e2d']];
+  return `<figure class="visual"><figcaption>${esc(chart.label)}</figcaption>
+    <canvas id="chart-${key}" aria-hidden="true"></canvas>
+    <ul class="legend">${legend.map(([name,color])=>`<li><span aria-hidden="true" style="background:${color}"></span>${esc(name)}</li>`).join('')}</ul>
+    <details><summary>Prikaži podatke grafikona</summary>${renderTable(data,chart.label)}</details>
+  </figure>`;
+}
+
+function renderLab(labData,key) {
+  if (!labData) return '';
+  return `<div class="lab" id="lab-${key}"><h3>${esc(labData.label)}</h3><div class="controls">
+    ${labData.inputs.map((x,i)=>`<label for="range-${key}-${i}">${esc(x.label)} <output for="range-${key}-${i}">${num(x.start)}</output>
+     <input type="range" id="range-${key}-${i}" min="${x.min}" max="${x.max}" step="${x.step}" value="${x.start}"></label>`).join('')}
+    </div><div class="metrics" aria-live="polite" aria-atomic="true">
+    ${labData.metrics.map(m=>`<div class="metric"><span>${esc(m)}</span><output></output></div>`).join('')}
+    </div></div>`;
+}
+
+function renderNotes(key) {
+  return `<div class="notes" id="notes-${key}">
+   <label for="draft-${key}">Napiši zaključak analitičara</label>
+   <textarea id="draft-${key}" placeholder="Tvrdnja, računica, alternativno objašnjenje i podatak koji bi ga proverio"></textarea>
+   <button type="button" class="secondary">Kopiraj belešku</button>
+   <p class="status" role="status">Kopiranu belešku možeš nalepiti u razgovor za mentorsku proveru.</p>
+  </div>`;
+}
+
+function renderLesson(lesson,topic) {
+  const lessons=topic?.lessons || [];
+  const index=lessons.indexOf(lesson.id);
+  const previous=lessons[index-1];
+  const next=lessons[index+1];
+  const total=lesson.sections.length;
+  byId('sadrzaj').innerHTML = `
+    <header class="panel lesson-header">
+     ${topic?`<p class="lesson-module">${esc(topic.title)} · lekcija ${index+1} od ${lessons.length}</p>`:''}
+     <h2>${esc(lesson.title)}</h2><p class="lead">${esc(lesson.intro)}</p>
+    </header>
+    ${total>1?`<nav class="panel pg-route" aria-label="Tok lekcije">
+      <p class="pg-route-title">Tok lekcije · ${total} ${total<5?'dela':'delova'}</p>
+      <ol class="pg-stepper">${lesson.sections.map((item,i)=>`<li><a href="#${sectionKey(lesson,i)}" data-part="${sectionKey(lesson,i)}"><span class="pg-dot">${progress.passed[item.sourceKey]?'✓':i+1}</span><span class="pg-route-name">${esc(item.title)}</span></a></li>`).join('')}</ol>
+    </nav>`:''}
+    <div class="panel lesson-content">
+    ${lesson.sections.map((item,i)=>{
+      const key = sectionKey(lesson,i);
+      return `<section class="lesson-chapter jump-target" data-chapter="${key}" id="section-${key}" tabindex="-1">
+        ${total>1?`<p class="pg-kicker">Deo ${i+1} od ${total}</p>`:''}
+        <h2>${esc(item.title)}</h2>
+        ${item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
+        <label class="chapter-completion"><input type="checkbox" data-completed="${key}" ${progress.passed[item.sourceKey]?'checked':''}> Prošla sam/prošao sam ovaj deo</label>
+        ${i===total-1?`<div class="lesson-project"><h3>Završni zadatak lekcije</h3><p>${esc(lesson.project)}</p></div>`:''}
+        ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
+          ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}">← ${esc(lesson.sections[i-1].title)}</a>`:'<span></span>'}
+          ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}">${esc(lesson.sections[i+1].title)} →</a>`:''}
+        </nav>`:''}
+      </section>`;
+    }).join('')}
+    ${lesson.refs.length?`<details class="lesson-sources"><summary>Izvori i dalje čitanje</summary>
+      <ul class="refs">${lesson.refs.map(([name,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join('')}</ul>
+    </details>`:''}
+    </div>
+    <nav class="prevnext" aria-label="Prethodna i sledeća lekcija">
+      <a class="secondary" href="${previous?'#'+previous:'#materijali'}">${previous?'← '+esc(course.find(l=>l.id===previous).title):'Svi moduli'}</a>
+      <a class="cta" href="${next?'#'+next:'#materijali'}">${next?esc(course.find(l=>l.id===next).title)+' →':'Svi moduli'}</a>
+    </nav>`;
+
+  byId('lesson-chapter')?.addEventListener('change',event=>{location.hash=event.currentTarget.value;});
+  lesson.sections.forEach((item,i)=>{
+    const key = sectionKey(lesson,i);
+    const completion = document.querySelector(`[data-completed="${key}"]`);
+    function setComplete(done) {
+      completion.checked=done;
+      progress.passed[item.sourceKey]=done;
+      saveProgress();
+      const dot=document.querySelector(`[data-part="${key}"] .pg-dot`);
+      if (dot) dot.textContent=done?'✓':String(i+1);
+      const {hash}=route();
+      renderSidebar(topicForMaterial(hash),hash);
+    }
+    completion.addEventListener('change',()=>setComplete(completion.checked));
+    if (item.steps) {
+      lessonCleanup.push(...bindSteps(item,key));
+      return;
+    }
+    if (item.pythonTerm) {
+      lessonCleanup.push(bindPythonPractice(item.pythonTerm));
+      return;
+    }
+    if (item.bookLab) bindBookLab(key);
+    if (item.lab) bindLab(item.lab,key);
+    if (item.marketLab) lessonCleanup.push(bindMarketLab());
+    if (item.strategyLab) lessonCleanup.push(bindStrategyLab());
+    if (item.notes) bindNotes(item.sourceKey,lesson.title);
+    if (item.chart?.type) bindChart(item.chart,key);
+  });
+}
+
+function renderClassicSteps(item,key) {
+  const text=[...item.text,...(item.addedTheory||[])].map(p=>`<p>${esc(p)}</p>`).join('');
+  const blocks=[];
+  if (item.pythonTerm) {
+    blocks.push(['Ideja', text+renderAcademicNotes(item.sourceKey)]);
+    blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)]);
+  } else {
+    blocks.push(['Ideja', text]);
+    const theory=renderAcademicNotes(item.sourceKey)+renderLessonFormula(item.sourceKey,key);
+    if (theory.trim()) blocks.push(['Pojmovi i formule', theory]);
+    blocks.push(['Primer', `<p class="practical">${esc(item.example)}</p>${item.table?renderTable(item.table,item.title):''}`]);
+    const lab=[renderChart(item.chart,key),renderLab(item.lab,key),item.marketLab?renderMarketLab():'',item.bookLab?renderBookLab(key):'',
+      item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
+    if (lab.trim()) blocks.push(['Isprobaj', lab]);
+    blocks.push(['Na šta da paziš', `<p class="callout">${esc(item.trap)}</p>`]);
+    if (item.notes) blocks.push(['Tvoj zaključak', renderNotes(item.sourceKey)]);
+  }
+  return pgStepList(blocks,key);
+}
+
+function bindNotes(key,title) {
+  const root = byId('notes-'+key);
+  const textarea = root.querySelector('textarea');
+  const status = root.querySelector('.status');
+  textarea.value = progress.notes[key] || '';
+  textarea.addEventListener('input',()=>{
+    progress.notes[key] = textarea.value;
+    status.textContent = saveProgress() ? 'Nacrt je sačuvan u ovom pregledaču.' : 'Kopiraj nacrt pre zatvaranja ove stranice.';
+  });
+  root.querySelector('button').addEventListener('click',async()=>{
+    if (!textarea.value.trim()) {
+      textarea.focus();
+      status.textContent = 'Prvo napiši belešku.';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(title+'\n\n'+textarea.value.trim());
+      status.textContent = 'Beleška je kopirana. Nalepi je u razgovor.';
+    } catch {
+      textarea.focus();
+      textarea.select();
+      status.textContent = 'Tekst je označen. Kopiraj ga ručno.';
+    }
+  });
+}
+
+function bindLab(labData,key) {
+  const root = byId('lab-'+key);
+  const controls = [...root.querySelectorAll('input')];
+  const results = [...root.querySelectorAll('.metric output')];
+  function refresh() {
+    const values = controls.map(control=>{
+      const value = Number(control.value);
+      control.parentElement.querySelector('output').value = num(value);
+      return value;
+    });
+    labData.calculate(...values).forEach((value,i)=>{
+      results[i].value = num(value);
+      results[i].classList.toggle('neg',value<0);
+    });
+  }
+  controls.forEach(control=>control.addEventListener('input',refresh));
+  refresh();
+}
+
+function drawChart(canvas, chart) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+  const ratio = Math.min(window.devicePixelRatio || 1,2);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const isLine = chart.type==='line';
+  const series = isLine ? chart.series : [];
+  const guides = isLine ? chart.guides : [];
+  const n = isLine ? series[0].values.length : chart.rows.length;
+  const values = isLine ? [...series.flatMap(x=>x.values),...guides.map(x=>x.value)] : chart.rows.flat();
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const pad = (max-min || 1)*0.09;
+  const top = 9, bottom = height-45, left = 50, right = width-15;
+  const xAt = i => left+(right-left)*(i+0.5)/n;
+  const yAt = value => bottom - (value-min+pad)/(max-min+2*pad)*(bottom-top);
+  ctx.font = '12px system-ui';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let i=0;i<=4;i++) {
+    const value = min-pad+i*(max-min+2*pad)/4;
+    const y = yAt(value);
+    ctx.beginPath();
+    ctx.strokeStyle = '#d6e2d9';
+    ctx.lineWidth = 1;
+    ctx.moveTo(left,y);
+    ctx.lineTo(right,y);
+    ctx.stroke();
+    ctx.fillStyle = '#395047';
+    ctx.fillText(num(Math.round(value*100)/100),left-5,y);
+  }
+  ctx.textAlign = 'center';
+  for (let i=0;i<n;i++) {
+    ctx.fillText(i+1,xAt(i),bottom+14);
+  }
+  ctx.fillText(isLine?chart.x:'Sveća',(left+right)/2,bottom+31);
+  for (const guide of guides) {
+    const y = yAt(guide.value);
+    ctx.setLineDash([4,4]);
+    ctx.strokeStyle = '#59666e';
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(right,y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  if (isLine) {
+    series.forEach((lineData,i)=>{
+      ctx.strokeStyle = chartColors[i];
+      ctx.fillStyle = chartColors[i];
+      ctx.lineWidth = 2.25;
+      ctx.beginPath();
+      lineData.values.forEach((v,j)=>j===0?ctx.moveTo(xAt(j),yAt(v)):ctx.lineTo(xAt(j),yAt(v)));
+      ctx.stroke();
+      for (const [j,v] of lineData.values.entries()) {
+        ctx.beginPath();
+        ctx.arc(xAt(j),yAt(v),3,0,2*Math.PI);
+        ctx.fill();
+      }
+    });
+  } else {
+    chart.rows.forEach(([open,high,low,close],i)=>{
+      const x = xAt(i);
+      const bodyWidth = Math.min(25,(right-left)/n*0.4);
+      ctx.fillStyle = ctx.strokeStyle = close>=open?'#206342':'#a83e2d';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x,yAt(high));
+      ctx.lineTo(x,yAt(low));
+      ctx.stroke();
+      ctx.fillRect(x-bodyWidth/2,yAt(Math.max(open,close)),bodyWidth,Math.max(2,Math.abs(yAt(open)-yAt(close))));
+    });
+  }
+}
+
+function bindChart(chart,key) {
+  const canvas = byId('chart-'+key);
+  drawChart(canvas,chart);
+  observer.observe(canvas.parentElement);
+  canvas.parentElement.chartData = chart;
+}
+
+let renderedRoute;
+let lessonCleanup = [];
+function render() {
+  const {lesson,sectionId,anchor,hash} = route();
+  if (hash==='sadrzaj' && navigationInitialized) {
+    byId('sadrzaj').focus();
+    return;
+  }
+  const nextRoute = lesson?.id || 'kurs';
+  if (nextRoute!==renderedRoute) {
+    observer?.disconnect();
+    lessonCleanup.forEach(cleanup=>cleanup());
+    lessonCleanup = [];
+    observer = new ResizeObserver(entries=>{
+      entries.forEach(({target})=>drawChart(target.querySelector('canvas'),target.chartData));
+    });
+    byId('content-layout').classList.toggle('materials-home',!lesson);
+    byId('program').hidden = !lesson;
+    const activeTopic = topicForMaterial(hash);
+    byId('overview-hero').hidden = Boolean(lesson);
+    if (lesson) {
+      progress.last = lesson.id;
+      saveProgress();
+      renderLesson(lesson,activeTopic);
+    } else {
+      renderHome();
+    }
+    bindFormulaCalculators();
+    renderedRoute = nextRoute;
+  }
+  if (lesson) renderSidebar(topicForMaterial(hash),hash);
+  const key = lesson && sectionId ? lesson.id+'/'+sectionId : '';
+  if (lesson) {
+    const selected=byId('section-'+key)?.dataset.chapter || sectionKey(lesson,0);
+    byId('sadrzaj').querySelectorAll('[data-chapter]').forEach(chapter=>{chapter.hidden=chapter.dataset.chapter!==selected;});
+    document.querySelectorAll('.pg-stepper a').forEach(link=>{
+      if (link.dataset.part===selected) link.setAttribute('aria-current','step'); else link.removeAttribute('aria-current');
+    });
+  }
+  const target = (anchor==='formule' && byId('formula-'+hash))
+    || (anchor?.startsWith('vezba-') && byId('dos-exercise-'+anchor.slice(6)))
+    || (key && byId('section-'+key))
+    || (hash==='materijali' && byId('materijali'));
+  if (target) {
+    const disclosure=target.closest('details');
+    if (disclosure) disclosure.open=true;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
+  } else if (navigationInitialized || lesson) {
+    byId('sadrzaj').focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  const courseTitle = 'Dinamika organizacionih sistema';
+  const pageTitle = lesson?.title;
+  document.title = pageTitle ? pageTitle+' · '+courseTitle : courseTitle;
+  navigationInitialized = true;
+}
+
+renderHeroCandles();
+window.addEventListener('hashchange',render);
+render();

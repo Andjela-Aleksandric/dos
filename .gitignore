@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .env
 node_modules/
+
+# Materijali sa predavanja ostaju lokalno (zaštićeni sadržaj)
+materijali/
+.openai/
