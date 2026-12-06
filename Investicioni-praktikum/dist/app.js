@@ -154,7 +154,7 @@ function renderLesson(lesson,topic) {
     <div class="panel lesson-content">
     ${lesson.sections.map((item,i)=>{
       const key = sectionKey(lesson,i);
-      return `<section class="lesson-chapter jump-target" data-chapter="${key}" id="section-${key}" tabindex="-1">
+      return `<section class="lesson-chapter jump-target" data-chapter="${key}" id="section-${key}" tabindex="-1" hidden>
         <h2>${esc(item.title)}</h2>
         ${item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
         ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
@@ -181,22 +181,22 @@ function renderLesson(lesson,topic) {
     });
   }
   byId('lesson-chapter')?.addEventListener('change',event=>{location.hash=event.currentTarget.value;});
-  lesson.sections.forEach((item,i)=>{
-    const key = sectionKey(lesson,i);
-    if (item.steps) {
-      lessonCleanup.push(...bindSteps(item,key));
-      return;
-    }
-    if (item.pythonTerm) {
-      lessonCleanup.push(bindPythonPractice(item.pythonTerm));
-      return;
-    }
-    if (item.bookLab) bindBookLab(key);
-    if (item.lab) bindLab(item.lab,key);
-    if (item.marketLab) lessonCleanup.push(bindMarketLab());
-    if (item.strategyLab) lessonCleanup.push(bindStrategyLab());
-    if (item.chart?.type) bindChart(item.chart,key);
-  });
+}
+
+function bindChapter(item,key) {
+  if (item.steps) {
+    lessonCleanup.push(...bindSteps(item,key));
+    return;
+  }
+  if (item.pythonTerm) {
+    lessonCleanup.push(bindPythonPractice(item.pythonTerm));
+    return;
+  }
+  if (item.bookLab) bindBookLab(key);
+  if (item.lab) bindLab(item.lab,key);
+  if (item.marketLab) lessonCleanup.push(bindMarketLab());
+  if (item.strategyLab) lessonCleanup.push(bindStrategyLab());
+  if (item.chart?.type) bindChart(item.chart,key);
 }
 
 function renderClassicSteps(item,key) {
@@ -366,6 +366,7 @@ function bindChart(chart,key) {
 
 let renderedRoute;
 let lessonCleanup = [];
+const boundChapters = new Set();
 function render() {
   const {lesson,sectionId,anchor,hash} = route();
   if (hash==='sadrzaj' && navigationInitialized) {
@@ -377,6 +378,7 @@ function render() {
     observer?.disconnect();
     lessonCleanup.forEach(cleanup=>cleanup());
     lessonCleanup = [];
+    boundChapters.clear();
     observer = new ResizeObserver(entries=>{
       entries.forEach(({target})=>drawChart(target.querySelector('canvas'),target.chartData));
     });
@@ -398,8 +400,14 @@ function render() {
   if (lesson) renderSidebar(topicForMaterial(hash),hash);
   const key = lesson && sectionId ? lesson.id+'/'+sectionId : '';
   if (lesson) {
-    const selected=byId('section-'+key)?.dataset.chapter || sectionKey(lesson,0);
+    const index=lesson.sections.findIndex((_,i)=>sectionKey(lesson,i)===key);
+    const selectedIndex=Math.max(0,index);
+    const selected=sectionKey(lesson,selectedIndex);
     byId('sadrzaj').querySelectorAll('[data-chapter]').forEach(chapter=>{chapter.hidden=chapter.dataset.chapter!==selected;});
+    if (!boundChapters.has(selected)) {
+      bindChapter(lesson.sections[selectedIndex],selected);
+      boundChapters.add(selected);
+    }
     document.querySelectorAll('.pg-stepper a').forEach(link=>{
       if (link.dataset.part===selected) link.setAttribute('aria-current','step'); else link.removeAttribute('aria-current');
     });

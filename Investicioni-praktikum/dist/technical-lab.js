@@ -161,7 +161,7 @@ function renderMarketLab() {
 function taPlot(canvas,height,draw) {
   const width = canvas.clientWidth;
   if (!width) return;
-  const ratio = window.devicePixelRatio || 1;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = width*ratio;
   canvas.height = height*ratio;
   canvas.style.height = height+'px';
