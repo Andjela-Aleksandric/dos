@@ -864,9 +864,9 @@ body[data-modul] .pg-route-title{color:var(--mod)}
 .topic-entry h3{padding-top:4px}
 .topic-entry .pg-card-lessons{justify-self:stretch;text-align:left;padding:14px 0 16px;border-top:1px solid var(--line)}
 .pg-card-lessons li{align-items:center}
-.pg-card-lessons a{display:flex;align-items:center;min-height:40px;flex:1;color:var(--dark);font-weight:650;line-height:1.35}
+.pg-card-lessons a{display:flex;align-items:center;min-height:40px;flex:1;color:var(--dark);font-weight:650;line-height:1.35;text-decoration:none}
 .pg-card-lessons a:hover,.pg-card-lessons a:focus-visible{color:var(--green)}
-.topic-entry .topic-action{justify-self:center}
+.topic-entry .topic-action{justify-self:center;text-decoration:none}
 /* Bočni meni: lekcije uvučene ispod naziva modula */
 .sidebar-modules details[data-topic]>.module-side-links{margin:6px 0 8px 14px!important;padding-left:10px!important;border-left:1px solid color-mix(in srgb,var(--mod) 30%,transparent)}
 .sidebar-modules details[data-topic] .pg-side-parts{margin-left:10px}
