@@ -33,7 +33,7 @@ const pyLabs = {
     title:'Isti podaci, četiri Python strategije',
     question:'RSI je nekoliko dana zaredom ispod praga - koliko naloga zaista šaljemo?',
     theory:[
-      'Razdvajamo uslov za ulaz, uslov za izlaz i stanje pozicije. U poziciju ulazimo kada je RSI(2) ispod praga, a ako je uključen filter trenda, zatvaranje mora biti i iznad SMA(200). Izlazimo kada zatvaranje pređe SMA(5), dok u međuvremenu zadržavamo prethodnu poziciju, što je upravo ideja funkcije drzi iz sveske sa vežbi.',
+      'Razdvajamo uslov za ulaz, uslov za izlaz i stanje pozicije. U poziciju ulazimo kada je RSI(2) ispod praga, a ako je uključen filter trenda, zatvaranje mora biti i iznad SMA(200). Izlazimo kada zatvaranje pređe SMA(5), dok u međuvremenu zadržavamo prethodnu poziciju, što je upravo ideja funkcije drzi.',
       'Signal računamo na osnovu završene sveće, a pomeranjem za jednu sesiju dobijamo poziciju na narednom otvaranju. U testu merimo ukupan neto prinos, najveći pad od prethodnog vrha i broj promena pozicije. U tabeli pronađite mesta na kojima je uslov ulaza ponovo ispunjen, a broj naloga ipak ostaje isti, jer je pozicija već otvorena.'
     ],
     steps:'Uporedite sva četiri pravila pri istom scenariju i trošku, izaberite strategiju za detaljan grafikon i pregled izvršenja, a zatim promenite tržišni režim i proverite da li se menja redosled pravila.',

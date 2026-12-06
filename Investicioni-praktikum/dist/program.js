@@ -941,7 +941,7 @@ function pgStochastic(rows, kN, dN, slow) {
   return {k, d: smooth(k, dN)};
 }
 stepWidgets.oscilatori = {
-  render: key => pgShell(key, 'MA presek, Envelope i stohastički oscilator', 'indikatori iz vežbi bez programskog koda', [
+  render: key => pgShell(key, 'MA presek, Envelope i stohastički oscilator', 'presek proseka, Envelope i stohastik', [
     ['select', 'view', 'Indikator', [['cross', 'Presek kraćeg i dužeg MA'], ['env', 'Envelope (MA ± p%)'], ['stoch', 'Stohastički oscilator %K / %D']], 'cross'],
     ['range', 'fast', 'Kraći MA / Envelope period', 3, 30, 1, 5, 'raw'],
     ['range', 'slow', 'Duži MA', 10, 60, 1, 20, 'raw'],
@@ -963,7 +963,7 @@ stepWidgets.oscilatori = {
       panels[0].lines = [{values: f, color: pgPalette.a}, {values: sl, color: pgPalette.b}]; panels[0].markers = marks;
       legend = [['MA(' + s.fast + ')', pgPalette.a], ['MA(' + Math.max(s.slow, s.fast + 1) + ')', pgPalette.b], ['Presek naviše (BUY)', pgPalette.up], ['Presek naniže (SELL)', pgPalette.down]];
       read = [['Preseka naviše', String(marks.filter(m => m.type === 'up').length)], ['Preseka naniže', String(marks.filter(m => m.type === 'down').length)]];
-      note = 'Uslov za BUY iz vežbi glasi: na prethodnom baru MA(kraći) < MA(duži), a na tekućem MA(kraći) > MA(duži), što znači da je reč o preseku, a ne samo o međusobnom odnosu proseka. U bočnom tržištu preseci su česti i uglavnom lažni, dok u izraženom trendu kasne za približno polovinu dužeg perioda.';
+      note = 'Uslov za BUY glasi: na prethodnom baru MA(kraći) < MA(duži), a na tekućem MA(kraći) > MA(duži), što znači da je reč o preseku, a ne samo o međusobnom odnosu proseka. U bočnom tržištu preseci su česti i uglavnom lažni, dok u izraženom trendu kasne za približno polovinu dužeg perioda.';
     } else if (s.view === 'env') {
       const ma = pgSMA(close, s.fast), up = ma.map(v => v === null ? null : v * (1 + s.env / 100)), dn = ma.map(v => v === null ? null : v * (1 - s.env / 100)), marks = [];
       rows.forEach((r, i) => { if (up[i] !== null && r[3] > up[i]) marks.push({i, y: r[1], type: 'down'}); if (dn[i] !== null && r[3] < dn[i]) marks.push({i, y: r[2], type: 'up'}); });
@@ -1153,7 +1153,7 @@ const pgDocItems = [
   ['3.3 Rezultati optimizacije', 'Dvodimenzionalne mape zavisnosti dva parametra, tabele pet najboljih kombinacija po profitu, profitnom faktoru i drawdown-u u procentima, broj transakcija i obrazloženje izbora.'],
   ['4.1 Podaci za test', 'Period posle optimizacionog perioda, najmanje 500 perioda, više instrumenata (npr. EUR/USD i USD/JPY).'],
   ['4.2 Rezultati testa', 'Grafik ulazaka i izlazaka, kriva stanja računa, izveštaj platforme i komentar.'],
-  ['5. Kod strategije', 'Prilog sa kodom, u jeziku po izboru predmeta, pri čemu se ocenjuje logika, a ne sintaksa.'],
+  ['5. Kod strategije', 'Prilog sa kodom, u izabranom programskom jeziku, pri čemu se ocenjuje logika, a ne sintaksa.'],
   ['6. Literatura', 'Svi citirani radovi, knjige i sajtovi.']
 ];
 stepWidgets.dokumentacija = {
@@ -1319,49 +1319,6 @@ function bindQuiz(item, key) {
   update();
 }
 
-/* ---------- Plan i program: predavanja P1-P13 i vežbe V1-V13 ---------- */
-const dosPlan = [
-  {p:'P1', pt:'Uvodni čas', v:'V1', vt:'-', lessons:['uvod'], vlinks:[], src:'DOS T1-3 dodatna (problem odlučivanja i agregacija)'},
-  {p:'P2', pt:'Statistička analiza', v:'V2', vt:'Python · Uvod i statistička analiza', lessons:['statistika'], vlinks:['statistika/c5'], src:'DOS T1-2 · sveska termin 1'},
-  {p:'P3', pt:'Pretprocesiranje podataka', v:'V3', vt:'Python · Pretprocesiranje', lessons:['pretprocesiranje'], vlinks:['pretprocesiranje/c5'], src:'DOS T1-3, DOS T1-3 dodatna · sveska termin 2'},
-  {p:'P4', pt:'Uvod u finansijska tržišta', v:'V4', vt:'Python · Strategija bez indikatora (na bazi statistike)', lessons:['trzista'], vlinks:['backtest/c1'], src:'DOS T2-1 · sveska termin 3'},
-  {p:'P5', pt:'Uvod u finansijska tržišta (nastavak)', v:'V5', vt:'MQL4 · izuzeto', mql:true, lessons:['trzista/c3','trzista/c5'], vlinks:['trzista/c6'], src:'DOS T2-1 · vežbe 01 MT4 (FOREX, platforme, nalozi, bez programiranja)'},
-  {p:'P6', pt:'Algoritamsko trgovanje', v:'V6', vt:'MQL4 · izuzeto', mql:true, lessons:['algoritamsko'], vlinks:['svece/c2'], src:'vežbe 02 MT4 (telo i senka sveće, trend od N barova, samo logika)'},
-  {p:'P7', pt:'Tehnička analiza · Candlestick obrasci', v:'V7', vt:'MQL4 · izuzeto', mql:true, lessons:['svece'], vlinks:['svece/c4'], src:'Nison · vežbe 03 MT4 (doji, marubozu, obrasci u nizu, samo logika)'},
-  {p:'P8', pt:'Tehnička analiza · Tehnički indikatori', v:'V8', vt:'MQL4 · izuzeto', mql:true, lessons:['indikatori'], vlinks:['algoritamsko/c2'], src:'vežbe 04 MT4 (prva strategija, nalozi, testiranje, samo logika)'},
-  {p:'P9', pt:'Fundamentalna analiza', v:'V9', vt:'MQL4 · izuzeto', mql:true, lessons:['izvestaji'], vlinks:['indikatori/c7','backtest/c4'], src:'vežbe 05 MT4 (MA presek, Envelope, Stochastic, parametri uspešnosti)'},
-  {p:'P10', pt:'Analiza sentimenta', v:'V10', vt:'Optimizacija strategije (postupak bez programskog koda)', mql:true, lessons:['sentiment'], vlinks:['optimizacija/c3'], src:'vežbe 06 MT4 (parametri za optimizaciju, postupak bez koda)'},
-  {p:'P11', pt:'Merenje performansi', v:'V11', vt:'Python · Strategija', lessons:['backtest/c4'], vlinks:['backtest/c3'], src:'Vežbe 6 (parametri uspešnosti) · sveska i scenario termin 11'},
-  {p:'P12', pt:'Strategije', v:'V12', vt:'Python · Optimizacija', lessons:['optimizacija','rizik'], vlinks:['optimizacija/c2'], src:'Primer seminarskog rada · sveska i scenario termin 12'},
-  {p:'P13', pt:'Dokumentacija', v:'V13', vt:'Dokumentacija', lessons:['dokumentacija'], vlinks:['dokumentacija'], src:'[DOS] dokumentacija · primer seminarskog rada'}
-];
-function pgLessonTitle(path) {
-  const [id, c] = path.split('/');
-  const lesson = course.find(l => l.id === id);
-  if (!lesson) return path;
-  return c ? lesson.title + ' · ' + (lesson.sections[Number(c.slice(1)) - 1]?.title || '') : lesson.title;
-}
-function termsFor(lessonId) {
-  const out = [];
-  dosPlan.forEach(r => {
-    if (r.lessons.some(p => p.split('/')[0] === lessonId)) out.push(r.p);
-    if (r.vlinks.some(p => p.split('/')[0] === lessonId)) out.push(r.v + (r.mql ? '*' : ''));
-  });
-  return [...new Set(out)];
-}
-function renderPlan(compact) {
-  return `<section class="material-section pg-plan" id="plan" tabindex="-1">
-    <h2>Plan i program: predavanja i vežbe</h2>
-    <p class="lead">Trinaest nedelja nastave. Svaki red povezuje predavanje (P) i vežbe (V) iste nedelje sa lekcijama u aplikaciji. Termini V5-V10 su na predmetu rađeni u jeziku MQL4; programski kod (sintaksa, indikatori, skripte i Expert Advisor-i u MQL4) <strong>nije deo ovog kursa</strong>, ali su sve opšte ideje iz tih vežbi - logika sveća, pravila ulaza i izlaza, testiranje, merenje performansi i optimizacija - obrađene jezički neutralno i povezane ispod (oznaka *).</p>
-    <div class="table-wrap"><table class="pg-plan-table"><thead><tr><th scope="col">Nedelja</th><th scope="col">Predavanje</th><th scope="col">Lekcije</th><th scope="col">Vežbe</th><th scope="col">Gde je obrađeno</th>${compact ? '' : '<th scope="col">Izvorni materijal</th>'}</tr></thead>
-    <tbody>${dosPlan.map((r, i) => `<tr><th scope="row">${i + 1}</th><td><strong>${r.p}</strong> ${esc(r.pt)}</td>
-      <td>${r.lessons.map(l => `<a href="#${l}">${esc(pgLessonTitle(l))}</a>`).join('<br>')}</td>
-      <td><strong>${r.v}</strong> ${r.mql ? `<span class="pg-mql">${esc(r.vt)}</span>` : esc(r.vt)}</td>
-      <td>${r.vlinks.length ? r.vlinks.map(l => `<a href="#${l}">${esc(pgLessonTitle(l))}</a>${r.mql ? ' *' : ''}`).join('<br>') : '-'}</td>
-      ${compact ? '' : `<td class="micro">${esc(r.src)}</td>`}</tr>`).join('')}</tbody></table></div>
-    <p class="micro">* Iz MQL4 termina preuzeti su samo koncepti i postupci, bez programskog koda. Redosled lekcija u modulima prati nedelje 1-13.</p>
-  </section>`;
-}
 
 /* P2 · Prost i log-prinos */
 stepWidgets.prinosi = {

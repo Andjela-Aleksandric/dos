@@ -1,5 +1,5 @@
 /* Lekcije organizovane po koracima: ideja, pojmovi i formule, primer, isprobaj, praksa i zadatak.
-   Programski kod platformi za trgovanje nije deo sadržaja; zadržane su ideje i postupci sa vežbi. */
+   Programski kod platformi za trgovanje nije deo sadržaja; zadržane su samo ideje i postupci. */
 
 const stepSection = (sourceKey, title, steps, widget, questions = [], refs = []) => ({sourceKey, title, steps, widget, questions, refs, text: []});
 
@@ -8,7 +8,7 @@ const uvodSections = [
   stepSection('p1-sistem', 'Organizacioni sistem, odluka i vremenski uređeni podaci', {
     context: [
       'Dinamika organizacionih sistema posmatra organizaciju - preduzeće, banku, portfolio, pa i tržište u celini - kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili kurs valute je izlaz takvog sistema: zbir odluka hiljada učesnika koji reaguju na informacije i na kretanje same cene.',
-      'Zato je ceo predmet organizovan oko jednog pitanja: kako iz vremenski uređenih podataka doneti proverljivu odluku? Prvo upoznajemo podatke (statistika, pretprocesiranje), zatim sistem u kome odluka nastaje (finansijska tržišta), zatim alate za izvođenje signala (tehnička, fundamentalna i analiza sentimenta) i na kraju postupak kojim odluku pretvaramo u pravilo, merimo i dokumentujemo (strategije, performanse, optimizacija, dokumentacija).'
+      'Zato je ceo kurs organizovan oko jednog pitanja: kako iz vremenski uređenih podataka doneti proverljivu odluku? Prvo upoznajemo podatke (statistika, pretprocesiranje), zatim sistem u kome odluka nastaje (finansijska tržišta), zatim alate za izvođenje signala (tehnička, fundamentalna i analiza sentimenta) i na kraju postupak kojim odluku pretvaramo u pravilo, merimo i dokumentujemo (strategije, performanse, optimizacija, dokumentacija).'
     ],
     theory: [
       'Stanje sistema je skup veličina koje u datom trenutku opisuju sistem (npr. stanje računa, otvorene pozicije, nivo cene). Ulaz je ono što na sistem deluje spolja (nova informacija, kamatna odluka), a izlaz ono što merimo (prinos, profit). Povratna sprega postoji kada izlaz utiče na buduće ulaze: rast cene privlači nove kupce (pozitivna, pojačavajuća sprega), a precenjenost podstiče prodaju (negativna, stabilizujuća sprega).',
@@ -43,7 +43,7 @@ const uvodSections = [
   stepSection('p1-agregacija', 'Višekriterijumsko odlučivanje i agregacija atributa', {
     context: [
       'Kako „fer” sabrati BDP od 100.000.000 USD i stopu nezaposlenosti od 0,22? Ili, u investicionom jeziku, prinos od 18%, volatilnost od 32% i dnevni obim od 40 miliona? Atributi imaju različite jedinice, opsege i smer (veći prinos je bolji, veća volatilnost je gora). Bez pripreme, atribut sa najvećim brojevima bi „progutao” ostale.',
-      'Postupak sa predavanja ima tri koraka. Najpre treba upoznati atribute, odnosno njihovo značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti. Zatim ih treba pretprocesirati, što obuhvata analizu korelacija i normalizaciju, a ponekad i standardizaciju. Na kraju se bira metoda i funkcija agregacije.'
+      'Postupak ima tri koraka. Najpre treba upoznati atribute, odnosno njihovo značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti. Zatim ih treba pretprocesirati, što obuhvata analizu korelacija i normalizaciju, a ponekad i standardizaciju. Na kraju se bira metoda i funkcija agregacije.'
     ],
     theory: [
       'Normalizacija svodi atribute na zajednički interval, najčešće [0, 1], pri čemu za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, koristimo 1 − x′, kako bi veća normalizovana vrednost uvek značila bolju ocenu. Normalizacija maksimumom nije primenljiva kada atribut ima i pozitivne i negativne vrednosti, dok se opseg od 0,1 do 0,9 koristi kada operator, na primer proizvod, ne sme da dobije čistu nulu ili jedinicu.',
@@ -101,7 +101,7 @@ const statistikaSections = [
       ['Log-prinos', 'ℓₜ = ln(Pₜ / Pₜ₋₁) = ln Pₜ − ln Pₜ₋₁'],
       ['Višeperiodski', '1 + R = Π (1 + rₜ),  ln(1 + R) = Σ ℓₜ']
     ],
-    note: 'Na slajdu je prost prinos zapisan kao „Pₜ / Pₜ₋₁ − 100%”. Precizno: rₜ = Pₜ / Pₜ₋₁ − 1, što se u procentima zapisuje kao (Pₜ / Pₜ₋₁ − 1) · 100%.',
+    note: 'Prost prinos se ponekad skraćeno zapisuje kao „Pₜ / Pₜ₋₁ − 100%”, ali je precizan zapis rₜ = Pₜ / Pₜ₋₁ − 1, što se u procentima zapisuje kao (Pₜ / Pₜ₋₁ − 1) · 100%.',
     exampleIntro: ['Cena ide 100 → 110 → 99.'],
     guided: [
       'Prvi prinos iznosi r₁ = 110/100 − 1 = 10%, a drugi r₂ = 99/110 − 1 = −10%.',
@@ -176,7 +176,7 @@ const statistikaSections = [
       'Pitanje koje sebi postavljamo: da li je 40 greška u podacima ili stvarni događaj? Izbor metode izglađivanja zavisi od odgovora.'
     ],
     experiment: ['Povećajte skok i veličinu prozora i uporedite RMSE i najveći otklon posle skoka za pokretni prosek i medijanu. Zatim uključite EMA i posmatrajte koliko brže reaguje na promenu nagiba.'],
-    practice: ['U tehničkoj analizi pokretni prosek se koristi kao filter trenda (cena iznad MA(200) - uzlazni režim), kao dinamička podrška/otpor i u presecima kraćeg i dužeg proseka. U obradi signala (npr. pokret glave iz primera sa predavanja) koristi se i za filtriranje šuma pre detekcije karakterističnih tačaka.'],
+    practice: ['U tehničkoj analizi pokretni prosek se koristi kao filter trenda (cena iznad MA(200) - uzlazni režim), kao dinamička podrška/otpor i u presecima kraćeg i dužeg proseka. U obradi signala, na primer kod praćenja pokreta, koristi se i za filtriranje šuma pre detekcije karakterističnih tačaka.'],
     pitfalls: ['Centriran pokretni prosek (koji koristi i buduće tačke) u istorijskoj simulaciji - curenje informacija.', 'Poređenje signala sa različitim prozorima bez uzimanja u obzir kašnjenja.', 'Optimizacija k samo na jednom periodu.'],
     task: 'Nađite najmanji k pri kojem MA ima manji RMSE od originalne serije pri šumu 2. Zatim pri istom k uporedite otklon posle skoka od 30 za MA i medijanu i objasnite razliku formulom.'
   }, 'pokretni', [
@@ -231,7 +231,7 @@ const pretprocesiranjeSections = [
       ['Forward fill', 'x̂ₜ = poslednja poznata vrednost do trenutka t', 'koristi samo prošlost'],
       ['Linearna interpolacija', 'x̂ₜ = xₐ + (x_b − xₐ)(t − a)/(b − a)', 'zahteva budući x_b']
     ],
-    exampleIntro: ['Prihodi: 40, 45, -, 50, 120 (primer sa predavanja).'],
+    exampleIntro: ['Prihodi: 40, 45, -, 50, 120'],
     guided: [
       'Prosek poznatih vrednosti: (40 + 45 + 50 + 120)/4 = 63,75.',
       'Medijana poznatih: (45 + 50)/2 = 47,5.',
@@ -259,7 +259,7 @@ const pretprocesiranjeSections = [
       ['Z-skor', 'z = (x − x̄) / s'],
       ['Robusni z (MAD)', 'z* = 0,6745 (x − medijana) / MAD,  |z*| > 3,5', 'MAD = medijana |xᵢ − medijana|']
     ],
-    exampleIntro: ['Vrednosti 18, 21, 21, 24, 52 (primer sa predavanja).'],
+    exampleIntro: ['Vrednosti 18, 21, 21, 24, 52'],
     guided: [
       'Kvartili iznose Q₁ = 21 i Q₃ = 24, pa je IQR = 3, a gornja ograda 24 + 4,5 = 28,5, zbog čega je vrednost 52 označena kao outlier.',
       'x̄ = 27,2, s ≈ 14,0 → z(52) = 1,77. Z-skor ga ne označava jer je ekstrem sam „naduvao” s (maskiranje).',
@@ -279,7 +279,7 @@ const pretprocesiranjeSections = [
     theory: [
       'Min-maks normalizacija preslikava vrednosti na [0, 1] (ili izabrani opseg). Jednostavna je i čuva relativni raspored, ali je osetljiva na outliere i nove vrednosti mogu izaći iz opsega. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom - rezultat ima sredinu 0 i SD 1 na skupu na kome su parametri izračunati. Robusna alternativa koristi medijanu i IQR ili MAD.',
       'Jedno pravilo važi uvek: parametre (min, max, μ, σ, medijana) računamo samo na trening skupu i istu transformaciju primenjujemo na validacioni i test skup. Zato test vrednosti mogu izaći iz [0, 1] ili imati sredinu različitu od 0 - to je informacija, ne greška.',
-      'Standardizacija ne čini raspodelu normalnom, već je samo pomera i skalira. Za agregaciju atributa predavanje preporučuje normalizaciju na interval [0, 1] ili primenu fazi skupa, dok standardizacija ima više smisla kod algoritama mašinskog učenja.'
+      'Standardizacija ne čini raspodelu normalnom, već je samo pomera i skalira. Za agregaciju atributa obično se preporučuje normalizacija na interval [0, 1] ili primena fazi skupa, dok standardizacija ima više smisla kod algoritama mašinskog učenja.'
     ],
     formulas: [
       ['Min-maks', 'x′ = (x − x_min) / (x_max − x_min)'],
@@ -336,7 +336,7 @@ const forexSections = [
   stepSection('p5-forex', 'FOREX: valutni par, Bid i Ask, spred, pip, lot i leveridž', {
     context: [
       'Finansijska tržišta su organizovana mesta na kojima se susreću ponuda i tražnja za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.',
-      'FOREX je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji (pauza od zatvaranja SAD u petak do otvaranja Azije u ponedeljak). Pristup je preko platformi brokera, a regulativa se razlikuje od države do države. Vežbe predmeta koriste FOREX zbog dostupnosti besplatnih demo naloga i istorijskih podataka.'
+      'FOREX je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji (pauza od zatvaranja SAD u petak do otvaranja Azije u ponedeljak). Pristup je preko platformi brokera, a regulativa se razlikuje od države do države. U ovom kursu FOREX koristimo zbog dostupnosti besplatnih demo naloga i istorijskih podataka.'
     ],
     theory: [
       'Valutni par izražava cenu bazne valute u kotacionoj: EUR/USD = 1,0850 znači da 1 evro košta 1,0850 dolara. Trgovati se može u oba smera: BUY (kupovina bazne valute) i SELL (prodaja). Broker kotira dve cene: Bid (po kojoj broker kupuje od vas, vi prodajete) i Ask (po kojoj vi kupujete), Ask > Bid. Razlika je spred - prihod brokera i vaš trošak („kuća uvek dobija”).',
@@ -369,7 +369,7 @@ const forexSections = [
     q('Leveridž 1:50 u odnosu na 1:10 pri istoj poziciji…', ['povećava vrednost pipa', 'smanjuje potrebnu marginu', 'smanjuje spred', 'povećava profit'], 1, 'Margina = nominalna vrednost / X.')
   ]),
   stepSection('p5-nalozi', 'Platforma za trgovanje i vrste naloga', {
-    context: ['Platforme (MetaTrader, SAXO Trader, FOREX Trader i druge) objedinjuju kotacije, grafikone, unos naloga, praćenje otvorenih pozicija i istoriju trgovanja. Na vežbama je korišćen demo nalog: isti tok kao sa pravim novcem, bez finansijskog rizika. Ovde obrađujemo opšte elemente svake platforme, nezavisno od proizvođača i jezika za automatizaciju.'],
+    context: ['Platforme (MetaTrader, SAXO Trader, FOREX Trader i druge) objedinjuju kotacije, grafikone, unos naloga, praćenje otvorenih pozicija i istoriju trgovanja. Za učenje se koristi demo nalog: isti tok kao sa pravim novcem, bez finansijskog rizika. Ovde obrađujemo opšte elemente svake platforme, nezavisno od proizvođača i jezika za automatizaciju.'],
     theory: [
       'Platforma za trgovanje sadrži listu instrumenata sa Bid i Ask cenama, navigator sa nalozima, indikatorima i strategijama, grafikone (sveće, barove ili liniju, u vremenskim okvirima od jednog minuta do jednog meseca) i terminal sa otvorenim pozicijama, istorijom zatvorenih pozicija i izveštajima. Izveštaj o istoriji računa osnova je za merenje performansi.',
       'Nalog definiše: instrument, količinu (lot), smer (BUY/SELL), tip izvršenja i zaštitne nivoe. Tržišni nalog (market) izvršava se odmah po tekućoj ceni. Nalozi na čekanju (pending): Buy Limit (kupi ako cena padne do nivoa ispod tekuće), Buy Stop (kupi ako cena poraste do nivoa iznad tekuće - proboj), Sell Limit (prodaj ako poraste do nivoa iznad), Sell Stop (prodaj ako padne do nivoa ispod).',
@@ -402,7 +402,7 @@ const forexSections = [
 const algoritamskoSections = [
   stepSection('p6-automat', 'Od ideje do automatskog pravila', {
     context: [
-      'Algoritamsko (automatsko) trgovanje znači da se odluke o otvaranju i zatvaranju pozicija donose po unapred zapisanom pravilu, bez ručne intervencije. Prednosti iz vežbi: smanjuje gubitke zbog emocija, ne zahteva sedenje ispred ekrana, gradi disciplinu i omogućava praćenje više instrumenata istovremeno. Cena: pravilo mora biti potpuno precizno - računar ne „razume” nameru.',
+      'Algoritamsko (automatsko) trgovanje znači da se odluke o otvaranju i zatvaranju pozicija donose po unapred zapisanom pravilu, bez ručne intervencije. Prednosti: smanjuje gubitke zbog emocija, ne zahteva sedenje ispred ekrana, gradi disciplinu i omogućava praćenje više instrumenata istovremeno. Cena: pravilo mora biti potpuno precizno - računar ne „razume” nameru.',
       'Pravila ovde zapisujemo na način razumljiv svakome - rečima, logičkim izrazima, pseudokodom i dijagramom toka - a zatim ih proveravamo u simulaciji. Kada je pravilo jasno i nedvosmisleno zapisano, njegovo prevođenje u bilo koji programski jezik postaje čisto tehnički zadatak.'
     ],
     theory: [
@@ -411,13 +411,13 @@ const algoritamskoSections = [
       'Pravilo ima četiri obavezna dela: uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal, vreme), veličinu pozicije (fiksan lot ili procenat kapitala) i ograničenja (najviše jedna otvorena pozicija, vreme trgovanja, maksimalni spred). Ulazni parametri (TP, SL, period proseka…) izdvajaju se kao spoljni parametri da bi se mogli optimizovati.'
     ],
     formulas: [
-      ['Pravilo iz vežbi (otvaranje bara)', 'BUY ⇔ Open₀ ≥ Open₁ + d·pip, a SELL ⇔ Open₀ ≤ Open₁ − d·pip', 'indeks 0 = tekući bar, 1 = prethodni'],
+      ['Pravilo otvaranja bara', 'BUY ⇔ Open₀ ≥ Open₁ + d·pip, a SELL ⇔ Open₀ ≤ Open₁ − d·pip', 'indeks 0 = tekući bar, 1 = prethodni'],
       ['Pravilo „doji posle trenda”', 'BUY ⇔ doji(bar 1) ∧ silazni(barovi 2, 3, 4) ∧ Open₀ ≥ Open₁ + d·pip'],
       ['Izlaz', 'zatvori ⇔ P/L ≥ TP ∨ P/L ≤ −SL']
     ],
     flow: true,
-    note: 'U materijalima vežbi barovi se numerišu unazad: 0 je tekući (nezavršeni) bar, 1 prethodni završeni, 2 pretprethodni… Pravilo sme da koristi Open₀ (poznato čim bar počne), ali ne i High₀, Low₀ ili Close₀ tekućeg bara - oni su poznati tek kada se bar završi.',
-    exampleIntro: ['Prevedimo verbalni opis „treće strategije” sa vežbi u precizan algoritam:'],
+    note: 'Barovi se ovde numerišu unazad: 0 je tekući (nezavršeni) bar, 1 prethodni završeni, 2 pretprethodni… Pravilo sme da koristi Open₀ (poznato čim bar počne), ali ne i High₀, Low₀ ili Close₀ tekućeg bara - oni su poznati tek kada se bar završi.',
+    exampleIntro: ['Prevedimo verbalni opis jedne strategije u precizan algoritam:'],
     guided: [
       'Stanje: „Pozicija” = 0 (nema) ili 1 (ima). Inicijalizacija postavlja 0.',
       'Na svaku novu cenu: ako je Pozicija = 0, proveri BUY uslov: otvaranje tekućeg bara ≥ otvaranje prethodnog + d pipsa, prethodni bar je doji, a barovi 2, 3 i 4 su opadajući (Close < Open).',
@@ -466,7 +466,7 @@ const sveceSections = [
   stepSection('p7-anatomija', 'Anatomija sveće i jednosvećni obrasci', {
     context: [
       'Japanska sveća sažima jedan period u četiri cene: otvaranje (O), maksimum (H), minimum (L) i zatvaranje (C). Tehnička analiza polazi od pretpostavke da se odnos ponude i tražnje i psihologija učesnika vide u obliku sveća i njihovih nizova. Da bismo obrazac ispitali ili automatizovali, vizuelni opis moramo pretvoriti u merljive uslove nad O, H, L, C.',
-      'Na vežbama je prvi korak bio upravo merenje: visina tela, visina senke, i oznaka kada telo pređe zadati prag. Zatim su definisane vrste doji i marubozu sveća.'
+      'Prvi korak je upravo merenje: visina tela, visina senke, i oznaka kada telo pređe zadati prag. Zatim su definisane vrste doji i marubozu sveća.'
     ],
     theory: [
       'Telo sveće iznosi |C − O|, a boja ili popunjenost pokazuje smer, pa je sveća sa C > O rastuća (bela ili zelena), a sveća sa C < O opadajuća (crna ili crvena). Gornja senka iznosi H − max(O, C), donja min(O, C) − L, a ukupan raspon H − L. Odnos tela i raspona pokazuje „ubeđenost“ tržišta, pa dugo telo ukazuje na dominaciju jedne strane, a kratko telo sa dugim senkama na neodlučnost.',
@@ -479,7 +479,7 @@ const sveceSections = [
       ['Doji sa tolerancijom', '|C − O| ≤ ε · (H − L)  ili  |C − O| ≤ x pipsa'],
       ['Hammer (oblik)', 'D ≥ 2B  ∧  U ≤ mali deo raspona']
     ],
-    note: 'U materijalu sa vežbi long-legged doji je definisan strogom jednakošću H − O = O − L. Na stvarnim podacima stroga jednakost decimalnih cena gotovo se nikada ne dešava, pa u svim definicijama koristimo toleranciju izraženu u pipsima ili procentu raspona, kao i u primeru seminarskog rada (parametar x).',
+    note: 'Long-legged doji se može definisati strogom jednakošću H − O = O − L, ali na stvarnim podacima stroga jednakost decimalnih cena gotovo se nikada ne dešava, pa u svim definicijama koristimo toleranciju izraženu u pipsima ili procentu raspona, kao i u primeru seminarskog rada (parametar x).',
     exampleIntro: ['Sveća O = 1,0850, H = 1,0890, L = 1,0848, C = 1,0851.'],
     guided: [
       'Telo iznosi 1 pip, a raspon 42 pipsa, pa telo čini 2,4% raspona.',
@@ -488,7 +488,7 @@ const sveceSections = [
       'Tumačenje je da su kupci podigli cenu za 39 pipsa, ali su je prodavci vratili na nivo otvaranja. Posle rasta to predstavlja upozorenje, dok posle pada ima manju težinu.'
     ],
     experiment: ['Koristite dugmad sa obrascima, pa pomerajte O, H, L, C i toleranciju. Pratite kada se klasifikacija menja i koliko je granica osetljiva.'],
-    practice: ['Nison naglašava da je sveća informacija o odnosu snaga u jednom periodu, a ne samostalan signal: potvrdu daje sledeća sveća (npr. zatvaranje ispod tela shooting stara) i položaj u odnosu na podršku, otpor i trend.'],
+    practice: ['Sveća je informacija o odnosu snaga u jednom periodu, a ne samostalan signal: potvrdu daje sledeća sveća (npr. zatvaranje ispod tela shooting stara) i položaj u odnosu na podršku, otpor i trend.'],
     pitfalls: ['Stroga jednakost decimalnih cena u definiciji doji-ja.', 'Tumačenje hammera bez prethodnog pada.', 'Ista tolerancija u pipsima za različite vremenske okvire i instrumente (M1 i D1 imaju potpuno različite raspone).'],
     task: 'Napravite sveću koja je doji pri toleranciji 5%, ali ne i pri 2%. Zatim zapišite pravilo prepoznavanja shooting stara uslovima nad O, H, L, C i trendom prethodna tri bara.'
   }, 'svece', [
@@ -497,9 +497,9 @@ const sveceSections = [
     q('White marubozu znači…', ['O = H, C = L', 'O = L, C = H', 'O = C', 'H = L'], 1, 'Konstantan rast: otvaranje na minimumu, zatvaranje na maksimumu.')
   ]),
   stepSection('p7-skener', 'Obrasci u nizu, trend od N barova i statistička provera', {
-    context: ['Jedna sveća retko nosi dovoljno informacija. Na vežbama su obrasci kombinovani: trend od 2-3 bara istog smera, doji na određenoj poziciji, doji pa white marubozu… Pitanje je uvek isto: da li se posle obrasca dešava nešto drugačije nego u proseku?'],
+    context: ['Jedna sveća retko nosi dovoljno informacija. Obrasci se često kombinuju: trend od 2-3 bara istog smera, doji na određenoj poziciji, doji pa white marubozu… Pitanje je uvek isto: da li se posle obrasca dešava nešto drugačije nego u proseku?'],
     theory: [
-      'Trend od N barova: N uzastopnih rastućih (C > O) ili opadajućih (C < O) barova. Na vežbama je razmatrano da li su 2 ili 3 bara dovoljna, da li 4 od 5, ili da razlika između otvaranja prvog i zatvaranja poslednjeg bara bude veća od praga. Svaka definicija je hipoteza koju treba testirati, a ne činjenica.',
+      'Trend od N barova: N uzastopnih rastućih (C > O) ili opadajućih (C < O) barova. Pri tome treba odlučiti da li su 2 ili 3 bara dovoljna, da li 4 od 5, ili da razlika između otvaranja prvog i zatvaranja poslednjeg bara bude veća od praga. Svaka definicija je hipoteza koju treba testirati, a ne činjenica.',
       'Vremenski kontekst: da li se trgovanje petkom, pred praznike ili u satima otvaranja tržišta razlikuje od ostalih? Da li trgovati pri visokoj ili niskoj volatilnosti? Vremenske promenljive (dan u nedelji, sat) mogu se dodati u pravilo - ali svako dodatno grananje povećava rizik od prilagođavanja šumu.',
       'Statistička provera obrasca: uporedimo prosečnu promenu cene h barova posle obrasca sa prosekom posle svih barova (osnova). Razlika je ubedljiva samo ako je veća od nesigurnosti procene (standardna greška = s/√n) i ostaje posle troškova i na drugom periodu.'
     ],
@@ -528,7 +528,7 @@ const sveceSections = [
 /* ===== Oscilatori i presek proseka ===== */
 const oscilatoriSections = [
   stepSection('p8-oscilatori', 'Presek pokretnih proseka, Envelope i stohastički oscilator', {
-    context: ['Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a (prethodni delovi ove lekcije), na vežbama smo radili i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
+    context: ['Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a (prethodni delovi ove lekcije), obrađujemo i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
     theory: [
       'Presek proseka: kraći MA brže reaguje na promenu cene. BUY signal nastaje kada kraći MA pređe preko dužeg: na prethodnom baru MA_k < MA_d, a na tekućem MA_k > MA_d. SELL simetrično. Uslov mora sadržati oba bara - samo „MA_k > MA_d” bio bi stanje (režim), a ne događaj (presek).',
       'Envelope se sastoji od dva pokretna proseka pomerena za fiksni procenat p naviše i naniže. Proboj gornje trake tumači se kao znak za prodaju (kontra-trend, očekivanje povratka ka proseku), proboj donje kao znak za kupovinu. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti.',
@@ -540,8 +540,8 @@ const oscilatoriSections = [
       ['Stohastik %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL, HH: najniži minimum i najviši maksimum n barova'],
       ['Stohastik %D', '%D = SMA_m(%K)', 'usporeni: %K se prethodno izgladi sa 3']
     ],
-    note: 'Na slajdu vežbi stoji „ostanak ispod 20 - veliki uzlazni trend”. Ispravno je: dugotrajan ostanak ispod 20 ukazuje na snažan SILAZNI trend (zatvaranja su stalno pri dnu raspona).',
-    exampleIntro: ['„Peta strategija“ sa vežbi kombinuje više indikatora, a njena logika može se rekonstruisati na sledeći način:'],
+    note: 'Dugotrajan ostanak ispod 20 ukazuje na snažan silazni trend (zatvaranja su stalno pri dnu raspona).',
+    exampleIntro: ['Sledeća strategija kombinuje više indikatora, a njena logika može se rekonstruisati na sledeći način:'],
     guided: [
       'BUY nastaje kada je na prethodnom baru MA(20) bio iznad donje Envelope(10) trake, a na tekućem je ispod nje, što znači da je prosek „propao“ kroz donju traku, uz dodatni uslov da je prethodni bar bio izrazito silazni (Open = High).',
       'SELL: stohastik iznad 80 (prekupljenost).',
@@ -603,7 +603,7 @@ const performanseSections = [
       ['Drawdown u trenutku t', 'DDₜ = (maxₛ≤ₜ Kₛ − Kₜ) / maxₛ≤ₜ Kₛ'],
       ['Maks. drawdown', 'MDD = maxₜ DDₜ']
     ],
-    note: 'Na slajdu vežbi drawdown je opisan kao „razlika između najvećeg i najmanjeg stanja na računu”. Precizna definicija uzima u obzir redosled: to je najveći pad od nekog vrha do kasnijeg dna. Ako je najmanje stanje nastupilo pre najvećeg, njihova razlika je rast, a ne pad.',
+    note: 'Drawdown nije prosta razlika između najvećeg i najmanjeg stanja na računu. Precizna definicija uzima u obzir redosled: to je najveći pad od nekog vrha do kasnijeg dna. Ako je najmanje stanje nastupilo pre najvećeg, njihova razlika je rast, a ne pad.',
     exampleIntro: ['Stanja računa: 100, 120, 90, 130, 110, 140 (hiljada USD).'],
     guided: [
       'Prethodni vrhovi: 100, 120, 120, 130, 130, 140.',
@@ -625,7 +625,7 @@ const performanseSections = [
 /* ===== Strategije ===== */
 const strategijaSections = [
   stepSection('p12-trenddoji', 'Kompletna strategija „Trend i doji”', {
-    context: ['Primer seminarskog rada sa predmeta spaja elemente iz cele druge polovine kursa: pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju - opis, model, optimizaciju i test - kao šablon za sopstveni rad.'],
+    context: ['Primer seminarskog rada spaja elemente iz cele druge polovine kursa: pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju - opis, model, optimizaciju i test - kao šablon za sopstveni rad.'],
     theory: [
       'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja za određivanje trenda, pa ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se pojavi doji sa tolerancijom x, smatra se da je trend prekinut i otvara se pozicija suprotna trendu, odnosno BUY posle silaznog i SELL posle uzlaznog trenda. Istovremeno je otvorena najviše jedna pozicija, sa fiksnim lotom i fiksnim nivoima TP i SL, a izlaz je isključivo na tim nivoima.',
       'Parametri strategije su n (period proseka), x (tolerancija doji sveće), TP i SL. U primeru rada optimizovani su na intervalima x = 0 : 1 : 10, n = 10 : 1 : 20, TP = 400 : 50 : 1000 i SL = −400 : −50 : −1000 (u poenima platforme), na paru EUR/USD, vremenskom okviru M15 i periodu od 18 meseci. To ukupno daje 13 · 13 · 11 · 11 = 20.449 kombinacija, koje su pretražene genetskim algoritmom, a 253 su bile profitabilne.',
@@ -658,9 +658,9 @@ const strategijaSections = [
 
 /* V10 / V12 · dopuna lekcije Optimizacija */
 const optimizacija2dStep = stepSection('v10-optimizacija2d', 'Optimizacija dva parametra i 2D mape rezultata', {
-  context: ['Na vežbama i u primeru seminarskog rada rezultati optimizacije prikazani su dvodimenzionalnim mapama: za svaki par parametara boja polja pokazuje rezultat. Postupak je isti na svakoj platformi, pa ga ovde prolazimo bez koda.'],
+  context: ['Rezultati optimizacije najčešće se prikazuju dvodimenzionalnim mapama: za svaki par parametara boja polja pokazuje rezultat. Postupak je isti na svakoj platformi, pa ga ovde prolazimo bez koda.'],
   theory: [
-    'Optimizacija je sistematsko pretraživanje prostora parametara, u kome se za svaki parametar zadaju interval i korak. U materijalu sa vežbi to su, na primer, SL = −800 : 100 : −500, TP = 500 : 100 : 800 i kraći MA = 5 : 1 : 8, na periodu od 1.1.2019. do 31.12.2020. i vremenskom okviru H4. Potpuna pretraga isprobava sve kombinacije, a kada ih je previše, koristi se genetski algoritam koji pretražuje samo obećavajuće oblasti.',
+    'Optimizacija je sistematsko pretraživanje prostora parametara, u kome se za svaki parametar zadaju interval i korak. Na primer, SL = −800 : 100 : −500, TP = 500 : 100 : 800 i kraći MA = 5 : 1 : 8, na periodu od 1.1.2019. do 31.12.2020. i vremenskom okviru H4. Potpuna pretraga isprobava sve kombinacije, a kada ih je previše, koristi se genetski algoritam koji pretražuje samo obećavajuće oblasti.',
     'Kriterijum optimizacije mora biti izabran unapred: profit, profitni faktor, drawdown % ili kombinacija. Rezultati se izveštavaju kao tabele 5 najboljih kombinacija po svakom kriterijumu, uz broj transakcija, i kao 2D mape parova parametara.',
     'Robusnost: dobra kombinacija je ona čiji su i susedi dobri (plato), a ne izolovan vrh okružen lošim rezultatima. Izolovan vrh je najčešće posledica šuma. Što više kombinacija isprobamo, to je veća verovatnoća da će najbolja izgledati dobro i slučajno (data snooping, višestruko testiranje).'
   ],
@@ -687,7 +687,7 @@ const optimizacija2dStep = stepSection('v10-optimizacija2d', 'Optimizacija dva p
 /* ===== Dokumentacija ===== */
 const dokumentacijaSections = [
   stepSection('p13-dokumentacija', 'Struktura dokumentacije i seminarskog rada', {
-    context: ['Strategija koja nije dokumentovana ne može se proveriti, ponoviti ni unaprediti. Dokumentacija na predmetu ima propisanu strukturu (početni kapital 100.000 USD) i istovremeno je obrazac za ozbiljan istraživački izveštaj: šta je ideja, kako tačno radi, kako su izabrani parametri i kako se ponaša na podacima koje nije „videla”.'],
+    context: ['Strategija koja nije dokumentovana ne može se proveriti, ponoviti ni unaprediti. Dokumentacija ima propisanu strukturu (početni kapital 100.000 USD) i istovremeno je obrazac za ozbiljan istraživački izveštaj: šta je ideja, kako tačno radi, kako su izabrani parametri i kako se ponaša na podacima koje nije „videla”.'],
     theory: [
       '1. Teorijske osnove - svi korišćeni koncepti (indikatori, obrasci, statističke veličine, fazi logika) sa formulama i referencama. 2. Model - 2.1 verbalni opis (kada otvara, kada zatvara), 2.2 matematički/logički model ili pseudokod (opciono, obavezno kod složenijih modela), 2.3 algoritam/dijagram toka.',
       '3. Optimizacija - 3.1 parametri (koji, interval, korak), 3.2 podaci (instrumenti, interval, perioda bara), 3.3 rezultati: 2D grafici zavisnosti dva parametra, tabele 5 najboljih kombinacija po profitu, profitnom faktoru i drawdown-u %, komentar uz broj transakcija, izabrana kombinacija i obrazloženje.',

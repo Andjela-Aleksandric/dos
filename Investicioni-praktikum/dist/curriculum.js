@@ -2,27 +2,22 @@ const dosTerms = {
   2: { exercises:['return','mean'],
     theory:'Polazimo od dve kolone dnevnih cena, koje najpre pretvaramo u prinose, a zatim posmatramo šta dobijamo kada analiziramo ceo period, a šta kada isti račun ponavljamo u kratkim pokretnim prozorima. Na taj način razdvajamo pitanje ukupnog rasta od pitanja koliko je taj rast bio stabilan.',
     example:'Cena raste sa 100 na 110, a zatim se vraća na 100. Prvi prinos iznosi 10%, drugi približno −9,09%, a ukupan prinos je 0%. Proverite zašto prost zbir dnevnih prinosa daje drugačiji rezultat.',
-    source:'DOS T1-2 i sveska Uvod u Python i statistiku.'
   },
   3: { exercises:['scale'],
     theory:'Pre nego što izračunamo bilo kakav signal, potrebno je utvrditi šta tabela zapravo sadrži, jer vikend bez trgovanja i izgubljena cena u radnoj sesiji zahtevaju sasvim različit tretman. U vežbi ćemo popuniti poznate praznine, podeliti seriju hronološki i za svaki korak proveriti koje informacije pri tome koristimo.',
     example:'Ako je raspon cena na trening skupu od 80 do 120, nova cena od 130 dobija skaliranu vrednost 1,25. Cena iz test perioda, dakle, može izaći iz intervala [0, 1] kada premaši raniji maksimum, i to je ispravno ponašanje, a ne greška.',
-    source:'Sveska Pretprocesiranje i DOS T1-3 dodatna.'
   },
   4: { exercises:['statRule'],
     theory:'Polazimo od hipoteze da se cena posle većeg pada u narednoj sesiji u proseku oporavlja. Ovu hipotezu pretvaramo u pravilo sa unapred zadatim pragom i upoređujemo ishod posle signala sa prosekom svih sesija.',
     example:'Cena je na zatvaranju pala sa 100 na 97, pa prinos iznosi −3% i pravilo sa pragom od −2% generiše signal. Cenu modeliranog ulaza, međutim, određuje otvaranje naredne sesije, pa zapišite koji su podaci poznati na zatvaranju, a koji tek narednog jutra.',
-    source:'PDF Uvod u finansijska tržišta i sveska Strategije zasnovane na statistici.'
   },
   11: { exercises:['drawdown','indicatorRule'],
     theory:'Dve strategije mogu završiti sa istim iznosom kapitala, a da do njega dođu sasvim različitim putem. Zato pored završnog prinosa pratimo i najveći pad od prethodnog vrha i broj naloga, a na primeru jednog RSI pravila proveravamo šta se menja kada mu dodamo trend filter i troškove.',
     example:'Ako se vrednost portfolija popne na 120, a zatim padne na 90, pad od vrha iznosi 25%. Istu strategiju uporedite i prema prinosu, broju naloga i vremenu provedenom u tržištu.',
-    source:'Sveska Tehnički indikatori i statistika i scenario za čas o merenju performansi.'
   },
   12: { exercises:['grid'],
     theory:'U prethodnoj vežbi prag smo zadali unapred, a sada pretražujemo mrežu parametara i pitamo se u kojoj meri se izbor prenosi na drugi period. Na istom primeru jasno razdvajamo podatke na kojima biramo pravilo od podataka na kojima taj izbor proveravamo.',
     example:'Ako prozor od 20 sesija daje najbolji rezultat na trening periodu, uporedite ga sa prozorima od 15 i 30 sesija pri istoj širini traka, a tek zatim već izabranu kombinaciju proverite na test periodu.',
-    source:'Sveska Optimizacija strategija i scenario za čas o optimizaciji strategija.'
   },
 };
 

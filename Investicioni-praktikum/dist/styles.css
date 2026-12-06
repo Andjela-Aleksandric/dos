@@ -761,3 +761,40 @@ canvas.pg-draggable{touch-action:none}
   .pg-steps{animation:none}.pg-case-svg .mk circle{animation:none}
   .pg-case-svg .ln,.pg-case-svg .br rect,.pg-formula mark{transition:none}
 }
+
+/* Tamnoplavi akcenti sekcija: linija je odmaknuta od teksta */
+.pg-step{padding-left:22px!important;padding-right:6px}
+.pg-step::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--dark);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.22,.8,.3,1)}
+.pg-step:hover{box-shadow:none;background-color:#f7f9fb}
+.pg-step:hover::before{transform:scaleY(1)}
+.pg-step h3::before{background:var(--dark)}
+.pg-step:hover h3{color:var(--dark);border-bottom-color:#9fb4c4}
+.pg-practice{border-left-color:var(--dark);padding-left:18px}
+.pg-stepper a::after{background:var(--dark)}
+.pg-stepper a[aria-current]::after{background:var(--mint)}
+
+/* Dugmad u tamnoplavoj */
+.cta{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cta:hover{background:#0b4569;color:#fff;box-shadow:0 8px 18px rgba(3,41,67,.28)}
+.secondary{color:var(--dark);border-color:#b9c8d4}
+.secondary:hover{background:#eef3f7;border-color:var(--dark)}
+.topic-action{background:var(--dark)!important;color:#fff!important;padding:9px 16px;border-radius:8px;transition:background .25s ease,transform .25s ease}
+.topic-entry:hover .topic-action,.topic-entry:focus-visible .topic-action{background:#0b4569!important;transform:translateX(3px)}
+
+/* Početna strana: centrirano zaglavlje i poravnate kartice */
+#materijali{text-align:center}
+#materijali>h2{margin-left:auto;margin-right:auto}
+#materijali .pg-hub-lead{margin:0 auto 30px;max-width:70ch}
+.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;max-width:1180px;margin:0 auto;text-align:left}
+.topic-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;margin-bottom:22px;--module-accent:var(--dark);--module-soft:#e6eef4}
+.topic-card::before{background:var(--dark)}
+.topic-entry{display:grid!important;grid-row:span 6;grid-template-rows:subgrid;align-items:start;justify-items:start;height:auto}
+.topic-entry>*{margin-top:0!important;margin-bottom:0!important}
+.topic-entry .pg-terms{align-self:center}
+.topic-entry h3{align-self:end;padding-top:12px}
+.topic-entry p{padding:8px 0 4px}
+.topic-entry .pg-card-lessons{padding:10px 0 18px;margin:0}
+.topic-entry .topic-action{align-self:end}
+.topic-symbol{background:#e6eef4;color:var(--dark)}
+@media(max-width:980px){.topic-grid{grid-template-columns:1fr;max-width:640px}}
+.site-footer,footer{text-align:center}

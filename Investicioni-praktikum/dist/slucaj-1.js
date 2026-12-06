@@ -178,7 +178,7 @@ Object.assign(praksaSlucaj, {
   },
   'termin-3': {
     naslov: 'Test koji nikada ne izlazi iz raspona',
-    situacija: 'U Python svesci min-max skaliranje je urađeno pre podele na trening i test, pa sve test vrednosti leže između 0 i 1.',
+    situacija: 'U Python kodu min-max skaliranje je urađeno pre podele na trening i test, pa sve test vrednosti leže između 0 i 1.',
     vizual: {
       tip: 'stubovi', jedinica: 'najveća skalirana vrednost u testu',
       stavke: [
