@@ -3,14 +3,14 @@
 const praksaPrimeri = {
   'trzista-vreme': [
     'Banke, lizing kuće i investicioni fondovi svakodnevno koriste diskontovanje, pa kada banka odobrava stambeni kredit, rata se računa formulom anuiteta, a kada fond procenjuje obveznicu, cena se dobija kao zbir diskontovanih kupona i glavnice. Isti postupak primenjuje i preduzeće koje bira između dva projekta, jer upoređuje njihove neto sadašnje vrednosti pri istoj stopi.',
-    'U ličnim finansijama ovo znanje koristite kada poredite ponude štednje sa različitim načinom pripisivanja kamate ili kada procenjujete da li je isplativije platiti robu odmah uz popust ili na rate bez kamate - u oba slučaja odgovor daje sadašnja vrednost.'
+    'U ličnim finansijama ovo znanje koristite kada poredite ponude štednje sa različitim načinom pripisivanja kamate ili kada procenjujete da li je isplativije platiti robu odmah uz popust ili na rate bez kamate, a u oba slučaja odgovor daje sadašnja vrednost.'
   ],
   'trzista-nalozi': [
     'Portfolio menadžeri koji kupuju velike pakete akcija retko šalju jedan tržišni nalog, jer bi on „pojeo“ više nivoa knjige naloga i podigao prosečnu cenu. Umesto toga nalog dele na manje delove ili koriste limit naloge i algoritme poput VWAP-a, koji izvršenje raspoređuju tokom dana.',
     'Na Beogradskoj berzi, gde je likvidnost mnogih akcija niska, ovaj problem je još izraženiji, pa pre kupovine treba pogledati dubinu knjige naloga i proceniti koliko bi vaš nalog pomerio cenu, jer razlika između poslednje cene i stvarne cene izvršenja može biti veća od očekivanog prinosa.'
   ],
   'trzista-ucesnici': [
-    'Domaći investitor koji kupuje akcije preko brokera prolazi kroz ceo lanac opisan u ovom delu, pri čemu broker prosleđuje nalog berzi, nalog se uparuje u knjizi naloga, a Centralni registar nekoliko dana kasnije evidentira promenu vlasništva. Zbog minimalnih naknada mali nalozi su relativno skupi, pa se u praksi isplati ređe trgovati većim iznosima.',
+    'Domaći investitor koji kupuje akcije preko brokera prolazi kroz ceo lanac opisan u ovom delu, pri čemu broker prosleđuje nalog berzi, nalog se uparuje u knjizi naloga, a Centralni registar promenu vlasništva evidentira pri saldiranju, dva radna dana posle zaključenja posla (T+2). Zbog minimalnih naknada mali nalozi su relativno skupi, pa se u praksi isplati ređe trgovati većim iznosima.',
     'Kompanije koje izvoze ili uvoze robu svakodnevno su izložene deviznom riziku. Izvoznik koji za tri meseca očekuje uplatu u evrima može forward ugovorom unapred fiksirati kurs i tako zaštititi maržu, čak i ako se kurs u međuvremenu promeni na njegovu štetu.'
   ],
   'trzista-monetarno': [
@@ -62,8 +62,8 @@ const praksaPrimeri = {
     'Pri pisanju istraživačkog izveštaja o preokretu uobičajeno je da se za svaki indikator navede tačan trenutak signala, kako bi čitalac mogao da proceni koliko je svaki od njih kasnio za cenom.'
   ],
   '1-1/c2': [
-    'Kreditni analitičari u bankama gotovo uvek počinju od izveštaja o novčanim tokovima, a ne od bilansa uspeha, jer kredit se otplaćuje iz gotovine, a ne iz dobiti. Firma koja godinama prikazuje dobit, a ima negativan operativni novčani tok, ulazi u posebnu kategoriju rizika.',
-    'Investitori na isti način proveravaju kvalitet zarade, pa ako je odnos operativnog novčanog toka i neto dobiti dugoročno blizu 1 ili veći, dobit se smatra kvalitetnom, dok ako je stalno znatno manji, potrebno je ispitati potraživanja i zalihe.'
+    'Kreditni analitičari u bankama gotovo uvek počinju od izveštaja o novčanim tokovima, a ne od bilansa uspeha, jer se kredit otplaćuje iz gotovine, a ne iz dobiti. Firma koja godinama prikazuje dobit, a ima negativan operativni novčani tok, ulazi u posebnu kategoriju rizika.',
+    'Investitori na isti način proveravaju kvalitet zarade, pa ako je odnos operativnog novčanog toka i neto dobiti dugoročno blizu 1 ili veći, dobit se smatra kvalitetnom, a ako je stalno znatno manji, potrebno je ispitati potraživanja i zalihe.'
   ],
   '1-1/c3': [
     'Slobodni novčani tok je osnova za isplatu dividendi i otkup akcija, pa analitičari prate odnos isplaćenih dividendi i FCF-a, jer kompanija koja isplaćuje više od slobodnog novčanog toka finansira dividende zaduživanjem ili smanjenjem gotovine, što dugoročno nije održivo.',

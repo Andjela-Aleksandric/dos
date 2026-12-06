@@ -52,7 +52,7 @@ Object.assign(dopuna, {
       zakljucak: 'Visok FCF koji se postiže smanjivanjem ulaganja nije održiv, pa ga pre vrednovanja korigujte za realan trošak održavanja.'
     },
     citanje: [
-      'Stubovi upoređuju neto dobit i FCF u dve godine, a pređite mišem da očitate tačne iznose.',
+      'Stubovi upoređuju neto dobit i FCF u dve godine, a tačne iznose očitavate kada pređete mišem preko njih.',
       'Kada je FCF veći od neto dobiti, kompanija pretvara dobit u gotovinu bolje nego što računovodstveni rezultat sugeriše.',
       'Pratite i smer promene. Neto dobit u primeru blago pada, dok FCF raste, pa dve mere mogu dati suprotne poruke o istoj godini.'
     ]
@@ -298,7 +298,7 @@ Object.assign(dopuna, {
       'Dijagram stanja pokazuje u kom stanju je automat na trenutnom baru i koji je prelaz poslednji aktiviran.',
       'Na grafikonu su ulazi i izlazi označeni strelicama, pa možete proveriti da je svaki prelaz posledica tačno jednog pravila.',
       'Brojači pokazuju broj zatvorenih naloga, zbir u pipsima, uspešnost i profitni faktor. Profitni faktor iznad 1 znači da su dobici veći od gubitaka.',
-      'Povećajte spred i uporedite cenu ulaza, pogađanje nivoa za izlaz i broj naloga. Kod strategije sa fiksnim TP i SL promena spreda može promeniti i to da li je nalog zatvoren.',
+      'Povećajte spred i uporedite cenu ulaza, dostizanje nivoa za izlaz i broj naloga. Kod strategije sa fiksnim TP i SL promena spreda može promeniti i to da li je nalog zatvoren.',
       'Promenite odnos TP i SL i pratite kako se menjaju uspešnost i profitni faktor. Veći TP smanjuje uspešnost, ali može povećati profitni faktor.'
     ]
   },
@@ -615,7 +615,7 @@ Object.assign(dopuna, {
       ]
     },
     citanje: [
-      'Lista prikazuje obavezne delove rada sa kratkim opisom, a polja ispod popunjavaju šablon koji možete kopirati i nastaviti u svom dokumentu.',
+      'Lista prikazuje obavezne delove rada sa kratkim opisom, a ispod nje je primer popunjenog šablona koji možete kopirati i dopuniti u svom dokumentu.',
       'Proverite da li su optimizacioni i test period jasno razdvojeni i da se ne preklapaju.',
       'Parametri treba da budu zapisani kao raspon i korak, kako bi čitalac znao koliko je kombinacija ispitano.'
     ]

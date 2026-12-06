@@ -192,7 +192,7 @@ Object.assign(dopuna, {
       zakljucak: 'Usklađivanje vremenskih okvira smanjuje broj ulaza protiv glavnog trenda, ali ne garantuje uspeh, pa i dalje morate unapred odrediti nivo na kome je ideja pogrešna.'
     },
     citanje: [
-      'Linija prikazuje cene zatvaranja, a pređite mišem preko grafikona kako biste očitali vrednost u svakoj tački.',
+      'Linija prikazuje cene zatvaranja, a vrednost u svakoj tački očitavate kada pređete mišem preko grafikona.',
       'Potražite redom vrhove i dna i proverite da li je svaki naredni viši ili niži od prethodnog, jer to, a ne pojedinačna sveća, određuje trend.',
       'Mesto gde cena prvi put ne uspe da napravi novi vrh ili probije prethodno dno je prvi znak da trend slabi.'
     ]
@@ -218,7 +218,7 @@ Object.assign(dopuna, {
       zakljucak: 'Ista sveća može ispuniti više definicija, pa je važno unapred precizno zapisati pravila klasifikacije, posebno kada se obrasci prepoznaju automatski.'
     },
     citanje: [
-      'Sveća na slici se crta prema vrednostima koje unesete ili prevučete mišem, a brojevi ispod prikazuju telo, senke i njihov odnos prema rasponu.',
+      'Sveća na slici se crta prema vrednostima koje postavite klizačima ili prevučete mišem, a brojevi ispod prikazuju telo, senke i njihov odnos prema rasponu.',
       'Prepoznati obrasci su označeni, pa pratite kako mala promena zatvaranja može da prebaci sveću iz jedne kategorije u drugu.',
       'Povećajte toleranciju i uočite da sve više sveća postaje doji. Previsoka tolerancija čini obrazac čestim, ali bez informacije.',
       'Izaberite gotov obrazac iz liste i proverite koje uslove ispunjava, a zatim pomerite jednu cenu i pratite koji uslov prvi prestaje da važi.'
@@ -245,7 +245,7 @@ Object.assign(dopuna, {
       zakljucak: 'Potvrda menja odnos nagrade i rizika, pa je pri testiranju strategije potrebno proveriti obe varijante na istim podacima.'
     },
     citanje: [
-      'Sveće na grafikonu prikazuju izabrani isečak, a pređite mišem preko sveće kako biste videli njene četiri cene.',
+      'Sveće na grafikonu prikazuju izabrani isečak, a četiri cene svake sveće vidite kada pređete mišem preko nje.',
       'Uporedite tela dve uzastopne sveće i proverite da li drugo telo potpuno obuhvata prvo, jer senke nisu deo uslova.',
       'Posmatrajte i šta se dešava nakon obrasca, jer obrazac bez nastavka u očekivanom smeru nije bio pouzdan signal.'
     ]
@@ -263,7 +263,7 @@ Object.assign(dopuna, {
       naslov: 'Da li je razlika stvarna',
       uvod: 'Doji posle tri opadajuća bara pojavio se 24 puta, a prosečna promena za 5 barova iznosi +6 pipsa uz standardnu devijaciju od 30 pipsa.',
       koraci: [
-        'Standardna greška je 30 / √24 ≈ 6,1 pips.',
+        'Standardna greška je 30 / √24 ≈ 6,1 pipsa.',
         'Interval ±2 standardne greške je od −6,2 do +18,2 pipsa.',
         'Prosečna promena svih barova iznosi +0,5 pipsa, što je unutar intervala.',
         'Zaključak je da 24 slučaja nisu dovoljna da tvrdite da obrazac ima prednost, iako je prosek pozitivan.'
@@ -299,7 +299,7 @@ Object.assign(dopuna, {
       zakljucak: 'Pravilo za proboj treba da definiše i šta se smatra potvrdom i gde je ideja pogrešna, jer će lažnih proboja uvek biti.'
     },
     citanje: [
-      'Horizontalne zone na grafikonu označavaju nivoe na kojima se cena ranije zaustavljala, a pređite mišem preko tačaka da vidite tačne vrednosti.',
+      'Horizontalne zone na grafikonu označavaju nivoe na kojima se cena ranije zaustavljala, a tačne vrednosti vidite kada pređete mišem preko tačaka.',
       'Prebrojte koliko puta je cena dodirnula nivo pre proboja i uporedite zatvaranja sa maksimumima, jer razlika između njih otkriva lažne proboje.',
       'Posle proboja pratite da li se cena vraća na stari nivo i odbija od njega, što potvrđuje zamenu uloga podrške i otpora.'
     ]
@@ -408,7 +408,7 @@ Object.assign(dopuna, {
     },
     citanje: [
       'Kalkulator prikazuje kako se odnos RS pretvara u RSI. Pomerajte RS i uočite da je veza nelinearna, jer RS = 1 daje 50, RS = 3 daje 75, a RS = 9 daje 90.',
-      'Kako RS raste, RSI se sve sporije približava 100, pa je razlika između 80 i 90 znatno teža za dostići nego između 50 i 60.'
+      'Kako RS raste, RSI se sve sporije približava 100, pa je za pomak sa 80 na 90 potrebna znatno veća promena RS nego za pomak sa 50 na 60.'
     ]
   },
   '2-2/c3': {
@@ -432,7 +432,7 @@ Object.assign(dopuna, {
       zakljucak: 'Pad histograma je najraniji, ali i najmanje pouzdan znak promene, dok je promena znaka MACD linije najkasniji, ali najstabilniji.'
     },
     citanje: [
-      'Na grafikonu pratite odnos MACD i signalne linije, a pređite mišem kako biste očitali obe vrednosti u istom danu.',
+      'Na grafikonu pratite odnos MACD i signalne linije, a obe vrednosti u istom danu očitavate kada pređete mišem preko grafikona.',
       'Pronađite preseke i proverite šta je cena radila narednih dana, jer u bočnom kretanju preseci često dolaze jedan za drugim bez nastavka.',
       'Uporedite trenutak preseka sa vrhom ili dnom cene i uočite koliko signal kasni.'
     ]
@@ -460,7 +460,7 @@ Object.assign(dopuna, {
       zakljucak: '%B i širina traka pretvaraju vizuelni utisak u brojeve koji se mogu koristiti u pravilima strategije.'
     },
     citanje: [
-      'Na grafikonu su cena i trake, a pređite mišem da očitate gornju, srednju i donju traku u istom danu.',
+      'Na grafikonu su cena i trake, a gornju, srednju i donju traku u istom danu očitavate kada pređete mišem preko grafikona.',
       'Potražite delove gde se trake sužavaju i pratite šta se dešava neposredno posle toga.',
       'Prebrojte zatvaranja izvan traka i navedite koliko ste sveća posmatrali, uz period i vrednost k. Zatim uporedite isti pokazatelj u trendu i bočnom kretanju.'
     ]
@@ -520,7 +520,7 @@ Object.assign(dopuna, {
   'p8-oscilatori': {
     teorija: [
       'Presek pokretnih proseka je trend-sledbenička metoda. Kada kraći prosek pređe iznad dužeg, kratkoročni zamah je postao jači od dugoročnog, pa se signal tumači kao početak rastućeg trenda. Envelope postavlja trake na fiksnom procentualnom rastojanju od proseka, pa zatvaranje izvan trake ukazuje na neuobičajeno udaljavanje cene od proseka.',
-      'Stohastički oscilator meri gde se trenutno zatvaranje nalazi u odnosu na raspon poslednjih n perioda. Vrednost blizu 100 znači da je zatvaranje blizu najvišeg nivoa raspona, a blizu 0 da je blizu najnižeg. Linija %D je prosek linije %K i služi kao signalna linija. Kao i RSI, Stochastic je koristan u bočnom kretanju, a u jakom trendu može dugo ostati u ekstremnoj zoni.'
+      'Stochastic oscilator meri gde se trenutno zatvaranje nalazi u odnosu na raspon poslednjih n perioda. Vrednost blizu 100 znači da je zatvaranje blizu najvišeg nivoa raspona, a blizu 0 da je blizu najnižeg. Linija %D je prosek linije %K i služi kao signalna linija. Kao i RSI, Stochastic je koristan u bočnom kretanju, a u jakom trendu može dugo ostati u ekstremnoj zoni.'
     ],
     primer: {
       naslov: 'Računanje Stochastic-a',
@@ -528,7 +528,7 @@ Object.assign(dopuna, {
       koraci: [
         'Raspon je 1,1050 − 1,0900 = 0,0150, odnosno 150 pipsa.',
         'Zatvaranje je 120 pipsa iznad minimuma.',
-        '%K = 120/150 · 100 = 80, pa je zatvaranje u gornjoj petini raspona.',
+        '%K = 120/150 · 100 = 80, pa se zatvaranje nalazi na 80% raspona, blizu njegovog maksimuma.',
         'Ako je %D, odnosno prosek poslednje tri vrednosti %K, jednak 85, a %K pada ispod njega, to je signal slabljenja zamaha.'
       ],
       zakljucak: 'Stochastic ne govori da je cena previsoka, već samo gde je zatvaranje u odnosu na nedavni raspon, pa je informativniji kada se poklapa sa nivoima podrške ili otpora.'

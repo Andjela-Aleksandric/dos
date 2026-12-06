@@ -255,16 +255,16 @@ Object.assign(praksaSlucaj, {
   },
   'p5-forex': {
     naslov: 'Pozicija otvorena „do kraja margine“',
-    situacija: 'Na računu od 5.000 USD, uz leveridž 1:30, trgovac otvara 5 lotova EUR/USD, jer platforma to dozvoljava.',
+    situacija: 'Na računu od 5.000 USD, uz leveridž 1:200 koji nude pojedini brokeri van EU, trgovac otvara 5 lotova EUR/USD, jer potrebna margina od oko 2.700 USD staje u račun.',
     vizual: {
       tip: 'stubovi', jedinica: 'USD gubitka pri padu od 100 pipsa',
       stavke: [
         {oznaka: '5 lotova', vrednost: -5000, uloga: 'greska'},
         {oznaka: '0,5 lota', vrednost: -500, uloga: 'ispravno'}
       ],
-      opis: 'Pri 5 lotova jedan pips vredi 50 USD, pa pad od 100 pipsa briše ceo račun.'
+      opis: 'Pri 5 lotova jedan pips vredi 50 USD, pa bi pad od 100 pipsa odneo ceo račun, a broker poziciju prinudno zatvara i ranije, kada nivo margine padne ispod praga.'
     },
-    greska: {naslov: 'Veličina prema raspoloživoj margini', tekst: 'Leveridž se tumači kao preporuka, pa pomeranje kursa manje od 1% dovodi do zatvaranja pozicije i gubitka celog računa.'},
+    greska: {naslov: 'Veličina prema raspoloživoj margini', tekst: 'Leveridž se tumači kao preporuka, pa pomeranje kursa manje od 1% briše veći deo računa i dovodi do prinudnog zatvaranja pozicije.'},
     ispravno: {naslov: 'Veličina prema riziku', tekst: 'Najpre se odredi koliki gubitak je prihvatljiv, na primer 2% računa, i rastojanje do stopa, pa se iz toga izračuna broj lotova.'},
     pouka: 'Leveridž određuje koliko kapitala je vezano, a veličina pozicije određuje koliki je rizik.'
   },
@@ -457,7 +457,7 @@ Object.assign(praksaSlucaj, {
       ],
       opis: 'U burnim periodima fiksni stop je unutar uobičajenog dnevnog kretanja.'
     },
-    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'Kada ATR iznosi 40 pipsa, stop od 20 pipsa udaljen je samo pola uobičajenog raspona. Na grafikonu su ilustrativni udeli aktiviranja; sami po sebi ne govore koji bi stop dao bolji neto rezultat.'},
+    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'Kada ATR iznosi 40 pipsa, stop od 20 pipsa udaljen je samo pola uobičajenog raspona. Na grafikonu su ilustrativni udeli aktiviranja, koji sami po sebi ne govore koji bi stop dao bolji neto rezultat.'},
     ispravno: {naslov: 'Stop i veličina prema ATR-u', tekst: 'Stop se postavlja na nekoliko ATR-a od ulaza, a veličina pozicije smanjuje se tako da planirani gubitak do stopa ostane isti procenat kapitala. Proverite i kako bi jaz ili proklizavanje promenili stvarni gubitak.'},
     pouka: 'Rastojanje do stopa treba da odražava uobičajeno kretanje tržišta, a rizik se kontroliše veličinom pozicije.'
   },

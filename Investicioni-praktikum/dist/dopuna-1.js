@@ -6,7 +6,7 @@ Object.assign(dopuna, {
   'p1-sistem': {
     teorija: [
       'Sistemski pristup polazi od toga da se ponašanje organizacije ne može razumeti posmatranjem pojedinačnih odluka, već samo posmatranjem veza između stanja, ulaza, izlaza i povratnih sprega kroz vreme. Stanje sistema u trenutku t + 1 zavisi od stanja u trenutku t i od ulaza koji su na sistem delovali u međuvremenu, pa se dinamika sistema može zapisati kao pravilo prelaza iz jednog stanja u drugo.',
-      'U finansijama je stanje, na primer, vrednost portfolija i otvorene pozicije, ulazi su nove informacije i odluke investitora, a izlaz je ostvareni prinos. Upravo zato su vremenski uređeni podaci osnovni materijal ovog kursa, jer svaka odluka mora biti doneta isključivo na osnovu stanja i informacija koji su postojali u trenutku odluke.'
+      'U finansijama je stanje, na primer, vrednost portfolija i otvorene pozicije, ulazi su nove informacije i odluke investitora, a izlaz je ostvareni prinos. Upravo zato su vremenski uređeni podaci osnova ovog kursa, jer svaka odluka mora biti doneta isključivo na osnovu stanja i informacija koji su postojali u trenutku odluke.'
     ],
     formule: [
       ['Prelaz stanja', 'Sₜ₊₁ = f(Sₜ, Uₜ)', 'stanje u narednom trenutku zavisi od tekućeg stanja i ulaza'],
@@ -62,7 +62,7 @@ Object.assign(dopuna, {
     ],
     primer: {
       naslov: 'Tri dana trgovanja',
-      uvod: 'Cena akcije kreće se 200 → 210 → 189 → 198.',
+      uvod: 'Cena akcije tokom tri dana raste sa 200 na 210, zatim pada na 189 i završava na 198.',
       koraci: [
         'Prosti prinosi iznose 210/200 − 1 = 5%, 189/210 − 1 = −10% i 198/189 − 1 ≈ 4,76%.',
         'Zbir prostih prinosa iznosi −0,24%, ali stvarni ukupni prinos iznosi 198/200 − 1 = −1%, jer se prinosi moraju množiti kao 1,05 · 0,90 · 1,0476 − 1 ≈ −1%.',
@@ -80,7 +80,7 @@ Object.assign(dopuna, {
   },
   'p2-deskriptiva': {
     teorija: [
-      'Deskriptivna statistika sažima seriju prinosa u nekoliko brojeva koji opisuju centar, rasipanje i oblik raspodele. Za finansijske prinose oblik je posebno važan, jer su raspodele finansijskih prinosa često imaju pozitivan višak spljoštenosti i više velikih odstupanja nego normalna raspodela sa istom varijansom, pa se ekstremni dani dešavaju znatno češće nego što bi normalni model predvideo.',
+      'Deskriptivna statistika sažima seriju prinosa u nekoliko brojeva koji opisuju centar, rasipanje i oblik raspodele. Za finansijske prinose oblik je posebno važan, jer raspodele finansijskih prinosa često imaju pozitivan višak spljoštenosti i više velikih odstupanja nego normalna raspodela sa istom varijansom, pa se ekstremni dani dešavaju znatno češće nego što bi normalni model predvideo.',
       'Zbog toga se rizik ne opisuje samo standardnom devijacijom, već i kvantilima, odnosno vrednošću ispod koje se nalazi određeni procenat najgorih dana. Istorijski VaR na nivou 95% je upravo 5. percentil raspodele prinosa i odgovara na pitanje koliki gubitak nije premašen u 95% dana.'
     ],
     formule: [
@@ -300,7 +300,7 @@ Object.assign(dopuna, {
       koraci: [
         'Serija ima 300 dana, a granica treninga je dan 200.',
         'Praznine se popunjavaju prethodnom vrednošću, pa nijedna popuna ne koristi buduće dane.',
-        'Minimum i maksimum računaju se samo na danima 1-200, na primer 80 i 120.',
+        'Minimum i maksimum računaju se samo na danima od 1 do 200, na primer 80 i 120.',
         'Dan 250 sa cenom 126 dobija skaliranu vrednost (126 − 80)/40 = 1,15, što je ispravno, jer je cena iznad istorijskog maksimuma.'
       ]
     },

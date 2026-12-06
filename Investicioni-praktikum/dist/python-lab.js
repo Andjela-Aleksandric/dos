@@ -1,7 +1,7 @@
 const pyLabs = {
   2:{
     title:'Prinos, volatilnost i pokretni prozor',
-    question:'Dve akcije imaju sličan prosečan dnevni prinos - da li su slične i oscilacije njihovih cena?',
+    question:'Dve akcije imaju sličan prosečan dnevni prinos, ali da li su slične i oscilacije njihovih cena?',
     theory:[
       'Polazimo od dve serije cena zatvaranja. Dnevni prinos je odnos današnje i prethodne cene umanjen za jedan, a ako vas zanima koliko je početnih 100 jedinica vredelo na kraju perioda, potrebno je pomnožiti faktore 1 + r. Aritmetička sredina dnevnih prinosa odgovara na drugo pitanje, odnosno kolika je bila prosečna dnevna promena.',
       'Volatilnost merimo standardnom devijacijom uzorka, a pokretni prozor ponavlja taj račun iz dana u dan. Prozor od pet sesija brzo reaguje kada u njega uđe veliki skok, ali se jednako brzo menja i kada taj skok iz njega ispadne. Za prvi prinos i prve nepotpune prozore nema dovoljno podataka, pa te vrednosti ostaju prazne.'
@@ -31,7 +31,7 @@ const pyLabs = {
   },
   11:{
     title:'Isti podaci, četiri Python strategije',
-    question:'RSI je nekoliko dana zaredom ispod praga - koliko naloga zaista šaljemo?',
+    question:'Kada je RSI nekoliko dana zaredom ispod praga, koliko naloga zaista šaljemo?',
     theory:[
       'Razdvajamo uslov za ulaz, uslov za izlaz i stanje pozicije. U poziciju ulazimo kada je RSI(2) ispod praga, a ako je uključen filter trenda, zatvaranje mora biti i iznad SMA(200). Izlazimo kada zatvaranje pređe SMA(5), dok u međuvremenu zadržavamo prethodnu poziciju, što je upravo ideja funkcije drzi.',
       'Signal računamo na osnovu završene sveće, a pomeranjem za jednu sesiju dobijamo poziciju na narednom otvaranju. U testu merimo ukupan neto prinos, najveći pad od prethodnog vrha i broj promena pozicije. U tabeli pronađite mesta na kojima je uslov ulaza ponovo ispunjen, a broj naloga ipak ostaje isti, jer je pozicija već otvorena.'

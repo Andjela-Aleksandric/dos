@@ -77,7 +77,7 @@ const praksaTok = {
     {i: 2, naslov: 'Kratka obveznica', tekst: 'Uz trajanje od 1,9 isti rast stope donosi gubitak od približno 1,9%. Kada se očekuje rast kamata, skraćivanje trajanja je zato osnovna zaštita portfolija obveznica.'}
   ],
   'p5-forex': [
-    {i: 1, naslov: 'Pozicija od 5 lotova', tekst: 'Jedan pip na pet standardnih lotova EUR/USD vredi 50 USD, pa pad od 100 pipsa, što je manje od 1% kursa, odnosi 5.000 USD, odnosno ceo račun.'},
+    {i: 1, naslov: 'Pozicija od 5 lotova', tekst: 'Jedan pip na pet standardnih lotova EUR/USD vredi 50 USD, pa bi pad od 100 pipsa, što je manje od 1% kursa, odneo 5.000 USD, odnosno ceo račun, a broker bi poziciju prinudno zatvorio i pre toga.'},
     {i: 2, naslov: 'Pozicija od 0,5 lota', tekst: 'Jedan pip tada vredi 5 USD, pa isti pad košta 500 USD, odnosno 10% računa. Veličinu pozicije zato računajte kao količnik dozvoljenog gubitka i proizvoda broja pipsa do stopa i vrednosti pipsa po lotu.'}
   ],
   'p5-nalozi': [

@@ -54,7 +54,7 @@ const course = [
     'Istu cenovnu putanju posmatramo kroz trend, zamah i volatilnost, a zatim ove ideje pretvaramo u precizna, proverljiva pravila.',[
     originalChapter('2-2/c1'), originalChapter('2-2/c2'), {...originalChapter('2-2/c3'),sourceVisuals:'macd'},
     {...originalChapter('2-2/c4'),sourceVisuals:'bolindzer',addedTheory:[
-      'Za poređenje veličine dnevnih pomaka koristimo ATR. Najpre se računa true range kao najveća od tri vrednosti - dnevnog raspona i dve apsolutne razlike u odnosu na prethodno zatvaranje - a zatim se taj raspon pokretno izglađuje, pa mera obuhvata i cenovni jaz između dve sesije.'
+      'Za poređenje veličine dnevnih pomaka koristimo ATR. Najpre se računa true range kao najveća od tri vrednosti, dnevnog raspona i dve apsolutne razlike u odnosu na prethodno zatvaranje, a zatim se taj raspon pokretno izglađuje, pa mera obuhvata i cenovni jaz između dve sesije.'
     ]},
     originalChapter('2-2/c5'), originalChapter('2-5/c2'), ...oscilatoriSections
   ], 'U simulatoru pratite prva tri zatvaranja posle signala i zapišite kada je histogram MACD-a promenio smer, kada je RSI prešao prag i da li je cena do tog trenutka potvrdila signal.'),
@@ -108,7 +108,7 @@ const course = [
   ], 'Predajte kratku investicionu belešku koja sadrži pretpostavke, računicu rizika, odluku i uslov koji bi je promenio.'),
 
   combinedLesson('dokumentacija','Dokumentacija strategije',
-    'Struktura seminarskog rada - teorija, model, optimizacija, test, programski kod i literatura - uz kontrolnu listu i šablon za pisanje.',
+    'Struktura seminarskog rada, od teorije, modela, optimizacije i testa do programskog koda i literature, uz primer popunjenog šablona.',
     dokumentacijaSections, 'Predajte dokumentaciju svoje strategije prema šablonu, sa dvodimenzionalnim mapama optimizacije, tabelama najboljih kombinacija i testom na najmanje dva instrumenta.')
 ];
 

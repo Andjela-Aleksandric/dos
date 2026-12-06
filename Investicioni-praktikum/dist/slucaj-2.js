@@ -17,7 +17,7 @@ Object.assign(praksaSlucaj, {
   },
   '1-1/c3': {
     naslov: 'Visok FCF zbog smanjenih ulaganja',
-    situacija: 'Kompanija prijavljuje FCF od 120 miliona i FCF prinos od 6%, ali je CapEx prepolovila u odnosu na amortizaciju.',
+    situacija: 'Kompanija prijavljuje FCF od 120 miliona i FCF prinos od 6%, ali ulaže svega 60 miliona, odnosno dve trećine amortizacije od 90 miliona.',
     vizual: {
       tip: 'stubovi', jedinica: 'mil. €',
       stavke: [
