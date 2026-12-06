@@ -21,95 +21,95 @@ function combinedLesson(id,title,intro,sections,project) {
 
 const course = [
   combinedLesson('uvod','Uvod: sistemi, odluke i agregacija',
-    'Zašto organizaciju i tržište posmatramo kao sistem koji se menja kroz vreme, i kako se od više kriterijuma dolazi do jedne odluke.',
-    uvodSections, 'Izaberi jedan investicioni problem, postavi bar četiri kriterijuma, normalizuj ih i uporedi poredak koji daju težinska suma i minimum.'),
+    'Zašto organizaciju i tržište posmatramo kao sistem koji se menja kroz vreme i na koji način se od više kriterijuma dolazi do jedne, obrazložene odluke.',
+    uvodSections, 'Izaberite jedan investicioni problem, definišite najmanje četiri kriterijuma, normalizujte ih i uporedite poredak alternativa koji daju težinska suma i operator minimuma, uz kratko objašnjenje razlike.'),
 
   combinedLesson('statistika','Statistička analiza vremenskih serija',
-    'Prinosi, raspodele, pokretni proseci i korelacija. Na kraju sve to radimo i u Pythonu na dve cenovne serije.',[
+    'Prinosi, raspodele, pokretni proseci i korelacija kao osnovni alati za opis vremenskih serija, koje na kraju lekcije primenjujemo i u Pythonu na dve cenovne serije.',[
     ...statistikaSections,
     practiceChapter(2,'Python vežba: prinosi i volatilnost')
-  ], 'Za dve serije prinosa izračunaj sredinu, medijanu, σ, asimetriju, spljoštenost i korelaciju. Napiši koju pretpostavku o normalnosti ne bi smela da koristiš.'),
+  ], 'Za dve serije prinosa izračunajte aritmetičku sredinu, medijanu, standardnu devijaciju, asimetriju, spljoštenost i korelaciju, a zatim obrazložite koju pretpostavku o normalnosti raspodele ne biste smeli da koristite.'),
 
   combinedLesson('pretprocesiranje','Pretprocesiranje podataka',
-    'Šta radimo sa prazninama, ekstremima i različitim skalama, i kako da pritom ne „provirimo” u budućnost. Završavamo Python vežbom.',[
+    'Kako postupamo sa nedostajućim podacima, ekstremnim vrednostima i različitim skalama atributa, a da pritom ne „provirimo“ u budućnost. Lekcija se završava Python vežbom.',[
     ...pretprocesiranjeSections,
     practiceChapter(3,'Python vežba: praznine, podela i skaliranje')
-  ], 'Napiši redosled koraka pripreme dnevnih podataka o akcijama i za svaki korak navedi šta se uči samo na treningu.'),
+  ], 'Opišite redosled koraka u pripremi dnevnih podataka o akcijama i za svaki korak navedite koji se parametri uče isključivo na trening skupu.'),
 
   combinedLesson('trzista','Finansijska tržišta i FOREX',
-    'Od uloge finansijskog sistema i knjige naloga do valutnih parova, spreda, leveridža i vrsta naloga.',[
+    'Od uloge finansijskog sistema i knjige naloga do valutnih parova, spreda, finansijske poluge i vrsta naloga na deviznom tržištu.',[
     ...marketChapters, ...forexSections
-  ], 'Uzmi jednu poziciju na EUR/USD i napiši plan: tip naloga, ulaz, SL i TP i veličinu u lotovima tako da rizik bude 1% računa.'),
+  ], 'Za jednu poziciju na paru EUR/USD sastavite plan trgovine koji sadrži tip naloga, ulaznu cenu, nivoe SL i TP i veličinu pozicije u lotovima, tako da rizik ne pređe 1% računa.'),
 
   combinedLesson('svece','Sveće, trend i obrasci',
-    'Kako se trend vidi na grafikonu, šta nam pojedinačne sveće govore i kako proveravamo da li obrazac zaista nešto znači.',[
+    'Kako se trend prepoznaje na grafikonu, šta nam govore pojedinačne sveće i njihove kombinacije i kako statistički proveravamo da li obrazac zaista ima prediktivnu vrednost.',[
     {...originalChapter('2-1/c1'),title:'Trend, nivoi i vremenski okvir', addedTheory:[
-      'Podršku i otpor posmatraj kao zone. Pre provere zapiši da li proboj traži samo dodir ili zatvaranje izvan zone. Pri promeni vremenskog okvira koristi samo završene sveće. Na primer, u sredu je poznata prošlonedeljna sveća, dok je zatvaranje tekuće nedelje još nepoznato.'
+      'Podršku i otpor posmatrajte kao zone, a ne kao precizne linije, i pre provere zapišite da li proboj zahteva samo dodir ili zatvaranje izvan zone. Pri promeni vremenskog okvira koristite isključivo završene sveće: u sredu je, na primer, poznata sveća prethodne nedelje, dok zatvaranje tekuće nedelje još nije poznato.'
     ]},
     sveceSections[0], originalChapter('2-3/c2'), sveceSections[1],
     originalChapter('2-1/c2'), originalChapter('2-3/c3'), originalChapter('2-5/c1')
-  ], 'Uporedi dva scenarija koja počinju istim hammerom. Za svaki zapiši uslov potvrde i prvu sveću koja ga ispunjava ili poništava.'),
+  ], 'Uporedite dva scenarija koja počinju istom hammer svećom i za svaki zapišite uslov potvrde i prvu sveću koja taj uslov ispunjava ili poništava.'),
 
   combinedLesson('indikatori','Tehnički indikatori',
-    'Jednu cenovnu putanju čitamo kroz trend, zamah i volatilnost, pa iste ideje pretvaramo u precizna pravila.',[
+    'Istu cenovnu putanju posmatramo kroz trend, zamah i volatilnost, a zatim ove ideje pretvaramo u precizna, proverljiva pravila.',[
     originalChapter('2-2/c1'), originalChapter('2-2/c2'), {...originalChapter('2-2/c3'),sourceVisuals:'macd'},
     {...originalChapter('2-2/c4'),sourceVisuals:'bolindzer',addedTheory:[
-      'Za poređenje veličine dnevnih pomaka koristimo ATR. Prvo računamo true range kao maksimum dnevnog raspona i dve apsolutne razlike u odnosu na prethodno zatvaranje. Pokretno izglađivanje tog raspona daje ATR. Tako se u meri vidi i jaz između dve sesije.'
+      'Za poređenje veličine dnevnih pomaka koristimo ATR. Najpre se računa true range kao najveća od tri vrednosti - dnevnog raspona i dve apsolutne razlike u odnosu na prethodno zatvaranje - a zatim se taj raspon pokretno izglađuje, pa mera obuhvata i cenovni jaz između dve sesije.'
     ]},
     originalChapter('2-2/c5'), originalChapter('2-5/c2'), ...oscilatoriSections
-  ], 'U simulatoru prati prva tri zatvaranja posle signala. Zapiši kada se okrenuo histogram MACD-a, kada je RSI prešao prag i da li je cena do tada potvrdila signal.'),
+  ], 'U simulatoru pratite prva tri zatvaranja posle signala i zapišite kada je histogram MACD-a promenio smer, kada je RSI prešao prag i da li je cena do tog trenutka potvrdila signal.'),
 
   combinedLesson('izvestaji','Fundamentalna analiza',
-    'Odakle dolaze dobit i gotovina, koliko vredi kompanija i kako prepoznati akciju koja samo izgleda jeftino.',[
+    'Odakle potiču dobit i gotovina, kolika je vrednost kompanije i kako prepoznati akciju koja samo izgleda jeftino.',[
     {...originalChapter('1-1/c2'),addedTheory:[
-      'Bilans uspeha opisuje prihod i troškove perioda. Bilans stanja pokazuje imovinu i obaveze na određeni datum. Novčani tokovi povezuju početnu i završnu gotovinu kroz poslovanje, ulaganja i finansiranje. Zato istu prodaju pratimo kroz dobit, potraživanja i eventualnu naplatu.'
+      'Bilans uspeha opisuje prihode i troškove u toku perioda, bilans stanja prikazuje imovinu i obaveze na određeni datum, a izveštaj o novčanim tokovima povezuje početnu i završnu gotovinu kroz poslovne, investicione i finansijske aktivnosti. Zato istu prodaju pratimo kroz dobit, potraživanja i, konačno, naplatu.'
     ]},
     originalChapter('1-1/c3'),
     {...originalChapter('1-1/c4'),addedTheory:[
-      'Uz računicu pogledaj kada su podaci objavljeni. U istorijskoj analizi izveštaj ulazi u odluku tek od dana kada je bio dostupan.'
+      'Uz svaku računicu proverite i kada su podaci objavljeni, jer u istorijskoj analizi izveštaj sme da uđe u odluku tek od dana kada je postao javno dostupan.'
     ]},
     originalChapter('1-2/c1'), originalChapter('1-2/c3'), originalChapter('1-4/c1'), originalChapter('3-1/c2')
-  ], 'Izaberi akciju sa niskim P/E. Proveri novčani tok, ROIC i dve crvene zastavice, pa napiši da li je jeftina ili samo izgleda jeftino.'),
+  ], 'Izaberite akciju sa niskim P/E pokazateljem, analizirajte njen novčani tok, ROIC i najmanje dve crvene zastavice, a zatim obrazložite da li je akcija zaista jeftina ili samo tako izgleda.'),
 
   combinedLesson('sentiment','Sentiment i ponašanje investitora',
-    'Kako se meri raspoloženje tržišta, kada ga čitamo „naopako” i koje nas pristrasnosti same navode na loše odluke.',[
+    'Kako se meri raspoloženje tržišta, kada ga tumačimo suprotno („kontrarijanski“) i koje nas kognitivne pristrasnosti same navode na loše odluke.',[
     sentimentStep, {...sentimentChapter,sourceKey:'sentiment',refs:[['Kirkpatrick i Dahlquist · Sentiment',kdPreview+'ch07.html']]},
     originalChapter('3-3/c1'), originalChapter('3-3/c3')
-  ], 'Sastavi indeks sentimenta od tri pokazatelja i napiši kako bi ga koristila kao filter, uz dnevnik odluka u kome beležiš sopstvene pristrasnosti.'),
+  ], 'Sastavite indeks sentimenta od tri pokazatelja i opišite kako biste ga koristili kao filter za trgovanje, uz dnevnik odluka u kome beležite sopstvene pristrasnosti.'),
 
   combinedLesson('algoritamsko','Algoritamsko trgovanje',
-    'Pravilo trgovanja zapisano tako precizno da ga može izvršiti računar, i pretpostavke bez kojih test na istoriji ne znači mnogo.',
-    algoritamskoSections, 'Zapiši verbalni opis, pseudokod i dijagram toka jedne strategije sa jednom pozicijom i proveri je u simulaciji bar po bar.'),
+    'Kako se pravilo trgovanja zapisuje dovoljno precizno da ga računar može izvršiti i koje pretpostavke moraju biti zadovoljene da bi test na istorijskim podacima imao smisla.',
+    algoritamskoSections, 'Zapišite verbalni opis, pseudokod i dijagram toka jedne strategije sa jednom otvorenom pozicijom, a zatim je proverite u simulaciji, bar po bar.'),
 
   combinedLesson('backtest','Backtest i merenje performansi',
-    'Od hipoteze o oporavku posle pada do pravila sa troškovima, pa do brojeva koji kažu koliko je strategija zaista dobra.',[
+    'Od hipoteze o oporavku cene posle pada, preko pravila sa uračunatim troškovima, do pokazatelja koji pokazuju koliko je strategija zaista uspešna.',[
     practiceChapter(4,'Hipoteza i pravilo posle pada'),
     originalChapter('2-5/c3'),
     practiceChapter(11,'Poređenje Python strategija'),
     ...performanseSections
-  ], 'Uporedi pravilo posle pada i RSI sa trend filterom na istom periodu: broj naloga, neto prinos, profitni faktor i maksimalni pad.'),
+  ], 'Uporedite pravilo kupovine posle pada i RSI strategiju sa trend filterom na istom periodu, prema broju naloga, neto prinosu, profitnom faktoru i maksimalnom padu kapitala.'),
 
   combinedLesson('optimizacija','Strategija i optimizacija',
-    'Kompletna strategija od opisa do testa, zatim izbor parametara tako da rezultat preživi i period koji nismo gledali.',[
+    'Razvoj kompletne strategije, od opisa do testa, i izbor parametara na način koji omogućava da rezultat izdrži i proveru na periodu koji nismo koristili.',[
     ...strategijaSections,
     practiceChapter(12,'Mreža parametara i izdvojeni test'),
     optimizacija2dStep,
     {...originalChapter('2-4/c3'),title:'Ponovljiva provera i dokumentacija',addedTheory:[
-      'Za sledeću proveru zapiši datume treninga i testa, mrežu kandidata, merilo izbora, trošak, pretpostavku izvršenja i rezultat nezavisnog testa. Ako pomeraš vremenski prozor, u svakom koraku ponovo biraš parametre na ranijim podacima, zamrzavaš ih i proveravaš na kasnijim.'
+      'Za sledeću proveru zapišite datume trening i test perioda, mrežu kandidata, merilo izbora, troškove, pretpostavku o izvršenju i rezultat nezavisnog testa. Ako vremenski prozor pomerate, u svakom koraku parametre ponovo birate na ranijim podacima, zamrzavate ih i proveravate na kasnijim.'
     ]}
-  ], 'Izaberi kombinaciju sa mape, zapiši rezultat za nju i dve susedne vrednosti, pa tek onda otkrij test.'),
+  ], 'Izaberite kombinaciju parametara sa mape, zapišite njen rezultat i rezultate dve susedne kombinacije, i tek nakon toga otkrijte rezultat testa.'),
 
   combinedLesson('rizik','Plan trgovine i rizik',
-    'Ideju o akciji pretvaramo u odluku sa procenjenim ishodima, veličinom pozicije i jasnim uslovom za promenu plana.',[
+    'Ideju o ulaganju u akciju pretvaramo u odluku sa procenjenim ishodima, veličinom pozicije i jasno definisanim uslovom za promenu plana.',[
     originalChapter('3-2/c1'), originalChapter('3-2/c2'),
     {...originalChapter('3-3/c4'),addedTheory:[
-      'Pre odluke navedi jedan dokaz koji ide u prilog tezi i jedan koji bi je oborio. Ako te privlači samo oporavak cene, proveri da li naplata, dug i normalizovana zarada daju isti zaključak.'
+      'Pre odluke navedite jedan dokaz koji podržava vašu tezu i jedan koji bi je oborio. Ako vas privlači isključivo mogućnost oporavka cene, proverite da li naplata potraživanja, zaduženost i normalizovana zarada vode istom zaključku.'
     ]}
-  ], 'Predaj kratku investicionu belešku sa pretpostavkama, računicom rizika, odlukom i uslovom koji bi je promenio.'),
+  ], 'Predajte kratku investicionu belešku koja sadrži pretpostavke, računicu rizika, odluku i uslov koji bi je promenio.'),
 
   combinedLesson('dokumentacija','Dokumentacija strategije',
-    'Kako izgleda seminarski rad: teorija, model, optimizacija, test, kod i literatura, uz kontrolnu listu i šablon.',
-    dokumentacijaSections, 'Predaj dokumentaciju svoje strategije po šablonu, sa 2D mapama optimizacije, tabelama najboljih kombinacija i testom na bar dva instrumenta.')
+    'Struktura seminarskog rada - teorija, model, optimizacija, test, programski kod i literatura - uz kontrolnu listu i šablon za pisanje.',
+    dokumentacijaSections, 'Predajte dokumentaciju svoje strategije prema šablonu, sa dvodimenzionalnim mapama optimizacije, tabelama najboljih kombinacija i testom na najmanje dva instrumenta.')
 ];
 
 const legacyDestinations = {

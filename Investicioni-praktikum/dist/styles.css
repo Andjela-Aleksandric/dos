@@ -610,3 +610,32 @@ tbody tr:hover{background:#f5f9fc}
 .jump-target:focus,.jump-target:focus-visible,#sadrzaj:focus{outline:none}
 .pg-card-lessons{margin-bottom:20px}
 .sheet-candle i{background:#0b9c7c}.sheet-candle.red i{background:#c0392b}
+
+/* Podlekcije u bočnom meniju */
+.pg-side-parts{list-style:none;margin:4px 0 8px 14px;padding:0 0 0 10px;border-left:2px solid #d5e3ee;display:grid;gap:1px}
+.sidebar-modules .pg-side-parts a{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;font-size:.82rem;font-weight:500;line-height:1.35;color:#3d5566;border-radius:6px;background:transparent;box-shadow:none}
+.sidebar-modules .pg-side-parts a:hover{background:#e8f0f6;color:var(--dark);padding-left:11px}
+.sidebar-modules .pg-side-parts a[aria-current="step"]{background:#032943;color:#fff;font-weight:650;box-shadow:none}
+.pg-side-dot{flex:0 0 18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:.68rem;font-weight:700;background:#e3edf5;color:#0967a0;margin-top:1px}
+.pg-side-parts a.done .pg-side-dot{background:#0edbac;color:#032943}
+.pg-side-parts a[aria-current="step"] .pg-side-dot{background:#0edbac;color:#032943}
+
+/* Oblačić na grafikonima */
+.chart-tip{position:fixed;z-index:1000;pointer-events:none;min-width:150px;max-width:280px;padding:9px 11px;border-radius:10px;background:rgba(3,41,67,.96);color:#fff;font:500 12px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 28px rgba(3,41,67,.28);display:grid;gap:2px;animation:pg-tip .14s ease-out}
+.chart-tip[hidden]{display:none}
+.chart-tip strong{font-weight:700;color:#0edbac;margin-bottom:3px;font-size:12px}
+.chart-tip-row{display:flex;align-items:center;gap:7px}
+.chart-tip-row i{width:9px;height:9px;border-radius:2px;flex:0 0 9px}
+.chart-tip-row b{margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums;font-weight:650}
+@keyframes pg-tip{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+canvas.has-hover{cursor:crosshair;touch-action:pan-y}
+canvas.pg-draggable{touch-action:none}
+.ta-canvas{transition:box-shadow .25s var(--ease)}
+.ta-canvas.has-hover:hover{box-shadow:0 0 0 1px #b7d8ef,0 8px 22px rgba(9,103,160,.10);border-radius:8px}
+.pg-cell{transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.pg-cell:hover{transform:scale(1.12);box-shadow:0 4px 12px rgba(3,41,67,.3);position:relative;z-index:2}
+.legend li{transition:opacity .2s}
+.pg-hint{font-size:.85rem;color:#546b7c;margin:6px 0 0}
+.pg-practice{border-left:3px solid var(--mint);padding:2px 0 2px 16px;margin:0 0 14px}
+.pg-practice p{margin:0 0 10px}
+.pg-practice p:last-child{margin-bottom:0}

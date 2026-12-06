@@ -1,67 +1,67 @@
 const pyLabs = {
   2:{
     title:'Prinos, volatilnost i pokretni prozor',
-    question:'Dve akcije imaju sličan prosečan dnevni prinos. Da li su i oscilacije cena slične?',
+    question:'Dve akcije imaju sličan prosečan dnevni prinos - da li su slične i oscilacije njihovih cena?',
     theory:[
-      'Krenimo od dve serije zatvaranja. Dnevni prinos je odnos današnje i prethodne cene umanjen za jedan. Ako vas zanima koliko je početnih 100 postalo na kraju, pomnožite faktore 1 + r. Sredina dnevnih prinosa odgovara na drugo pitanje: koliko je iznosila prosečna dnevna promena?',
-      'Za volatilnost uzimamo standardnu devijaciju uzorka. Pokretni prozor ponavlja taj račun iz dana u dan. Prozor od pet sesija reaguje brzo kada u njega uđe veliki skok, ali se jednako brzo menja kada taj skok ispadne iz njega. Prvi prinos i prvi nepotpuni prozori nemaju dovoljno podataka za račun.'
+      'Polazimo od dve serije cena zatvaranja. Dnevni prinos je odnos današnje i prethodne cene umanjen za jedan, a ako vas zanima koliko je početnih 100 jedinica vredelo na kraju perioda, potrebno je pomnožiti faktore 1 + r. Aritmetička sredina dnevnih prinosa odgovara na drugo pitanje, odnosno kolika je bila prosečna dnevna promena.',
+      'Volatilnost merimo standardnom devijacijom uzorka, a pokretni prozor ponavlja taj račun iz dana u dan. Prozor od pet sesija brzo reaguje kada u njega uđe veliki skok, ali se jednako brzo menja i kada taj skok iz njega ispadne. Za prvi prinos i prve nepotpune prozore nema dovoljno podataka, pa te vrednosti ostaju prazne.'
     ],
-    steps:'Počnite sa pet sesija. Pronađite mesto na grafikonu sa najvećim razmakom između krivih, pa povećajte prozor na deset. Zatim promenite scenario i objasnite šta se promenilo u ukupnom prinosu, a šta u volatilnosti.',
+    steps:'Počnite sa prozorom od pet sesija, pronađite na grafikonu mesto sa najvećim razmakom između krivih, a zatim povećajte prozor na deset. Potom promenite scenario i objasnite šta se promenilo u ukupnom prinosu, a šta u volatilnosti.',
     controls:[['scenario','Serija A',[[0,'Oporavak'],[1,'Nastavak pada'],[2,'Zaokret naniže']]],['window','Pokretni prozor',[3,5,10,15],5],['view','Grafikon',[['vol','Pokretna volatilnost'],['corr','Pokretna korelacija prinosa'],['growth','Vrednost početnih 100']]]],
   },
   3:{
-    title:'Očistimo seriju pre nego što išta zaključimo',
-    question:'Ako poslednja cena u testu premaši sve cene na treningu, gde će završiti posle min-max skaliranja?',
+    title:'Očistimo seriju pre bilo kakvog zaključka',
+    question:'Ako poslednja cena u test periodu premaši sve cene sa treninga, gde će se naći posle min-max skaliranja?',
     theory:[
-      'U seriji smo namerno uklonili pet zatvaranja. Popunjavanje prethodnom cenom koristi vrednost koja je već bila dostupna na dan praznine. Linearna interpolacija traži levu i desnu poznatu cenu. Na istorijskom grafikonu to daje lep prelaz, ali desna cena stiže tek kasnije.',
-      'Kod min-max skaliranja minimum i maksimum učimo samo iz ranijeg perioda, pa tu istu formulu primenjujemo na testu. Ako test zabeleži novi maksimum, skalirana vrednost može biti veća od 1. Tako se vidi da je nova cena izašla iz raspona na kome smo podesili transformaciju.'
+      'Iz serije smo namerno uklonili pet zatvaranja. Popunjavanje prethodnom cenom koristi vrednost koja je na dan praznine već bila poznata, dok linearna interpolacija zahteva i levu i desnu poznatu cenu. Na istorijskom grafikonu interpolacija daje lep, gladak prelaz, ali desna cena stiže tek kasnije, pa bi njena upotreba u signalu značila korišćenje budućnosti.',
+      'Kod min-max skaliranja minimum i maksimum računamo isključivo na ranijem periodu, a istu formulu potom primenjujemo i na test. Ako test zabeleži novi maksimum, skalirana vrednost može biti veća od 1, što jasno pokazuje da je nova cena izašla iz raspona na kome je transformacija podešena.'
     ],
-    steps:'Prebacite popunjavanje sa prethodne cene na interpolaciju. U tabeli pronađite jednu popunjenu sesiju i kolonu koja pokazuje kad je vrednost postala poznata. Pomaknite granicu treninga i pratite kako se menjaju opseg i vrednosti u testu.',
+    steps:'Prebacite način popunjavanja sa prethodne cene na interpolaciju, pa u tabeli pronađite jednu popunjenu sesiju i kolonu koja pokazuje kada je vrednost postala poznata. Zatim pomerite granicu trening perioda i pratite kako se menjaju raspon i vrednosti u testu.',
     controls:[['fill','Popunjavanje',[['ffill','Prethodna poznata cena'],['linear','Linearna interpolacija']]],['split','Broj sesija na treningu',[14,18,22,26],18],['scale','Transformacija',[['minmax','Min-max'],['z','Standardizacija (z-score)']]]],
   },
   4:{
     title:'Da li se cena oporavlja posle većeg pada?',
-    question:'Zadajmo prag unapred. Šta ostaje od ideje o oporavku kada promenimo prag ili dodamo trošak?',
+    question:'Prag zadajemo unapred. Šta ostaje od ideje o oporavku kada promenimo prag ili uračunamo trošak?',
     theory:[
-      'Prvo proveravamo hipotezu. Izdvojimo dane kad je zatvaranje palo više od zadatog praga i pogledamo prosečan naredni prinos. U tabeli signal i ishod imaju različite kolone jer ih ne znamo u isto vreme. Prosečan ishod treba čitati uz broj signala. Jedan ili dva slučaja lako promene zaključak.',
-      'Zatim pravimo pravilo. Signal na zatvaranju t formira poziciju na otvaranju t + 1. U ovoj vežbi držimo je do sledećeg otvaranja, a uz uzastopne signale ostajemo u poziciji. Trošak nastaje kad uđemo ili izađemo. Na kraju perioda vrednujemo otvorenu poziciju bez prinudne prodaje. Tako odvajamo pitanje o prosečnom ishodu od pitanja koliko bi vredela strategija.'
+      'Najpre proveravamo samu hipotezu: izdvajamo dane u kojima je zatvaranje palo više od zadatog praga i računamo prosečan prinos naredne sesije. Signal i ishod u tabeli imaju odvojene kolone, jer ih ne saznajemo u isto vreme. Prosečan ishod uvek čitajte zajedno sa brojem signala, jer jedan ili dva slučaja lako mogu promeniti zaključak.',
+      'Zatim hipotezu pretvaramo u pravilo: signal izračunat na zatvaranju t otvara poziciju na otvaranju t + 1. U ovoj vežbi poziciju držimo do sledećeg otvaranja, a pri uzastopnim signalima ostajemo u poziciji, pri čemu se trošak naplaćuje pri svakom ulasku i izlasku. Na kraju perioda otvorenu poziciju vrednujemo bez prinudne prodaje. Tako razdvajamo pitanje prosečnog ishoda signala od pitanja koliko bi vredela strategija zasnovana na njemu.'
     ],
-    steps:'Smanjite prag sa 2% na 1%. Pre pokretanja procenite da li će porasti broj signala. Zatim izaberite nastavak pada i objasnite zašto isti signal može dati suprotan ishod.',
+    steps:'Smanjite prag sa 2% na 1% i pre pokretanja procenite da li će broj signala porasti. Zatim izaberite scenario nastavka pada i objasnite zašto isti signal može dati suprotan ishod.',
     controls:[['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[3,'Bočni raspon']]],['threshold','Pad veći od',[0.5,1,1.5,2,3],1],['fee','Trošak po nalogu · bp',[0,5,10,25],10]],
   },
   11:{
     title:'Isti podaci, četiri Python strategije',
-    question:'RSI je ispod praga nekoliko dana zaredom. Koliko naloga zaista šaljemo?',
+    question:'RSI je nekoliko dana zaredom ispod praga - koliko naloga zaista šaljemo?',
     theory:[
-      'Razdvojimo uslov za ulaz, uslov za izlaz i stanje pozicije. Ulazimo kada je RSI(2) ispod praga. Ako je uključen filter trenda, zatvaranje mora biti iznad SMA(200). Izlazimo kada zatvaranje pređe SMA(5). U međuvremenu držimo prethodnu poziciju. To je ideja funkcije drzi iz sveske sa vežbi.',
-      'Signal računamo koristeći završenu sveću. Pomeranjem za jednu sesiju dobijamo poziciju na narednom otvaranju. U testu merimo ukupan neto prinos, najveći pad od prethodnog vrha i broj promena pozicije. U tabeli pogledajte gde je uslov ulaza ponovo tačan, a broj naloga ipak ostaje isti.'
+      'Razdvajamo uslov za ulaz, uslov za izlaz i stanje pozicije. U poziciju ulazimo kada je RSI(2) ispod praga, a ako je uključen filter trenda, zatvaranje mora biti i iznad SMA(200). Izlazimo kada zatvaranje pređe SMA(5), dok u međuvremenu zadržavamo prethodnu poziciju, što je upravo ideja funkcije drzi iz sveske sa vežbi.',
+      'Signal računamo na osnovu završene sveće, a pomeranjem za jednu sesiju dobijamo poziciju na narednom otvaranju. U testu merimo ukupan neto prinos, najveći pad od prethodnog vrha i broj promena pozicije. U tabeli pronađite mesta na kojima je uslov ulaza ponovo ispunjen, a broj naloga ipak ostaje isti, jer je pozicija već otvorena.'
     ],
-    steps:'Poredite sva četiri pravila uz isti scenario i trošak. Izaberite strategiju za detaljan grafikon i redove izvršenja, pa promenite tržišni režim i proverite da li se menja rang pravila.',
+    steps:'Uporedite sva četiri pravila pri istom scenariju i trošku, izaberite strategiju za detaljan grafikon i pregled izvršenja, a zatim promenite tržišni režim i proverite da li se menja redosled pravila.',
     controls:[
       ['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[2,'Zaokret naniže'],[3,'Bočni raspon']]],
-      ['rule','Detaljan prikaz',[['rsi','RSI(2)'],['sma','Presek SMA'],['macd','MACD'],['bands','Bolindžerove trake']]],
+      ['rule','Detaljan prikaz',[['rsi','RSI(2)'],['sma','Presek SMA'],['macd','MACD'],['bands','Bollinger trake']]],
       ['threshold','RSI prag ulaza',[5,10,15,25],10],
       ['trend','RSI filter trenda',[['on','Zatvaranje iznad SMA(200)'],['off','Isključen']]],
       ['fast','Kraći SMA',[5,10,15],10],['slow','Duži SMA',[20,30,50],30],
-      ['window','Prozor Bolindžera',[10,15,20,30],20],['band','Širina Bolindžera (k)',[1,1.5,2,2.5],2],
+      ['window','Prozor Bollinger traka',[10,15,20,30],20],['band','Širina Bollinger traka (k)',[1,1.5,2,2.5],2],
       ['fee','Trošak po nalogu · bp',[0,5,10,25],10]
     ],
   },
   12:{
     title:'Pretraga po mreži i pošten test',
-    question:'Za koji prozor i širinu traka dobijamo najbolji Šarpov koeficijent na ranijim podacima?',
+    question:'Koji prozor i koja širina traka daju najbolji Šarpov koeficijent na ranijim podacima?',
     theory:[
-      'Menjamo dva parametra Bolindžerovih traka: broj sesija u prozoru i koeficijent k. Za svaku kombinaciju simuliramo pravilo i računamo Šarpov koeficijent nakon troškova. U ovom primeru bezrizičnu stopu postavljamo na nulu, a dnevni količnik sredine i standardne devijacije množimo sa √252.',
-      'Cene pre početka testa smemo koristiti za računanje prozora. One su tada već poznate. Poslednji interval treninga završavamo pre otvaranja kojim počinje test. Parametre biramo samo na treningu, zamrznemo najbolju kombinaciju i tek onda izmerimo test. Na mreži pogledajte susedne ćelije: slične ocene oko maksimuma daju drugačiju sliku od jednog usamljenog vrha.'
+      'Menjamo dva parametra Bollinger traka: broj sesija u prozoru i koeficijent k. Za svaku kombinaciju simuliramo pravilo i računamo Šarpov koeficijent nakon troškova, pri čemu bezrizičnu stopu u ovom primeru postavljamo na nulu, a dnevni količnik sredine i standardne devijacije anualizujemo množenjem sa √252.',
+      'Cene pre početka testa smemo koristiti za računanje prozora, jer su u tom trenutku već poznate, ali poslednji interval treninga mora se završiti pre otvaranja kojim počinje test. Parametre biramo isključivo na treningu, zamrzavamo najbolju kombinaciju i tek tada merimo rezultat na testu. Obratite pažnju i na susedne ćelije mreže: slične ocene oko maksimuma ukazuju na stabilan izbor, dok jedan usamljen vrh ukazuje na slučajnost.'
     ],
-    steps:'Pokrenite mrežu i pronađite najbolje i dve susedne kombinacije. Zapišite šta očekujete na testu, pa ga otkrijte. Pri promeni postavki krećete u novi eksperiment. Ako ste već videli isti test, za novu nezavisnu proveru treba kasniji period.',
+    steps:'Pokrenite pretragu i pronađite najbolju kombinaciju i dve susedne, zapišite šta očekujete na testu, a zatim ga otkrijte. Svaka promena postavki predstavlja novi eksperiment, a ako ste isti test već videli, za novu nezavisnu proveru potreban vam je kasniji period.',
     controls:[['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[2,'Zaokret naniže'],[3,'Bočni raspon']]],['fee','Trošak po nalogu · bp',[0,5,10,25],10]],
   }
 };
 
 const pyWindows=[10,15,20,30];
 const pyWidths=[1,1.5,2,2.5];
-const pyRuleNames={rsi:'RSI(2)',sma:'Presek SMA',macd:'MACD',bands:'Bolindžerove trake'};
+const pyRuleNames={rsi:'RSI(2)',sma:'Presek SMA',macd:'MACD',bands:'Bollinger trake'};
 const pyWalkBounds=[[285,311],[311,337],[337,364]];
 const pyMean=xs=>xs.length?xs.reduce((sum,x)=>sum+x,0)/xs.length:null;
 function pyStd(xs) {
@@ -251,7 +251,7 @@ function pyGrid(config,revealed) {
   ]:[['Kombinacije sa definisanim skorom',0]];
   const comparison=folds.length?{
     heading:'Walk-forward · provera kroz tri uzastopna perioda',
-    note:'Trening se širi pre svakog testa. Svaki red je zaseban eksperiment sa početnih 100, ulaznim troškom ako postoji pozicija i vrednovanjem na završnom otvaranju. Uporedite ga sa fiksnim pravilom sa N = 20 i k = 2 u istom periodu.',
+    note:'Trening period se proširuje pre svakog testa, a svaki red predstavlja zaseban eksperiment sa početnih 100, ulaznim troškom ako postoji otvorena pozicija i vrednovanjem na završnom otvaranju. Rezultat uporedite sa fiksnim pravilom N = 20 i k = 2 u istom periodu.',
     headers:['Trening do otvaranja','Test od i do otvaranja','Prozor','k','Šarp na testu','Neto prinos','Fiksno N = 20, k = 2','Nalozi'],
     rows:folds.map(({left,right,picked,run,baseline})=>[
       left,(left+1)+' do '+(right+1),picked?.window??'-',taNum(picked?.k),taNum(run?.sharpe),
@@ -489,7 +489,7 @@ function renderPythonLab(term) {
       <p class="micro">Simulirane dnevne serije za poređenje postupaka.</p>
       <div class="ta-fields py-controls">${fields}</div>
       ${term===12?`<div class="ta-controls">
-        <button type="button" class="cta" data-py-reveal>Zamrzni izbor i prikaži test</button>
+        <button type="button" class="cta" data-py-reveal>Zamrznite izbor i prikažite test</button>
         <button type="button" class="secondary" data-py-reset hidden>Novi eksperiment</button>
       </div><p class="micro" data-py-lock></p>`:''}
       <dl class="py-metrics" data-py-metrics></dl>
@@ -499,7 +499,7 @@ function renderPythonLab(term) {
         <canvas class="ta-canvas" aria-label="Grafikon rezultata simulacije"></canvas>
         <div class="py-legend" data-py-legend></div>
       </figure>
-      <details class="py-details" ${term===12?'open':''}><summary>${term===12?'Mreža parametara · Šarp na treningu':'Pogledaj redove tabele'}</summary>
+      <details class="py-details" ${term===12?'open':''}><summary>${term===12?'Mreža parametara · Šarp na treningu':'Pogledajte redove tabele'}</summary>
         <label class="py-row-control" data-py-row-control hidden>Prvi red prikaza
           <input type="range" min="0" max="0" value="0" data-py-row>
         </label>
@@ -509,7 +509,7 @@ function renderPythonLab(term) {
     </div>
     <details class="py-details"><summary>Python kod za Jupyter</summary>
       <p>Preuzmite kod sa trenutno izabranim vrednostima i pokrenite ga u Jupyteru uz NumPy i pandas. U pregledaču se izračunava isti primer.</p>
-      <a class="secondary" data-py-download download="dos-termin-${term}.py">Preuzmi .py</a>
+      <a class="secondary" data-py-download download="dos-termin-${term}.py">Preuzmite .py</a>
       <pre class="dos-code py-code"><code data-py-code></code></pre>
     </details>
   </section>`;
@@ -530,7 +530,12 @@ function drawPythonLab(canvas,result) {
     ctx.fillStyle='#405e52';
     ctx.textAlign='center';
     const ticks=[0,Math.floor((n-1)/2),n-1];
-    ticks.forEach(i=>ctx.fillText(String(i+(result.caption.includes('portfolija')||result.caption.startsWith('Vrednost na treningu')?0:1)),x(i),172));
+    const off=(result.caption.includes('portfolija')||result.caption.startsWith('Vrednost na treningu')?0:1);
+    ticks.forEach(i=>ctx.fillText(String(i+off),x(i),172));
+    if (window.chartHover) chartHover(canvas,{n,xAt:x,left,right,top:15,bottom:154,
+      title:i=>'Sesija '+(i+off)+(result.split&&i>=result.split?' · test':''),
+      rows:i=>result.series.map((s,k)=>({label:s.name||s.label||('Serija '+(k+1)),value:s.values[i],color:colors[k]})),
+      points:i=>result.series.map((s,k)=>({x:x(i),y:y(s.values[i]),color:colors[k]}))});
   });
 }
 
@@ -566,7 +571,7 @@ function bindPythonLab(term) {
       select('reveal').hidden=revealed;
       select('reveal').disabled=!result.best;
       select('reset').hidden=!revealed;
-      select('lock').textContent=revealed?'Parametri su zamrznuti. Mreža prikazuje trening, a ispod su izdvojeni test i tri walk-forward prozora.':'Prvo pročitajte mrežu na treningu. Test počinje od sesije 286 i prikazuje se tek posle izbora.';
+      select('lock').textContent=revealed?'Parametri su zamrznuti. Mreža prikazuje rezultate na treningu, a ispod nje su izdvojeni test i tri walk-forward prozora.':'Najpre pročitajte mrežu rezultata na treningu. Test počinje od sesije 286 i prikazuje se tek nakon izbora parametara.';
     }
     const comparison=select('comparison');
     comparison.hidden=!result.comparison;

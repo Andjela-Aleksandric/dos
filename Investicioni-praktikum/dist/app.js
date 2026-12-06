@@ -66,7 +66,13 @@ function renderSidebar(activeTopic,hash) {
           <ul class="module-side-links">
             ${topic.lessons.map((id,n)=>{
               const lesson=course.find(item=>item.id===id);
-              return `<li><a href="#${id}" ${id===current?'aria-current="page"':''}><span class="pg-side-n">${n+1}</span>${esc(lesson.title)}${isComplete(lesson)?' <span aria-label="Završeno">✓</span>':''}</a></li>`;
+              const active=id===current;
+              const part=hash.split('/')[1]||'c1';
+              const parts=active&&lesson.sections.length>1?`<ol class="pg-side-parts">${lesson.sections.map((item,i)=>{
+                const done=progress.passed[item.sourceKey]===true;
+                return `<li><a href="#${sectionKey(lesson,i)}" ${part==='c'+(i+1)?'aria-current="step"':''} class="${done?'done':''}"><span class="pg-side-dot">${done?'✓':i+1}</span>${esc(item.title)}</a></li>`;
+              }).join('')}</ol>`:'';
+              return `<li class="${active?'is-active':''}"><a href="#${id}" ${active?'aria-current="page"':''}><span class="pg-side-n">${n+1}</span>${esc(lesson.title)}${isComplete(lesson)?' <span aria-label="Završeno">✓</span>':''}</a>${parts}</li>`;
             }).join('')}
           </ul>
         </details>
@@ -109,7 +115,7 @@ function renderChart(chart,key) {
   return `<figure class="visual"><figcaption>${esc(chart.label)}</figcaption>
     <canvas id="chart-${key}" aria-hidden="true"></canvas>
     <ul class="legend">${legend.map(([name,color])=>`<li><span aria-hidden="true" style="background:${color}"></span>${esc(name)}</li>`).join('')}</ul>
-    <details><summary>Prikaži podatke grafikona</summary>${renderTable(data,chart.label)}</details>
+    <details><summary>Prikažite podatke grafikona</summary>${renderTable(data,chart.label)}</details>
   </figure>`;
 }
 
@@ -125,10 +131,10 @@ function renderLab(labData,key) {
 
 function renderNotes(key) {
   return `<div class="notes" id="notes-${key}">
-   <label for="draft-${key}">Napiši zaključak analitičara</label>
+   <label for="draft-${key}">Vaš zaključak analitičara</label>
    <textarea id="draft-${key}" placeholder="Tvrdnja, računica, alternativno objašnjenje i podatak koji bi ga proverio"></textarea>
-   <button type="button" class="secondary">Kopiraj belešku</button>
-   <p class="status" role="status">Kopiranu belešku možeš nalepiti u razgovor za mentorsku proveru.</p>
+   <button type="button" class="secondary">Kopirajte belešku</button>
+   <p class="status" role="status">Kopiranu belešku možete nalepiti u razgovor za mentorsku proveru.</p>
   </div>`;
 }
 
@@ -154,7 +160,7 @@ function renderLesson(lesson,topic) {
         ${total>1?`<p class="pg-kicker">Deo ${i+1} od ${total}</p>`:''}
         <h2>${esc(item.title)}</h2>
         ${item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
-        <label class="chapter-completion"><input type="checkbox" data-completed="${key}" ${progress.passed[item.sourceKey]?'checked':''}> Prošla sam/prošao sam ovaj deo</label>
+        <label class="chapter-completion"><input type="checkbox" data-completed="${key}" ${progress.passed[item.sourceKey]?'checked':''}> Označite ovaj deo kao pređen</label>
         ${i===total-1?`<div class="lesson-project"><h3>Završni zadatak lekcije</h3><p>${esc(lesson.project)}</p></div>`:''}
         ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
           ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}">← ${esc(lesson.sections[i-1].title)}</a>`:'<span></span>'}
@@ -212,12 +218,13 @@ function renderClassicSteps(item,key) {
     blocks.push(['Ideja', text]);
     const theory=renderAcademicNotes(item.sourceKey)+renderLessonFormula(item.sourceKey,key);
     if (theory.trim()) blocks.push(['Pojmovi i formule', theory]);
-    blocks.push(['Primer', `<p class="practical">${esc(item.example)}</p>${item.table?renderTable(item.table,item.title):''}`]);
+    blocks.push(['Primer korak po korak', `<p class="practical">${esc(item.example)}</p>${item.table?renderTable(item.table,item.title):''}`]);
     const lab=[renderChart(item.chart,key),renderLab(item.lab,key),item.marketLab?renderMarketLab():'',item.bookLab?renderBookLab(key):'',
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
-    if (lab.trim()) blocks.push(['Isprobaj', lab]);
-    blocks.push(['Na šta da paziš', `<p class="callout">${esc(item.trap)}</p>`]);
-    if (item.notes) blocks.push(['Tvoj zaključak', renderNotes(item.sourceKey)]);
+    if (lab.trim()) blocks.push(['Isprobajte', lab]);
+    const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
+    blocks.push(['U praksi i česte greške', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<p class="callout"><strong>Na šta treba obratiti pažnju:</strong> ${esc(item.trap)}</p>`]);
+    if (item.notes) blocks.push(['Vaš zaključak', renderNotes(item.sourceKey)]);
   }
   return pgStepList(blocks,key);
 }
@@ -229,21 +236,21 @@ function bindNotes(key,title) {
   textarea.value = progress.notes[key] || '';
   textarea.addEventListener('input',()=>{
     progress.notes[key] = textarea.value;
-    status.textContent = saveProgress() ? 'Nacrt je sačuvan u ovom pregledaču.' : 'Kopiraj nacrt pre zatvaranja ove stranice.';
+    status.textContent = saveProgress() ? 'Nacrt je sačuvan u ovom pregledaču.' : 'Kopirajte nacrt pre zatvaranja ove stranice.';
   });
   root.querySelector('button').addEventListener('click',async()=>{
     if (!textarea.value.trim()) {
       textarea.focus();
-      status.textContent = 'Prvo napiši belešku.';
+      status.textContent = 'Prvo napišite belešku.';
       return;
     }
     try {
       await navigator.clipboard.writeText(title+'\n\n'+textarea.value.trim());
-      status.textContent = 'Beleška je kopirana. Nalepi je u razgovor.';
+      status.textContent = 'Beleška je kopirana. Nalepite je u razgovor.';
     } catch {
       textarea.focus();
       textarea.select();
-      status.textContent = 'Tekst je označen. Kopiraj ga ručno.';
+      status.textContent = 'Tekst je označen. Kopirajte ga ručno.';
     }
   });
 }
@@ -345,6 +352,11 @@ function drawChart(canvas, chart) {
       ctx.fillRect(x-bodyWidth/2,yAt(Math.max(open,close)),bodyWidth,Math.max(2,Math.abs(yAt(open)-yAt(close))));
     });
   }
+  if (window.chartHover) chartHover(canvas,{n,xAt,left,right,top,bottom,band:(right-left)/n,
+    title:i=>(isLine?chart.x:'Sveća')+' '+(i+1),
+    rows:i=>isLine?series.map((s,k)=>({label:s.name,value:s.values[i],color:chartColors[k]})).concat(guides.map(g=>({label:g.name,value:g.value,color:'#59666e'})))
+      :(()=>{const [o,h,l,c]=chart.rows[i],col=c>=o?'#206342':'#a83e2d';return [['Otvaranje',o],['Maksimum',h],['Minimum',l],['Zatvaranje',c],['Telo |C - O|',Math.abs(c-o)]].map(([label,value])=>({label,value,color:col}));})(),
+    points:i=>isLine?series.map((s,k)=>({x:xAt(i),y:yAt(s.values[i]),color:chartColors[k]})):[]});
 }
 
 function bindChart(chart,key) {

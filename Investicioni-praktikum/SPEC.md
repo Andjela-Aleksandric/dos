@@ -26,6 +26,9 @@ Komandu `open` pokrenite u drugom prozoru Terminala dok prvi služi stranicu. Py
 | `dist/technical-lab.js`, `dist/tehnicka/` | Generisane OHLCV serije, grafikoni, tržišni scenariji, simulacije i dve PNG ilustracije |
 | `dist/curriculum.js`, `dist/python-lab.js` | Interaktivne vežbe, ograničeni evaluator izraza, izračunavanja u pregledaču i izvoz Python primera |
 | `dist/program-lekcije.js` | Delovi lekcija po koracima: ideja, pojmovi i formule, primer korak po korak, isprobaj, u praksi i česte greške, zadatak za vežbu |
+| `dist/hover.js` | Zajednički interaktivni sloj za sve grafikone: nišan, istaknute tačke i oblačić sa vrednostima pri prelasku mišem ili dodiru |
+| `dist/praksa.js` | Primeri primene u praksi za delove lekcija koji nisu pisani po koracima |
+| `dist/favicon.svg` | Ikonica sajta sa svećama |
 | `dist/program.js` | Prikaz delova po koracima, biblioteka grafikona na platnu i 20 simulacija (agregacija, statistika, ACF, korelacija, PCA, pretprocesiranje, FOREX i nalozi, automat strategije, model izvršenja, sveće i skener obrazaca, oscilatori, sentiment, performanse, „Trend i doji”, 2D optimizacija, dokumentacija) |
 | `../.github/workflows/pages.yml` | Objava foldera `dist` na GitHub Pages pri svakom push-u na `main` |
 
@@ -42,6 +45,8 @@ Gradivo prati plan predmeta, ali bez oznaka termina. Kurs ima tri modula i 13 le
 | Podaci i statistika | `uvod`, `statistika`, `pretprocesiranje` |
 | Tržišta i analiza | `trzista`, `svece`, `indikatori`, `izvestaji`, `sentiment` |
 | Strategije, testiranje i dokumentacija | `algoritamsko`, `backtest`, `optimizacija`, `rizik`, `dokumentacija` |
+
+Svaki deo lekcije ima iste korake: ideja, pojmovi i formule, primer korak po korak, isprobajte, u praksi i česte greške i zadatak za vežbu. U bočnom meniju se ispod otvorene lekcije vide svi njeni delovi, pa se između njih prelazi jednim klikom. Tekst je pisan akademskim stilom i obraćanjem sa „vi“.
 
 Izgled prati vizuelni identitet FON-a: tamnoplava #032943, mint akcenat #0EDBAC, plava #0967A0, fontovi Crimson Pro i Inter.
 

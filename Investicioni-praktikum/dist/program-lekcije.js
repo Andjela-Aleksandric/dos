@@ -46,7 +46,7 @@ const uvodSections = [
       'Postupak sa predavanja ima tri koraka: (1) upoznati atribute - značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti; (2) pretprocesirati ih - korelacije, normalizacija (ponekad standardizacija); (3) izabrati metodu i funkciju agregacije.'
     ],
     theory: [
-      'Normalizacija svodi atribute na zajednički interval, najčešće [0, 1]. Kod kriterijuma „trošak” (manje je bolje) koristimo 1 − x′ da bi veća normalizovana vrednost uvek značila bolje. Normalizacija maksimumom ne radi za mešovite pozitivne i negativne vrednosti. Opseg [0,1; 0,9] se koristi kada operator (npr. proizvod) ne sme da dobije čistu nulu ili jedinicu.',
+      'Normalizacija svodi atribute na zajednički interval, najčešće [0, 1], pri čemu za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, koristimo 1 − x′, kako bi veća normalizovana vrednost uvek značila bolju ocenu. Normalizacija maksimumom nije primenljiva kada atribut ima i pozitivne i negativne vrednosti, dok se opseg [0,1; 0,9] koristi kada operator, na primer proizvod, ne sme da dobije čistu nulu ili jedinicu.',
       'Operator agregacije A preslikava n vrednosti iz [0, 1] u jednu vrednost iz [0, 1] i mora da zadovolji ograničenost (A(0,…,0) = 0, A(1,…,1) = 1) i monotonost (ako nijedan ulaz ne opadne, ocena ne opada).',
       'Familije operatora: srednje vrednosti (aritmetička, geometrijska, harmonijska), minimum i maksimum (modeluju neophodan, odnosno dovoljan uslov), težinska suma (opštija od srednjih vrednosti), OWA operatori (težine se dodeljuju poziciji u sortiranom nizu, ne kriterijumu), t-norme i t-konorme iz fazi logike (proizvod, Lukašijevičeva, parametarske Hamaherova, Jagerova…) i fazi integrali (Šokeov, Sugenov). Težinska suma ne može da modeluje interakciju kriterijuma; t-norme mogu, ali loše modeluju negaciju.'
     ],
@@ -68,7 +68,7 @@ const uvodSections = [
     experiment: ['Menjajte težine i operator. Posmatrajte kada se poredak menja: minimum kažnjava najslabiju tačku, maksimum nagrađuje najjaču, OWA sa niskim orness-om ponaša se pesimistično.'],
     practice: [
       'U investicionom kontekstu agregacija se koristi za rangiranje akcija (faktorski skorovi), za kreditni skoring i za kombinovanje više tehničkih signala u jedan. Izbor operatora je modelska odluka: da li loša likvidnost sme da se nadoknadi visokim prinosom?',
-      'Visoko korelisani atributi (npr. dva pokazatelja istog rizika) dvostruko ulaze u ocenu. Pre agregacije ih treba izbaciti, spojiti ili im smanjiti težine.'
+      'Visoko korelisani atributi, kao što su dva pokazatelja istog rizika, dvostruko ulaze u ocenu i time nesrazmerno utiču na rezultat, pa ih je pre agregacije potrebno izbaciti, spojiti u jedan ili im smanjiti težine.'
     ],
     pitfalls: [
       'Agregacija bez normalizacije - atribut sa najvećim brojevima dominira.',
@@ -126,7 +126,7 @@ const statistikaSections = [
       'Mnoge statističke metode pretpostavljaju normalnu raspodelu. Dnevni prinosi akcija i valuta po pravilu imaju deblje repove od normalne: padovi od 4-5 standardnih devijacija dešavaju se znatno češće nego što normalna raspodela predviđa.'
     ],
     theory: [
-      'Aritmetička sredina je osetljiva na ekstremne vrednosti i asimetriju. Medijana (50. percentil) je robusnija mera centra. Standardna devijacija uzorka (deli se sa n − 1, Beselova korekcija) opisuje rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja: kvartili Q₁, Q₂, Q₃ i percentili (P₉₀ - oko 90% vrednosti je na toj ili nižoj poziciji). Tačna vrednost percentila zavisi od načina interpolacije.',
+      'Aritmetička sredina osetljiva je na ekstremne vrednosti i asimetriju raspodele, pa je medijana, odnosno 50. percentil, robusnija mera centra. Standardna devijacija uzorka, koja se računa deljenjem sa n − 1 (Beselova korekcija), opisuje rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja: kvartili Q₁, Q₂ i Q₃ dele ih na četiri dela, a percentil P₉₀ označava vrednost na kojoj ili ispod koje se nalazi oko 90% opažanja, pri čemu tačna vrednost zavisi od izabranog načina interpolacije.',
       'Asimetrija (skewness) meri da li je rep duži na jednoj strani; spljoštenost (kurtosis) meri debljinu repova. Za normalnu raspodelu asimetrija je 0, a spljoštenost 3 (višak spljoštenosti 0). Histogram prikazuje empirijsku raspodelu, a box plot kvartile, medijanu i moguće outliere izvan ograda Q₁ − 1,5·IQR i Q₃ + 1,5·IQR.',
       'Testovi normalnosti postavljaju H₀: podaci potiču iz normalne raspodele. Šapiro-Vilk je dobar za manje uzorke; Jarque-Bera se zasniva na asimetriji i spljoštenosti i često se koristi za finansijske podatke; Kolmogorov-Smirnov poredi empirijsku i teorijsku funkciju raspodele. Ako je p < 0,05, odbacujemo H₀; ako je p ≥ 0,05, nemamo dovoljno dokaza protiv H₀ - test nikad ne dokazuje normalnost.'
     ],
@@ -144,7 +144,7 @@ const statistikaSections = [
       'Q₁ = −0,2; Q₃ = 0,3 (linearna interpolacija); IQR = 0,5; donja ograda −0,2 − 0,75 = −0,95 → −3,0 je mogući outlier.',
       'Šta iz ovoga sledi: sredinu i medijanu treba čitati zajedno; velika razlika signalizira asimetriju ili ekstreme.'
     ],
-    experiment: ['Prebacujte između normalne i raspodele sa debelim repovima pri istom σ. Pratite višak spljoštenosti, broj |z| > 3 i p-vrednost Jarque-Bera testa. Smanjite n na 30 i proverite koliko često test „ne vidi” nenormalnost.'],
+    experiment: ['Prebacujte se između normalne raspodele i raspodele sa debelim repovima pri istoj standardnoj devijaciji i pratite višak spljoštenosti, broj opažanja sa |z| > 3 i p-vrednost Jarque-Bera testa. Zatim smanjite veličinu uzorka na 30 i proverite koliko često test ne uspeva da otkrije nenormalnost.'],
     practice: [
       'Rizik zasnovan na σ i normalnoj raspodeli (npr. „pad veći od 3σ se dešava jednom u 740 dana”) kod debelih repova sistematski potcenjuje verovatnoću velikih gubitaka. Zato se uz σ prate i empirijski kvantili (istorijski VaR) i najveći padovi.',
       'Pri velikom n testovi normalnosti odbacuju H₀ i zbog sitnih, praktično nevažnih odstupanja; pri malom n ne odbacuju ni velika. P-vrednost se uvek čita uz veličinu uzorka i grafikon (histogram, Q-Q).'
@@ -157,7 +157,7 @@ const statistikaSections = [
     q('Pozitivan višak spljoštenosti dnevnih prinosa znači da…', ['ekstremni dani su češći nego kod normalne raspodele', 'prinosi su uvek pozitivni', 'raspodela je savršeno simetrična', 'σ precenjuje rizik velikih gubitaka'], 0, 'Debeli repovi: više mase u ekstremima, pa σ potcenjuje rizik.')
   ]),
   stepSection('p2-pokretni', 'Lokalni trend: pokretni prosek i pokretna medijana', {
-    context: ['Šum otežava uočavanje trenda. Pokretni prozor izglađuje seriju tako što svaku tačku zameni sažetkom poslednjih k opažanja. Pokretni prosek je osnova velikog broja tehničkih indikatora (SMA, EMA, MACD, Bolindžerove trake, Envelope).'],
+    context: ['Šum otežava uočavanje trenda, pa pokretni prozor izglađuje seriju tako što svaku tačku zamenjuje sažetkom poslednjih k opažanja. Pokretni prosek je zbog toga osnova velikog broja tehničkih indikatora, uključujući SMA, EMA, MACD, Bollinger trake i Envelope.'],
     theory: [
       'Pokretni prosek MAₜ je aritmetička sredina poslednjih k vrednosti. Izglađuje kratkoročna kolebanja, ali reaguje na outliere i kasni približno (k − 1)/2 perioda za linearnim trendom. Pokretna medijana MMₜ je medijana prozora - robusnija na ekstremne vrednosti i skokove, ali „stepenasta” i teža za analitičku obradu.',
       'Eksponencijalni pokretni prosek (EMA) daje veću težinu novijim opažanjima: EMAₜ = α xₜ + (1 − α) EMAₜ₋₁, uz α = 2/(k + 1). Manje kasni od SMA istog perioda, ali duže „pamti” stari šok (težine opadaju geometrijski, nikada ne postaju nula).',
@@ -188,7 +188,7 @@ const statistikaSections = [
     theory: [
       'Pirsonov koeficijent r ∈ [−1, 1] meri jačinu i smer linearne veze. r ≈ +1 je jaka pozitivna, r ≈ 0 slaba ili odsutna linearna, r ≈ −1 jaka negativna linearna veza. Ekstremne vrednosti mogu snažno uticati na r.',
       'Spirmanov koeficijent je Pirsonov koeficijent izračunat na rangovima: meri monotonu (ne nužno linearnu) vezu i robusniji je na ekstreme. Kendalov τ je još jedna rang-mera. Korelaciona matrica prikazuje koeficijente za sve parove; dijagonala je 1, a matrica je simetrična.',
-      'Autokorelacija ρₖ = Corr(xₜ, xₜ₋ₖ) meri povezanost serije sa sopstvenom prošlošću na kašnjenju k. ACF funkcija otkriva sezonalnost (vrhovi na k = p, 2p…) i pomaže u izboru vremenskih modela. Približne granice značajnosti su ±1,96/√n.',
+      'Autokorelacija ρₖ = Corr(xₜ, xₜ₋ₖ) meri povezanost serije sa sopstvenom prošlošću na kašnjenju k. Autokorelaciona funkcija (ACF) otkriva sezonalnost, koja se ispoljava kao vrhovi na kašnjenjima p, 2p i tako dalje, i pomaže u izboru modela vremenskih serija, pri čemu su približne granice značajnosti ±1,96/√n.',
       'Korelacija ne podrazumeva uzročnost. Dve serije sa trendom (nivoi cena) mogu imati visoku korelaciju bez ikakve veze (lažna korelacija), zato se korelacija u finansijama računa na prinosima.'
     ],
     formulas: [
@@ -238,7 +238,7 @@ const pretprocesiranjeSections = [
       'Ekstrem 120 pomera prosek iznad svih „običnih” vrednosti; medijana ostaje u njihovom opsegu.',
       'Da je reč o vremenskoj seriji cena, forward fill bi dao 45, a interpolacija 47,5 - ali interpolacija koristi vrednost 50 koja stiže tek sledećeg dana.'
     ],
-    experiment: ['Menjajte metod i obrazac nedostajanja. Pratite RMSE popune, promenu volatilnosti i oznaku curenja. Posebno pogledajte MNAR obrazac u kome nedostaju dani velikih padova.'],
+    experiment: ['Menjajte metod popunjavanja i obrazac nedostajanja i pratite RMSE popune, promenu procenjene volatilnosti i oznaku curenja informacija. Posebnu pažnju posvetite MNAR obrascu, u kome nedostaju upravo dani velikih padova, i uočite kako on veštački smanjuje procenjeni rizik.'],
     practice: ['U backtestu važi jednostavno pravilo: dozvoljene su samo metode koje u trenutku t koriste podatke do t. Interpolacija je prihvatljiva za opisnu analizu istorije, ali ne i za simulaciju odluka. Svaka popuna se beleži u kolonu-zastavicu kako bi se kasnije moglo proveriti koliko rezultat zavisi od popunjenih tačaka.'],
     pitfalls: ['Popunjavanje vikenda kao da su nedostajući dani.', 'Popuna prosekom cele serije (koristi budućnost i ignoriše trend).', 'One-hot kodiranje ordinalne promenljive ili label encoding nominalne.', 'Brisanje redova u vremenskoj seriji - dva udaljena dana postaju „uzastopna”.'],
     task: 'Za MNAR obrazac uporedite stvarnu volatilnost i volatilnost posle forward fill-a. Objasnite zašto bi strategija testirana na popunjenim podacima potcenila rizik i kako biste to dokumentovali.'
@@ -267,7 +267,7 @@ const pretprocesiranjeSections = [
       'Detekcija daje signal za proveru, ne dokaz greške. Sledeći korak je provera izvora.'
     ],
     experiment: ['Povećavajte broj ekstremnih tačaka i pratite koliko ih svaka metoda vidi. Uključite winsorizaciju i uporedite sredinu i s pre i posle.'],
-    practice: ['Kod cenovnih serija proverite: podelu akcija (split), dividendu, promenu valute kotacije, praznik sa niskim obimom. Za modele prinosa winsorizacija na 1. i 99. percentil je čest kompromis, ali za procenu rizika (drawdown, VaR) ekstremi se zadržavaju.'],
+    practice: ['Kod cenovnih serija proverite podele akcija (split), isplate dividendi, promene valute kotacije i praznike sa niskim obimom trgovanja. Za modele prinosa winsorizacija na 1. i 99. percentil predstavlja čest kompromis, ali se za procenu rizika, odnosno za drawdown i VaR, ekstremne vrednosti zadržavaju.'],
     pitfalls: ['Automatsko brisanje svega iznad |z| > 3.', 'Granice za winsorizaciju računate na celom uzorku (curenje).', 'Ignorisanje maskiranja kada ima više outliera.', 'Nedokumentovan tretman - rezultat se ne može ponoviti.'],
     task: 'Sa 6 ekstremnih tačaka zapišite koliko označava svaka metoda. Napišite jedno pravilo tretmana koje biste primenili na dnevne prinose za model, i jedno za procenu rizika, i obrazložite razliku.'
   }, 'outlieri', [
@@ -307,7 +307,7 @@ const pretprocesiranjeSections = [
     theory: [
       'Dva pristupa: izbor atributa (feature selection) zadržava podskup originalnih promenljivih - metode filtriranja (jeftinije, često lošije), metode obavijanja (wrapper, skuplje, često bolje) i ugrađene (embedded) metode; ekstrakcija atributa (feature extraction) kreira nove komponente iz postojećih - PCA, LDA, kernel PCA, autoenkoderi.',
       'Analiza glavnih komponenti (PCA) traži ortogonalne pravce (glavne komponente) koji redom objašnjavaju najveći deo varijanse. Prva komponenta PC1 je pravac najvećeg rasipanja. Komponente su linearne kombinacije atributa i nisu međusobno korelisane. Udeo objašnjene varijanse komponente j je λⱼ / Σλ, gde su λ sopstvene vrednosti kovarijacione (ili korelacione) matrice.',
-      'PCA je osetljiva na skalu: atribut u većim jedinicama dominira prvom komponentom. Zato atribute treba standardizovati pre PCA kada su merne jedinice različite. Cena redukcije je delimično izgubljena informacija i teže tumačenje komponenti.'
+      'PCA je osetljiva na skalu atributa, pa atribut izražen u većim jedinicama dominira prvom komponentom. Zato je atribute potrebno standardizovati pre PCA kada su njihove merne jedinice različite, imajući na umu da je cena redukcije dimenzionalnosti delimično izgubljena informacija i teže tumačenje komponenti.'
     ],
     formulas: [
       ['Kovarijaciona matrica', 'Σ = (1/(n − 1)) XᵀX', 'X centrirano'],
@@ -403,7 +403,7 @@ const algoritamskoSections = [
   stepSection('p6-automat', 'Od ideje do automatskog pravila', {
     context: [
       'Algoritamsko (automatsko) trgovanje znači da se odluke o otvaranju i zatvaranju pozicija donose po unapred zapisanom pravilu, bez ručne intervencije. Prednosti iz vežbi: smanjuje gubitke zbog emocija, ne zahteva sedenje ispred ekrana, gradi disciplinu i omogućava praćenje više instrumenata istovremeno. Cena: pravilo mora biti potpuno precizno - računar ne „razume” nameru.',
-      'Pravila ovde zapisujemo tako da ih razume svako: rečima, logičkim izrazima, pseudokodom i dijagramom toka. Onda ih proveravamo u simulaciji. Kad je pravilo jasno zapisano, prevesti ga u bilo koji programski jezik je tehnički posao.'
+      'Pravila ovde zapisujemo na način razumljiv svakome - rečima, logičkim izrazima, pseudokodom i dijagramom toka - a zatim ih proveravamo u simulaciji. Kada je pravilo jasno i nedvosmisleno zapisano, njegovo prevođenje u bilo koji programski jezik postaje čisto tehnički zadatak.'
     ],
     theory: [
       'Tipovi programa na platformama za trgovanje (koncept je isti na svim platformama): strategija ili „ekspert” (prati tržište, samostalno otvara i zatvara pozicije, može se testirati na istorijskim podacima); prilagođeni indikator (izračunava i crta vrednosti, ali ne trguje); skripta (jednokratno izvršava niz naredbi); biblioteka (skup korisničkih funkcija).',
@@ -505,7 +505,7 @@ const sveceSections = [
     ],
     formulas: [
       ['Uzlazni trend od N barova', '∀k ∈ {1…N}: C₋ₖ > O₋ₖ'],
-      ['Ishod obrasca', 'Δ_h = (C_{t+h} − C_t) / pip'],
+      ['Ishod obrasca', 'Δₕ = (Cₜ₊ₕ − Cₜ) / pip'],
       ['Standardna greška proseka', 'SE = s / √n,  interval ≈ x̄ ± 2·SE']
     ],
     exampleIntro: ['Obrazac „doji posle tri opadajuća bara” pojavio se 18 puta.'],
@@ -515,7 +515,7 @@ const sveceSections = [
       'Razlika od 3,9 pipsa manja je od tipičnog spreda + slučajne greške. Šta iz ovoga sledi: nema dovoljno dokaza.',
       'Da bi ista razlika bila značajna, trebalo bi otprilike (2·22/3,9)² ≈ 127 slučajeva.'
     ],
-    experiment: ['Menjajte toleranciju doji-ja, N i horizont. Pratite broj slučajeva i interval. Promenite seriju (seme) i proverite da li „dobar” obrazac ostaje dobar.'],
+    experiment: ['Menjajte toleranciju doji sveće, broj barova N i horizont ishoda, pri čemu pratite broj slučajeva i širinu intervala poverenja. Zatim promenite seriju (seme) i proverite da li obrazac koji je delovao uspešno zadržava svoju prednost i na novim podacima.'],
     practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada: hipoteza → pravilo sa unapred zadatim pragom → poređenje uslovnog i bezuslovnog ishoda → test na drugom periodu. Tek obrazac koji preživi ovu proveru ulazi u strategiju.'],
     pitfalls: ['Zaključak iz nekoliko upečatljivih primera na grafikonu.', 'Podešavanje tolerancije dok obrazac „ne proradi”.', 'Poređenje bez osnove (bezuslovnog proseka).', 'Ignorisanje spreda kada je efekat nekoliko pipsa.'],
     task: 'Pronađite kombinaciju (x, N, h) gde obrazac izgleda profitabilno, a zatim promenite seme serije tri puta. Zapišite koliko puta je efekat ostao istog znaka i šta to govori o obrascu.'
@@ -528,10 +528,10 @@ const sveceSections = [
 /* ===== Oscilatori i presek proseka ===== */
 const oscilatoriSections = [
   stepSection('p8-oscilatori', 'Presek pokretnih proseka, Envelope i stohastički oscilator', {
-    context: ['Pored SMA, EMA, RSI, MACD, Bolindžerovih traka i ATR-a (prethodni delovi ove lekcije), na vežbama smo radili i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
+    context: ['Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a (prethodni delovi ove lekcije), na vežbama smo radili i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
     theory: [
       'Presek proseka: kraći MA brže reaguje na promenu cene. BUY signal nastaje kada kraći MA pređe preko dužeg: na prethodnom baru MA_k < MA_d, a na tekućem MA_k > MA_d. SELL simetrično. Uslov mora sadržati oba bara - samo „MA_k > MA_d” bio bi stanje (režim), a ne događaj (presek).',
-      'Envelope se sastoji od dva pokretna proseka pomerena za fiksni procenat p naviše i naniže. Proboj gornje trake tumači se kao znak za prodaju (kontra-trend, očekivanje povratka ka proseku), proboj donje kao znak za kupovinu. Za razliku od Bolindžerovih traka, širina ne zavisi od volatilnosti.',
+      'Envelope se sastoji od dva pokretna proseka pomerena za fiksni procenat p naviše i naniže. Proboj gornje trake tumači se kao znak za prodaju (kontra-trend, očekivanje povratka ka proseku), proboj donje kao znak za kupovinu. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti.',
       'Stohastički oscilator ima dve linije: %K pokazuje gde je zatvaranje unutar raspona poslednjih n barova (0 = na minimumu, 100 = na maksimumu); %D je pokretni prosek %K. Signali: presek linija - moguća promena smera; prelazak iznad 80 - ulazak u zonu prekupljenosti; ostanak iznad 80 - snažan uzlazni trend; prelazak ispod 20 - zona preprodatosti; ostanak ispod 20 - snažan silazni trend.'
     ],
     formulas: [
@@ -555,7 +555,7 @@ const oscilatoriSections = [
   }, 'oscilatori', [
     q('Zašto BUY presek zahteva uslov i na prethodnom baru?', ['Da bude sporiji', 'Da se detektuje događaj preseka, a ne samo stanje', 'Zbog spreda', 'Nije potrebno'], 1, 'Bez prethodnog bara signal bi se ponavljao na svakom baru trenda.'),
     q('%K = 90 znači…', ['cena je 90% iznad proseka', 'zatvaranje je blizu vrha raspona poslednjih n barova', 'RSI je 90', 'prodaj'], 1, '%K meri položaj zatvaranja u rasponu.'),
-    q('Po čemu se Envelope razlikuje od Bolindžerovih traka?', ['Koristi EMA', 'Širina je fiksni procenat, ne zavisi od volatilnosti', 'Nema srednje linije', 'Koristi obim'], 1, 'Bolindžer koristi standardnu devijaciju, Envelope fiksni procenat.')
+    q('Po čemu se Envelope razlikuje od Bollinger traka?', ['Koristi EMA', 'Širina je fiksni procenat, ne zavisi od volatilnosti', 'Nema srednje linije', 'Koristi obim'], 1, 'Bolindžer koristi standardnu devijaciju, Envelope fiksni procenat.')
   ])
 ];
 
@@ -614,7 +614,7 @@ const performanseSections = [
     experiment: ['Menjajte uspešnost i odnos prosečnog dobitka i gubitka; promenite seme (redosled naloga) i uporedite drawdown pri istom profitu.'],
     practice: ['U izveštaju strategije uvek prikazujemo: broj naloga, neto profit, PF, maks. drawdown (USD i %), krivu kapitala i podvodni grafikon. Pri izboru parametara (lekcija o optimizaciji) često se traži kompromis: najveći profit uz drawdown ispod unapred zadate granice.'],
     pitfalls: ['Win rate kao jedino merilo.', 'Drawdown kao max − min bez redosleda.', 'PF na malom broju naloga.', 'Poređenje strategija sa različitim periodima ili veličinom pozicije.'],
-    task: 'Podesite uspešnost 35%. Pronađite najmanji odnos W̄/L̄ pri kome je očekivanje pozitivno i proverite formulom. Zatim za isti skup parametara zapišite najmanji i najveći drawdown kroz pet različitih semena.'
+    task: 'Podesite uspešnost na 35% i pronađite najmanji odnos prosečnog dobitka i prosečnog gubitka (W̄/L̄) pri kome je očekivanje pozitivno, a zatim rezultat proverite formulom. Potom za isti skup parametara zapišite najmanji i najveći drawdown kroz pet različitih semena i uočite koliko redosled naloga utiče na rizik.'
   }, 'performanse', [
     q('Bruto dobit 30.000, bruto gubitak 20.000. Koliki je PF?', ['0,67', '1,5', '10.000', '50'], 1, '30.000 / 20.000 = 1,5.'),
     q('Stanja: 100 → 80 → 150 → 120. Koliki je maks. drawdown %?', ['20%', '46,7%', '20% (150 → 120 i 100 → 80 su jednaki)', '50%'], 2, '100 → 80 je 20%, 150 → 120 je 20%; razlika max − min (70) nije drawdown.'),
@@ -670,7 +670,7 @@ const optimizacija2dStep = stepSection('v10-optimizacija2d', 'Optimizacija dva p
   ],
   exampleIntro: ['Postupak bez curenja, korak po korak:'],
   guided: [
-    'Podelite podatke: optimizacioni period (npr. barovi 1-1000) i test period posle njega (1001-1500). Test se ne gleda dok izbor nije gotov.',
+    'Podatke podelite na optimizacioni period, na primer barove od 1 do 1000, i test period koji sledi posle njega, od 1001 do 1500. Rezultati na test periodu ne gledaju se sve dok izbor parametara nije završen.',
     'Izaberite kriterijum i mrežu (TP i SL od 20 do 100 pipsa, korak 10).',
     'Na mapi izaberite polje na platou, zapišite izbor i obrazloženje.',
     'Tek tada pokrenite test sa zamrznutim parametrima i uporedite rezultate. Ako je pad velik - izbor je bio prilagođen šumu.'

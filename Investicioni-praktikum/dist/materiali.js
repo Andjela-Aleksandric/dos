@@ -1,17 +1,17 @@
 const materialTopics = [
   {
     id:'osnove', title:'Podaci i statistika', terms:'P1-P3 · V2-V3',
-    intro:'Odakle krećemo kada imamo podatke koji teku kroz vreme: odluka sa više kriterijuma, statistika serija i priprema podataka, uz Python vežbe.',
+    intro:'Polazna tačka kursa su podaci koji teku kroz vreme: odlučivanje na osnovu više kriterijuma, statistička analiza vremenskih serija i priprema podataka, uz prateće Python vežbe.',
     lessons:['uvod','statistika','pretprocesiranje']
   },
   {
     id:'analiza', title:'Tržišta i analiza', terms:'P4-P10 · V4-V9',
-    intro:'Kako nastaje cena, šta nam govore sveće i indikatori, kako čitamo finansijske izveštaje i raspoloženje tržišta.',
+    intro:'Kako nastaje cena, šta nam govore sveće i tehnički indikatori i kako tumačimo finansijske izveštaje i raspoloženje tržišta.',
     lessons:['trzista','svece','indikatori','izvestaji','sentiment']
   },
   {
     id:'strategije', title:'Strategije, testiranje i dokumentacija', terms:'P6, P11-P13 · V10-V13',
-    intro:'Od pravila koje može da izvrši računar, preko backtesta, performansi i optimizacije, do rizika i seminarskog rada.',
+    intro:'Od pravila koje računar može da izvrši, preko backtesta, merenja performansi i optimizacije, do upravljanja rizikom i pisanja seminarskog rada.',
     lessons:['algoritamsko','backtest','optimizacija','rizik','dokumentacija']
   }
 ];
@@ -24,16 +24,16 @@ function topicForMaterial(hash) {
 const interactiveFormulas = {
   return:{name:'Dnevni prinos', expression:'r = (Pₜ − Pₜ₋₁) / Pₜ₋₁', fixed:'Prethodna cena Pₜ₋₁ = 100',
     label:'Današnja cena Pₜ', min:80,max:120,initial:107,
-    work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunaj prinos u Pythonu','#statistika/c5/vezba-return']},
+    work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunajte prinos u Pythonu','#statistika/c5/vezba-return']},
   rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:'RS = prosečan dobitak / prosečan gubitak',
     label:'Odnos RS',min:0,max:6,step:0.1,initial:3,
-    work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Prati RSI na grafikonu','#svece/c7']},
-  bands:{name:'Bolindžerove trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:'SMA = 100, standardna devijacija s = 2',
+    work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Pratite RSI na grafikonu','#svece/c7']},
+  bands:{name:'Bollinger trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:'SMA = 100, standardna devijacija s = 2',
     label:'Multiplikator k',min:0.5,max:4,step:0.1,initial:2,
-    work:x=>`100 ± ${num(x)} × 2 daje ${num(100-x*2)} i ${num(100+x*2)}`,link:['Isprobaj strategiju sa trakama','#backtest/c2']},
+    work:x=>`100 ± ${num(x)} × 2 daje ${num(100-x*2)} i ${num(100+x*2)}`,link:['Isprobajte strategiju sa trakama','#backtest/c2']},
   drawdown:{name:'Pad od prethodnog vrha',expression:'Pad = trenutna vrednost / prethodni vrh − 1',
     fixed:'Prethodni vrh portfolija = 120',label:'Trenutna vrednost portfolija',min:60,max:120,initial:90,
-    work:x=>`${num(x)} / 120 − 1 = ${num((x/120-1)*100)}%`,link:['Izračunaj pad u Pythonu','#backtest/c3/vezba-drawdown']}
+    work:x=>`${num(x)} / 120 − 1 = ${num((x/120-1)*100)}%`,link:['Izračunajte pad u Pythonu','#backtest/c3/vezba-drawdown']}
 };
 
 function renderHeroCandles() {
@@ -51,7 +51,7 @@ function renderLessonFormula(section,key) {
   if (section==='2-2/c4') return renderFormulaCalculator('bands','formula-'+key+'/formule');
   if (section==='2-5/c3') {
     return `<nav class="step-nav" aria-label="Formule za simulaciju">
-      <a href="#indikatori/c4/formule">Formula za Bolindžerove trake</a>
+      <a href="#indikatori/c4/formule">Formula za Bollinger trake</a>
       <a href="#backtest/c3/formule">Formula za pad od vrha</a>
     </nav>`;
   }
@@ -77,7 +77,7 @@ function renderMaterialHub() {
           <h3>${esc(topic.title)}</h3>
           <p>${esc(topic.intro)}</p>
           <ol class="pg-card-lessons">${topic.lessons.map(id=>`<li>${esc(course.find(l=>l.id===id).title)}</li>`).join('')}</ol>
-          <span class="topic-action">Otvori modul</span>
+          <span class="topic-action">Otvorite modul</span>
         </a>
       </article>`).join('')}</div>
   </section>`;
