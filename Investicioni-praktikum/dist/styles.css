@@ -153,10 +153,10 @@ footer{padding:0 0 30px;color:var(--muted);font-size:.85rem}
 .ta-heading{display:flex;align-items:baseline;gap:8px 16px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .ta-heading h3{font-size:1.23rem}
 .ta-heading span,.ta-legend,.ta-source figcaption{font-size:.85rem;color:var(--muted)}
-.ta-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:11px 0}
+.ta-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px 14px;margin:11px 0}
 .ta-fields label,.ta-time{font-size:.91rem;min-width:0}
+.ta-fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;line-height:1.3}
 .ta-fields input{width:100%;display:block;margin-top:4px;min-height:43px;border:1px solid #98a3aa;border-radius:8px;background:white;color:var(--ink);font:inherit;padding:7px 9px}
-.ta-fields select,.ta-time select{margin-top:5px}
 .ta-toggles{border:0;display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;padding:0;font-size:.9rem}
 .ta-toggles legend{font-weight:730;margin-bottom:6px}
 .ta-toggles input{accent-color:var(--green)}
@@ -252,13 +252,14 @@ mark{color:inherit;background:linear-gradient(175deg,transparent 57%,var(--marke
 
 .practical{color:#25343f}
 select{
-  appearance:none;display:block;inline-size:100%;min-inline-size:0;min-block-size:46px;
-  padding:9px 36px 9px 12px;border:1px solid #a7b4bc;border-radius:10px;
+  appearance:none;display:block;inline-size:100%;min-inline-size:0;block-size:44px;flex:none;
+  padding:8px 36px 8px 12px;border:1px solid #a7b4bc;border-radius:10px;
   background:
     linear-gradient(45deg,transparent 50%,var(--green) 50%) right 19px center / 5px 5px no-repeat,
     linear-gradient(135deg,var(--green) 50%,transparent 50%) right 14px center / 5px 5px no-repeat,
     #f9fbfd;
-  color:var(--ink);font-size:1rem;font-weight:640;line-height:1.35;cursor:pointer
+  color:var(--ink);font-size:1rem;font-weight:640;line-height:1.35;cursor:pointer;
+  white-space:nowrap;text-overflow:ellipsis
 }
 select:enabled:hover{border-color:#6f8696;background-color:#ebf2f7}
 select:disabled{opacity:1;cursor:default;border-color:#d1d8dd;background-color:#ebeff1;color:#535f68}
@@ -268,14 +269,14 @@ select:disabled{opacity:1;cursor:default;border-color:#d1d8dd;background-color:#
 
 @supports (appearance:base-select) and selector(::picker(select)){
   select,::picker(select){appearance:base-select}
-  select{background-image:none;padding-inline:12px;gap:10px}
+  select{display:flex;align-items:center;background-image:none;padding-inline:12px;gap:10px}
   select::picker-icon{
-    content:"";flex:none;width:7px;height:7px;margin:0 3px 4px auto;
+    content:"";flex:none;width:7px;height:7px;margin:0 3px 3px auto;
     border-right:2px solid currentColor;border-bottom:2px solid currentColor;
     align-self:center;color:var(--green);transform:rotate(45deg)
   }
   select:open{border-color:#60798b;background-color:#e9f1f6}
-  select:open::picker-icon{margin-bottom:0;transform:rotate(225deg)}
+  select:open::picker-icon{margin:3px 3px 0 auto;transform:rotate(225deg)}
   select:disabled::picker-icon{color:inherit}
   ::picker(select){
     margin-block:5px;max-block-size:min(21rem,55dvh);overflow:auto;overscroll-behavior:contain;
@@ -329,6 +330,7 @@ select:disabled{opacity:1;cursor:default;border-color:#d1d8dd;background-color:#
 .py-work-area h4{margin:0 0 6px;font-size:1.02rem}
 .py-work-area .micro{margin-top:6px}
 .py-controls{margin:12px 0}
+.py-controls-comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(170px,28%)),1fr))}
 .py-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:14px 0}
 .py-metrics > div{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;padding:7px 10px;background:#fffdf8;border:1px solid #d7dee3;border-radius:8px}
 .py-metrics dt{font-size:.85rem;color:var(--muted);line-height:1.35}
@@ -397,7 +399,7 @@ select:disabled{opacity:1;cursor:default;border-color:#d1d8dd;background-color:#
 .pg-pitfalls{margin:12px 0 0;padding:12px 14px 12px 32px;background:#fbf2e8;border-left:4px solid #a86a35;border-radius:0 8px 8px 0;display:grid;gap:5px}
 .pg-lab .ta-heading{margin-bottom:10px}
 .pg-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 16px;margin:6px 0 14px}
-.pg-control{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:650;color:#2c3a44}
+.pg-control{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-width:0;font-size:.86rem;font-weight:650;line-height:1.3;color:#2c3a44}
 .pg-control output{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .pg-control input[type=text]{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff}
 .pg-check{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:650;align-self:end;padding-bottom:6px}
@@ -871,16 +873,6 @@ body[data-modul] .pg-route-title{color:var(--mod)}
 /* Bočni meni: lekcije uvučene ispod naziva modula */
 .sidebar-modules details[data-topic]>.module-side-links{margin:6px 0 8px 14px!important;padding-left:10px!important;border-left:1px solid color-mix(in srgb,var(--mod) 30%,transparent)}
 .sidebar-modules details[data-topic] .pg-side-parts{margin-left:10px}
-/* Padajući meniji u simulacijama: svi u jednom redu, tekst i strelica u istoj liniji */
-.ta-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px 14px;align-items:end}
-.ta-fields label{display:flex;flex-direction:column;gap:5px;line-height:1.3}
-.ta-fields select,.ta-time select{margin-top:0}
-select{min-block-size:42px;padding-block:8px}
-@supports (appearance:base-select) and selector(::picker(select)){
-  select{display:flex;align-items:center}
-  select::picker-icon{margin:0 3px 3px auto}
-  select:open::picker-icon{margin:3px 3px 0 auto}
-}
 /* Dugmad za prethodni i sledeći deo: tekst u jednom redu i centriran */
 .chapter-actions{display:flex;flex-wrap:nowrap;gap:12px}
 .chapter-actions>*{flex:1 1 0;min-width:0;max-width:none!important}

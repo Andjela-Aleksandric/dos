@@ -41,7 +41,7 @@ const pyLabs = {
       ['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[2,'Zaokret naniže'],[3,'Bočni raspon']]],
       ['rule','Detaljan prikaz',[['rsi','RSI(2)'],['sma','Presek SMA'],['macd','MACD'],['bands','Bollinger trake']]],
       ['threshold','RSI prag ulaza',[5,10,15,25],10],
-      ['trend','RSI filter trenda',[['on','Zatvaranje iznad SMA(200)'],['off','Isključen']]],
+      ['trend','RSI filter trenda',[['on','Iznad SMA(200)'],['off','Isključen']]],
       ['fast','Kraći SMA',[5,10,15],10],['slow','Duži SMA',[20,30,50],30],
       ['window','Prozor Bollinger traka',[10,15,20,30],20],['band','Širina Bollinger traka (k)',[1,1.5,2,2.5],2],
       ['fee','Trošak po nalogu · bp',[0,5,10,25],10]
@@ -487,7 +487,7 @@ function renderPythonLab(term) {
       <h4>Isprobajte na podacima</h4>
       <p>${lab.steps}</p>
       <p class="micro">Simulirane dnevne serije za poređenje postupaka.</p>
-      <div class="ta-fields py-controls">${fields}</div>
+      <div class="ta-fields py-controls${term===11?' py-controls-comparison':''}">${fields}</div>
       ${term===12?`<div class="ta-controls">
         <button type="button" class="cta" data-py-reveal>Zamrznite izbor i prikažite test</button>
         <button type="button" class="secondary" data-py-reset hidden>Novi eksperiment</button>
