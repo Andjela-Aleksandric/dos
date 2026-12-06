@@ -211,7 +211,7 @@ function renderClassicSteps(item,key) {
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
     if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
     const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
-    blocks.push(['U praksi i česte greške', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<p class="callout"><strong>Na šta treba obratiti pažnju:</strong> ${esc(item.trap)}</p>`]);
+    blocks.push(['U praksi i česte greške', `${renderSlucaj(item.sourceKey)}${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<p class="callout"><strong>Na šta treba obratiti pažnju:</strong> ${esc(item.trap)}</p>`]);
     if (item.notes) blocks.push(['Vaš zaključak', renderNotes(item.sourceKey)]);
   }
   return pgStepList(blocks,key);

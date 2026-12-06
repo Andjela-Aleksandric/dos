@@ -134,7 +134,7 @@ const statistikaSections = [
       ['Aritmetička sredina', 'x̄ = (1/n) Σ xᵢ'],
       ['St. devijacija uzorka', 's = √[ Σ (xᵢ − x̄)² / (n − 1) ]'],
       ['Interkvartilni raspon', 'IQR = Q₃ − Q₁'],
-      ['Asimetrija / spljoštenost', 'S = m₃ / m₂^{3/2},  K = m₄ / m₂²', 'mₖ = (1/n) Σ (xᵢ − x̄)ᵏ'],
+      ['Asimetrija / spljoštenost', 'S = m₃ / m₂^(3/2),  K = m₄ / m₂²', 'mₖ = (1/n) Σ (xᵢ − x̄)ᵏ'],
       ['Jarque-Bera', 'JB = n/6 · (S² + (K − 3)²/4)', 'pod H₀ ~ χ² sa 2 stepena slobode']
     ],
     exampleIntro: ['Pet dnevnih prinosa iznosi 0,4%, −0,2%, 0,1%, 0,3% i −3,0%.'],
@@ -164,7 +164,7 @@ const statistikaSections = [
       'Izbor dužine prozora k je kompromis. Mali prozor verno prati seriju, ali propušta i šum, dok veliki daje glatku krivu, ali kasni i odseca vrhove ciklusa. Za prvih k − 1 tačaka prosek nije definisan.'
     ],
     formulas: [
-      ['Pokretni prosek', 'MAₜ = (1/k) Σᵢ₌₀^{k−1} xₜ₋ᵢ'],
+      ['Pokretni prosek', 'MAₜ = (1/k) Σᵢ₌₀ᵏ⁻¹ xₜ₋ᵢ'],
       ['Pokretna medijana', 'MMₜ = medijana(xₜ₋ₖ₊₁, …, xₜ)'],
       ['Eksponencijalni prosek', 'EMAₜ = α xₜ + (1 − α) EMAₜ₋₁,  α = 2/(k + 1)']
     ],
@@ -228,7 +228,7 @@ const pretprocesiranjeSections = [
       'Za trgovanje je najvažnije ovo: neradni dan (vikend, praznik) nije nedostajuća vrednost - tog dana nije bilo trgovanja i ne treba ga popunjavati. Nedostajuća je cena u radnoj sesiji.'
     ],
     formulas: [
-      ['Forward fill', 'x̂ₜ = x_{poslednje poznato ≤ t}', 'koristi samo prošlost'],
+      ['Forward fill', 'x̂ₜ = poslednja poznata vrednost do trenutka t', 'koristi samo prošlost'],
       ['Linearna interpolacija', 'x̂ₜ = xₐ + (x_b − xₐ)(t − a)/(b − a)', 'zahteva budući x_b']
     ],
     exampleIntro: ['Prihodi: 40, 45, -, 50, 120 (primer sa predavanja).'],

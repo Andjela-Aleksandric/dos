@@ -260,6 +260,5 @@ function renderAcademicNotes(sourceKey) {
   const notes=[...(academicNotes[sourceKey]||[]),...(appliedNotes[sourceKey]||[])];
   if (!notes.length) return '';
   return `<div class="academic-notes">${notes.map(([title,body])=>
-    `<div><h3>${esc(title)}</h3>${[body].flat().map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</div>`).join('')}
-    ${courseSources[sourceKey]?`<p class="micro">${esc(courseSources[sourceKey])}</p>`:''}</div>`;
+    `<div><h3>${esc(title)}</h3>${[body].flat().map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</div>`).join('')}</div>`;
 }

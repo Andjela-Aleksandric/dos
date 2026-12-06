@@ -1275,7 +1275,7 @@ function renderSteps(item, key) {
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + (formulas ? `<div class="pg-formulas">${formulas}</div>` : '') + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
-    ['U praksi i česte greške', paras(st.practice) + pitfalls]
+    ['U praksi i česte greške', renderSlucaj(item.sourceKey) + paras(st.practice) + pitfalls]
   ], key);
 }
 function bindSteps(item, key) {

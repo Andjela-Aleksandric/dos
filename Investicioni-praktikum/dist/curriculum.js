@@ -178,7 +178,7 @@ function renderPythonPractice(number,key) {
     ${number===11?renderFormulaCalculator('drawdown','formula-'+key+'/formule'):''}
     ${renderPythonLab(number)}
     <details class="py-quick-check"><summary>Vežba pisanja Python izraza</summary>${term.exercises.map(renderDosExercise).join('')}</details>
-    <p class="micro dos-source">Materijal sa predmeta · ${esc(term.source)}</p>`;
+    `;
 }
 
 function bindPythonPractice(number) {
