@@ -880,6 +880,9 @@ body[data-modul] .pg-route-title{color:var(--mod)}
 .pg-template{white-space:pre-wrap;margin:12px 0;color:var(--ink)}
 /* Podnožje */
 .site-footer{margin-top:40px;padding:0;background:var(--dark);color:#c9d7e2;border-top:3px solid var(--mint)}
+.site-footer a{color:inherit}
+.site-footer a:is(:hover,:focus-visible){color:var(--mint)}
+.site-footer a:focus-visible{outline-color:var(--mint)}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;font-size:.85rem}
 @media(max-width:600px){.footer-bottom{flex-direction:column}}
 /* Mobilni prikaz: široke tabele i mape se skroluju unutar svog okvira, a ne šire stranicu */
