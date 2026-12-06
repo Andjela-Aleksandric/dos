@@ -1160,23 +1160,15 @@ stepWidgets.dokumentacija = {
   render: key => `<section class="ta-lab pg-lab" id="pg-${key}">
     <div class="ta-heading"><h3>Struktura seminarskog rada i šablon</h3><span>dokumentacija</span></div>
     <ul class="pg-doc-outline">${pgDocItems.map(([t, d]) => `<li><strong>${esc(t)}</strong> - ${esc(d)}</li>`).join('')}</ul>
-    <div class="pg-controls">
-      <label class="pg-control">Naziv strategije<input type="text" data-tpl="name" value="Trend i doji"></label>
-      <label class="pg-control">Instrumenti<input type="text" data-tpl="inst" value="EUR/USD, USD/JPY"></label>
-      <label class="pg-control">Perioda bara<input type="text" data-tpl="tf" value="M15"></label>
-      <label class="pg-control">Optimizacija (od-do)<input type="text" data-tpl="opt" value="1.1.2019. - 31.12.2020."></label>
-      <label class="pg-control">Test (od-do)<input type="text" data-tpl="test" value="1.1.2021. - 30.6.2021."></label>
-      <label class="pg-control">Parametri (naziv = od : korak : do)<input type="text" data-tpl="par" value="n = 10 : 1 : 20, x = 0 : 1 : 10, TP = 400 : 50 : 1000, SL = −1000 : 50 : −400"></label>
-    </div>
-    <textarea class="pg-template" data-out rows="14" aria-label="Generisani šablon dokumentacije" readonly></textarea>
+    <pre class="pg-template" data-out aria-label="Primer šablona dokumentacije"></pre>
     <div class="ta-controls"><button type="button" class="secondary" data-copy>Kopirajte šablon</button></div>
     <p class="status" role="status" data-status></p>
   </section>`,
   bind: key => {
     const root = byId('pg-' + key);
     const fill = () => {
-      const v = Object.fromEntries([...root.querySelectorAll('[data-tpl]')].map(i => [i.dataset.tpl, i.value]));
-      root.querySelector('[data-out]').value = `Seminarski rad - strategija „${v.name}”
+      const v = {name: 'Trend i doji', inst: 'EUR/USD, USD/JPY', tf: 'M15', opt: '1.1.2019. - 31.12.2020.', test: '1.1.2021. - 30.6.2021.', par: 'n = 10 : 1 : 20, x = 0 : 1 : 10, TP = 400 : 50 : 1000, SL = −1000 : 50 : −400'};
+      root.querySelector('[data-out]').textContent = `Seminarski rad - strategija „${v.name}”
 Početni kapital: 100.000 USD
 
 1. Teorijske osnove
@@ -1195,11 +1187,10 @@ Početni kapital: 100.000 USD
 5. Kod strategije (prilog)
 6. Literatura`;
     };
-    root.querySelectorAll('[data-tpl]').forEach(i => i.addEventListener('input', fill));
     root.querySelector('[data-copy]').addEventListener('click', async () => {
       const st = root.querySelector('[data-status]');
-      try { await navigator.clipboard.writeText(root.querySelector('[data-out]').value); st.textContent = 'Šablon je kopiran.'; }
-      catch { root.querySelector('[data-out]').select(); st.textContent = 'Tekst je označen - kopirajte ga ručno.'; }
+      try { await navigator.clipboard.writeText(root.querySelector('[data-out]').textContent); st.textContent = 'Šablon je kopiran.'; }
+      catch { st.textContent = 'Kopiranje nije uspelo, označite tekst i kopirajte ga ručno.'; }
     });
     fill();
     return () => {};

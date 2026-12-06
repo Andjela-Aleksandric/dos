@@ -187,7 +187,6 @@ function renderLesson(lesson,topic) {
     if (item.lab) bindLab(item.lab,key);
     if (item.marketLab) lessonCleanup.push(bindMarketLab());
     if (item.strategyLab) lessonCleanup.push(bindStrategyLab());
-    if (item.notes) bindNotes(item.sourceKey,lesson.title);
     if (item.chart?.type) bindChart(item.chart,key);
   });
 }
@@ -212,7 +211,6 @@ function renderClassicSteps(item,key) {
     if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
     const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
     blocks.push(['U praksi', `${renderSlucaj(item.sourceKey)}${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}`]);
-    if (item.notes) blocks.push(['Vaš zaključak', renderNotes(item.sourceKey)]);
   }
   return pgStepList(blocks,key);
 }

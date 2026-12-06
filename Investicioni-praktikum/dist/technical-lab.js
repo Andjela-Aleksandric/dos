@@ -370,10 +370,10 @@ function renderStrategyLab() {
     </div>
     <p class="ta-feedback" data-strategy="description"></p>
     <div class="ta-fields">
-      <label data-option="threshold">RSI prag ulaza<input data-strategy="threshold" type="number" min="1" max="49" step="1" value="30"></label>
-      <label data-option="exit">RSI prag izlaza<input data-strategy="exit" type="number" min="50" max="99" step="1" value="50"></label>
-      <label data-option="width">Širina trake k<input data-strategy="width" type="number" min="0.5" max="4" step="0.1" value="2"></label>
-      <label>Trošak po nalogu · bazni poeni<input data-strategy="cost" type="number" min="0" max="300" step="1" value="10"></label>
+      <label data-option="threshold">RSI prag ulaza<select data-strategy="threshold"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30" selected>30</option><option value="35">35</option><option value="40">40</option></select></label>
+      <label data-option="exit">RSI prag izlaza<select data-strategy="exit"><option value="50" selected>50</option><option value="55">55</option><option value="60">60</option><option value="65">65</option><option value="70">70</option><option value="75">75</option></select></label>
+      <label data-option="width">Širina trake k<select data-strategy="width"><option value="1">1</option><option value="1.5">1,5</option><option value="2" selected>2</option><option value="2.5">2,5</option><option value="3">3</option></select></label>
+      <label>Trošak po nalogu · bazni poeni<select data-strategy="cost"><option value="0">0</option><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option></select></label>
     </div>
     <fieldset class="ta-toggles"><legend>Filteri za ulaz</legend>
       <label><input type="checkbox" data-strategy="trend"> Zatvaranje iznad SMA(200)</label>
