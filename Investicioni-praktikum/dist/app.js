@@ -373,6 +373,7 @@ function render() {
     byId('content-layout').classList.toggle('materials-home',!lesson);
     byId('program').hidden = !lesson;
     const activeTopic = topicForMaterial(hash);
+    document.body.dataset.modul = lesson ? (activeTopic?.id || '') : '';
     byId('overview-hero').hidden = Boolean(lesson);
     if (lesson) {
       progress.last = lesson.id;

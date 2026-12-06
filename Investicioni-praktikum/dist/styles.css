@@ -837,3 +837,21 @@ canvas.pg-draggable{touch-action:none}
 .pg-case-tok button:hover{text-decoration:underline}
 .pg-case-tok p{margin:3px 0 0;font-size:.92rem;line-height:1.55;max-width:none}
 .pg-case.second .pg-case-head{background:linear-gradient(120deg,#0b4569,#0967a0)}
+
+/* Boje modula: svaki modul ima svoj akcenat, a dugmad ostaju tamnoplava */
+[data-theme="osnove"],[data-topic="osnove"],body[data-modul="osnove"]{--mod:#0b6e8a;--mod-soft:#e3f1f5;--mod-deep:#07384a}
+[data-theme="analiza"],[data-topic="analiza"],body[data-modul="analiza"]{--mod:#0d7f5f;--mod-soft:#e2f3ec;--mod-deep:#073a2d}
+[data-theme="strategije"],[data-topic="strategije"],body[data-modul="strategije"]{--mod:#6a4c9c;--mod-soft:#eeeaf6;--mod-deep:#2a1f47}
+.topic-card[data-theme]{--module-accent:var(--mod);--module-soft:var(--mod-soft);border-top:4px solid var(--mod)}
+.topic-card[data-theme]::before{background:var(--mod)}
+.topic-card[data-theme] .topic-symbol{background:var(--mod-soft);color:var(--mod)}
+.topic-card[data-theme]:hover{border-color:var(--mod)}
+.sidebar-modules details[data-topic]>summary{border-left:4px solid var(--mod);border-radius:4px;color:var(--mod-deep);font-weight:700}
+.sidebar-modules details[data-topic] .module-side-links a[aria-current="page"]{background:var(--mod-soft);box-shadow:inset 3px 0 var(--mod)}
+.sidebar-modules details[data-topic] .pg-side-parts a[aria-current="step"]{background:var(--mod-deep)}
+body[data-modul] .lesson-header{background:linear-gradient(135deg,var(--mod-deep) 0%,var(--dark) 85%)}
+body[data-modul] .lesson-header{box-shadow:inset 0 5px 0 var(--mod)}
+body[data-modul] .pg-step::before{background:var(--mod)}
+body[data-modul] .pg-step h3::before{background:var(--mod)}
+body[data-modul] .pg-route-title{color:var(--mod)}
+.sidebar-modules details[data-topic][open]>summary,.sidebar-modules details[data-topic]>summary:hover{background:var(--mod-soft)}
