@@ -158,8 +158,8 @@ function renderLesson(lesson,topic) {
         <h2>${esc(item.title)}</h2>
         ${item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
         ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
-          ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}">← ${esc(lesson.sections[i-1].title)}</a>`:'<span></span>'}
-          ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}">${esc(lesson.sections[i+1].title)} →</a>`:''}
+          ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}" title="${esc(lesson.sections[i-1].title)}"><span aria-hidden="true">←</span><span class="ca-t">${esc(lesson.sections[i-1].title)}</span></a>`:'<span></span>'}
+          ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}" title="${esc(lesson.sections[i+1].title)}"><span class="ca-t">${esc(lesson.sections[i+1].title)}</span><span aria-hidden="true">→</span></a>`:''}
         </nav>`:''}
       </section>`;
     }).join('')}

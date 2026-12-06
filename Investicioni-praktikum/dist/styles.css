@@ -878,3 +878,16 @@ select{min-block-size:42px;padding-block:8px}
   select::picker-icon{margin:0 3px 3px auto}
   select:open::picker-icon{margin:3px 3px 0 auto}
 }
+/* Dugmad za prethodni i sledeći deo: tekst u jednom redu i centriran */
+.chapter-actions{display:flex;flex-wrap:nowrap;gap:12px}
+.chapter-actions>*{flex:1 1 0;min-width:0;max-width:none!important}
+.chapter-actions a{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-align:center;min-height:48px;padding:10px 16px;font-size:clamp(.82rem,1.4vw,.98rem)}
+.chapter-actions .ca-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){
+  .chapter-actions{flex-direction:column-reverse}
+  .chapter-actions>span:empty{display:none}
+  .chapter-actions a{flex:none;width:100%}
+}
+.prevnext{display:flex;flex-wrap:nowrap;gap:12px}
+.prevnext a{flex:1 1 0;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;text-decoration:none;min-height:48px;padding:12px 16px;font-size:clamp(.82rem,1.4vw,.98rem)}
+@media(max-width:700px){.prevnext{flex-direction:column-reverse}.prevnext a{flex:none;width:100%}}
