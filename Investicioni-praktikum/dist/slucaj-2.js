@@ -254,11 +254,11 @@ Object.assign(praksaSlucaj, {
       tip: 'linije', jedinica: 'USD', xIme: 'Nalog', x: ['0', '', '', '', '4', '', '', '', '', '9', '', '', '', '13'],
       serije: [{ime: 'Stanje računa', uloga: 'osnova', vrednosti: [1000, 1050, 1100, 1150, 900, 950, 1000, 1050, 1100, 850, 900, 950, 1000, 750]}],
       nivoi: [{y: 1000, tekst: 'početni kapital'}],
-      oznake: [{i: 4, serija: 0, tekst: 'jedan gubitak briše četiri dobitka', uloga: 'greska'}],
+      oznake: [{i: 4, serija: 0, tekst: 'jedan gubitak poništava pet dobitaka', uloga: 'greska'}],
       opis: 'Mali česti dobici i retki veliki gubici daju negativno očekivanje.'
     },
     greska: {naslov: 'Uspešnost kao glavno merilo', tekst: 'Visok udeo dobitnih naloga skriva činjenicu da je prosečan gubitak pet puta veći od prosečnog dobitka.'},
-    ispravno: {naslov: 'Očekivanje i profitni faktor', tekst: 'Računa se E = 0,8 · 50 − 0,2 · 250 = −10 USD po nalogu i profitni faktor 0,8, pa je jasno da strategija gubi.'},
+    ispravno: {naslov: 'Očekivanje i profitni faktor', tekst: 'Na grafikonu ima deset dobitaka po 50 i tri gubitka po 250. Neto je −250 USD, prosek je oko −19,23 USD po trgovini, a profitni faktor je 500/750 ≈ 0,67.'},
     pouka: 'Profitabilnost zavisi od odnosa uspešnosti i veličine dobitaka i gubitaka, a ne od uspešnosti same.'
   },
   'p12-trenddoji': {
@@ -270,7 +270,7 @@ Object.assign(praksaSlucaj, {
         {oznaka: 'Optimizacioni period', vrednost: 820, uloga: 'greska'},
         {oznaka: 'Test period', vrednost: 210, uloga: 'ispravno'}
       ],
-      opis: 'Degradacija od oko 74% pokazuje koliko je optimizacija bila prilagođena istoriji.'
+      opis: 'Rezultat testa je oko 74% niži nego na optimizacionom periodu.'
     },
     greska: {naslov: 'Planiranje po najboljem rezultatu', tekst: 'Rezultat na podacima na kojima su birani parametri uključuje i prilagođavanje šumu, pa je previše optimističan.'},
     ispravno: {naslov: 'Očekivanje iz testa', tekst: 'Realna procena zasniva se na test periodu koji nije korišćen pri izboru, a velika degradacija je znak za oprez.'},

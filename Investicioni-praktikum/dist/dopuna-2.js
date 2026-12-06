@@ -86,7 +86,7 @@ Object.assign(dopuna, {
   },
   'trzista-monetarno': {
     teorija: [
-      'Centralna banka referentnom kamatnom stopom utiče na cenu novca u celoj privredi. Kada se referentna stopa poveća, rastu kamatne stope na kredite i depozite, zaduživanje postaje skuplje, a zahtevani prinos investitora raste, pa cene obveznica i akcija po pravilu padaju.',
+      'Referentna stopa utiče na uslove finansiranja, ali se promena na kredite i depozite prenosi različitom brzinom. Ako tržište poveća zahtevani prinos, uz iste novčane tokove cena obveznice pada. Reakcija akcija zavisi i od očekivane dobiti i od toga da li je odluka već bila ugrađena u cenu.',
       'Veza između kamatne stope i cene obveznice je obrnuta i nelinearna. Osetljivost cene na promenu stope meri se trajanjem (duration), koje se može tumačiti kao prosečno vreme do prijema novčanih tokova, ponderisano njihovom sadašnjom vrednošću. Što je trajanje duže, to je cena osetljivija na promenu kamatnih stopa.'
     ],
     formule: [
@@ -253,7 +253,7 @@ Object.assign(dopuna, {
   'p7-skener': {
     teorija: [
       'Skener obrazaca primenjuje precizno definisano pravilo na celu istoriju i za svaki pronađeni slučaj meri šta se desilo u narednih h barova. Time se subjektivni utisak, da obrazac „radi“, zamenjuje merljivim pitanjem da li je prosečna promena posle obrasca drugačija od prosečne promene posle bilo kog bara.',
-      'Pri tumačenju je ključna statistička nesigurnost. Ako se obrazac pojavio samo 15 puta, prosečna promena je vrlo nepouzdana procena, pa se uz prosek navodi i standardna greška. Kada interval od dve standardne greške obuhvata prosečnu promenu svih barova, nemamo dokaz da obrazac nosi bilo kakvu informaciju.'
+      'Pri tumačenju je ključna statistička nesigurnost. Ako se obrazac pojavio samo 15 puta, prosečna promena je vrlo nepouzdana procena, pa se uz prosek navodi i standardna greška. Uporedite ishod obrasca sa osnovom i uzmite u obzir nesigurnost obe procene. Kada se horizonti ishoda preklapaju, koristite nepreklopljene ishode ili metod koji uvažava vremensku zavisnost.'
     ],
     formule: [
       ['Prosečan ishod', 'Δ̄ₕ = (1/m) Σ Δₕ,ᵢ'],
@@ -374,7 +374,7 @@ Object.assign(dopuna, {
         'SMA(10) postaje (9 · 100 + 120)/10 = 102.',
         'EMA(10) ima α = 2/11 ≈ 0,182, pa postaje 0,182 · 120 + 0,818 · 100 ≈ 103,6.',
         'Ako cena ostane na 120, SMA posle 10 dana dostiže 120, dok EMA posle 10 dana iznosi oko 117,3 i tek se asimptotski približava 120.',
-        'Kada skok od pre 10 dana izađe iz prozora, SMA se naglo promeni, dok EMA nema takav skok.'
+        'Ako je skok bio samo jednodnevni, kada ta vrednost izađe iz prozora, SMA se menja u jednom koraku, dok njen uticaj na EMA postepeno slabi.'
       ],
       zakljucak: 'EMA brže reaguje u prvim danima, a SMA posle punog prozora potpuno zaboravlja prošlost, pa izbor zavisi od željenog ponašanja indikatora.'
     },
@@ -386,7 +386,7 @@ Object.assign(dopuna, {
   },
   '2-2/c2': {
     teorija: [
-      'RSI (indeks relativne snage) poredi prosečne dobitke i prosečne gubitke u poslednjih n perioda i izražava ih na skali od 0 do 100. Vrednost blizu 100 znači da su u posmatranom periodu preovladavali dobici, a vrednost blizu 0 da su preovladavali gubici. Uobičajeni pragovi 70 i 30 označavaju preterani rast i preterani pad, ali u jakom trendu RSI može dugo ostati u tim zonama.',
+      'RSI (indeks relativne snage) poredi izglađene dobitke i apsolutne gubitke, uz period koji određuje koliko brzo reaguje i izražava ih na skali od 0 do 100. Vrednost blizu 100 znači da su u posmatranom periodu preovladavali dobici, a vrednost blizu 0 da su preovladavali gubici. Uobičajeni pragovi 70 i 30 označavaju preterani rast i preterani pad, ali u jakom trendu RSI može dugo ostati u tim zonama.',
       'Divergencija nastaje kada cena napravi novi vrh, a RSI ne napravi novi vrh, ili obrnuto na dnu. Ona pokazuje da se novi ekstrem cene ostvaruje uz slabiji zamah, pa upozorava na mogući preokret. Divergencija nije signal za ulaz sama po sebi, već informacija koju treba potvrditi ponašanjem cene.'
     ],
     formule: [
@@ -439,7 +439,7 @@ Object.assign(dopuna, {
   },
   '2-2/c4': {
     teorija: [
-      'Bollinger trake postavljaju se na rastojanju od k standardnih devijacija iznad i ispod pokretnog proseka. Pošto se standardna devijacija računa na istom prozoru, trake se šire kada volatilnost raste i sužavaju kada opada. Ako bi cene bile normalno raspodeljene, oko 95% zatvaranja bi za k = 2 bilo unutar traka, ali zbog debelih repova i trendova stvarni udeo je obično nešto manji.',
+      'Bollinger trake postavljaju se na rastojanju od k standardnih devijacija iznad i ispod pokretnog proseka. Pošto se standardna devijacija računa na istom prozoru, trake se šire kada volatilnost raste i sužavaju kada opada. Pravilo od oko 95% važi za normalnu raspodelu oko poznate sredine i standardne devijacije. Kod Bollinger traka parametri se procenjuju u pokretnom prozoru koji može uključivati i trenutno zatvaranje. Zato udeo dodira i proboja merimo na datoj seriji, bez očekivanja da mora iznositi 5%.',
       'Sužavanje traka označava period niske volatilnosti, koji često prethodi snažnijem pomeranju cene, ali ne govori u kom smeru. Dodir gornje trake u trendu ne znači da je cena previsoka, već da je trend snažan, dok u bočnom kretanju dodir trake češće prethodi povratku ka proseku. Tumačenje zato zavisi od režima tržišta.'
     ],
     formule: [
@@ -462,13 +462,13 @@ Object.assign(dopuna, {
     citanje: [
       'Na grafikonu su cena i trake, a pređite mišem da očitate gornju, srednju i donju traku u istom danu.',
       'Potražite delove gde se trake sužavaju i pratite šta se dešava neposredno posle toga.',
-      'Prebrojte koliko puta je cena izašla izvan traka i uporedite to sa očekivanih 5% za k = 2.'
+      'Prebrojte zatvaranja izvan traka i navedite koliko ste sveća posmatrali, uz period i vrednost k. Zatim uporedite isti pokazatelj u trendu i bočnom kretanju.'
     ]
   },
   '2-2/c5': {
     teorija: [
       'ATR (prosečni pravi raspon) meri uobičajenu veličinu dnevnog kretanja cene, uključujući i jazove između dana. Pravi raspon je najveća od tri veličine: dnevnog raspona, rastojanja od prethodnog zatvaranja do današnjeg maksimuma i rastojanja od prethodnog zatvaranja do današnjeg minimuma. Tako se jaz posle vesti uračunava u volatilnost, iako se ne vidi unutar same sveće.',
-      'ATR se ne koristi za predviđanje smera, već za prilagođavanje rizika. Zaštitni nalog postavljen na 2 · ATR od ulaza automatski je širi u burnim, a uži u mirnim periodima, pa se verovatnoća da ga pogodi običan šum održava približno stalnom. Isto važi za veličinu pozicije, koja se može računati tako da gubitak do zaštitnog naloga bude fiksan procenat kapitala.'
+      'ATR se ne koristi za predviđanje smera, već za prilagođavanje rizika. Zaštitni nalog postavljen na 2 · ATR od ulaza automatski je širi u burnim, a uži u mirnim periodima, pa je udaljenost stopa uporediva u jedinicama ATR-a. Učestalost aktiviranja i dalje zavisi od raspodele kretanja, jaza i tržišnog režima. Isto važi za veličinu pozicije, koja se može računati tako da gubitak do zaštitnog naloga bude fiksan procenat kapitala.'
     ],
     formule: [
       ['Pravi raspon', 'TR = max(H − L, |H − Cₜ₋₁|, |L − Cₜ₋₁|)'],

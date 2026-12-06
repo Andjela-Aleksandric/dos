@@ -160,9 +160,9 @@ function pgChart(canvas, cfg) {
     for (let k = 0; k <= 4; k++) {
       const v = lo + (hi - lo) * k / 4, y = yAt(v);
       ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-      ctx.fillText(p.fmt ? p.fmt(v) : pgFix(v, Math.abs(hi - lo) < 0.05 ? 4 : Math.abs(hi - lo) < 5 ? 2 : 0), left - 5, y);
+      ctx.fillText(p.fmt ? p.fmt(v) : pgFix(v, Math.abs(hi - lo) < 0.05 ? 4 : Math.abs(hi - lo) < 5 ? 2 : 0), left - 5, y, left - 10);
     }
-    if (p.label) { ctx.textAlign = 'left'; ctx.fillStyle = '#546b7c'; ctx.fillText(p.label, left + 6, top + 9); }
+    if (p.label) { ctx.textAlign = 'left'; ctx.fillStyle = '#546b7c'; ctx.fillText(p.label, left + 6, top + 9, right - left - 12); }
     (p.bands || []).forEach(b => {
       ctx.fillStyle = b.color || 'rgba(21,107,140,.10)';
       ctx.beginPath(); let started = false;
@@ -182,7 +182,7 @@ function pgChart(canvas, cfg) {
     (p.hlines || []).forEach(l => {
       ctx.strokeStyle = l.color || '#7c8d99'; ctx.setLineDash(l.dash || [4, 4]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(left, yAt(l.y)); ctx.lineTo(right, yAt(l.y)); ctx.stroke(); ctx.setLineDash([]);
-      if (l.label) { ctx.fillStyle = l.color || '#7c8d99'; ctx.textAlign = 'right'; ctx.fillText(l.label, right - 4, yAt(l.y) - 7); }
+      if (l.label) { ctx.fillStyle = l.color || '#7c8d99'; ctx.textAlign = 'right'; ctx.fillText(l.label, right - 4, Math.max(top + 7, yAt(l.y) - 7), right - left - 8); }
     });
     if (p.candles) {
       const bw = Math.max(1, Math.min(14, (right - left) / n * 0.62));
@@ -216,13 +216,25 @@ function pgChart(canvas, cfg) {
       else if (m.type === 'x') { ctx.strokeStyle = m.color || '#333'; ctx.lineWidth = 2; ctx.moveTo(x - 4, y - 4); ctx.lineTo(x + 4, y + 4); ctx.moveTo(x + 4, y - 4); ctx.lineTo(x - 4, y + 4); ctx.stroke(); return; }
       else ctx.arc(x, y, m.r || 3.5, 0, 7);
       ctx.fill();
-      if (m.label) { ctx.textAlign = 'center'; ctx.fillText(m.label, x, m.type === 'down' ? y - 17 : y + 20); }
+      if (m.label) {
+        ctx.textAlign = 'center';
+        const half = Math.min(ctx.measureText(m.label).width, w - 12) / 2;
+        ctx.fillText(m.label, Math.max(half + 6, Math.min(w - half - 6, x)), m.type === 'down' ? y - 17 : y + 20, w - 12);
+      }
     });
     ctx.strokeStyle = '#c8d4de'; ctx.strokeRect(left, top, right - left, bottom - top);
   });
   ctx.fillStyle = pgPalette.axis; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  const step = Math.max(1, Math.ceil(n / 10));
-  for (let i = 0; i < n; i += step) ctx.fillText(cfg.xTick ? cfg.xTick(i) : String(i + 1), xAt(i), h - 12);
+  const tickLabels = Array.from({length:n}, (_, i) => cfg.xTick ? cfg.xTick(i) : String(i + 1));
+  const tickWidth = Math.max(35, ...tickLabels.map(label => ctx.measureText(label).width + 8));
+  const step = Math.max(1, Math.ceil(n / 10), Math.ceil(tickWidth / ((right - left) / n)));
+  for (let i = 0; i < n; i += step) {
+    const label = tickLabels[i];
+    const limit = Math.min(w - 12, (right - left) * step / n - 6);
+    if (limit <= 0) continue;
+    const half = Math.min(ctx.measureText(label).width, limit) / 2;
+    ctx.fillText(label, Math.max(half + 6, Math.min(w - half - 6, xAt(i))), h - 12, limit);
+  }
   if (cfg.xLabel) { ctx.textAlign = 'right'; ctx.fillText(cfg.xLabel, right, h - 1); }
   if (window.chartHover && cfg.hover !== false) {
     const nm = (color, fb) => chartLegendName(canvas, color, fb);
@@ -713,8 +725,9 @@ function pgStrategySignals(rows, cfg) {
   }
   return sig;
 }
-/* Izvršenje: ulaz na otvaranju bara i (odluka koristi samo završene barove i Open[i]).
-   BUY se otvara po Ask = Open + spred, zatvara po Bid. Ako su TP i SL dodirnuti u istom baru, pretpostavljamo SL (konzervativno). */
+/* OHLC je na Bid strani. Ask dobijamo dodavanjem fiksnog spreda.
+   Na otvaranju je poznato da li je jaz već aktivirao izlaz. Unutar bara
+   redosled dodira SL i TP ostaje pretpostavka. */
 function pgRunStrategy(rows, cfg, from = 0, to = rows.length) {
   const raw = pgStrategySignals(rows, cfg), pip = 0.0001, spread = cfg.spread * pip;
   const sig = cfg.lookahead ? raw.map((_, i) => raw[i + 1] || 0) : raw;
@@ -722,19 +735,22 @@ function pgRunStrategy(rows, cfg, from = 0, to = rows.length) {
   let pos = null, cash = 0;
   for (let i = from; i < to; i++) {
     const [o, h, l, c] = rows[i];
-    if (!pos && sig[i] && i < to - 1) {
+    if (!pos && sig[i] && (cfg.keepOpenAtEnd || i < to - 1)) {
       const dir = sig[i], entry = dir > 0 ? o + spread : o;
       pos = {dir, entry, i, tp: dir > 0 ? entry + cfg.tp * pip : entry - cfg.tp * pip, sl: dir > 0 ? entry - cfg.sl * pip : entry + cfg.sl * pip};
       events.push({i, text: (dir > 0 ? 'BUY' : 'SELL') + ' otvoren po ' + pgFix(entry, 5), type: dir > 0 ? 'up' : 'down'});
     }
     if (pos) {
       let exit = null, why = '';
+      const exitOpen = pos.dir > 0 ? o : o + spread;
       const hitSL = pos.dir > 0 ? l <= pos.sl : h + spread >= pos.sl;
-      const hitTP = pos.dir > 0 ? h - spread >= pos.tp : l + spread <= pos.tp;
-      if (hitSL && (!hitTP || !cfg.tpFirst)) { exit = pos.sl; why = 'SL'; }
+      const hitTP = pos.dir > 0 ? h >= pos.tp : l + spread <= pos.tp;
+      if (pos.dir * (exitOpen - pos.sl) <= 0) { exit = exitOpen; why = 'SL na otvaranju'; }
+      else if (pos.dir * (exitOpen - pos.tp) >= 0) { exit = pos.tp; why = 'TP na otvaranju'; }
+      else if (hitSL && (!hitTP || !cfg.tpFirst)) { exit = pos.sl; why = 'SL'; }
       else if (hitTP) { exit = pos.tp; why = 'TP'; }
-      if (!exit && i === to - 1) { exit = pos.dir > 0 ? c : c + spread; why = 'kraj perioda'; }
-      if (exit) {
+      if (exit === null && !cfg.keepOpenAtEnd && i === to - 1) { exit = pos.dir > 0 ? c : c + spread; why = 'kraj perioda'; }
+      if (exit !== null) {
         const pips = pos.dir * (exit - pos.entry) / pip;
         cash += pips; trades.push({...pos, exitI: i, exit, pips, why});
         events.push({i, text: 'Zatvoreno (' + why + '): ' + pgFix(pips, 1) + ' pips', type: pips >= 0 ? 'win' : 'loss'});
@@ -744,7 +760,7 @@ function pgRunStrategy(rows, cfg, from = 0, to = rows.length) {
     const open = pos ? pos.dir * ((pos.dir > 0 ? c : c + spread) - pos.entry) / pip : 0;
     equity[i] = cash + open;
   }
-  return {trades, events, equity, sig};
+  return {trades, events, equity, sig, position:pos};
 }
 function pgMetrics(trades, pipValue = 10, capital = 100000) {
   const pl = trades.map(t => t.pips * pipValue);
@@ -773,17 +789,16 @@ stepWidgets.automat = {
     const rows = pgForexSeries(8, 180, {dojiRate: 0.12});
     let timer = null;
     const cleanup = pgWire(key, (root, s) => {
-      const cfg = {rule: s.rule, d: s.d, x: 1, tp: s.tp, sl: s.sl, spread: s.spread, fast: 5, slow: 20};
+      const cfg = {rule: s.rule, d: s.d, x: 1, tp: s.tp, sl: s.sl, spread: s.spread, fast: 5, slow: 20, keepOpenAtEnd:true};
       const end = s.bar + 1, run = pgRunStrategy(rows, cfg, 6, end);
       const view = rows.map((r, i) => i < end ? r : null);
       const markers = [];
       run.trades.forEach(t => { markers.push({i: t.i, y: t.dir > 0 ? rows[t.i][2] : rows[t.i][1], type: t.dir > 0 ? 'up' : 'down'}); markers.push({i: t.exitI, y: t.exit, type: 'x', color: '#333'}); });
-      const lastOpen = run.events.filter(e => e.type === 'up' || e.type === 'down').at(-1);
-      const openTrade = lastOpen && !run.trades.some(t => t.i === lastOpen.i) ? lastOpen : null;
-      if (openTrade) markers.push({i: openTrade.i, y: openTrade.type === 'up' ? rows[openTrade.i][2] : rows[openTrade.i][1], type: openTrade.type});
+      const openTrade = run.position;
+      if (openTrade) markers.push({i: openTrade.i, y: openTrade.dir > 0 ? rows[openTrade.i][2] : rows[openTrade.i][1], type: openTrade.dir > 0 ? 'up' : 'down'});
       const lines = cfg.rule === 'cross' ? [{values: pgSMA(rows.map(r => r[3]), 5).map((v, i) => i < end ? v : null), color: pgPalette.a}, {values: pgSMA(rows.map(r => r[3]), 20).map((v, i) => i < end ? v : null), color: pgPalette.b}] : [];
       pgChart(root.querySelector('[data-c]'), {height: 300, n: rows.length, panels: [{candles: view, markers, lines, label: 'EUR/USD · simulirani barovi', fmt: v => pgFix(v, 4)}]});
-      const state = openTrade ? `<strong>Stanje: otvorena ${openTrade.type === 'up' ? 'BUY' : 'SELL'} pozicija</strong> - na svakoj novoj ceni proveravamo samo izlaz (TP/SL); nova pozicija se ne otvara.` : `<strong>Stanje: nema otvorene pozicije</strong> - na svakoj novoj ceni proveravamo uslov za BUY, pa za SELL.`;
+      const state = openTrade ? `<strong>Otvorena je ${openTrade.dir > 0 ? 'BUY' : 'SELL'} pozicija.</strong> Dok je otvorena, proveravamo uslove za izlaz.` : `<strong>Nema otvorene pozicije.</strong> Na sledećem otvaranju proveravamo uslove za ulaz.`;
       root.querySelector('[data-state]').innerHTML = state;
       const m = pgMetrics(run.trades);
       root.querySelector('[data-read]').innerHTML = pgReadout([
@@ -808,7 +823,7 @@ stepWidgets.automat = {
 function pgClassify(o, h, l, c, tol) {
   const range = h - l, body = Math.abs(c - o), up = h - Math.max(o, c), dn = Math.min(o, c) - l;
   const t = tol / 100, out = [];
-  if (range === 0) return ['Four-price doji: O = H = L = C, potpuno odsustvo trgovanja ili kretanja'];
+  if (range === 0) return ['Four-price doji: O = H = L = C, sve zabeležene cene su iste'];
   const doji = body <= t * range;
   if (doji) {
     if (up <= t * range && dn > t * range) out.push('Dragonfly doji: O ≈ C ≈ H, duga donja senka');
@@ -924,8 +939,8 @@ stepWidgets.skener = {
       lines.map(([name, st]) => `<tr><th scope="row">${name}</th><td>${st.n}</td><td>${pgFix(st.m, 2)}</td><td>${st.n > 1 ? '±' + pgFix(2 * st.se, 2) : '-'}</td><td>${pgPct(st.up, 0)}</td></tr>`).join('')}</tbody></table>`;
     const r1 = lines[3][1];
     root.querySelector('[data-f]').textContent = r1.n < 20
-      ? `Samo ${r1.n} slučajeva obrasca „doji posle ${s.N} opadajućih”. Sa toliko malo opažanja prosek je nepouzdan - interval ±2 st. greške je širi od same razlike.`
-      : `Uporedite prosečan prinos posle obrasca sa osnovom, odnosno sa prosekom svih barova. Razlika se može smatrati „stvarnom“ tek kada je veća od širine intervala i kada opstane i posle uračunavanja troškova (spreda), na drugoj seriji (drugo seme) i u drugom periodu.`;
+      ? `Obrazac „doji posle ${s.N} opadajućih“ zabeležen je ${r1.n} puta. Kada je uzorak mali, uporedite procenu sa širinom intervala i proverite je na drugoj seriji.`
+      : `Uporedite prosečan prinos posle obrasca sa osnovom, odnosno sa prosekom svih barova. Prikazani interval je orijentacioni i ne uzima u obzir preklapanje ishoda. Proverite razliku i na nepreklopljenim ishodima, a ekonomski značaj ocenite posle troškova i na kasnijem periodu.`;
   })
 };
 
@@ -963,7 +978,7 @@ stepWidgets.oscilatori = {
       panels[0].lines = [{values: f, color: pgPalette.a}, {values: sl, color: pgPalette.b}]; panels[0].markers = marks;
       legend = [['MA(' + s.fast + ')', pgPalette.a], ['MA(' + Math.max(s.slow, s.fast + 1) + ')', pgPalette.b], ['Presek naviše (BUY)', pgPalette.up], ['Presek naniže (SELL)', pgPalette.down]];
       read = [['Preseka naviše', String(marks.filter(m => m.type === 'up').length)], ['Preseka naniže', String(marks.filter(m => m.type === 'down').length)]];
-      note = 'Uslov za BUY glasi: na prethodnom baru MA(kraći) < MA(duži), a na tekućem MA(kraći) > MA(duži), što znači da je reč o preseku, a ne samo o međusobnom odnosu proseka. U bočnom tržištu preseci su česti i uglavnom lažni, dok u izraženom trendu kasne za približno polovinu dužeg perioda.';
+      note = 'Presek naviše beležimo kada je kraći prosek prethodno bio ispod dužeg ili jednak njemu, a sada je iznad. U bočnom kretanju proseci mogu često menjati redosled. Kašnjenje signala zavisi od oba prozora i putanje cene.';
     } else if (s.view === 'env') {
       const ma = pgSMA(close, s.fast), up = ma.map(v => v === null ? null : v * (1 + s.env / 100)), dn = ma.map(v => v === null ? null : v * (1 - s.env / 100)), marks = [];
       rows.forEach((r, i) => { if (up[i] !== null && r[3] > up[i]) marks.push({i, y: r[1], type: 'down'}); if (dn[i] !== null && r[3] < dn[i]) marks.push({i, y: r[2], type: 'up'}); });
@@ -1000,15 +1015,22 @@ stepWidgets.sentiment = {
     ['range', 'vol', 'Indeks implicitne volatilnosti', 10, 60, 1, 13, 'raw']
   ], `<canvas class="ta-canvas" data-c aria-label="Z-skorovi pokazatelja sentimenta"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
-    const spread = s.bull - s.bear;
+    const bearInput = root.querySelector('[data-k="bear"]');
+    const bears = Math.min(s.bear, 100 - s.bull);
+    bearInput.max = Math.min(70, 100 - s.bull);
+    bearInput.value = bears;
+    root.querySelector('[data-out="bear"]').textContent = String(bears);
+    const spread = s.bull - bears;
     /* Ilustrativni dugoročni proseci i standardne devijacije, ne zvanični podaci. */
     const z = [(spread - 6) / 15, (s.pc - 0.95) / 0.18 * -1, (s.vol - 19) / 7 * -1];
-    const names = ['Bull − bear razlika', 'Put/call (obrnut znak)', 'Volatilnost (obrnut znak)'];
+    const names = ['Bull − bear', 'Put/call', 'Volatilnost', 'Indeks'];
     const comp = pgMean(z);
-    pgChart(root.querySelector('[data-c]'), {height: 200, n: 4, xTick: i => [...names, 'Složeni indeks'][i],
-      panels: [{min: -3, max: 3, bars: {values: [...z, comp], color: v => v > 1 ? pgPalette.down : v < -1 ? pgPalette.up : '#9fb0bd'}, hlines: [{y: 1}, {y: -1}], label: 'z-skor: + euforija, − strah'}]});
+    pgChart(root.querySelector('[data-c]'), {height: 200, n: 4, xTick: i => names[i],
+      panels: [{bars: {values: [...z, comp], color: v => v > 1 ? pgPalette.down : v < -1 ? pgPalette.up : '#9fb0bd'}, hlines: [{y: 1}, {y: -1}], label: 'z-skor'}]});
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Bull − bear', pgFix(spread, 0) + ' p.p.'], ['Složeni z', pgFix(comp, 2), comp > 1 ? 'neg' : comp < -1 ? 'pos' : ''],
+      ['Neutralnih ispitanika', pgFix(100 - s.bull - bears, 0) + '%'], ['Bull − bear', pgFix(spread, 0) + ' p.p.'],
+      ['z · bull − bear', pgFix(z[0], 2)], ['z · put/call, obrnut znak', pgFix(z[1], 2)], ['z · volatilnost, obrnut znak', pgFix(z[2], 2)],
+      ['Složeni skor', pgFix(comp, 2), comp > 1 ? 'neg' : comp < -1 ? 'pos' : ''],
       ['Tumačenje', comp > 1 ? 'Euforija - kontrarijanski oprez' : comp < -1 ? 'Strah - kontrarijanska prilika' : 'Neutralno']
     ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski: kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje „gorivo“ tržišta, a ne tačan trenutak preokreta.</p>`;
   })
@@ -1025,8 +1047,13 @@ stepWidgets.performanse = {
   ], `<canvas class="ta-canvas" data-c aria-label="Kriva kapitala i podvodni grafikon"></canvas>
      ${pgLegend([['Stanje računa', pgPalette.a], ['Prethodni vrh', '#9fb0bd'], ['Pad od vrha (drawdown, %)', pgPalette.down]])}<div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
-    const rng = pgRng(s.seed * 13 + 1), cap = 100000;
-    const pl = Array.from({length: s.n}, () => rng() < s.win ? s.avgW * (0.4 + 1.2 * rng()) : -s.avgL * (0.4 + 1.2 * rng()));
+    const amounts = pgRng(31), order = pgRng(s.seed * 13 + 1), cap = 100000;
+    const winners = Math.round(s.n * s.win);
+    const pl = Array.from({length:s.n}, (_, i) => (i < winners ? s.avgW : -s.avgL) * (0.4 + 1.2 * amounts()));
+    for (let i = pl.length - 1; i > 0; i--) {
+      const j = Math.floor(order() * (i + 1));
+      [pl[i], pl[j]] = [pl[j], pl[i]];
+    }
     let eq = cap, peak = cap, mdd = 0, mddPct = 0, streak = 0, maxStreak = 0;
     const equity = [cap], peaks = [cap], dd = [0];
     pl.forEach(x => {
@@ -1037,7 +1064,8 @@ stepWidgets.performanse = {
     const gp = pgSum(pl.filter(x => x > 0)), gl = -pgSum(pl.filter(x => x < 0)), net = gp - gl;
     const naive = Math.max(...equity) - Math.min(...equity);
     const expect = s.win * s.avgW - (1 - s.win) * s.avgL;
-    const sharpe = pgMean(pl) / pgStd(pl) * Math.sqrt(s.n);
+    const std = pgStd(pl);
+    const tStatistic = std > 0 ? pgMean(pl) / std * Math.sqrt(s.n) : NaN;
     pgChart(root.querySelector('[data-c]'), {height: 380, n: equity.length, xLabel: 'Redni broj naloga', panels: [
       {label: 'Stanje računa, USD', lines: [{values: peaks, color: '#9fb0bd', dash: [3, 3], width: 1}, {values: equity, color: pgPalette.a}], hlines: [{y: cap, label: 'početni kapital'}], fmt: v => pgFix(v / 1000, 0) + 'k'},
       {label: 'Drawdown, %', weight: 0.45, max: 0, bars: {values: dd, color: () => 'rgba(168,62,45,.6)'}, fmt: v => pgFix(v, 0)}
@@ -1046,8 +1074,8 @@ stepWidgets.performanse = {
       ['Neto profit', num(Math.round(net)) + ' USD', net < 0 ? 'neg' : 'pos'], ['Bruto dobit', num(Math.round(gp))], ['Bruto gubitak', num(Math.round(gl))],
       ['Profitni faktor', pgPF(gl ? gp / gl : Infinity), gp > gl ? 'pos' : 'neg'], ['Uspešnost', pgPct(pl.filter(x => x > 0).length / s.n, 1)],
       ['Očekivanje po nalogu (teorijski)', pgFix(expect, 0) + ' USD', expect < 0 ? 'neg' : 'pos'], ['Maks. drawdown', num(Math.round(mdd)) + ' USD'], ['Maks. drawdown %', pgPct(mddPct, 2)],
-      ['Max − min stanja (naivno)', num(Math.round(naive)) + ' USD'], ['Faktor oporavka', pgFix(mdd ? net / mdd : NaN, 2)], ['Najduži niz gubitaka', String(maxStreak)], ['t-statistika proseka', pgFix(sharpe, 2)]
-    ]) + `<p class="ta-feedback">Drawdown je najveći pad od <em>prethodnog</em> vrha do kasnijeg dna, a ne razlika između najvećeg i najmanjeg stanja u celom periodu, jer ta razlika zanemaruje redosled: ako je minimum nastupio pre maksimuma, radi se o rastu, a ne o padu. Isti skup naloga u drugačijem redosledu (promenite seme) daje isti profit i profitni faktor, ali drugačiji drawdown. Strategija sa uspešnošću ispod 50% i dalje može biti profitabilna ako je prosečan dobitak dovoljno veći od prosečnog gubitka, pri čemu prag glasi p · W > (1 − p) · L.</p>`;
+      ['Max − min stanja (naivno)', num(Math.round(naive)) + ' USD'], ['Faktor oporavka', pgFix(mdd ? net / mdd : NaN, 2)], ['Najduži niz gubitaka', String(maxStreak)], ['t-statistika proseka', pgFix(tStatistic, 2)]
+    ]) + `<p class="ta-feedback">Drawdown je najveći pad od <em>prethodnog</em> vrha do kasnijeg dna, pa vrh mora prethoditi dnu. Prosta razlika najvećeg i najmanjeg stanja može da preceni pad kada je minimum nastupio ranije. Isti skup naloga u drugačijem redosledu (promenite seme) daje isti profit i profitni faktor, ali drugačiji drawdown. Strategija sa uspešnošću ispod 50% i dalje može biti profitabilna ako je prosečan dobitak dovoljno veći od prosečnog gubitka, pri čemu prag glasi p · W > (1 − p) · L.</p>`;
   })
 };
 
@@ -1076,7 +1104,7 @@ stepWidgets.trenddoji = {
     const row = (name, m) => `<tr><th scope="row">${name}</th><td>${m.n}</td><td>${num(Math.round(m.net))}</td><td>${pgPF(m.pf)}</td><td>${pgPct(m.win, 0)}</td><td>${pgPct(m.mddPct, 2)}</td></tr>`;
     root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th>Period</th><th>Naloga</th><th>Profit, USD (1 lot)</th><th>Profitni faktor</th><th>Uspešnost</th><th>Drawdown %</th></tr></thead><tbody>${row('Optimizacija (1-' + s.split + ')', a)}${row('Test (' + (s.split + 1) + '-' + pgTDRows.length + ')', b)}</tbody></table>`;
     root.querySelector('[data-f]').textContent = (a.n < 30 || b.n < 30 ? `Upozorenje: u jednom od perioda ima manje od 30 naloga, pa je rezultat pod snažnim uticajem slučaja. ` : '') +
-      `Uslov za BUY: SMA(${s.n}) nad otvaranjima tekućeg bara manji je od SMA pre 5 barova (silazni trend) i prethodni bar je doji sa tolerancijom ${pgFix(s.x, 1)} pipsa - očekujemo kraj trenda i otvaramo poziciju suprotnu trendu. SELL je simetričan. Jedna pozicija u svakom trenutku, fiksan lot (1 lot = 10 USD po pipsu), izlaz isključivo na TP/SL.`;
+      `Uslov za BUY: SMA(${s.n}) nad otvaranjima tekućeg bara manji je od SMA pre 5 barova (silazni trend) i prethodni bar je doji sa tolerancijom ${pgFix(s.x, 1)} pipsa - očekujemo kraj trenda i otvaramo poziciju suprotnu trendu. SELL je simetričan. Jedna pozicija u svakom trenutku, fiksan lot (1 lot = 10 USD po pipsu), izlaz na TP ili SL, uz zatvaranje preostale pozicije na kraju prozora.`;
   })
 };
 
@@ -1275,7 +1303,7 @@ function renderSteps(item, key) {
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija formulacija:</strong> ${esc(st.note)}</p>` : '')],
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
-    ['U praksi', renderSlucaj(item.sourceKey) + paras(st.practice)]
+    ['U praksi', paras(st.practice) + renderSlucaj(item.sourceKey)]
   ], key);
 }
 function bindSteps(item, key) {
@@ -1430,7 +1458,7 @@ stepWidgets.izvrsenje = {
     const m = r => pgSum(r.trades.map(t => t.pips));
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Izabrano, pips', pgFix(m(mine), 0), m(mine) < 0 ? 'neg' : 'pos'], ['Referentno optimistično', pgFix(m(opt), 0)], ['Realno', pgFix(m(real), 0), m(real) < 0 ? 'neg' : 'pos'],
-      ['Naloga', String(mine.trades.length)], ['Trošak spreda ukupno', pgFix(mine.trades.length * s.spread, 0) + ' pips']
+      ['Naloga', String(mine.trades.length)], ['Zbir početnog spreda na ulazima', pgFix(mine.trades.length * s.spread, 0) + ' pips']
     ]) + `<p class="ta-feedback">Razlika između optimistične i realne krive nije „tehnički detalj“, već deo rezultata koji u stvarnom trgovanju ne postoji. Pri malim nivoima TP i SL spred i redosled događaja unutar bara čine veliki udeo svakog naloga, pa pretpostavke izvršenja mogu potpuno promeniti zaključak o strategiji.</p>`;
   })
 };

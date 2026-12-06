@@ -55,12 +55,12 @@ Object.assign(praksaSlucaj, {
       tip: 'stubovi', jedinica: 'dana godišnje',
       stavke: [
         {oznaka: 'Normalni model', vrednost: 0.34, uloga: 'greska'},
-        {oznaka: 'Stvarna istorija akcije', vrednost: 4, uloga: 'ispravno'}
+        {oznaka: 'Ilustrativni istorijski uzorak', vrednost: 4, uloga: 'ispravno'}
       ],
       opis: 'Broj dana sa padom većim od tri standardne devijacije u prosečnoj godini.'
     },
     greska: {naslov: 'Pretpostavka normalnosti', tekst: 'Normalni model kaže da se takav dan desi otprilike jednom u tri godine, pa rizik ekstremnih gubitaka izgleda zanemarljivo.'},
-    ispravno: {naslov: 'Provera repova na podacima', tekst: 'Istorijski kvantili, višak spljoštenosti i Jarque-Bera test pokazuju da se takvi dani dešavaju nekoliko puta godišnje, pa se rizik procenjuje iz stvarne raspodele.'},
+    ispravno: {naslov: 'Provera repova na podacima', tekst: 'U ovom ilustrativnom uzorku ima četiri takva dana godišnje. Na stvarnim podacima prebrojte prekoračenja i navedite dužinu perioda. Test normalnosti sam ne procenjuje učestalost padova.'},
     pouka: 'Standardna devijacija opisuje uobičajene dane, a za planiranje gubitaka važni su repovi raspodele.'
   },
   'p2-pokretni': {
@@ -450,15 +450,15 @@ Object.assign(praksaSlucaj, {
     naslov: 'Isti stop za mirne i burne dane',
     situacija: 'Trgovac uvek postavlja stop na 20 pipsa od ulaza, bez obzira na to da li je tržište mirno ili nemirno.',
     vizual: {
-      tip: 'stubovi', jedinica: '% stopova pogođenih šumom',
+      tip: 'stubovi', jedinica: 'Udeo aktiviranih stopova (%)',
       stavke: [
         {oznaka: 'Fiksni stop 20 pipsa', vrednost: 62, uloga: 'greska'},
         {oznaka: 'Stop 2 × ATR', vrednost: 18, uloga: 'ispravno'}
       ],
       opis: 'U burnim periodima fiksni stop je unutar uobičajenog dnevnog kretanja.'
     },
-    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'Kada ATR poraste na 40 pipsa, stop od 20 pipsa pogađa običan šum, pa se ispravne ideje zatvaraju sa gubitkom.'},
-    ispravno: {naslov: 'Stop i veličina prema ATR-u', tekst: 'Stop se postavlja na nekoliko ATR-a od ulaza, a veličina pozicije smanjuje se tako da gubitak do stopa ostane isti procenat kapitala.'},
+    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'Kada ATR iznosi 40 pipsa, stop od 20 pipsa udaljen je samo pola uobičajenog raspona. Na grafikonu su ilustrativni udeli aktiviranja; sami po sebi ne govore koji bi stop dao bolji neto rezultat.'},
+    ispravno: {naslov: 'Stop i veličina prema ATR-u', tekst: 'Stop se postavlja na nekoliko ATR-a od ulaza, a veličina pozicije smanjuje se tako da planirani gubitak do stopa ostane isti procenat kapitala. Proverite i kako bi jaz ili proklizavanje promenili stvarni gubitak.'},
     pouka: 'Rastojanje do stopa treba da odražava uobičajeno kretanje tržišta, a rizik se kontroliše veličinom pozicije.'
   },
   '2-5/c2': {

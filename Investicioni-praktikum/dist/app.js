@@ -205,8 +205,12 @@ function renderClassicSteps(item,key) {
   if (item.pythonTerm) {
     blocks.push(['Ideja', text+renderAcademicNotes(item.sourceKey)]);
     const extra=dopunaTeorija(item.sourceKey);
-    if (extra) blocks.push(['Pojmovi i formule', extra+dopunaPrimer(item.sourceKey)]);
+    if (extra) blocks.push(['Pojmovi i formule', extra]);
+    const worked=dopunaPrimer(item.sourceKey);
+    if (worked) blocks.push(['Primer korak po korak', worked]);
     blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)+dopunaCitanje(item.sourceKey)]);
+    const example=renderSlucaj(item.sourceKey);
+    if (example) blocks.push(['U praksi', example]);
   } else {
     blocks.push(['Ideja', text]);
     const lessonFormula=renderLessonFormula(item.sourceKey,key);
@@ -218,7 +222,7 @@ function renderClassicSteps(item,key) {
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
     if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
     const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
-    blocks.push(['U praksi', `${renderSlucaj(item.sourceKey)}${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}`]);
+    blocks.push(['U praksi', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}${renderSlucaj(item.sourceKey)}`]);
   }
   return pgStepList(blocks,key);
 }

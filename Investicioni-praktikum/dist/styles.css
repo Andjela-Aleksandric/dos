@@ -716,7 +716,7 @@ canvas.pg-draggable{touch-action:none}
 .pg-case-svg .g{stroke:#e8eff4;stroke-width:1}
 .pg-case-svg .zero{stroke:#9fb2c1;stroke-width:1.2}
 .pg-case-svg .t{font:11px Inter,system-ui,sans-serif;fill:#6b7f8e}
-.pg-case-svg .t.u{font-weight:600}
+.pg-case-unit{margin:0 0 4px;font-size:.82rem;font-weight:650;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .pg-case-svg .ref{stroke-width:1.5;stroke-dasharray:5 4}
 .pg-case-svg .ref-t{font-weight:600}
 .pg-case-svg .ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.22,.8,.3,1) .2s,opacity .3s ease,stroke-width .2s ease}

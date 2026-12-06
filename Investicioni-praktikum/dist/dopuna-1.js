@@ -54,7 +54,7 @@ Object.assign(dopuna, {
   },
   'p2-prinosi': {
     teorija: [
-      'Cena je nivo, a prinos je promena nivoa izražena u odnosu na početnu vrednost. Statistička analiza se gotovo uvek sprovodi na prinosima, jer su cene nestacionarne, odnosno njihov prosek i varijansa se menjaju kroz vreme, dok su prinosi približno stacionarni i uporedivi između instrumenata različitih cena.',
+      'Cena je nivo, a prinos je promena nivoa izražena u odnosu na početnu vrednost. Statistička analiza se gotovo uvek sprovodi na prinosima, jer su cene nestacionarne, odnosno njihov prosek i varijansa se menjaju kroz vreme, dok su prinosi pogodniji za poređenje instrumenata različitih cena. I kod prinosa se proseci i volatilnost mogu menjati između režima, pa stacionarnost treba proveriti.',
       'Prost i logaritamski prinos za male promene daju gotovo iste vrednosti, ali se razlikuju kod velikih promena i pri sabiranju kroz vreme. Prost prinos je prirodan za portfolio, jer je prinos portfolija ponderisani zbir prostih prinosa pojedinačnih hartija, dok je logaritamski prirodan za vremensku agregaciju, jer se log-prinosi sabiraju.'
     ],
     formule: [
@@ -67,7 +67,7 @@ Object.assign(dopuna, {
         'Prosti prinosi iznose 210/200 − 1 = 5%, 189/210 − 1 = −10% i 198/189 − 1 ≈ 4,76%.',
         'Zbir prostih prinosa iznosi −0,24%, ali stvarni ukupni prinos iznosi 198/200 − 1 = −1%, jer se prinosi moraju množiti kao 1,05 · 0,90 · 1,0476 − 1 ≈ −1%.',
         'Log-prinosi iznose 0,0488, −0,1054 i 0,0465, a njihov zbir −0,0101 = ln(198/200), pa sabiranje ovde daje tačan rezultat.',
-        'Aritmetički prosek prostih prinosa (−0,08%) precenjuje prosečan rast, dok geometrijski prosek (≈ −0,33% dnevno) tačno opisuje stvarnu putanju kapitala.'
+        'Aritmetički prosek prostih prinosa (−0,08%) precenjuje prosečan rast, dok geometrijski prosek (≈ −0,33% dnevno) daje isti konačni kapital kada se ponavlja tri puta.'
       ],
       zakljucak: 'Kada izveštavate o ukupnom rezultatu ulaganja, koristite složeni ili geometrijski prinos, a kada radite statistiku na dnevnim podacima, log-prinosi su praktičniji.'
     },
@@ -80,7 +80,7 @@ Object.assign(dopuna, {
   },
   'p2-deskriptiva': {
     teorija: [
-      'Deskriptivna statistika sažima seriju prinosa u nekoliko brojeva koji opisuju centar, rasipanje i oblik raspodele. Za finansijske prinose oblik je posebno važan, jer su stvarne raspodele po pravilu leptokurtične, odnosno imaju više vrednosti blizu proseka i deblje repove nego normalna raspodela, pa se ekstremni dani dešavaju znatno češće nego što bi normalni model predvideo.',
+      'Deskriptivna statistika sažima seriju prinosa u nekoliko brojeva koji opisuju centar, rasipanje i oblik raspodele. Za finansijske prinose oblik je posebno važan, jer su raspodele finansijskih prinosa često imaju pozitivan višak spljoštenosti i više velikih odstupanja nego normalna raspodela sa istom varijansom, pa se ekstremni dani dešavaju znatno češće nego što bi normalni model predvideo.',
       'Zbog toga se rizik ne opisuje samo standardnom devijacijom, već i kvantilima, odnosno vrednošću ispod koje se nalazi određeni procenat najgorih dana. Istorijski VaR na nivou 95% je upravo 5. percentil raspodele prinosa i odgovara na pitanje koliki gubitak nije premašen u 95% dana.'
     ],
     formule: [
@@ -158,7 +158,7 @@ Object.assign(dopuna, {
       'Na dijagramu rasipanja svaka tačka je jedan par prinosa. Što je oblak uži i izduženiji, veza je jača, a r² pokazuje koliki udeo varijanse jedne promenljive objašnjava linearna veza sa drugom.',
       'Uporedite Pirsonov i Spirmanov koeficijent u očitavanju. Kada dodate ekstremni par, Pirsonov se naglo menja, a Spirmanov ostaje stabilan, jer rangovi ograničavaju uticaj ekstremne vrednosti.',
       'Kod nelinearne monotone veze Spirmanov koeficijent je blizu 1, a Pirsonov znatno niži, jer Pirson meri samo linearnu vezu.',
-      'Na ACF grafikonu stubovi izvan isprekidanih granica označavaju značajnu autokorelaciju. Za AR(1) proces stubovi opadaju geometrijski, a sezonski period daje vrhove na višekratnicima perioda.'
+      'Na ACF grafikonu izlazak stuba iz isprekidanih granica privlači pažnju na pojedinačno kašnjenje. Granice su orijentir za beli šum i ne koriguju istovremeni pregled više kašnjenja. Za AR(1) proces stubovi opadaju geometrijski, a sezonski period daje vrhove na višekratnicima perioda.'
     ]
   },
   'termin-2': {
@@ -236,7 +236,7 @@ Object.assign(dopuna, {
     citanje: [
       'Na grafikonu su obične tačke, tačke označene IQR pravilom i ograde Q1 − k·IQR i Q3 + k·IQR, a brojači pokazuju koliko tačaka označava svaka metoda.',
       'Povećajte broj ekstremnih tačaka i pratite koliko ih z-skor označava. Sa više ekstrema z-skor označava sve manje, što je efekat maskiranja.',
-      'Robusni z-skor i IQR pravilo zadržavaju stabilan broj označenih tačaka, jer medijana i kvartili ne reaguju na veličinu ekstrema.',
+      'Robusni z-skor i IQR obično su manje osetljivi kada mali broj tačaka ode daleko u rep. Ako ekstremnih tačaka ima dovoljno, mogu pomeriti i medijanu ili kvartile.',
       'Uključite winsorizaciju i uočite da ekstremne vrednosti nisu obrisane, već spuštene na ogradu, pa uzorak ostaje iste veličine.'
     ]
   },
@@ -250,9 +250,9 @@ Object.assign(dopuna, {
       uvod: 'Trening period ima prosečnu cenu 100 i standardnu devijaciju 5, a u test periodu cena raste na 130.',
       koraci: [
         'Ispravno skalirana test cena iznosi z = (130 − 100)/5 = 6, što jasno pokazuje da je cena izašla daleko iz istorijskog raspona.',
-        'Ako se sredina i devijacija računaju na celom skupu, sredina raste na oko 110, a devijacija na oko 13, pa ista cena dobija z ≈ 1,5.',
+        'Pretpostavimo da bi mešanje treninga i testa dalo sredinu 110 i devijaciju 13. Ista cena tada dobija z ≈ 1,54. Ta dva parametra ovde su zadata radi poređenja i ne mogu se izvesti iz jedne test cene.',
         'Model treniran na takvim podacima „zna“ da će cene porasti, jer je informacija iz test perioda ugrađena u parametre skaliranja.',
-        'Rezultat na testu izgleda bolje nego što bi bio u stvarnosti, gde budući podaci nisu dostupni.'
+        'Na takav rezultat ne možemo se osloniti kao na nezavisnu proveru, bez obzira na to da li je bolji ili gori.'
       ],
       zakljucak: 'Pravilo je jednostavno i nalaže da se sve što se uči iz podataka uči isključivo na trening skupu, uključujući i parametre pripreme podataka.'
     },
@@ -265,7 +265,7 @@ Object.assign(dopuna, {
   },
   'p3-pca': {
     teorija: [
-      'Analiza glavnih komponenti (PCA) pronalazi nove ose u prostoru atributa, tako da prva osa prolazi pravcem najveće varijanse podataka, druga pravcem najveće preostale varijanse, normalnim na prvu, i tako redom. Komponente su međusobno nekorelisane, pa PCA pretvara skup korelisanih atributa u manji broj nezavisnih dimenzija.',
+      'Analiza glavnih komponenti (PCA) pronalazi nove ose u prostoru atributa, tako da prva osa prolazi pravcem najveće varijanse podataka, druga pravcem najveće preostale varijanse, normalnim na prvu, i tako redom. Komponente su međusobno nekorelisane, pa možemo zadržati manji broj nekorelisanih komponenti. Nekorelisanost sama po sebi ne podrazumeva statističku nezavisnost.',
       'U finansijama se PCA koristi za analizu kretanja kamatnih stopa i prinosa akcija. Kod krive prinosa prve tri komponente obično objašnjavaju više od 95% varijanse i tumače se kao nivo, nagib i zakrivljenost krive, dok kod akcija prva komponenta često predstavlja zajedničko kretanje celog tržišta.'
     ],
     primer: {

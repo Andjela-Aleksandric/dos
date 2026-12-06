@@ -12,8 +12,8 @@ const uvodSections = [
     ],
     theory: [
       'Stanje sistema je skup veličina koje u datom trenutku opisuju sistem, kao što su stanje računa, otvorene pozicije ili nivo cene. Ulaz je ono što na sistem deluje spolja, poput nove informacije ili kamatne odluke, dok je izlaz ono što merimo, kao što su prinos ili profit. Povratna sprega postoji onda kada izlaz utiče na buduće ulaze, pa tako rast cene privlači nove kupce i stvara pozitivnu, pojačavajuću spregu, dok precenjenost podstiče prodaju i stvara negativnu, stabilizujuću spregu.',
-      'Vremenski uređeni podaci imaju svojstvo koje obični tabelarni podaci nemaju, jer njihov redosled nosi informaciju i svaki podatak postaje dostupan tek od određenog trenutka. Svaka analiza u ovom kursu zato mora da odgovori na pitanje šta je bilo poznato u trenutku donošenja odluke. Kršenje tog pravila, poznato kao curenje informacija (eng. look-ahead bias), najčešći je razlog zbog kog strategija izgleda izuzetno uspešno na istorijskim podacima, a gubi u realnom vremenu.',
-      'Problem odlučivanja može biti jednokriterijumski, kada se odluka donosi na osnovu jedne vrednosti, kao što centralna banka menja referentnu kamatnu stopu prema stopi inflacije, ili višekriterijumski, kada istovremeno vrednujemo prinos, rizik, likvidnost i cenu. Višekriterijumski problem rešavamo agregacijom, kojom se više atributa sažima u jednu ocenu.'
+      'Vremenski uređeni podaci imaju svojstvo koje obični tabelarni podaci nemaju, jer njihov redosled nosi informaciju i svaki podatak postaje dostupan tek od određenog trenutka. Svaka analiza u ovom kursu zato mora da odgovori na pitanje šta je bilo poznato u trenutku donošenja odluke. Korišćenje podataka koji tada još nisu bili dostupni oblik je curenja informacija (engl. look-ahead bias). Takav test može dati rezultat koji se u stvarnom vremenu ne bi mogao ostvariti.',
+      'Problem odlučivanja može biti jednokriterijumski, kada se odluka donosi na osnovu jedne vrednosti, kao kada unapred zadato pravilo bira alternativu isključivo prema trošku, ili višekriterijumski, kada istovremeno vrednujemo prinos, rizik, likvidnost i cenu. Višekriterijumski problem rešavamo agregacijom, kojom se više atributa sažima u jednu ocenu.'
     ],
     table: {headers: ['Faza kursa', 'Pitanje', 'Gde u kursu'], rows: [
       ['Podaci', 'Kako izgledaju podaci i šta je u njima pouzdano?', 'Podaci i statistika'],
@@ -46,15 +46,15 @@ const uvodSections = [
       'Postupak ima tri koraka. Najpre treba upoznati atribute, odnosno njihovo značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti. Zatim ih treba pretprocesirati, što obuhvata analizu korelacija i normalizaciju, a ponekad i standardizaciju. Na kraju se bira metoda i funkcija agregacije.'
     ],
     theory: [
-      'Normalizacija svodi atribute na zajednički interval, najčešće [0, 1], pri čemu za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, koristimo 1 − x′, kako bi veća normalizovana vrednost uvek značila bolju ocenu. Normalizacija maksimumom nije primenljiva kada atribut ima i pozitivne i negativne vrednosti, dok se opseg od 0,1 do 0,9 koristi kada operator, na primer proizvod, ne sme da dobije čistu nulu ili jedinicu.',
+      'Normalizacija svodi atribute na zajednički interval, najčešće [0, 1], pri čemu za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, koristimo 1 − x′, kako bi veća normalizovana vrednost uvek značila bolju ocenu. Deljenje maksimumom preslikava vrednosti u [0, 1] kada su nenegativne i maksimum je veći od nule, dok se opseg od 0,1 do 0,9 koristi kada operator, na primer proizvod, ne sme da dobije čistu nulu ili jedinicu.',
       'Operator agregacije A preslikava n vrednosti iz [0, 1] u jednu vrednost iz [0, 1] i mora da zadovolji ograničenost (A(0,…,0) = 0, A(1,…,1) = 1) i monotonost (ako nijedan ulaz ne opadne, ocena ne opada).',
-      'Postoji više familija operatora agregacije. To su srednje vrednosti (aritmetička, geometrijska i harmonijska), minimum i maksimum, koji modeluju neophodan, odnosno dovoljan uslov, zatim težinska suma, koja je opštija od srednjih vrednosti, i OWA operatori, kod kojih se težine dodeljuju poziciji u sortiranom nizu, a ne kriterijumu. Iz fazi logike potiču t-norme i t-konorme (proizvod, Lukašijevičeva, parametarske Hamaherova i Jagerova) i fazi integrali (Šokeov i Sugenov). Težinska suma ne može da modeluje interakciju kriterijuma, dok t-norme to mogu, ali loše modeluju negaciju.'
+      'Postoji više familija operatora agregacije. To su srednje vrednosti (aritmetička, geometrijska i harmonijska), minimum i maksimum, koji modeluju neophodan, odnosno dovoljan uslov, zatim težinska suma, koja je opštija od srednjih vrednosti, i OWA operatori, kod kojih se težine dodeljuju poziciji u sortiranom nizu, a ne kriterijumu. Iz fazi logike potiču t-norme i t-konorme (proizvod, Lukašijevičeva, parametarske Hamaherova i Jagerova) i fazi integrali (Šokeov i Sugenov). Težinska suma sabira doprinose kriterijuma nezavisno. T-norma modeluje zajedničko ispunjavanje uslova, dok se Šokeov integral može koristiti kada se kriterijumi dopunjuju ili prenose sličnu informaciju. Negacija je zaseban operator fazi logike.'
     ],
     formulas: [
       ['Min-maks normalizacija', 'x′ = (x − min X) / (max X − min X)', 'za kriterijum troška koristi se 1 − x′'],
       ['Min-maks na [0,1; 0,9]', 'x′ = 0,8 · (x − min X) / (max X − min X) + 0,1'],
-      ['Normalizacija maksimumom', 'x′ = x / max X', 'samo za pozitivne vrednosti'],
-      ['Težinska suma', 'A(x) = Σ wᵢ xᵢ, Σ wᵢ = 1'],
+      ['Normalizacija maksimumom', 'x′ = x / max X', 'za nenegativne vrednosti uz pozitivan maksimum'],
+      ['Težinska suma', 'A(x) = Σ wᵢ xᵢ, wᵢ ≥ 0 i Σ wᵢ = 1'],
       ['OWA', 'A(x) = Σ wⱼ x₍ⱼ₎, x₍₁₎ ≥ x₍₂₎ ≥ …', 'orness = Σ wⱼ (n − j)/(n − 1)'],
       ['t-norma proizvod', 'T(x, y) = x · y']
     ],
@@ -111,10 +111,10 @@ const statistikaSections = [
     ],
     experiment: ['Pomerite rast i pad i pratite razliku između zbira prostih prinosa i stvarnog ukupnog prinosa (efekat volatilnosti).'],
     practice: [
-      'Simetričan rast i pad iste veličine uvek ostavljaju gubitak, jer važi (1 + a)(1 − a) = 1 − a². Zbog toga visoka volatilnost smanjuje geometrijski (složeni) prinos čak i kada je aritmetički prosek prinosa pozitivan, približno prema relaciji g ≈ μ − σ²/2.',
+      'Simetričan rast i pad iste nenulte veličine ostavljaju gubitak, jer važi (1 + a)(1 − a) = 1 − a². Pri istoj aritmetičkoj sredini, veće rasipanje smanjuje složeni rast. Za male prinose približna veza geometrijskog proseka i varijanse glasi g ≈ μ − σ²/2.',
       'Kod podataka sa dividendama ili podelama akcija prinos se računa iz prilagođenih cena (adjusted close), inače podela 2:1 izgleda kao pad od 50%.'
     ],
-    pitfalls: ['Sabiranje prostih prinosa kroz vreme.', 'Upoređivanje nivoa cena dve akcije umesto prinosa.', 'Log transformacija serije koja sadrži nule ili negativne vrednosti (npr. P/L).', 'Mešanje dnevnih i godišnjih prinosa bez anualizacije (σ_god ≈ σ_dan · √252).'],
+    pitfalls: ['Sabiranje prostih prinosa kroz vreme.', 'Upoređivanje nivoa cena dve akcije umesto prinosa.', 'Log transformacija serije koja sadrži nule ili negativne vrednosti (npr. P/L).', 'Mešanje dnevnih i godišnjih prinosa bez anualizacije (σ_god ≈ σ_dan · √252 ako je zavisnost dnevnih prinosa zanemarljiva).'],
     task: 'Za niz cena 50, 55, 44, 48, 50 izračunajte proste i log-prinose, ukupni prinos na dva načina i proverite da se slažu. Koliki je aritmetički prosek prostih prinosa, a koliki stvarni prosečni (geometrijski) prinos po periodu?'
   }, 'prinosi', [
     q('Cena ide 100 → 120 → 96. Koliki je ukupni prinos?', ['0%', '−4%', '+4%', '−20%'], 1, '96/100 − 1 = −4%; zbir prostih prinosa (20% − 20%) bi pogrešno dao 0%.'),
@@ -127,15 +127,15 @@ const statistikaSections = [
     ],
     theory: [
       'Aritmetička sredina osetljiva je na ekstremne vrednosti i asimetriju raspodele, pa je medijana, odnosno 50. percentil, robusnija mera centra. Standardna devijacija uzorka, koja se računa deljenjem sa n − 1 (Beselova korekcija), opisuje rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja: kvartili Q₁, Q₂ i Q₃ dele ih na četiri dela, a percentil P₉₀ označava vrednost na kojoj ili ispod koje se nalazi oko 90% opažanja, pri čemu tačna vrednost zavisi od izabranog načina interpolacije.',
-      'Asimetrija (skewness) meri da li je jedan rep raspodele duži od drugog, a spljoštenost (kurtosis) meri debljinu repova. Za normalnu raspodelu asimetrija iznosi 0, a spljoštenost 3, odnosno višak spljoštenosti je 0. Histogram prikazuje empirijsku raspodelu, a box plot kvartile, medijanu i moguće outliere izvan ograda Q₁ − 1,5·IQR i Q₃ + 1,5·IQR.',
-      'Testovi normalnosti polaze od nulte hipoteze H₀ da podaci potiču iz normalne raspodele. Šapiro-Vilkov test pogodan je za manje uzorke, Jarque-Bera test zasniva se na asimetriji i spljoštenosti i često se koristi za finansijske podatke, a Kolmogorov-Smirnov test poredi empirijsku i teorijsku funkciju raspodele. Ako je p < 0,05, odbacujemo H₀, a ako je p ≥ 0,05, nemamo dovoljno dokaza protiv H₀, što ne znači da je normalnost dokazana.'
+      'Asimetrija (skewness) je standardizovani treći centralni moment, dok je spljoštenost (kurtosis) četvrti. Četvrti stepen snažno naglašava velika odstupanja od sredine. Za normalnu raspodelu asimetrija iznosi 0, a spljoštenost 3, odnosno višak spljoštenosti je 0. Histogram prikazuje empirijsku raspodelu, a box plot kvartile, medijanu i moguće outliere izvan ograda Q₁ − 1,5·IQR i Q₃ + 1,5·IQR.',
+      'Testovi normalnosti polaze od nulte hipoteze H₀ da podaci potiču iz normalne raspodele. Šapiro-Vilkov test pogodan je za manje uzorke, Jarque-Bera test zasniva se na asimetriji i spljoštenosti i često se koristi za finansijske podatke, a Kolmogorov-Smirnov test poredi empirijsku i teorijsku funkciju raspodele. Ako su parametri normalne raspodele procenjeni iz istog uzorka, klasični Kolmogorov-Smirnov test zahteva prilagođenu kalibraciju. Pri unapred zadatom nivou od 5% odbacujemo H₀ kada je p < 0,05. Veća p-vrednost samo znači da nemamo dovoljno dokaza protiv te hipoteze.'
     ],
     formulas: [
       ['Aritmetička sredina', 'x̄ = (1/n) Σ xᵢ'],
       ['St. devijacija uzorka', 's = √[ Σ (xᵢ − x̄)² / (n − 1) ]'],
       ['Interkvartilni raspon', 'IQR = Q₃ − Q₁'],
       ['Asimetrija / spljoštenost', 'S = m₃ / m₂^(3/2),  K = m₄ / m₂²', 'mₖ = (1/n) Σ (xᵢ − x̄)ᵏ'],
-      ['Jarque-Bera', 'JB = n/6 · (S² + (K − 3)²/4)', 'pod H₀ ~ χ² sa 2 stepena slobode']
+      ['Jarque-Bera', 'JB = n/6 · (S² + (K − 3)²/4)', 'pod H₀ približno χ² sa 2 stepena slobode za veliki nezavisan uzorak']
     ],
     exampleIntro: ['Posmatrajmo pet dnevnih prinosa koji iznose 0,4%, −0,2%, 0,1%, 0,3% i −3,0%.'],
     guided: [
@@ -188,7 +188,7 @@ const statistikaSections = [
     theory: [
       'Pirsonov koeficijent r ∈ [−1, 1] meri jačinu i smer linearne veze, pri čemu vrednost blizu +1 označava jaku pozitivnu, vrednost blizu 0 slabu ili odsutnu linearnu, a vrednost blizu −1 jaku negativnu linearnu vezu. Pritom treba imati na umu da ekstremne vrednosti mogu snažno uticati na r.',
       'Spirmanov koeficijent je Pirsonov koeficijent izračunat na rangovima, pa meri monotonu, ali ne nužno linearnu vezu i otporniji je na ekstremne vrednosti. Kendalov τ je još jedna mera zasnovana na rangovima. Korelaciona matrica prikazuje koeficijente za sve parove promenljivih, pri čemu je dijagonala jednaka 1, a matrica je simetrična.',
-      'Autokorelacija ρₖ = Corr(xₜ, xₜ₋ₖ) meri povezanost serije sa sopstvenom prošlošću na kašnjenju k. Autokorelaciona funkcija (ACF) otkriva sezonalnost, koja se ispoljava kao vrhovi na kašnjenjima p, 2p i tako dalje, i pomaže u izboru modela vremenskih serija, pri čemu su približne granice značajnosti ±1,96/√n.',
+      'Autokorelacija ρₖ = Corr(xₜ, xₜ₋ₖ) meri povezanost serije sa sopstvenom prošlošću na kašnjenju k. Autokorelaciona funkcija (ACF) otkriva sezonalnost, koja se ispoljava kao vrhovi na kašnjenjima p, 2p i tako dalje, i pomaže u izboru modela vremenskih serija, pa za pojedinačno kašnjenje koristimo približne granice ±1,96/√n kao orijentir pod pretpostavkom belog šuma.',
       'Korelacija ne podrazumeva uzročnost. Dve serije sa trendom (nivoi cena) mogu imati visoku korelaciju bez ikakve veze (lažna korelacija), zato se korelacija u finansijama računa na prinosima.'
     ],
     formulas: [
@@ -354,7 +354,7 @@ const forexSections = [
       'Nominalna vrednost pozicije iznosi 100.000 EUR · 1,0852 = 108.520 USD, pa je potrebna margina 108.520 / 30 ≈ 3.617 USD.',
       'Vrednost jednog pipa iznosi 100.000 · 0,0001 = 10 USD, pa je odmah po otvaranju pozicija u minusu 2 pipsa, odnosno −20 USD zbog spreda.',
       'Ako Bid poraste na 1,0890 (+40 pipsa), P/L = (1,0890 − 1,0852)/0,0001 · 10 = 38 · 10 = 380 USD.',
-      'Relativno na marginu to je 380/3.617 ≈ 10,5%, dok je kurs porastao samo 0,35% - leveridž uvećava i dobitke i gubitke.'
+      'Relativno na marginu to je 380/3.617 ≈ 10,5%, dok je Bid porastao oko 0,37% u odnosu na početni Bid. Viši leveridž ostavlja isti novčani rezultat za isti lot, ali menja njegov odnos prema potrebnoj margini.'
     ],
     experiment: ['Menjajte lot, leveridž, spred i smer. Proverite da leveridž menja samo marginu, a ne vrednost pipa, i da je tačka pokrića pomerena za spred.'],
     practice: [
@@ -383,10 +383,10 @@ const forexSections = [
     ]},
     exampleIntro: ['Neka je na paru EUR/USD kotacija Bid 1,0850 / Ask 1,0852, a očekujete proboj otpora na 1,0880.'],
     guided: [
-      'Postavljate Buy Stop na 1,0880, SL na 1,0855 (25 pipsa ispod) i TP na 1,0930 (50 pipsa iznad), čime odnos rizika i dobiti iznosi 1:2.',
+      'Postavljate Buy Stop na 1,0880, SL na 1,0855 (25 pipsa ispod) i TP na 1,0930 (50 pipsa iznad), pa je planirani odnos rizika i dobiti 1:2 ako se ulaz izvrši po 1,0880.',
       'Cena raste, a kada Ask dostigne 1,0880, nalog postaje tržišni BUY nalog.',
       'Ako cena nastavi do Bid 1,0930, TP zatvara poziciju sa dobitkom od +50 pipsa, dok u slučaju povratka do Bid 1,0855 SL zatvara poziciju sa gubitkom od −25 pipsa.',
-      'Pri vesti sa jazom cena može otvoriti na 1,0840 - SL se izvršava na 1,0840, gubitak je 40, a ne 25 pipsa.'
+      'Pri vesti sa jazom cena može otvoriti na 1,0840 - ako je 1,0840 prva raspoloživa Bid cena i izvršenje je moguće na njoj, gubitak je 40 pipsa.'
     ],
     experiment: ['Birajte tip naloga i nivo, pa posmatrajte na kom se baru nalog aktivira i po kojoj bi ceni bio izvršen.'],
     practice: ['Automatizovana strategija u suštini radi isto što i trgovac u terminalu, jer prati cenu, otvara nalog kada je uslov ispunjen i zatvara ga na nivou TP ili SL. Prednost automatizacije je disciplina i doslednost, a mana to što se pravilo izvršava i onda kada se okruženje, na primer spred ili likvidnost, razlikuje od pretpostavljenog.'],
@@ -437,14 +437,14 @@ const algoritamskoSections = [
     context: ['Testiranje na istorijskim podacima (backtest) pušta strategiju kroz prošlost kao da se trgovalo u realnom vremenu. Rezultat zavisi ne samo od samog pravila već i od pretpostavki o izvršenju, odnosno po kojoj ceni ulazimo, koliki je spred i šta se dešava unutar bara. Ove pretpostavke sastavni su deo strategije i moraju biti jasno zapisane.'],
     theory: [
       'Istorijske cene preuzimaju se sa platforme (kod MetaTrader-a iz „History Center“-a) ili od spoljnog dobavljača, uz jasno navođenje instrumenta, perioda, vremenske zone i perioda bara (M1, M15, H1, H4, D1). Kvalitet podataka, uključujući eventualne rupe i pogrešne cene, neposredno utiče na pouzdanost rezultata.',
-      'Postoje tri modela izvršenja. Model „svaki tik“ je najprecizniji, jer simulira kretanje unutar bara, model „kontrolne tačke“ aproksimira kretanje na osnovu manjeg vremenskog okvira, a model „samo cene otvaranja“ je najbrži, ali je korektan samo ako pravilo odlučuje na otvaranju bara. Kada su u istom baru dodirnuti i TP i SL, a putanja unutar bara nije poznata, konzervativna pretpostavka je da je prvo dodirnut SL.',
+      'Poređajmo modele od najgrubljeg do najdetaljnijeg. Cene otvaranja dovoljne su kada se sve odluke i izvršenja dešavaju na otvaranju, bez izlaza unutar bara. Kontrolne tačke aproksimiraju putanju podacima nižeg vremenskog okvira. Tikovi nude detaljniji redosled događaja, ali kvalitet testa i dalje zavisi od toga da li su stvarni ili rekonstruisani i kako se modelira izvršenje. Kada su u istom baru dodirnuti i TP i SL, a putanja unutar bara nije poznata, konzervativna pretpostavka je da je prvo dodirnut SL.',
       'Rezultat testa obuhvata listu naloga (ulaz, izlaz, razlog i P/L), krivu stanja računa i zbirna merila (profit, profitni faktor, drawdown i broj naloga). Vizuelni pregled ulazaka i izlazaka na grafikonu otkriva logičke greške koje zbirni brojevi često prikrivaju.'
     ],
     formulas: [
       ['BUY ulaz / izlaz', 'ulaz = Open + spred, izlaz = Bid'],
       ['Curenje u testu', 'odluka(t) koristi podatak iz t + 1 ⇒ nevažeći test']
     ],
-    exampleIntro: ['Uporedimo isto pravilo pod tri različita skupa pretpostavki.'],
+    exampleIntro: ['Uporedimo isto pravilo pod dve krajnje pretpostavke. Zatim u simulatoru promenimo jednu pretpostavku po jednu da bismo utvrdili njen uticaj.'],
     guided: [
       'Pod optimističnim pretpostavkama spred iznosi 0, TP se izvršava pre SL u istom baru, a ulaz se beleži u baru pre nego što je signal uopšte poznat (curenje informacija).',
       'Pod realnim pretpostavkama spred iznosi 1 do 2 pipsa, SL se izvršava pre TP kada je unutarbarna putanja nepoznata, a ulaz se obavlja na otvaranju bara posle signala.',
@@ -470,7 +470,7 @@ const sveceSections = [
     ],
     theory: [
       'Telo sveće iznosi |C − O|, a boja ili popunjenost pokazuje smer, pa je sveća sa C > O rastuća (bela ili zelena), a sveća sa C < O opadajuća (crna ili crvena). Gornja senka iznosi H − max(O, C), donja min(O, C) − L, a ukupan raspon H − L. Odnos tela i raspona pokazuje „ubeđenost“ tržišta, pa dugo telo ukazuje na dominaciju jedne strane, a kratko telo sa dugim senkama na neodlučnost.',
-      'Kod doji sveće važi O = C, odnosno u praksi |C − O| ≤ tolerancija. Gravestone doji ima O = C = L i H > L, što znači da je cena tokom perioda bila samo iznad otvaranja i vratila se. Dragonfly doji ima O = C = H i H > L, pa je cena bila samo ispod otvaranja. Long-legged doji ima O = C i duge, približno jednake senke, a four-price doji O = H = L = C. Marubozu nema senke, pa white marubozu (O = L i C = H) predstavlja konstantan rast, a black marubozu (O = H i C = L) konstantan pad.',
+      'Kod doji sveće važi O = C, odnosno u praksi |C − O| ≤ tolerancija. Gravestone doji ima O = C = L i H > L, što znači da je cena tokom perioda bila samo iznad otvaranja i vratila se. Dragonfly doji ima O = C = H i H > L, pa je cena bila samo ispod otvaranja. Long-legged doji ima O = C i duge, približno jednake senke, a four-price doji O = H = L = C. Marubozu nema senke. Kod rastuće varijante važi O = L i C = H, a kod opadajuće O = H i C = L. Otvaranje i zatvaranje jesu na krajevima raspona, dok redosled kretanja unutar sveće ostaje nepoznat.',
       'Hammer i hanging man imaju isti oblik — malo telo pri vrhu i donju senku bar dvostruko dužu od tela — ali se razlikuju po kontekstu, jer se hammer javlja posle pada kao potencijalni zaokret naviše, dok se hanging man javlja posle rasta. Isto važi za inverted hammer i shooting star, što potvrđuje da oblik bez konteksta trenda nije signal.'
     ],
     formulas: [
@@ -494,7 +494,7 @@ const sveceSections = [
   }, 'svece', [
     q('O = C = H i H > L. Koja je to sveća?', ['Gravestone doji', 'Dragonfly doji', 'White marubozu', 'Four-price doji'], 1, 'Cena je bila samo ispod otvaranja i vratila se - duga donja senka.'),
     q('Hammer i hanging man se razlikuju po…', ['obliku', 'boji tela', 'trendu pre sveće', 'obimu'], 2, 'Isti oblik dobija naziv i značenje prema kontekstu.'),
-    q('White marubozu znači…', ['O = H, C = L', 'O = L, C = H', 'O = C', 'H = L'], 1, 'Konstantan rast: otvaranje na minimumu, zatvaranje na maksimumu.')
+    q('White marubozu znači…', ['O = H, C = L', 'O = L, C = H', 'O = C', 'H = L'], 1, 'Rastuća sveća otvara se na minimumu i zatvara na maksimumu.')
   ]),
   stepSection('p7-skener', 'Obrasci u nizu, trend od N barova i statistička provera', {
     context: ['Jedna sveća retko nosi dovoljno informacija, zbog čega se obrasci često kombinuju, kao što su trend od dva do tri bara istog smera, doji na određenoj poziciji ili doji posle kog sledi white marubozu. Ključno pitanje je uvek isto, a to je da li se posle obrasca dešava nešto drugačije nego u proseku.'],
@@ -512,8 +512,8 @@ const sveceSections = [
     guided: [
       'Prosečna promena tri bara posle obrasca iznosi +4,1 pips, a posle svih barova +0,2 pipsa.',
       's = 22 pipsa → SE = 22/√18 ≈ 5,2 → interval ≈ 4,1 ± 10,4 pipsa, obuhvata i osnovu.',
-      'Razlika od 3,9 pipsa manja je od tipičnog spreda i slučajne greške, iz čega sledi da nema dovoljno dokaza za prednost obrasca.',
-      'Da bi ista razlika bila značajna, trebalo bi otprilike (2·22/3,9)² ≈ 127 slučajeva.'
+      'Razlika od 3,9 pipsa mala je u odnosu na procenjenu nesigurnost. Tek kad imamo pouzdaniju procenu, poredimo je sa ukupnim troškom ulaza i izlaza.',
+      'Da poluširina približnog intervala bude manja od 3,9 pipsa, uz s = 22 i nezavisne ishode potrebno je najmanje 128 slučajeva, jer je (2 · 22/3,9)² ≈ 127,3. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'
     ],
     experiment: ['Menjajte toleranciju doji sveće, broj barova N i horizont ishoda, pri čemu pratite broj slučajeva i širinu intervala poverenja. Zatim promenite seriju (seme) i proverite da li obrazac koji je delovao uspešno zadržava svoju prednost i na novim podacima.'],
     practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada: hipoteza → pravilo sa unapred zadatim pragom → poređenje uslovnog i bezuslovnog ishoda → test na drugom periodu. Tek obrazac koji preživi ovu proveru ulazi u strategiju.'],
@@ -530,17 +530,17 @@ const oscilatoriSections = [
   stepSection('p8-oscilatori', 'Presek pokretnih proseka, Envelope i stohastički oscilator', {
     context: ['Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a (prethodni delovi ove lekcije), obrađujemo i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
     theory: [
-      'Kod preseka proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći MA pređe preko dužeg, odnosno kada je na prethodnom baru MA_k < MA_d, a na tekućem MA_k > MA_d, dok SELL signal nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo „MA_k > MA_d” opisivalo stanje (režim), a ne događaj preseka.',,
+      'Kod preseka proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći MA pređe preko dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL signal nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo „MA_k > MA_d” opisivalo stanje (režim), a ne događaj preseka.',
       'Envelope se sastoji od dva pokretna proseka pomerena za fiksni procenat p naviše i naniže. Proboj gornje trake tumači se kao znak za prodaju (kontra-trend, očekivanje povratka ka proseku), proboj donje kao znak za kupovinu. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti.',
       'Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova, pri čemu 0 znači minimum, a 100 maksimum, dok je %D pokretni prosek linije %K. Presek linija ukazuje na moguću promenu smera, prelazak iznad 80 na ulazak u zonu prekupljenosti, a dugotrajni boravak iznad 80 na snažan uzlazni trend. Analogno tome, prelazak ispod 20 označava zonu preprodatosti, a boravak ispod 20 snažan silazni trend.'
     ],
     formulas: [
-      ['Presek naviše', 'MA_k(1) < MA_d(1)  ∧  MA_k(0) > MA_d(0)'],
+      ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)'],
       ['Envelope', 'gornja = MA · (1 + p),  donja = MA · (1 − p)'],
       ['Stohastik %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL, HH: najniži minimum i najviši maksimum n barova'],
       ['Stohastik %D', '%D = SMA_m(%K)', 'usporeni: %K se prethodno izgladi sa 3']
     ],
-    note: 'Dugotrajan ostanak ispod 20 ukazuje na snažan silazni trend (zatvaranja su stalno pri dnu raspona).',
+    note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona. U silaznom trendu to može trajati više barova, pa sam prag ne potvrđuje preokret. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
     exampleIntro: ['Sledeća strategija kombinuje više indikatora, a njena logika može se rekonstruisati na sledeći način:'],
     guided: [
       'BUY nastaje kada je na prethodnom baru MA(20) bio iznad donje Envelope(10) trake, a na tekućem je ispod nje, što znači da je prosek „propao“ kroz donju traku, uz dodatni uslov da je prethodni bar bio izrazito silazni (Open = High).',
@@ -593,9 +593,9 @@ const performanseSections = [
   stepSection('p11-merila', 'Profit, profitni faktor, uspešnost i drawdown', {
     context: ['Dve strategije mogu završiti sa istim profitom, a da do njega stignu potpuno različitim putem — jedna mirno, a druga kroz pad od 40%. Merenje performansi zato odgovara na pitanje koliko je strategija zaradila po jedinici preuzetog rizika i koliko je dobijeni rezultat statistički pouzdan.'],
     theory: [
-      'Neto profit jednak je razlici ukupnih prihoda i ukupnih rashoda, odnosno bruto dobiti i bruto gubitka. Profitni faktor je odnos bruto dobiti i bruto gubitka, pa PF > 1 znači da je strategija bila profitabilna u posmatranom periodu, a PF = 1,5 da je svaki izgubljeni dolar pratilo 1,5 zarađenih. Uspešnost (win rate) je udeo dobitnih naloga, ali sama po sebi ne govori ništa bez odnosa prosečnog dobitka i prosečnog gubitka.',
+      'Neto profit jednak je razlici ukupnih prihoda i ukupnih rashoda, odnosno bruto dobiti i bruto gubitka. Profitni faktor je odnos zbira pozitivnih ishoda i apsolutnog zbira negativnih ishoda. Ako je u svaki ishod uračunat trošak, PF > 1 znači da je rezultat u tom periodu bio pozitivan. PF = 1,5 znači da je zbir dobitaka 1,5 puta veći od zbira gubitaka. Uspešnost (win rate) je udeo dobitnih naloga, ali sama po sebi ne govori ništa bez odnosa prosečnog dobitka i prosečnog gubitka.',
       'Drawdown predstavlja pad stanja računa od prethodnog vrha do kasnijeg dna, dok je maksimalni drawdown najveći takav pad u posmatranom periodu, izražen apsolutno (USD) ili procentualno u odnosu na vrh. Relativni drawdown u procentima ključan je za psihološku i finansijsku izdržljivost strategije, jer pad od 50% zahteva naknadni rast od čak 100% za potpuni oporavak.',
-      'Dodatna merila su očekivanje po nalogu E = p·W − (1 − p)·L, faktor oporavka kao odnos neto profita i maksimalnog drawdown-a, najduži niz gubitaka, broj naloga kao mera pouzdanosti i Šarpov racio, odnosno anualizovani odnos prosečnog prinosa i standardne devijacije prinosa. Broj transakcija mora pratiti svako merilo, jer je PF = 4 ostvaren na pet naloga samo anegdota.'
+      'Dodatna merila su očekivanje po nalogu E = p·W − (1 − p)·L, faktor oporavka kao odnos neto profita i maksimalnog drawdown-a, najduži niz gubitaka, broj naloga kao mera pouzdanosti i Šarpov koeficijent, odnosno odnos prosečnog viška prinosa nad izabranom bezrizičnom stopom i standardne devijacije tog viška. U Python vežbi koristimo bezrizičnu stopu nula i faktor √252, što je uobičajena aproksimacija za dnevne prinose bez znatne autokorelacije. Uz zbirna merila navedite broj završenih trgovina. PF od 4 na pet trgovina vrlo je osetljiv na ishod samo jedne od njih.'
     ],
     formulas: [
       ['Profitni faktor', 'PF = Σ dobitaka / |Σ gubitaka|'],
@@ -617,7 +617,7 @@ const performanseSections = [
     task: 'Podesite uspešnost na 35% i pronađite najmanji odnos prosečnog dobitka i prosečnog gubitka (W̄/L̄) pri kome je očekivanje pozitivno, a zatim rezultat proverite formulom. Potom za isti skup parametara zapišite najmanji i najveći drawdown kroz pet različitih semena i uočite koliko redosled naloga utiče na rizik.'
   }, 'performanse', [
     q('Bruto dobit 30.000, bruto gubitak 20.000. Koliki je PF?', ['0,67', '1,5', '10.000', '50'], 1, '30.000 / 20.000 = 1,5.'),
-    q('Stanja: 100 → 80 → 150 → 120. Koliki je maks. drawdown %?', ['20%', '46,7%', '20% (150 → 120 i 100 → 80 su jednaki)', '50%'], 2, '100 → 80 je 20%, 150 → 120 je 20%; razlika max − min (70) nije drawdown.'),
+    q('Stanja: 100 → 80 → 150 → 120. Koliki je maks. drawdown %?', ['20%', '46,7%', '30%', '50%'], 0, '100 → 80 je 20%, 150 → 120 je 20%; razlika max − min (70) nije drawdown.'),
     q('Uspešnost 40%, prosečan dobitak 300, prosečan gubitak 150. Očekivanje po nalogu?', ['−30', '+30', '+120', '0'], 1, '0,4·300 − 0,6·150 = 120 − 90 = 30.')
   ])
 ];
@@ -627,14 +627,14 @@ const strategijaSections = [
   stepSection('p12-trenddoji', 'Kompletna strategija „Trend i doji”', {
     context: ['Primer seminarskog rada spaja elemente iz cele druge polovine kursa: pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju - opis, model, optimizaciju i test - kao šablon za sopstveni rad.'],
     theory: [
-      'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja za određivanje trenda, pa ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se pojavi doji sa tolerancijom x, smatra se da je trend prekinut i otvara se pozicija suprotna trendu, odnosno BUY posle silaznog i SELL posle uzlaznog trenda. Istovremeno je otvorena najviše jedna pozicija, sa fiksnim lotom i fiksnim nivoima TP i SL, a izlaz je isključivo na tim nivoima.',
-      'Parametri strategije su n (period proseka), x (tolerancija doji sveće), TP i SL. U primeru rada optimizovani su na intervalima x = 0 : 1 : 10, n = 10 : 1 : 20, TP = 400 : 50 : 1000 i SL = −400 : −50 : −1000 (u poenima platforme), na paru EUR/USD, vremenskom okviru M15 i periodu od 18 meseci. To ukupno daje 13 · 13 · 11 · 11 = 20.449 kombinacija, koje su pretražene genetskim algoritmom, a 253 su bile profitabilne.',
+      'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja za određivanje trenda, pa ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se pojavi doji sa tolerancijom x, smatra se da je trend prekinut i otvara se pozicija suprotna trendu, odnosno BUY posle silaznog i SELL posle uzlaznog trenda. Istovremeno je otvorena najviše jedna pozicija. U našoj simulaciji toleranciju doji sveće, udaljenost cilja i udaljenost stopa dosledno merimo u pipsima. Pozicija koja je i dalje otvorena na kraju testnog prozora zatvara se po modelovanoj kotaciji tog zatvaranja.',
+      'Parametri strategije su n (period proseka), x (tolerancija doji sveće), TP i SL. U primeru rada optimizovani su na intervalima x = 0 : 1 : 10, n = 10 : 1 : 20, TP = 400 : 50 : 1000 i SL = −400 : −50 : −1000 (kako su zabeleženi u radu), na paru EUR/USD, vremenskom okviru M15 i periodu od 18 meseci. Puna mreža sadrži 13 · 13 · 11 · 11 = 20.449 mogućih kombinacija. Rad navodi genetsku pretragu i 253 profitabilna rezultata. Veličina mreže sama po sebi ne pokazuje koliko je jedinstvenih kombinacija algoritam zaista ocenio.',
       'Najbolje kombinacije u primeru rada imale su TP = 500 i x = 0 („pravi” doji), uz profitni faktor između 3 i 4,2, ali na svega 24 transakcije. Takav rezultat mora se tumačiti oprezno, jer mali broj naloga i hiljade isprobanih kombinacija znače da je deo ostvarenog uspeha verovatno slučajan, pa je test na kasnijem periodu i drugim valutnim parovima obavezan.'
     ],
     formulas: [
-      ['Uslov za BUY', 'SMA_n(0) < SMA_n(5)  ∧  |O₁ − C₁| ≤ x'],
-      ['Uslov za SELL', 'SMA_n(0) > SMA_n(5)  ∧  |O₁ − C₁| ≤ x'],
-      ['Izlaz', 'P/L ≥ TP  ∨  P/L ≤ −SL']
+      ['Uslov za BUY', 'SMA_n(0) < SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
+      ['Uslov za SELL', 'SMA_n(0) > SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
+      ['Izlaz', 'P/L u pipsima ≥ TP  ∨  P/L u pipsima ≤ −SL']
     ],
     exampleIntro: ['Prolazak kroz jedan nalog:'],
     guided: [
@@ -646,7 +646,7 @@ const strategijaSections = [
     experiment: ['Menjajte parametre i granicu optimizacionog perioda. Pratite razliku između rezultata na optimizaciji i testu i broj naloga u svakom periodu.'],
     practice: [
       'Moguća unapređenja koja se navode i u poglavlju „Unapređenja” primera rada obuhvataju filter volatilnosti (ATR), potvrdu sledećom svećom, izlaz na suprotan signal, određivanje veličine pozicije prema riziku kao procenat kapitala po SL-u, kao i test na više parova i vremenskih okvira.',
-      'Upravljanje rizikom (lekcija posle ove) određuje koliki deo kapitala sme da se izgubi po nalogu - strategija bez tog pravila može biti profitabilna u proseku, a ipak bankrotirati u nizu gubitaka.'
+      'Upravljanje rizikom (sledeća lekcija) određuje koliki deo kapitala sme da se izgubi po trgovini i pokazuje kako niz gubitaka utiče na kapital čak i kada je očekivanje strategije pozitivno.'
     ],
     pitfalls: ['Proglašavanje strategije uspešnom na osnovu optimizacionog perioda.', 'Mali broj naloga (npr. 24) kao osnova za zaključak.', 'Kontra-trend ulaz bez potvrde u snažnom trendu.', 'Fiksni TP/SL u pipsima kroz periode vrlo različite volatilnosti.'],
     task: 'Pronađite parametre koji na optimizaciji daju PF > 1,3 i bar 30 naloga. Zabeležite rezultat na testu. Zatim pomerite svaki parametar za jedan korak i zapišite da li se rezultat na optimizaciji drastično menja (nestabilnost) - to je priprema za sledeću celinu o optimizaciji.'

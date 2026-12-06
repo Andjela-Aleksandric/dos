@@ -235,12 +235,12 @@ const praksaTok = {
   ],
   'p11-merila': [
     {i: 4, naslov: 'Tri dobitka', tekst: 'Račun raste na 1.150, uspešnost 100%.'},
-    {i: 5, naslov: 'Jedan gubitak', tekst: 'Gubitak od 250 briše sve dobitke.'},
+    {i: 5, naslov: 'Jedan gubitak', tekst: 'Gubitak od 250 poništava pet dobitaka od po 50, uključujući tri prethodna u ovom primeru.'},
     {i: 14, naslov: 'Kraj', tekst: 'Uspešnost 77%, a račun je na 750. Računajte očekivanje E = p · prosečan dobitak − (1 − p) · prosečan gubitak.'}
   ],
   'p12-trenddoji': [
     {i: 1, naslov: 'Optimizacija', tekst: '820 pipsa na podacima na kojima su parametri birani.'},
-    {i: 2, naslov: 'Test', tekst: '210 pipsa na novim podacima, degradacija 74%. Kapital planirajte prema testu.'}
+    {i: 2, naslov: 'Test', tekst: '210 pipsa na novim podacima, degradacija 74%. Uporedite rezultat sa reperom na istom testnom periodu i proverite da li se ponavlja na drugim prozorima.'}
   ],
   'termin-12': [
     {i: 1, naslov: 'Trening', tekst: 'Najbolji Šarpov koeficijent u mreži je 1,9.'},

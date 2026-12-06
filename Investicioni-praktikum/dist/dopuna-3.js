@@ -20,7 +20,7 @@ Object.assign(dopuna, {
         'Kompanija je, dakle, prijavila dobit, ali je morala da potroši 20 miliona gotovine koju mora da nadoknadi kreditom ili emisijom akcija.',
         'Odnos konverzije CFO / neto dobit iznosi 0, što je ozbiljno upozorenje ako se ponavlja više godina.'
       ],
-      zakljucak: 'Dobit je mišljenje, a gotovina činjenica, pa analizu kvaliteta zarade uvek počnite od poređenja neto dobiti i operativnog novčanog toka.'
+      zakljucak: 'Uporedite neto dobit sa operativnim novčanim tokom i pratite naplatu, zalihe i plaćanje obaveza. Jedno tromesečje može odstupati zbog sezonskih pomeranja ili jednokratnih stavki.'
     },
     citanje: [
       'Neto dobit ostaje ista bez obzira na naplatu, a CFO raste sa svakim milionom koji kupci plate, pa razlika između njih pokazuje koliko dobiti je ostalo u potraživanjima.',
@@ -145,8 +145,8 @@ Object.assign(dopuna, {
     primer: {
       naslov: 'Još jedan primer: DSO kroz dve godine',
       koraci: [
-        'Prethodne godine prihodi su 300, a potraživanja 45, pa je DSO 45/300 · 365 ≈ 55 dana.',
-        'Ove godine prihodi su 330 (rast 10%), a potraživanja 75 (rast 67%), pa je DSO 75/330 · 365 ≈ 83 dana.',
+        'Prethodne godine prihodi su 300, a završna potraživanja 45. Pošto nemamo kreditnu prodaju ni prosečna potraživanja, koristimo približnu meru naplate 45/300 · 365 ≈ 55 dana.',
+        'Ove godine prihodi su 330 (rast 10%), a potraživanja 75 (rast 67%), pa ista približna mera iznosi 75/330 · 365 ≈ 83 dana.',
         'Indeks potraživanja iznosi (75/330)/(45/300) ≈ 1,52.',
         'Kupci u proseku plaćaju četiri nedelje kasnije, pa je potrebno proveriti promene ugovornih rokova i strukturu kupaca.'
       ],
@@ -163,17 +163,17 @@ Object.assign(dopuna, {
       'Da biste razlikovali stvarnu priliku od zamke, potrebno je proceniti održivost zarade. Proverava se trend marži, kvalitet prihoda, potreban nivo ulaganja, zaduženost i konkurentska pozicija. Korisno je izračunati koju stopu rasta implicira trenutna cena i zatim proceniti da li je ta stopa realna.'
     ],
     formule: [
-      ['Implicirani rast (Gordon)', 'g = r − FCF₁ / P'],
-      ['Vrednost uz pad zarade', 'P = FCF₁ / (r − g), g < 0'],
+      ['Implicirani rast (Gordon)', 'g = r − FCFE₁ / P'],
+      ['Vrednost uz pad zarade', 'P = FCFE₁ / (r − g), g < r'],
       ['Normalizovani P/E', 'P / prosečna EPS kroz ciklus']
     ],
     primer: {
       naslov: 'Još jedan primer: koliki pad je već u ceni',
-      uvod: 'Akcija vredi 50, očekivani FCF po akciji naredne godine iznosi 6, a zahtevani prinos 10%.',
+      uvod: 'Akcija vredi 50, očekivani slobodni novčani tok vlasnicima kapitala (FCFE) po akciji naredne godine iznosi 6, a zahtevani prinos na akciju 10%.',
       koraci: [
         'P/FCF iznosi oko 8,3, što izgleda vrlo jeftino.',
-        'Implicirani rast je g = 10% − 6/50 = −2%, pa tržište očekuje trajni pad FCF-a od 2% godišnje.',
-        'Ako je kompanija u grani koja nestaje, pa FCF realno opada 8% godišnje, vrednost je 6/(0,10 + 0,08) ≈ 33.',
+        'Implicirani rast je g = 10% − 6/50 = −2%, što je trajni pad FCFE-a od 2% godišnje koji opravdava cenu od 50 uz pretpostavke modela.',
+        'Ako je kompanija u grani koja nestaje, pa FCFE po pretpostavci opada 8% godišnje, vrednost je 6/(0,10 + 0,08) ≈ 33.',
         'Akcija koja izgleda jeftino po ceni od 50 je u tom scenariju precenjena za oko 50%.'
       ],
       zakljucak: 'Pitanje nije da li je racio nizak, već da li tržište potcenjuje ili ispravno procenjuje budući pad.'
@@ -298,7 +298,7 @@ Object.assign(dopuna, {
       'Dijagram stanja pokazuje u kom stanju je automat na trenutnom baru i koji je prelaz poslednji aktiviran.',
       'Na grafikonu su ulazi i izlazi označeni strelicama, pa možete proveriti da je svaki prelaz posledica tačno jednog pravila.',
       'Brojači pokazuju broj zatvorenih naloga, zbir u pipsima, uspešnost i profitni faktor. Profitni faktor iznad 1 znači da su dobici veći od gubitaka.',
-      'Povećajte spred i uočite da se svaki nalog pogoršava za isti broj pipsa, pa strategija sa mnogo naloga najviše trpi.',
+      'Povećajte spred i uporedite cenu ulaza, pogađanje nivoa za izlaz i broj naloga. Kod strategije sa fiksnim TP i SL promena spreda može promeniti i to da li je nalog zatvoren.',
       'Promenite odnos TP i SL i pratite kako se menjaju uspešnost i profitni faktor. Veći TP smanjuje uspešnost, ali može povećati profitni faktor.'
     ]
   },
@@ -344,14 +344,14 @@ Object.assign(dopuna, {
       koraci: [
         'Na 1.000 sesija signal sa pragom od 2% pojavio se 48 puta.',
         'Prosečan prinos naredne sesije posle signala je 0,35%, a prosek svih sesija 0,05%.',
-        'Standardna devijacija dnevnog prinosa je 1,5%, pa je standardna greška za 48 slučajeva 1,5/√48 ≈ 0,22%.',
-        'Razlika od 0,30% manja je od dve standardne greške, pa rezultat nije statistički ubedljiv.'
+        'Ako je standardna devijacija 48 ishoda posle signala 1,5% i ishodi su približno nezavisni, standardna greška njihove sredine je 1,5/√48 ≈ 0,22 procentna poena.',
+        'Razlika od 0,30 procentnih poena manja je od dve takve standardne greške. To je gruba provera uz osnovu tretiranu kao fiksnu. Za formalni test razlike treba uvažiti da se uzorci preklapaju.'
       ]
     },
     citanje: [
       'Tabela prikazuje signal i ishod u odvojenim kolonama, jer se signal zna na zatvaranju, a ishod tek posle naredne sesije. Prosečan ishod posle signala uporedite sa prosekom svih sesija.',
       'Povećajte prag i pratite da se broj signala brzo smanjuje, pa razlika postaje manje pouzdana. Uključite trošak i proverite koliko prosečnog ishoda ostaje posle ulaska i izlaska.',
-      'Ako je razlika pozitivna, ali mala u odnosu na nesigurnost, hipoteza nije potvrđena, već samo nije odbačena.'
+      'Ako je procenjena prednost mala u odnosu na njenu nesigurnost, uzorak ne pruža dovoljno dokaza da je prinos posle signala veći.'
     ]
   },
   '2-5/c3': {
@@ -428,15 +428,15 @@ Object.assign(dopuna, {
     },
     citanje: [
       'Kriva stanja računa prikazuje kapital posle svakog naloga, a donji grafikon pad od prethodnog vrha u procentima.',
-      'Maksimalni pad je najdublja tačka donjeg grafikona, a „Max − min stanja (naivno)“ pokazuje koliko bi pogrešna definicija precenila ili potcenila pad.',
+      'Maksimalni pad je najdublja tačka donjeg grafikona, a „Max − min stanja (naivno)“ daje gornju granicu apsolutnog pada, ali zanemaruje redosled vrhova i dna.',
       'Promenite samo seme redosleda i uočite da neto profit i profitni faktor ostaju isti, a maksimalni pad i najduži niz gubitaka se menjaju.',
-      'Uporedite očekivanje po nalogu sa neto profitom podeljenim brojem naloga. Razlika potiče od slučajnosti u konkretnom uzorku.'
+      'Uporedite očekivanje po nalogu sa neto profitom podeljenim brojem naloga. Razlika može poticati od zaokruživanja broja dobitnih naloga i od toga što prosečni ostvareni dobici i gubici u generisanom uzorku odstupaju od zadatih.'
     ]
   },
   'p12-trenddoji': {
     teorija: [
       'Strategija „Trend i doji“ kombinuje meru trenda i signal neodlučnosti. Pokretni prosek nad cenama otvaranja pokazuje da li je cena u poslednjih pet barova padala ili rasla, a doji posle takvog kretanja tumači se kao znak iscrpljenosti i mogućeg zaokreta. Zato strategija kupuje kada je prosek opadao i pojavi se doji, a prodaje kada je prosek rastao. Svaki deo strategije ima parametar, period proseka, toleranciju za doji, cilj i stop, pa je strategija pogodna za učenje postupka optimizacije.',
-      'Podaci se dele na optimizacioni period, na kome se biraju parametri, i test period, na kome se izabrani parametri proveravaju bez ikakve izmene. Ako je rezultat na testu znatno lošiji od rezultata na optimizaciji, parametri su verovatno prilagođeni šumu u podacima, a ne stvarnom obrascu.'
+      'Podaci se dele na optimizacioni period, na kome se biraju parametri, i test period, na kome se izabrani parametri proveravaju bez ikakve izmene. Slabiji rezultat na testu može biti posledica preprilagođavanja, promene tržišnog režima ili slučajne varijacije. Da biste ih bolje razdvojili, uporedite izbor sa jednostavnim reperom na više kasnijih perioda.'
     ],
     formule: [
       ['Degradacija', 'degradacija = 1 − rezultat_test / rezultat_opt']
@@ -460,7 +460,7 @@ Object.assign(dopuna, {
   'termin-12': {
     teorija: [
       'Pretraga po mreži isprobava sve kombinacije parametara iz zadatog skupa i bira najbolju prema izabranom kriterijumu. Što je mreža gušća, veća je verovatnoća da će najbolji rezultat biti posledica slučajnosti, jer se među mnogo kombinacija uvek nađe neka koja se dobro uklopila u šum.',
-      'Zato se izbor uvek proverava na izdvojenom periodu koji nije korišćen pri pretrazi. Rezultat na izdvojenom periodu je jedina poštena procena budućeg ponašanja, a razlika između rezultata na pretrazi i na testu meri koliko je izbor bio prilagođen konkretnim podacima.'
+      'Zato se izbor uvek proverava na izdvojenom periodu koji nije korišćen pri pretrazi. Izdvojeni period omogućava nezavisnu proveru istorijskog učinka, pod uslovom da rezultati testa nisu uticali na izbor. Razliku između treninga i testa posmatrajte zajedno sa promenom tržišnih uslova i učinkom repera.'
     ],
     formule: [
       ['Broj kombinacija', 'K = Π kᵢ', 'kᵢ je broj vrednosti i-tog parametra'],
@@ -474,7 +474,7 @@ Object.assign(dopuna, {
         'Prozor Bollinger traka ima 4 vrednosti (10, 15, 20, 30), a koeficijent k takođe 4, pa mreža ima 16 kombinacija.',
         'Ako nijedna kombinacija nema stvarnu prednost, očekivani maksimum od 16 slučajnih rezultata je oko 1,8 standardnih devijacija iznad proseka, a kod mreže od 100 kombinacija čak oko 2,5.',
         'Najbolja kombinacija će zato izgledati ubedljivo, iako je očekivani rezultat na testu jednak nuli.',
-        'Ako je rezultat na testu blizu proseka svih kombinacija, a ne blizu maksimuma, izbor nije imao stvarnu prednost.'
+        'Ako je rezultat izabrane kombinacije na testu blizu proseka mreže, u tom periodu ne vidimo jasnu prednost odabira. Ponovni izbor prema toj mreži bio bi novo podešavanje, a za njegovu proveru bio bi potreban novi period.'
       ]
     },
     citanje: [

@@ -26,20 +26,20 @@ const praksaSlucaj2 = {};
     for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(Math.round(v / step) * step);
     return out;
   };
-  function osa(lo, hi, u) {
+  function osa(lo, hi) {
     let out = '';
     for (const v of ticks(lo, hi)) {
       const y = T + (H - T - B) * (hi - v) / (hi - lo);
       out += `<line class="g" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text class="t" x="${L - 6}" y="${y + 4}" text-anchor="end">${e(fmt(v))}</text>`;
     }
-    return out + (u ? `<text class="t u" x="${L - 6}" y="${T - 6}" text-anchor="end">${e(u)}</text>` : '');
+    return out;
   }
   function linije(v) {
     const n = Math.max(...v.serije.map(s => s.vrednosti.length));
     const sve = v.serije.flatMap(s => s.vrednosti).concat((v.nivoi || []).map(r => r.y)).filter(Number.isFinite);
     const [lo, hi] = nice(Math.min(...sve), Math.max(...sve));
     const x = i => L + (W - L - R) * i / Math.max(1, n - 1), y = val => T + (H - T - B) * (hi - val) / (hi - lo);
-    let s = osa(lo, hi, v.jedinica);
+    let s = osa(lo, hi);
     (v.x || []).forEach((lab, i) => { if (lab !== '') s += `<text class="t" x="${x(i)}" y="${H - B + 16}" text-anchor="middle">${e(lab)}</text>`; });
     (v.nivoi || []).forEach(r => {
       s += `<g class="r-${r.uloga || 'osnova'}"><line class="ref" x1="${L}" x2="${W - R}" y1="${y(r.y)}" y2="${y(r.y)}" stroke="${BOJE[r.uloga || 'osnova']}"/><text class="t ref-t" x="${W - R - 4}" y="${y(r.y) - 5}" text-anchor="end" fill="${BOJE[r.uloga || 'osnova']}">${e(r.tekst)}</text></g>`;
@@ -65,7 +65,7 @@ const praksaSlucaj2 = {};
     const mn = Math.min(...sve), mx = Math.max(...sve), pad = (mx - mn) * 0.06;
     const lo = mn - pad, hi = mx + pad + (v.oznake?.length ? (mx - mn) * 0.32 : 0);
     const step = (W - L - R) / n, x = i => L + step * (i + 0.5), y = val => T + (H - T - B) * (hi - val) / (hi - lo);
-    let s = osa(lo, hi, v.jedinica);
+    let s = osa(lo, hi);
     (v.nivoi || []).forEach(r => {
       s += `<g class="r-${r.uloga || 'osnova'}"><line class="ref" x1="${L}" x2="${W - R}" y1="${y(r.y)}" y2="${y(r.y)}" stroke="${BOJE[r.uloga || 'osnova']}"/><text class="t ref-t" x="${W - R - 4}" y="${y(r.y) - 5}" text-anchor="end" fill="${BOJE[r.uloga || 'osnova']}">${e(r.tekst)}</text></g>`;
     });
@@ -97,7 +97,6 @@ const praksaSlucaj2 = {};
       const yy = y(val);
       s += `<line class="g" x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/><text class="t" x="${L - 6}" y="${yy + 4}" text-anchor="end">${e(fmt(val))}</text>`;
     }
-    if (v.jedinica) s += `<text class="t u" x="${L - 6}" y="${T - 6}" text-anchor="end">${e(v.jedinica)}</text>`;
     s += `<line class="zero" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
     v.stavke.forEach((it, i) => {
       const cx = L + step * (i + 0.5), c = BOJE[it.uloga || 'osnova'];
@@ -118,20 +117,19 @@ const praksaSlucaj2 = {};
     return items.length ? `<ul class="pg-case-legend">${items.map(([u, t]) => `<li class="r-${u}"><span style="background:${BOJE[u]}"></span>${e(t)}</li>`).join('')}</ul>` : '';
   }
   function svg(v) {
-    const mob = window.innerWidth < 600;
-    W = v.tip === 'svece' ? (mob ? 430 : 760) : (mob ? 400 : 560);
-    H = v.tip === 'svece' ? (mob ? 330 : 330) : (mob ? 290 : 240);
-    return svgOnly(v) + legenda(v);
+    const unit = v.jedinica ? `<p class="pg-case-unit">${e(v.jedinica)}</p>` : '';
+    return unit + svgOnly(v) + legenda(v);
   }
   function svgOnly(v, t) {
     const mob = window.innerWidth < 600;
     W = v.tip === 'svece' ? (mob ? 430 : 760) : (mob ? 400 : 560);
-    H = v.tip === 'svece' ? (mob ? 330 : 330) : (mob ? 290 : 240);
+    H = v.tip === 'svece' ? 330 : mob ? 290 : 240;
     LIM = t ?? Infinity;
     const body = v.tip === 'stubovi' ? stubovi(v) : v.tip === 'svece' ? svece(v) : linije(v);
     LIM = Infinity;
     const h = v.tip === 'stubovi' ? H + 12 : H;
-    return `<svg class="pg-case-svg" viewBox="0 0 ${W} ${h}" role="img" aria-label="${e(v.opis || 'Vizual slučaja')}">${body}</svg>`;
+    const label = [v.opis || 'Grafikon primera', v.jedinica].filter(Boolean).join(' · ');
+    return `<svg class="pg-case-svg" viewBox="0 0 ${W} ${h}" role="img" aria-label="${e(label)}">${body}</svg>`;
   }
   const duzina = v => v.tip === 'stubovi' ? v.stavke.length : v.tip === 'svece' ? v.svece.length : Math.max(...v.serije.map(s => s.vrednosti.length));
   function ocitavanje(v, t) {
@@ -156,7 +154,7 @@ const praksaSlucaj2 = {};
       </div>` : '';
     const tokHtml = tok.length ? `<ol class="pg-case-tok">${tok.map((k, j) => `<li data-at="${k.i}"${k.i <= start ? ` class="on${j === tok.filter(z => z.i <= start).length - 1 ? ' cur' : ''}"` : ''}><button type="button" data-jump="${k.i}">${e(k.naslov || ('Trenutak ' + (j + 1)))}</button><p>${e(k.tekst)}</p></li>`).join('')}</ol>` : '';
     return `<div class="pg-case${drugi ? ' second' : ''}" data-case="${id}">
-      <div class="pg-case-head"><span class="pg-case-tag">${drugi ? 'Još jedan slučaj' : 'Slučaj iz prakse'}</span><h4>${e(c.naslov)}</h4><p>${e(c.situacija)}</p></div>
+      <div class="pg-case-head"><span class="pg-case-tag">${drugi ? 'Dodatni primer' : 'Ilustrativni slučaj'}</span><h4>${e(c.naslov)}</h4><p>${e(c.situacija)}</p></div>
       <div class="pg-case-switch" role="group" aria-label="Šta prikazati na grafikonu">
         <span>Prikaz:</span><button type="button" data-pin="" aria-pressed="true">Sve</button><button type="button" data-pin="greska" aria-pressed="false">Pogrešan pristup</button><button type="button" data-pin="ispravno" aria-pressed="false">Ispravan postupak</button>
       </div>
