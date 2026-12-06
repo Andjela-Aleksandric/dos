@@ -855,3 +855,16 @@ body[data-modul] .pg-step::before{background:var(--mod)}
 body[data-modul] .pg-step h3::before{background:var(--mod)}
 body[data-modul] .pg-route-title{color:var(--mod)}
 .sidebar-modules details[data-topic][open]>summary,.sidebar-modules details[data-topic]>summary:hover{background:var(--mod-soft)}
+/* Kartice modula: centrirana ikonica i oznaka, razmak da se elementi ne dodiruju */
+.topic-entry{row-gap:14px;justify-items:center!important;text-align:center}
+.topic-entry .topic-symbol{width:58px;height:58px;border-radius:15px;gap:5px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mod) 22%,transparent)}
+.topic-entry .topic-symbol i{width:5px}
+.topic-entry .topic-symbol i:nth-child(1){height:15px}.topic-entry .topic-symbol i:nth-child(2){height:22px}.topic-entry .topic-symbol i:nth-child(3){height:29px}
+[data-theme="strategije"] .topic-entry .topic-symbol i{width:9px;height:9px}
+.topic-entry .pg-terms{align-self:start;margin:0}
+.topic-entry h3{padding-top:4px}
+.topic-entry .pg-card-lessons{justify-self:stretch;text-align:left;padding:14px 0 16px;border-top:1px solid var(--line)}
+.topic-entry .topic-action{justify-self:center}
+/* Bočni meni: lekcije uvučene ispod naziva modula */
+.sidebar-modules details[data-topic]>.module-side-links{margin:6px 0 8px 14px!important;padding-left:10px!important;border-left:1px solid color-mix(in srgb,var(--mod) 30%,transparent)}
+.sidebar-modules details[data-topic] .pg-side-parts{margin-left:10px}
