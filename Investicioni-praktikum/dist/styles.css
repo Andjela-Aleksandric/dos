@@ -454,7 +454,7 @@ a:hover{color:var(--dark)}
 .top .wrap{border-bottom:0;min-height:64px}
 .site-header-logo{display:flex;align-items:center;min-height:44px;width:clamp(68px,18vw,88px);flex:none}
 .site-header-logo img{display:block;width:100%;height:auto}
-.site-header-department{margin-inline-start:auto;font-size:clamp(.8rem,2.5vw,1rem);line-height:1.3;font-weight:700;text-align:right;text-wrap:balance}
+.site-header-department{font-size:clamp(.8rem,2.5vw,1rem);line-height:1.3;font-weight:700;text-align:start;text-wrap:balance}
 .brand{letter-spacing:.01em}
 .mark{background:var(--mint)}.mark i{background:var(--dark)}
 .hero{background:linear-gradient(135deg,#032943 0%,#0b3a5c 60%,#0967a0 130%)}
