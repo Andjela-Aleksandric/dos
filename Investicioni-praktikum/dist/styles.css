@@ -868,3 +868,13 @@ body[data-modul] .pg-route-title{color:var(--mod)}
 /* Bočni meni: lekcije uvučene ispod naziva modula */
 .sidebar-modules details[data-topic]>.module-side-links{margin:6px 0 8px 14px!important;padding-left:10px!important;border-left:1px solid color-mix(in srgb,var(--mod) 30%,transparent)}
 .sidebar-modules details[data-topic] .pg-side-parts{margin-left:10px}
+/* Padajući meniji u simulacijama: svi u jednom redu, tekst i strelica u istoj liniji */
+.ta-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px 14px;align-items:end}
+.ta-fields label{display:flex;flex-direction:column;gap:5px;line-height:1.3}
+.ta-fields select,.ta-time select{margin-top:0}
+select{min-block-size:42px;padding-block:8px}
+@supports (appearance:base-select) and selector(::picker(select)){
+  select{display:flex;align-items:center}
+  select::picker-icon{margin:0 3px 3px auto}
+  select:open::picker-icon{margin:3px 3px 0 auto}
+}
