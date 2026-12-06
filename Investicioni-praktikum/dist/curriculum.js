@@ -172,12 +172,10 @@ function renderPythonPractice(number,key) {
     ${number===2?renderFormulaCalculator('return','formula-'+key+'/formule'):''}
     ${number===11?renderFormulaCalculator('drawdown','formula-'+key+'/formule'):''}
     ${renderPythonLab(number)}
-    <details class="py-quick-check"><summary>Vežba pisanja Python izraza</summary>${term.exercises.map(renderDosExercise).join('')}</details>
     `;
 }
 
 function bindPythonPractice(number) {
-  dosTerms[number].exercises.forEach(bindDosExercise);
   return bindPythonLab(number);
 }
 
