@@ -35,7 +35,7 @@ Komandu `open` pokrenite u drugom prozoru Terminala. Kada se radi na kodu, dodaj
 | `dist/fundamentals.js`, `dist/technical.js`, `dist/synthesis.js` | Nastavni sadržaj o finansijskim izveštajima, tehničkoj analizi i proceni rizika |
 | `dist/technical-lab.js` | Generisane OHLCV serije, grafikoni, tržišni scenariji i simulacije |
 | `dist/curriculum.js`, `dist/python-lab.js` | Interaktivne vežbe, ograničeni evaluator izraza, izračunavanja u pregledaču i izvoz Python primera |
-| `dist/program-lekcije.js`, `dist/program.js` | Delovi lekcija po koracima, biblioteka grafikona na platnu i 20 ranijih simulacija |
+| `dist/program-lekcije.js`, `dist/program.js` | Naslovi i pitanja delova lekcija po koracima, prikaz koraka i biblioteka grafikona na platnu. Tekst koraka (objekat `koraci`) i 20 simulacija (`stepWidgets`) nalaze se u `dist/lekcije/<id>.js` lekcije kojoj pripadaju |
 | `dist/hover.js` | Nišan i oblačić sa vrednostima na grafikonima pri prelasku mišem ili dodiru |
 | `dist/slucaj-vizual.js` | Sekcija „U praksi“ sa SVG vizualima i klizačem vremena, kao i prazni objekti `dopuna`, `praksaSlucaj`, `praksaSlucaj2`, `praksaTok` i `praksaPrimeri` koje pune fajlovi lekcija |
 | `dist/lekcije/<id>.js` | Sadržaj jedne lekcije koji stiže tek kad se ona otvori. To su detaljnija teorija, rešeni primeri, uputstva za čitanje simulacija, slučajevi iz prakse sa analizom kroz vreme, primeri primene i akademske beleške. Ključ je `sourceKey` dela lekcije |

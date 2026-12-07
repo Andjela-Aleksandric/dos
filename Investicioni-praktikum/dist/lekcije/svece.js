@@ -1,4 +1,184 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+Object.assign(koraci, {
+  'p7-anatomija': {
+    context: [
+      'Japanska sveća sažima jedan period u četiri cene: otvaranje (O), maksimum (H), minimum (L) i zatvaranje (C). Tehnička analiza polazi od pretpostavke da se odnos ponude i tražnje i psihologija učesnika vide u obliku sveća i njihovih nizova. Da bismo obrazac ispitali ili automatizovali, vizuelni opis moramo pretvoriti u merljive uslove nad O, H, L, C.',
+      'Prvi korak je upravo merenje, odnosno određivanje visine tela i senki i označavanje sveća čije telo pređe zadati prag. Zatim su definisane vrste doji i marubozu sveća.'
+    ],
+    theory: [
+      'Telo sveće iznosi |C − O|, a boja ili popunjenost pokazuje smer, pa je sveća sa C > O rastuća (bela ili zelena), a sveća sa C < O opadajuća (crna ili crvena). Gornja senka iznosi H − max(O, C), donja min(O, C) − L, a ukupan raspon H − L. Odnos tela i raspona pokazuje „ubeđenost“ tržišta, pa dugo telo ukazuje na dominaciju jedne strane, a kratko telo sa dugim senkama na neodlučnost.',
+      'Kod doji sveće važi O = C, odnosno u praksi |C − O| ≤ tolerancija. Gravestone doji ima O = C = L i H > L, što znači da je cena tokom perioda bila samo iznad otvaranja i vratila se. Dragonfly doji ima O = C = H i H > L, pa je cena bila samo ispod otvaranja. Long-legged doji ima O = C i duge, približno jednake senke, a four-price doji O = H = L = C. Marubozu nema senke. Kod rastuće varijante važi O = L i C = H, a kod opadajuće O = H i C = L. Otvaranje i zatvaranje jesu na krajevima raspona, dok redosled kretanja unutar sveće ostaje nepoznat.',
+      'Hammer i hanging man imaju isti oblik, malo telo pri vrhu i donju senku bar dvostruko dužu od tela, ali se razlikuju po kontekstu, jer se hammer javlja posle pada kao potencijalni zaokret naviše, dok se hanging man javlja posle rasta. Isto važi za inverted hammer i shooting star, što potvrđuje da oblik bez konteksta trenda nije signal.'
+    ],
+    formulas: [
+      ['Telo', 'B = |C − O|'],
+      ['Gornja / donja senka', 'U = H − max(O, C),  D = min(O, C) − L'],
+      ['Doji sa tolerancijom', '|C − O| ≤ ε · (H − L)  ili  |C − O| ≤ x pipsa'],
+      ['Hammer (oblik)', 'D ≥ 2B  ∧  U ≤ mali deo raspona']
+    ],
+    note: 'Long-legged doji se može definisati strogom jednakošću H − O = O − L, ali na stvarnim podacima stroga jednakost decimalnih cena gotovo se nikada ne dešava, pa u svim definicijama koristimo toleranciju izraženu u pipsima ili procentu raspona, kao i u strategiji „Trend i doji” (parametar x).',
+    exampleIntro: ['Sveća O = 1,0850, H = 1,0890, L = 1,0848, C = 1,0851.'],
+    guided: [
+      'Telo iznosi 1 pip, a raspon 42 pipsa, pa telo čini 2,4% raspona.',
+      'Gornja senka iznosi 1,0890 − 1,0851 = 39 pipsa, a donja 1,0850 − 1,0848 = 2 pipsa.',
+      'Sa tolerancijom od 5% raspona, ova sveća predstavlja doji sa dugom gornjom senkom i gotovo bez donje senke, odnosno gravestone doji.',
+      'Tumačenje je da su kupci podigli cenu za 39 pipsa, ali su je prodavci vratili na nivo otvaranja. Posle rasta to predstavlja upozorenje, dok posle pada ima manju težinu.'
+    ],
+    experiment: ['Koristite dugmad sa obrascima, pa pomerajte O, H, L, C i toleranciju. Pratite kada se klasifikacija menja i koliko je granica osetljiva.'],
+    practice: ['Sveća pruža informaciju o odnosu snaga u jednom periodu, a ne samostalan signal, pa potvrdu daju sledeća sveća (na primer zatvaranje ispod tela shooting stara) i položaj u odnosu na podršku, otpor i trend.'],
+    pitfalls: ['Stroga jednakost decimalnih cena u definiciji doji-ja.', 'Tumačenje hammer sveće bez prethodnog pada.', 'Ista tolerancija u pipsima za različite vremenske okvire i instrumente (M1 i D1 imaju potpuno različite raspone).'],
+    task: 'Napravite sveću koja je doji pri toleranciji 5%, ali ne i pri 2%. Zatim zapišite pravilo prepoznavanja shooting stara uslovima nad O, H, L, C i trendom prethodna tri bara.'
+  },
+  'p7-skener': {
+    context: ['Jedna sveća retko nosi dovoljno informacija, zbog čega se obrasci često kombinuju, kao što su trend od dva do tri bara istog smera, doji na određenoj poziciji ili doji posle kog sledi white marubozu. Ključno pitanje je uvek isto, a to je da li se posle obrasca dešava nešto drugačije nego u proseku.'],
+    theory: [
+      'Trend od N barova predstavlja N uzastopnih rastućih (C > O) ili opadajućih (C < O) barova. Pri tome treba odlučiti da li su dva ili tri bara dovoljna, da li je potrebno četiri od pet, ili da razlika između otvaranja prvog i zatvaranja poslednjeg bara bude veća od zadatog praga. Svaka takva definicija je hipoteza koju treba testirati, a ne unapred prihvaćena činjenica.',
+      'U okviru vremenskog konteksta ispitujemo da li se trgovanje petkom, pred praznike ili u satima otvaranja tržišta razlikuje od ostalih perioda, kao i da li treba trgovati pri visokoj ili niskoj volatilnosti. Vremenske promenljive poput dana u nedelji ili sata mogu se dodati u pravilo, ali svako dodatno grananje povećava rizik od prilagođavanja šumu.',
+      'Statistička provera obrasca sprovodi se tako što uporedimo prosečnu promenu cene h barova posle obrasca sa prosekom posle svih barova (osnovom). Razlika je ubedljiva samo ako je veća od nesigurnosti procene (standardna greška = s/√n) i ako se održava i posle troškova i na drugom periodu.'
+    ],
+    formulas: [
+      ['Uzlazni trend od N barova', '∀k ∈ {1…N}: C₋ₖ > O₋ₖ'],
+      ['Ishod obrasca', 'Δₕ = (Cₜ₊ₕ − Cₜ) / pip'],
+      ['Standardna greška proseka', 'SE = s / √n,  interval ≈ x̄ ± 2·SE']
+    ],
+    exampleIntro: ['Obrazac „doji posle tri opadajuća bara” pojavio se 18 puta.'],
+    guided: [
+      'Prosečna promena tri bara posle obrasca iznosi +4,1 pipsa, a posle svih barova +0,2 pipsa.',
+      'Uz standardnu devijaciju od 22 pipsa standardna greška iznosi 22/√18 ≈ 5,2 pipsa, pa približan interval od 4,1 ± 10,4 pipsa obuhvata i osnovu.',
+      'Razlika od 3,9 pipsa mala je u odnosu na procenjenu nesigurnost. Tek kad imamo pouzdaniju procenu, poredimo je sa ukupnim troškom ulaza i izlaza.',
+      'Da poluširina približnog intervala bude manja od 3,9 pipsa, uz s = 22 i nezavisne ishode potrebno je najmanje 128 slučajeva, jer je (2 · 22/3,9)² ≈ 127,3. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'
+    ],
+    experiment: ['Menjajte toleranciju doji sveće, broj barova N i horizont ishoda, pri čemu pratite broj slučajeva i širinu intervala poverenja. Zatim promenite seriju (seme) i proverite da li obrazac koji je delovao uspešno zadržava svoju prednost i na novim podacima.'],
+    practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada, u kome se od hipoteze dolazi do pravila sa unapred zadatim pragom, zatim se uslovni ishod poredi sa bezuslovnim, a pravilo se na kraju testira na drugom periodu. Tek obrazac koji preživi ovu proveru ulazi u strategiju.'],
+    pitfalls: ['Zaključak iz nekoliko upečatljivih primera na grafikonu.', 'Podešavanje tolerancije dok obrazac „ne proradi”.', 'Poređenje bez osnove (bezuslovnog proseka).', 'Ignorisanje spreda kada je efekat nekoliko pipsa.'],
+    task: 'Pronađite kombinaciju (x, N, h) gde obrazac izgleda profitabilno, a zatim promenite seme serije tri puta. Zapišite koliko puta je efekat ostao istog znaka i šta to govori o obrascu.'
+  }
+});
+/* Simulacije ove lekcije */
+/* P7 · Anatomija i klasifikacija pojedinačne sveće */
+function pgClassify(o, h, l, c, tol) {
+  const range = h - l, body = Math.abs(c - o), up = h - Math.max(o, c), dn = Math.min(o, c) - l;
+  const t = tol / 100, out = [];
+  if (range === 0) return ['Four-price doji: O = H = L = C, sve zabeležene cene su iste'];
+  const doji = body <= t * range;
+  if (doji) {
+    if (up <= t * range && dn > t * range) out.push('Dragonfly doji: O ≈ C ≈ H, duga donja senka');
+    else if (dn <= t * range && up > t * range) out.push('Gravestone doji: O ≈ C ≈ L, duga gornja senka');
+    else if (Math.abs(up - dn) <= Math.max(t * range, 0.2 * range) && up > 0.3 * range) out.push('Long-legged doji: senke slične i duge');
+    else out.push('Doji: telo zanemarljivo u odnosu na raspon');
+  } else if (up <= t * range && dn <= t * range) out.push(c > o ? 'White (bullish) marubozu: O = L i C = H' : 'Black (bearish) marubozu: O = H i C = L');
+  else if (dn >= 2 * body && up <= Math.max(body * 0.5, t * range)) out.push('Hammer / hanging man: donja senka ≥ 2 × telo (naziv zavisi od trenda pre sveće)');
+  else if (up >= 2 * body && dn <= Math.max(body * 0.5, t * range)) out.push('Inverted hammer / shooting star: gornja senka ≥ 2 × telo (naziv zavisi od trenda)');
+  else if (body <= 0.33 * range && up > body * 0.8 && dn > body * 0.8) out.push('Spinning top: malo telo, senke na obe strane, što ukazuje na neodlučnost');
+  else if (body >= 0.7 * range) out.push(c > o ? 'Duga bela sveća: dominacija kupaca' : 'Duga crna sveća: dominacija prodavaca');
+  else out.push(c > o ? 'Obična rastuća sveća' : 'Obična opadajuća sveća');
+  return out;
+}
+const pgCandlePresets = {
+  doji: [50, 70, 30, 50.2], grave: [40, 85, 40, 40.3], dragon: [70, 70, 25, 69.8], long: [50, 80, 20, 50], white: [30, 75, 30, 75], black: [75, 75, 30, 30], hammer: [62, 67, 25, 66], star: [40, 80, 35, 36], spin: [48, 72, 28, 53]
+};
+stepWidgets.svece = {
+  render: key => `<section class="ta-lab pg-lab" id="pg-${key}">
+    <div class="ta-heading"><h3>Konstruktor sveće</h3><span>O, H, L, C → oblik</span></div>
+    <div class="pg-presets">${[['doji', 'Doji'], ['grave', 'Gravestone'], ['dragon', 'Dragonfly'], ['long', 'Long-legged'], ['white', 'White marubozu'], ['black', 'Black marubozu'], ['hammer', 'Hammer'], ['star', 'Shooting star'], ['spin', 'Spinning top']].map(([k, n]) => `<button type="button" class="secondary" data-preset="${k}">${n}</button>`).join('')}</div>
+    <div class="pg-candle-grid">
+      <div class="pg-controls">${[['range', 'o', 'Otvaranje O', 0, 100, 0.1, 50, 'raw'], ['range', 'h', 'Maksimum H', 0, 100, 0.1, 70, 'raw'], ['range', 'l', 'Minimum L', 0, 100, 0.1, 30, 'raw'], ['range', 'c', 'Zatvaranje C', 0, 100, 0.1, 50.2, 'raw'], ['range', 'tol', 'Tolerancija (% raspona)', 0, 15, 0.5, 5, 'raw']].map(pgControl).join('')}</div>
+      <canvas class="ta-canvas" data-c aria-label="Nacrtana sveća sa oznakama"></canvas>
+    </div>
+    <div class="ta-feedback" data-class role="status"></div>
+    <div class="ta-readout" data-read></div>
+  </section>`,
+  bind: key => {
+    const root = byId('pg-' + key);
+    const cleanup = pgWire(key, (r, s) => {
+      let {o, h, l, c} = s;
+      h = Math.max(h, o, c); l = Math.min(l, o, c);
+      const {ctx, w} = pgSetup(r.querySelector('[data-c]'), 300);
+      const y = v => 280 - v / 100 * 260, x = w / 2, bw = 46;
+      ctx.strokeStyle = '#e3ebe5'; for (let k = 0; k <= 4; k++) { ctx.beginPath(); ctx.moveTo(10, y(k * 25)); ctx.lineTo(w - 10, y(k * 25)); ctx.stroke(); }
+      const col = c >= o ? pgPalette.up : pgPalette.down;
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y(h)); ctx.lineTo(x, y(l)); ctx.stroke();
+      ctx.fillStyle = c >= o ? '#fff' : col; ctx.lineWidth = 2;
+      const top = y(Math.max(o, c)), bh = Math.max(2, Math.abs(y(o) - y(c)));
+      ctx.fillRect(x - bw / 2, top, bw, bh); ctx.strokeRect(x - bw / 2, top, bw, bh);
+      ctx.fillStyle = pgPalette.axis; ctx.font = '12px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      [['H', h], ['L', l], ['O', o], ['C', c]].forEach(([n, v], i) => { ctx.fillText(n + ' = ' + pgFix(v, 1), x + (i < 2 ? 14 : bw / 2 + 10), y(v) + (n === 'C' && Math.abs(c - o) < 4 ? 12 : 0)); });
+      ctx.textAlign = 'right';
+      ctx.fillText('gornja senka ' + pgFix(h - Math.max(o, c), 1), x - bw / 2 - 10, (y(h) + top) / 2);
+      ctx.fillText('telo ' + pgFix(Math.abs(c - o), 1), x - bw / 2 - 10, top + bh / 2);
+      ctx.fillText('donja senka ' + pgFix(Math.min(o, c) - l, 1), x - bw / 2 - 10, (top + bh + y(l)) / 2);
+      const range = h - l;
+      r.querySelector('[data-class]').innerHTML = '<strong>Klasifikacija:</strong> ' + pgClassify(o, h, l, c, s.tol).map(esc).join('; ');
+      r.querySelector('[data-read]').innerHTML = pgReadout([
+        ['Raspon H − L', pgFix(range, 1)], ['Telo |C − O|', pgFix(Math.abs(c - o), 1)], ['Telo / raspon', range ? pgPct(Math.abs(c - o) / range, 0) : '-'],
+        ['Gornja senka', pgFix(h - Math.max(o, c), 1)], ['Donja senka', pgFix(Math.min(o, c) - l, 1)], ['Senka ukupno', pgFix(range - Math.abs(c - o), 1)]
+      ]);
+    });
+    const cv = root.querySelector('[data-c]');
+    let dragKey = null;
+    const valAt = ev => Math.max(0, Math.min(100, (280 - (ev.clientY - cv.getBoundingClientRect().top)) / 260 * 100));
+    const nearestKey = ev => {
+      const v = valAt(ev);
+      return ['h', 'l', 'o', 'c'].map(k => [k, Math.abs(Number(root.querySelector(`[data-k="${k}"]`).value) - v)]).sort((a, b) => a[1] - b[1])[0];
+    };
+    cv.classList.add('pg-draggable');
+    cv.title = 'Prevucite O, H, L ili C mišem gore ili dole';
+    cv.addEventListener('pointerdown', ev => { const [k, d] = nearestKey(ev); if (d < 12) { dragKey = k; cv.setPointerCapture(ev.pointerId); } });
+    cv.addEventListener('pointermove', ev => {
+      if (!dragKey) { cv.style.cursor = nearestKey(ev)[1] < 12 ? 'ns-resize' : ''; return; }
+      const input = root.querySelector(`[data-k="${dragKey}"]`);
+      input.value = Math.round(valAt(ev));
+      input.dispatchEvent(new Event('input'));
+    });
+    cv.addEventListener('pointerup', () => { dragKey = null; });
+    cv.addEventListener('pointercancel', () => { dragKey = null; });
+    root.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+      const [o, h, l, c] = pgCandlePresets[b.dataset.preset];
+      [['o', o], ['h', h], ['l', l], ['c', c]].forEach(([k, v]) => { root.querySelector(`[data-k="${k}"]`).value = v; });
+      root.querySelector('[data-k="o"]').dispatchEvent(new Event('input'));
+    }));
+    return cleanup;
+  }
+};
+
+/* P7 · Skener obrazaca na seriji i statistička provera */
+stepWidgets.skener = {
+  render: key => pgShell(key, 'Skener obrazaca i šta se desilo posle njih', 'doji, marubozu, trend od N barova', [
+    ['range', 'x', 'Doji tolerancija |O − C| ≤ x pips', 0, 5, 0.5, 1, 'raw'],
+    ['range', 'm', 'Marubozu: senke ≤ m pips', 0, 3, 0.5, 1, 'raw'],
+    ['range', 'N', 'Trend: N uzastopnih barova istog smera', 2, 5, 1, 3, 'raw'],
+    ['range', 'h', 'Horizont ishoda, barova', 1, 10, 1, 3, 'raw'],
+    ['range', 'seed', 'Serija (seme)', 1, 30, 1, 4, 'raw']
+  ], `<canvas class="ta-canvas" data-c aria-label="Serija sa označenim obrascima"></canvas>
+     ${pgLegend([['Doji', pgPalette.gold], ['Marubozu', pgPalette.c], ['Doji posle N opadajućih (potencijalni zaokret naviše)', pgPalette.up], ['Doji posle N rastućih', pgPalette.down]])}
+     <div class="table-wrap" data-t></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rows = pgForexSeries(100 + s.seed, 400, {dojiRate: 0.08}), pip = 0.0001, n = rows.length;
+    const isDoji = r => Math.abs(r[0] - r[3]) <= s.x * pip;
+    const isMaru = r => (r[1] - Math.max(r[0], r[3])) <= s.m * pip && (Math.min(r[0], r[3]) - r[2]) <= s.m * pip && Math.abs(r[3] - r[0]) > 5 * pip;
+    const run = (i, dir) => Array.from({length: s.N}, (_, k) => rows[i - 1 - k]).every(r => r && (dir > 0 ? r[3] > r[0] : r[3] < r[0]));
+    const fwd = i => i + s.h < n ? (rows[i + s.h][3] - rows[i][3]) / pip : null;
+    const groups = {doji: [], maru: [], revUp: [], revDn: []}, markers = [];
+    rows.forEach((r, i) => {
+      if (isDoji(r)) { groups.doji.push(i); markers.push({i, y: r[1] + 3 * pip, type: 'dot', color: pgPalette.gold}); }
+      if (isMaru(r)) { groups.maru.push(i); markers.push({i, y: r[2] - 3 * pip, type: 'dot', color: pgPalette.c}); }
+      if (isDoji(r) && i > s.N && run(i, -1)) { groups.revUp.push(i); markers.push({i, y: r[2] - 6 * pip, type: 'up'}); }
+      if (isDoji(r) && i > s.N && run(i, 1)) { groups.revDn.push(i); markers.push({i, y: r[1] + 6 * pip, type: 'down'}); }
+    });
+    const view = 160;
+    pgChart(root.querySelector('[data-c]'), {height: 320, n: view, panels: [{candles: rows.slice(0, view), markers: markers.filter(m => m.i < view), label: 'Prvih 160 od 400 barova (statistika se računa na svih 400)', fmt: v => pgFix(v, 4)}]});
+    const all = rows.map((_, i) => fwd(i)).filter(v => v !== null);
+    const stat = idx => { const v = idx.map(fwd).filter(x => x !== null); return {n: v.length, m: pgMean(v), up: v.filter(x => x > 0).length / v.length, se: pgStd(v) / Math.sqrt(v.length)}; };
+    const lines = [['Svi barovi (osnova)', {n: all.length, m: pgMean(all), up: all.filter(x => x > 0).length / all.length, se: pgStd(all) / Math.sqrt(all.length)}],
+      ['Doji', stat(groups.doji)], ['Marubozu', stat(groups.maru)], ['Doji posle ' + s.N + ' opadajućih', stat(groups.revUp)], ['Doji posle ' + s.N + ' rastućih', stat(groups.revDn)]];
+    root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th>Uslov</th><th>Broj slučajeva</th><th>Prosečna promena za ${s.h} bar(a), pips</th><th>±2 st. greške</th><th>Udeo rasta</th></tr></thead><tbody>${
+      lines.map(([name, st]) => `<tr><th scope="row">${name}</th><td>${st.n}</td><td>${pgFix(st.m, 2)}</td><td>${st.n > 1 ? '±' + pgFix(2 * st.se, 2) : '-'}</td><td>${pgPct(st.up, 0)}</td></tr>`).join('')}</tbody></table>`;
+    const r1 = lines[3][1];
+    root.querySelector('[data-f]').textContent = r1.n < 20
+      ? `Obrazac „doji posle ${s.N} opadajućih“ zabeležen je ${r1.n} puta. Kada je uzorak mali, uporedite procenu sa širinom intervala i proverite je na drugoj seriji.`
+      : `Uporedite prosečan prinos posle obrasca sa osnovom, odnosno sa prosekom svih barova. Prikazani interval je orijentacioni i ne uzima u obzir preklapanje ishoda. Proverite razliku i na nepreklopljenim ishodima, a ekonomski značaj ocenite posle troškova i na kasnijem periodu.`;
+  })
+};
 Object.assign(dopuna, {
   '2-1/c1': {
     teorija: [

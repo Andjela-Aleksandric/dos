@@ -1,4 +1,60 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+Object.assign(koraci, {
+  'p10-sentiment': {
+  context: ['Sentiment je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.'],
+  theory: [
+    'Podaci o sentimentu prikupljaju se iz više izvora, među kojima su ankete investitora (udeo optimista i pesimista), tržišni pokazatelji (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podaci o pozicioniranju velikih i malih učesnika na terminskim tržištima, kao i analiza teksta iz vesti i sa društvenih mreža primenom obrade prirodnog jezika.',
+    'Kontrarijanski princip podrazumeva da se ekstremni sentiment tumači suprotno, pa se euforija posmatra kao rizik pada, a strah kao prilika za kupovinu, dok u srednjoj zoni sentiment ne nosi korisnu informaciju. Pošto ekstremi mogu trajati dugo, sentiment se koristi kao filter ili opis okruženja, a ne kao precizan okidač za ulaz.',
+      'Da bismo pokazatelje u različitim jedinicama sabrali, standardizujemo ih u odnosu na sopstvenu istoriju (z-skor) i usklađujemo znak (veći put/call znači više straha). To je ista logika agregacije kao u uvodnoj lekciji, zasnovana na normalizaciji, smeru kriterijuma i izboru operatora.'
+  ],
+  formulas: [
+    ['Bull-bear razlika', 'S = %optimista − %pesimista'],
+    ['Standardizovani sentiment', 'z = (S − μ_ist) / σ_ist', 'μ i σ iz prethodnog perioda'],
+    ['Složeni indeks', 'Z = (1/m) Σ sⱼ zⱼ', 'sⱼ = ±1 usklađuje smer']
+  ],
+  exampleIntro: ['Anketa pokazuje 55% optimista i 20% pesimista, odnos put i call opcija iznosi 0,6, a indeks volatilnosti 12.'],
+  guided: [
+    'Razlika između optimista i pesimista iznosi 35 procentnih poena, pa uz istorijski prosek od 6 i σ od 15 dobijamo z = 1,93, što ukazuje na izražen optimizam.',
+    'Nizak put/call (malo zaštite od pada) i niska volatilnost (samozadovoljstvo) daju istog smera z-skorove.',
+    'Kada složeni z-skor pređe 1, to je znak za kontrarijanski oprez, pa je opravdano smanjiti veličinu pozicija ili pooštriti SL, umesto automatskog otvaranja prodajne pozicije.',
+    'Potrebno je zatim istorijski proveriti koliki je bio prosečan prinos u narednih jedan do tri meseca posle sličnih očitavanja i na koliko se slučajeva taj prosek zasniva.'
+  ],
+  experiment: ['Pomerajte pokazatelje do ekstrema i nazad. Pratite kako se složeni z menja i kada prelazi pragove ±1.'],
+  practice: ['Analiza sentimenta povezuje se sa bihevioralnim finansijama (FOMO, pristrasnost potvrđivanja, averzija prema gubitku) iz narednih celina ove lekcije, jer je masovno ponašanje zbir individualnih pristrasnosti. U strategijama se sentiment najčešće koristi kao filter režima, a pravilo se testira istim postupkom kao tehnički signali.'],
+  pitfalls: ['Kontrarijanska trgovina u srednjoj zoni sentimenta.', 'Standardizacija na celom uzorku (curenje).', 'Mešanje sentimenta i fundamenta, jer visok optimizam može biti opravdan snažnim rastom zarada.', 'Previđanje da ekstrem može trajati mesecima.'],
+  task: 'Definišite pravilo filtera po kome se BUY signali tehničke strategije prihvataju samo kada je složeni sentiment z < 1, a zatim opišite kako biste proverili da li taj filter poboljšava rezultat bez curenja informacija.'
+}
+});
+/* Simulacije ove lekcije */
+/* P10 · Sentiment: kontrarijanski pokazatelj */
+stepWidgets.sentiment = {
+  render: key => pgShell(key, 'Anketa sentimenta i kontrarijansko tumačenje', 'analiza sentimenta', [
+    ['range', 'bull', 'Optimisti (bull), %', 10, 70, 1, 52, 'raw'],
+    ['range', 'bear', 'Pesimisti (bear), %', 10, 70, 1, 22, 'raw'],
+    ['range', 'pc', 'Put/call odnos', 0.4, 1.6, 0.05, 0.62, 'raw'],
+    ['range', 'vol', 'Indeks implicitne volatilnosti', 10, 60, 1, 13, 'raw']
+  ], `<canvas class="ta-canvas" data-c aria-label="Z-skorovi pokazatelja sentimenta"></canvas><div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const bearInput = root.querySelector('[data-k="bear"]');
+    const bears = Math.min(s.bear, 100 - s.bull);
+    bearInput.max = Math.min(70, 100 - s.bull);
+    bearInput.value = bears;
+    root.querySelector('[data-out="bear"]').textContent = String(bears);
+    const spread = s.bull - bears;
+    /* Ilustrativni dugoročni proseci i standardne devijacije, ne zvanični podaci. */
+    const z = [(spread - 6) / 15, (s.pc - 0.95) / 0.18 * -1, (s.vol - 19) / 7 * -1];
+    const names = ['Bull − bear', 'Put/call', 'Volatilnost', 'Indeks'];
+    const comp = pgMean(z);
+    pgChart(root.querySelector('[data-c]'), {height: 200, n: 4, xTick: i => names[i],
+      panels: [{bars: {values: [...z, comp], color: v => v > 1 ? pgPalette.down : v < -1 ? pgPalette.up : '#9fb0bd'}, hlines: [{y: 1}, {y: -1}], label: 'z-skor'}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Neutralnih ispitanika', pgFix(100 - s.bull - bears, 0) + '%'], ['Bull − bear', pgFix(spread, 0) + ' p.p.'],
+      ['z · bull − bear', pgFix(z[0], 2)], ['z · put/call, obrnut znak', pgFix(z[1], 2)], ['z · volatilnost, obrnut znak', pgFix(z[2], 2)],
+      ['Složeni skor', pgFix(comp, 2), comp > 1 ? 'neg' : comp < -1 ? 'pos' : ''],
+      ['Tumačenje', comp > 1 ? 'Euforija - kontrarijanski oprez' : comp < -1 ? 'Strah - kontrarijanska prilika' : 'Neutralno']
+    ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski, jer kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje „gorivo“ tržišta, a ne tačan trenutak preokreta.</p>`;
+  })
+};
 Object.assign(dopuna, {
   'p10-sentiment': {
     teorija: [

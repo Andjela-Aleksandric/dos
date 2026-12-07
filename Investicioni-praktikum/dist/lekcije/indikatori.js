@@ -1,4 +1,94 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+Object.assign(koraci, {
+  'p8-oscilatori': {
+    context: ['Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a (prethodni delovi ove lekcije), obrađujemo i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
+    theory: [
+      'Kod preseka proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći MA pređe preko dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL signal nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo „MA_k > MA_d” opisivalo stanje (režim), a ne događaj preseka.',
+      'Envelope se sastoji od dva pokretna proseka pomerena za fiksni procenat p naviše i naniže. Proboj gornje trake tumači se kao znak za prodaju (kontra-trend, očekivanje povratka ka proseku), proboj donje kao znak za kupovinu. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti.',
+      'Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova, pri čemu 0 znači minimum, a 100 maksimum, dok je %D pokretni prosek linije %K. Presek linija ukazuje na moguću promenu smera, prelazak iznad 80 na ulazak u zonu prekupljenosti, a dugotrajni boravak iznad 80 na snažan uzlazni trend. Analogno tome, prelazak ispod 20 označava zonu preprodatosti, a boravak ispod 20 snažan silazni trend.'
+    ],
+    formulas: [
+      ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)'],
+      ['Envelope', 'gornja = MA · (1 + p),  donja = MA · (1 − p)'],
+      ['Stochastic %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL, HH: najniži minimum i najviši maksimum n barova'],
+      ['Stochastic %D', '%D = SMA_m(%K)', 'usporeni: %K se prethodno izgladi sa 3']
+    ],
+    note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona. U silaznom trendu to može trajati više barova, pa sam prag ne potvrđuje preokret. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
+    exampleIntro: ['Sledeća strategija kombinuje više indikatora, a njena logika može se rekonstruisati na sledeći način:'],
+    guided: [
+      'BUY nastaje kada je na prethodnom baru MA(20) bio iznad donje Envelope(10) trake, a na tekućem je ispod nje, što znači da je prosek „propao“ kroz donju traku, uz dodatni uslov da je prethodni bar bio izrazito silazni (Open = High).',
+      'SELL signal nastaje kada je stohastički oscilator iznad 80, što ukazuje na zonu prekupljenosti.',
+      'Izlaz iz pozicije nastupa na nivou TP ili SL.',
+      'Pre testiranja treba uočiti da je BUY uslov kontra-trend strategija (kupovina tokom pada), dok je SELL zasnovan na prekupljenosti koja u snažnom trendu može potrajati, pa pravila nisu simetrična i moraju se testirati odvojeno.'
+    ],
+    experiment: ['Prebacujte indikatore i menjajte periode. Posebno uočite koliko preseka MA nastaje u bočnom delu serije i koliko dugo Stochastic ostaje u zonama tokom trenda.'],
+    practice: ['Oscilatori (Stochastic, RSI) rade bolje u bočnom tržištu, dok indikatori trenda (presek MA) rade bolje u trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski signal prihvata samo u smeru dužeg trenda, na primer BUY na preprodatosti samo kada je cena iznad MA(200).'],
+    pitfalls: ['Presek definisan samo uslovom na tekućem baru (stanje umesto događaja).', 'Prodaja čim Stochastic pređe 80 u snažnom trendu.', 'Envelope sa istim p za mirne i burne periode.', 'Kombinovanje mnogo indikatora bez testa svakog dela.'],
+    task: 'Zapišite potpuno pravilo „Stochastic presek ispod 20 u smeru MA(50)” sa ulazom na otvaranju sledećeg bara i izlazom na TP/SL. Prebrojte u simulaciji koliko signala daje svaki deo pravila odvojeno.'
+  }
+});
+/* Simulacije ove lekcije */
+/* P8 · Presek pokretnih proseka, Envelope i stohastički oscilator */
+function pgStochastic(rows, kN, dN, slow) {
+  const raw = rows.map((_, i) => {
+    if (i + 1 < kN) return null;
+    const w = rows.slice(i - kN + 1, i + 1), hh = Math.max(...w.map(r => r[1])), ll = Math.min(...w.map(r => r[2]));
+    return hh === ll ? 50 : 100 * (rows[i][3] - ll) / (hh - ll);
+  });
+  const smooth = (xs, n) => xs.map((_, i) => { const w = xs.slice(Math.max(0, i - n + 1), i + 1); return w.length < n || w.some(v => v === null) ? null : pgMean(w); });
+  const k = slow > 1 ? smooth(raw, slow) : raw;
+  return {k, d: smooth(k, dN)};
+}
+stepWidgets.oscilatori = {
+  render: key => pgShell(key, 'MA presek, Envelope i Stochastic oscilator', 'presek proseka, Envelope i Stochastic', [
+    ['select', 'view', 'Indikator', [['cross', 'Presek kraćeg i dužeg MA'], ['env', 'Envelope (MA ± p%)'], ['stoch', 'Stohastički oscilator %K / %D']], 'cross'],
+    ['range', 'fast', 'Kraći MA / Envelope period', 3, 30, 1, 5, 'raw'],
+    ['range', 'slow', 'Duži MA', 10, 60, 1, 20, 'raw'],
+    ['range', 'env', 'Envelope odstupanje p, %', 0.05, 0.6, 0.05, 0.15, 'raw'],
+    ['range', 'kN', 'Stochastic %K period', 5, 21, 1, 14, 'raw'],
+    ['range', 'dN', 'Stochastic %D period', 2, 5, 1, 3, 'raw'],
+    ['range', 'seed', 'Serija (seme)', 1, 30, 1, 3, 'raw']
+  ], `<canvas class="ta-canvas" data-c aria-label="Cena i indikator"></canvas><div data-leg></div><div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rows = pgForexSeries(200 + s.seed, 160, {vol: 0.0012}), close = rows.map(r => r[3]);
+    const panels = [{candles: rows, label: 'Cena', fmt: v => pgFix(v, 4)}];
+    let read = [], legend = [], note = '';
+    if (s.view === 'cross') {
+      const f = pgSMA(close, s.fast), sl = pgSMA(close, Math.max(s.slow, s.fast + 1)), marks = [];
+      for (let i = 1; i < rows.length; i++) if (f[i] !== null && sl[i] !== null && f[i - 1] !== null && sl[i - 1] !== null) {
+        if (f[i] > sl[i] && f[i - 1] <= sl[i - 1]) marks.push({i, y: rows[i][2], type: 'up'});
+        if (f[i] < sl[i] && f[i - 1] >= sl[i - 1]) marks.push({i, y: rows[i][1], type: 'down'});
+      }
+      panels[0].lines = [{values: f, color: pgPalette.a}, {values: sl, color: pgPalette.b}]; panels[0].markers = marks;
+      legend = [['MA(' + s.fast + ')', pgPalette.a], ['MA(' + Math.max(s.slow, s.fast + 1) + ')', pgPalette.b], ['Presek naviše (BUY)', pgPalette.up], ['Presek naniže (SELL)', pgPalette.down]];
+      read = [['Preseka naviše', String(marks.filter(m => m.type === 'up').length)], ['Preseka naniže', String(marks.filter(m => m.type === 'down').length)]];
+      note = 'Presek naviše beležimo kada je kraći prosek prethodno bio ispod dužeg ili jednak njemu, a sada je iznad. U bočnom kretanju proseci mogu često menjati redosled. Kašnjenje signala zavisi od oba prozora i putanje cene.';
+    } else if (s.view === 'env') {
+      const ma = pgSMA(close, s.fast), up = ma.map(v => v === null ? null : v * (1 + s.env / 100)), dn = ma.map(v => v === null ? null : v * (1 - s.env / 100)), marks = [];
+      rows.forEach((r, i) => { if (up[i] !== null && r[3] > up[i]) marks.push({i, y: r[1], type: 'down'}); if (dn[i] !== null && r[3] < dn[i]) marks.push({i, y: r[2], type: 'up'}); });
+      panels[0].lines = [{values: ma, color: pgPalette.a}, {values: up, color: pgPalette.c, dash: [4, 3]}, {values: dn, color: pgPalette.c, dash: [4, 3]}];
+      panels[0].bands = [{upper: up, lower: dn, color: 'rgba(100,75,138,.07)'}]; panels[0].markers = marks;
+      legend = [['MA(' + s.fast + ')', pgPalette.a], ['Envelope ± ' + pgFix(s.env, 2) + '%', pgPalette.c], ['Zatvaranje ispod donje (kontra-trend BUY)', pgPalette.up], ['Zatvaranje iznad gornje (SELL)', pgPalette.down]];
+      read = [['Zatvaranja iznad gornje', String(marks.filter(m => m.type === 'down').length)], ['Zatvaranja ispod donje', String(marks.filter(m => m.type === 'up').length)]];
+      note = 'Envelope je pokretni prosek pomeren za fiksni procenat naviše i naniže. Za razliku od Bollinger traka, njegova širina ne zavisi od volatilnosti, pa u mirnom periodu cena retko dodiruje trake, a u burnom gotovo stalno. Proboj trake može se tumačiti kontra-trend, kao najava povratka ka proseku, ili kao početak novog trenda, pa pravilo mora unapred precizirati koje tumačenje testiramo.';
+    } else {
+      const st = pgStochastic(rows, s.kN, s.dN, 3), marks = [];
+      for (let i = 1; i < rows.length; i++) if ([st.k[i], st.d[i], st.k[i - 1], st.d[i - 1]].every(v => v !== null)) {
+        if (st.k[i] > st.d[i] && st.k[i - 1] <= st.d[i - 1] && st.k[i] < 20) marks.push({i, y: st.k[i], type: 'up'});
+        if (st.k[i] < st.d[i] && st.k[i - 1] >= st.d[i - 1] && st.k[i] > 80) marks.push({i, y: st.k[i], type: 'down'});
+      }
+      panels.push({min: 0, max: 100, weight: 0.7, label: 'Stochastic', lines: [{values: st.k, color: pgPalette.a}, {values: st.d, color: pgPalette.b, dash: [4, 3]}],
+        hlines: [{y: 80, label: '80'}, {y: 20, label: '20'}], zones: [{from: 80, to: 100, color: 'rgba(168,62,45,.07)'}, {from: 0, to: 20, color: 'rgba(32,99,66,.07)'}], markers: marks});
+      legend = [['%K (usporeni, 3)', pgPalette.a], ['%D = SMA(' + s.dN + ') od %K', pgPalette.b], ['%K preseca %D naviše ispod 20', pgPalette.up], ['%K preseca %D naniže iznad 80', pgPalette.down]];
+      const inOB = st.k.filter(v => v !== null && v > 80).length, inOS = st.k.filter(v => v !== null && v < 20).length;
+      read = [['%K poslednji', pgFix(st.k.at(-1), 1)], ['%D poslednji', pgFix(st.d.at(-1), 1)], ['Barova iznad 80', String(inOB)], ['Barova ispod 20', String(inOS)], ['Signala', String(marks.length)]];
+      note = '%K = 100 · (C − najniži minimum n barova) / (najviši maksimum − najniži minimum) pokazuje gde se zatvaranje nalazi unutar nedavnog raspona. Dugotrajni boravak iznad 80 karakteriše snažan uzlazni trend, a boravak ispod 20 snažan silazni trend, pa oscilator u trendu može dugo ostati u ekstremnoj zoni. Signal „prekupljenosti“ zato sam po sebi nije poziv na prodaju.';
+    }
+    pgChart(root.querySelector('[data-c]'), {height: s.view === 'stoch' ? 420 : 320, n: rows.length, panels});
+    root.querySelector('[data-leg]').innerHTML = pgLegend(legend);
+    root.querySelector('[data-read]').innerHTML = pgReadout(read) + `<p class="ta-feedback">${note}</p>`;
+  })
+};
 Object.assign(dopuna, {
   '2-2/c1': {
     teorija: [

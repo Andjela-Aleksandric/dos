@@ -1,4 +1,236 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+Object.assign(koraci, {
+  'p3-nedostajuci': {
+    context: ['Model je dobar koliko i podaci koji u njega ulaze. Pretprocesiranje nije „čišćenje” radi lepšeg izgleda, već skup odluka koje menjaju rezultat i moraju biti dokumentovane i ponovljive, naročito kod vremenskih serija, gde svaka odluka može nehotice uvesti informaciju iz budućnosti.'],
+    theory: [
+      'Podaci mogu biti numerički, i to kontinuirani (na primer cena) ili diskretni (na primer broj transakcija), zatim kategorijski, i to nominalni bez redosleda (na primer sektor) ili ordinalni sa redosledom (na primer kreditni rejting), kao i vremenski i tekstualni, pri čemu identifikator nije prediktor. Ordinalne kategorije kodiramo rednim brojevima (label encoding), a nominalne pomoću 0/1 kolona (one-hot encoding), jer bi brojevi 1, 2 i 3 uveli nepostojeći redosled.',
+      'Razlikujemo tri mehanizma nedostajanja. Kod MCAR nedostajanje nije povezano sa podacima, kod MAR zavisi od drugih posmatranih promenljivih, a kod MNAR zavisi od same nedostajuće vrednosti ili njenog neopaženog uzroka. Pošto obrazac nedostajanja može nositi informaciju, redove ne brišemo automatski.',
+      'Za tabelarne podatke koriste se brisanje (kada je nedostajanja malo i približno je slučajno), zamena medijanom kod numeričkih atributa otporna na ekstremne vrednosti ili modusom kod kategorija, grupno popunjavanje, kao i naprednije metode poput k-NN, iterativne i višestruke imputacije. Za vremenske serije primenjuju se prenos prethodne vrednosti (forward fill) ili naredne vrednosti (backward fill), linearna ili spline interpolacija, sezonsko popunjavanje i modeli stanja kao što je Kalmanov filter.',
+      'Za trgovanje je najvažnije razlikovati vrstu praznine, jer neradni dan (vikend ili praznik) nije nedostajuća vrednost pošto tog dana nije bilo trgovanja i ne treba ga popunjavati. Nedostajuća vrednost postoji samo onda kada nedostaje cena u radnoj sesiji.'
+    ],
+    formulas: [
+      ['Forward fill', 'x̂ₜ = poslednja poznata vrednost do trenutka t', 'koristi samo prošlost'],
+      ['Linearna interpolacija', 'x̂ₜ = xₐ + (x_b − xₐ)(t − a)/(b − a)', 'zahteva budući x_b']
+    ],
+    exampleIntro: ['Posmatrajmo seriju prihoda koja iznosi 40, 45, nedostajuću vrednost, 50 i 120.'],
+    guided: [
+      'Aritmetička sredina poznatih vrednosti iznosi (40 + 45 + 50 + 120)/4 = 63,75.',
+      'Medijana poznatih vrednosti iznosi (45 + 50)/2 = 47,5.',
+      'Ekstremna vrednost 120 pomera prosek iznad svih „običnih“ vrednosti, dok medijana ostaje u njihovom opsegu.',
+      'Da je reč o vremenskoj seriji cena, forward fill bi dao 45, a interpolacija 47,5, ali interpolacija koristi vrednost 50, koja postaje poznata tek sledećeg dana.'
+    ],
+    experiment: ['Menjajte metod popunjavanja i obrazac nedostajanja i pratite RMSE popune, promenu procenjene volatilnosti i oznaku curenja informacija. Posebnu pažnju posvetite MNAR obrascu, u kome nedostaju upravo dani velikih padova, i uočite kako on veštački smanjuje procenjeni rizik.'],
+    practice: ['U backtestu važi jednostavno pravilo da su dozvoljene isključivo metode koje u trenutku t koriste podatke poznate do trenutka t. Interpolacija je prihvatljiva za opisnu analizu istorije, ali ne i za simulaciju odluka. Svaka popuna beleži se u posebnu kolonu-zastavicu kako bi se kasnije moglo proveriti koliko rezultat zavisi od popunjenih tačaka.'],
+    pitfalls: ['Popunjavanje vikenda kao da su nedostajući dani.', 'Popuna prosekom cele serije (koristi budućnost i ignoriše trend).', 'One-hot kodiranje ordinalne promenljive ili label encoding nominalne.', 'Brisanje redova u vremenskoj seriji - dva udaljena dana postaju „uzastopna”.'],
+    task: 'Za MNAR obrazac uporedite stvarnu volatilnost i volatilnost posle forward fill-a. Objasnite zašto bi strategija testirana na popunjenim podacima potcenila rizik i kako biste to dokumentovali.'
+  },
+  'p3-outlieri': {
+    context: ['Ekstremna vrednost može biti greška unosa (cena 1085 umesto 1,085), retka pojava ili stvarna promena režima. U finansijama je ekstremni dan često najvažniji podatak za procenu rizika, pa je pravilo „ukloni outliere” opasno.'],
+    theory: [
+      'Univarijantne metode posmatraju svaki atribut posebno. Po IQR pravilu outlier je vrednost ispod Q₁ − k·IQR ili iznad Q₃ + k·IQR, uobičajeno sa k = 1,5. Z-skor označava vrednosti čije je |z| veće od praga, na primer 3, ali je osetljiv na nenormalnost i na same outliere, pa se koristi i robusni z-skor zasnovan na medijani i MAD. Multivarijantne metode, kao što su k-NN udaljenosti, klasterovanje i autoenkoderi, otkrivaju tačke koje su neobične samo u kombinaciji atributa.',
+      'Proces odlučivanja ima četiri koraka: otkriti (IQR, z-skor, grafici), proveriti (izvor, jedinice, kontekst), odlučiti (ispraviti, zadržati ili transformisati) i dokumentovati pravilo i njegov uticaj na rezultate.',
+      'Postoji nekoliko tretmana. Potvrđenu grešku ispravljamo iz izvora, stvarnu i važnu vrednost zadržavamo, a repove možemo ograničiti winsorizacijom po unapred definisanom pravilu. Treća mogućnost su robusni modeli i metrike, kao što su medijana, MAD i Huberov gubitak.'
+    ],
+    formulas: [
+      ['IQR ograde', '[Q₁ − 1,5·IQR,  Q₃ + 1,5·IQR]'],
+      ['Z-skor', 'z = (x − x̄) / s'],
+      ['Robusni z (MAD)', 'z* = 0,6745 (x − medijana) / MAD,  |z*| > 3,5', 'MAD = medijana |xᵢ − medijana|']
+    ],
+    exampleIntro: ['Posmatrajmo niz vrednosti 18, 21, 21, 24 i 52.'],
+    guided: [
+      'Kvartili iznose Q₁ = 21 i Q₃ = 24, pa je IQR = 3, a gornja ograda 24 + 4,5 = 28,5, zbog čega je vrednost 52 označena kao outlier.',
+      'Sredina iznosi x̄ = 27,2 uz standardnu devijaciju s ≈ 14,0, pa z-skor za 52 iznosi 1,77 i ne označava ga kao ekstrem jer je sama vrednost 52 „naduvala” s (efekat maskiranja).',
+      'Sa druge strane, medijana iznosi 21, a MAD = 3, pa robusni z-skor iznosi z* = 0,6745 · 31/3 ≈ 6,97 i jasno izdvaja ovu tačku.',
+      'Detekcija daje signal za proveru, ne dokaz greške. Sledeći korak je provera izvora.'
+    ],
+    experiment: ['Povećavajte broj ekstremnih tačaka i pratite koliko ih svaka metoda vidi. Uključite winsorizaciju i uporedite sredinu i s pre i posle.'],
+    practice: ['Kod cenovnih serija proverite podele akcija (split), isplate dividendi, promene valute kotacije i praznike sa niskim obimom trgovanja. Za modele prinosa winsorizacija na 1. i 99. percentil predstavlja čest kompromis, ali se za procenu rizika, odnosno za drawdown i VaR, ekstremne vrednosti zadržavaju.'],
+    pitfalls: ['Automatsko brisanje svega iznad |z| > 3.', 'Granice za winsorizaciju računate na celom uzorku (curenje).', 'Ignorisanje maskiranja kada ima više outliera.', 'Nedokumentovan tretman - rezultat se ne može ponoviti.'],
+    task: 'Sa 6 ekstremnih tačaka zapišite koliko označava svaka metoda. Napišite jedno pravilo tretmana koje biste primenili na dnevne prinose za model, i jedno za procenu rizika, i obrazložite razliku.'
+  },
+  'p3-skaliranje': {
+    context: ['Metode osetljive na skalu (k-NN, SVM, PCA, neuronske mreže, agregacija atributa) traže da atributi budu uporedivi. Skaliranje je jednostavan korak, ali je i najčešće mesto curenja podataka, jer ako parametre transformacije računamo na celom skupu, trening „vidi” budućnost.'],
+    theory: [
+      'Min-maks normalizacija preslikava vrednosti na [0, 1] ili drugi izabrani opseg. Jednostavna je i čuva relativni raspored, ali je osetljiva na ekstremne vrednosti i nove vrednosti mogu izaći iz opsega. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da rezultat ima sredinu 0 i standardnu devijaciju 1 na skupu na kome su parametri izračunati, dok robusna alternativa koristi medijanu i IQR ili MAD.',
+      'Jedno pravilo važi uvek, a to je da parametre (min, max, μ, σ, medijana) računamo isključivo na trening skupu i istu transformaciju primenjujemo na validacioni i test skup. Zbog toga test vrednosti mogu izaći iz intervala [0, 1] ili imati sredinu različitu od 0, što predstavlja korisnu informaciju, a ne grešku.',
+      'Standardizacija ne čini raspodelu normalnom, već je samo pomera i skalira. Za agregaciju atributa obično se preporučuje normalizacija na interval [0, 1] ili primena fazi skupa, dok standardizacija ima više smisla kod algoritama mašinskog učenja.'
+    ],
+    formulas: [
+      ['Min-maks', 'x′ = (x − x_min) / (x_max − x_min)'],
+      ['Standardizacija', 'z = (x − μ) / σ', 'μ i σ samo iz treninga'],
+      ['Robusno skaliranje', 'x′ = (x − medijana) / IQR']
+    ],
+    note: 'Formulacija „rezultat ima sredinu 0 i SD 1” važi samo na skupu na kome su μ i σ izračunati (trening). Na test skupu sredina i SD skaliranih vrednosti po pravilu odstupaju od 0 i 1.',
+    exampleIntro: ['Raspon cena na trening skupu je od 80 do 120, a na testu se pojavljuje cena 130.'],
+    guided: [
+      'x′ = (130 − 80) / (120 − 80) = 50/40 = 1,25.',
+      'Kada bismo minimum i maksimum računali na celom skupu, od 80 do 130, test vrednost bi bila tačno 1, što deluje uredno, ali je pogrešno, jer u trenutku treninga cena od 130 još nije postojala.',
+      'Pri standardizaciji sa trening parametrima μ = 100 i σ = 10, cena 130 daje z = 3, što signalizira da se nalazimo daleko izvan uobičajenog iskustva modela.',
+      'Isti princip važi za izbor atributa po korelaciji sa izlazom, popunjavanje medijanom i svaku drugu „naučenu” transformaciju.'
+    ],
+    experiment: ['Pomerajte granicu treninga i menjajte transformaciju. Uključite grešku „parametri na celoj seriji” i posmatrajte kako test prestaje da izlazi iz opsega.'],
+    practice: ['Kod serija cena sa trendom skaliranje nivoa je problematično jer će budućnost gotovo sigurno izaći iz opsega. Zbog toga se skaliraju prinosi i odnosi (poput cene i pokretnog proseka) ili se koristi pokretni prozor u kome se parametri računaju na poslednjih N dana pre trenutka t.'],
+    pitfalls: ['fit transformacije na celom skupu pre podele.', 'Nasumična (ne vremenska) podela vremenske serije na trening i test.', 'Tumačenje vrednosti > 1 kao greške.', 'Standardizacija u uverenju da čini podatke normalnim.'],
+    task: 'Sa granicom treninga na danu 100 zapišite najveću skaliranu vrednost u testu za min-maks i z-skor, sa i bez greške curenja. Objasnite kako bi strategija „kupi kad je skalirana cena < 0,2” različito izgledala u ta dva slučaja.'
+  },
+  'p3-pca': {
+    context: ['Kada više atributa nosi sličnu informaciju (na primer SMA 20, SMA 50 i EMA 30 iste cene), model troši resurse na redundansu, a ocene težina postaju nestabilne. Redukcija dimenzionalnosti smanjuje broj atributa uz očuvanje što više informacija.'],
+    theory: [
+      'Postoje dva pristupa. Izbor atributa (feature selection) zadržava podskup originalnih promenljivih i obuhvata metode filtriranja, koje su jeftinije, ali često lošije, metode omotača (wrapper), koje su skuplje, ali često bolje, i ugrađene (embedded) metode. Ekstrakcija atributa (feature extraction) kreira nove komponente iz postojećih, na primer pomoću PCA, LDA, kernel PCA ili autoenkodera.',
+      'Analiza glavnih komponenti (PCA) traži ortogonalne pravce (glavne komponente) koji redom objašnjavaju najveći deo varijanse. Prva komponenta PC1 je pravac najvećeg rasipanja. Komponente su linearne kombinacije atributa i nisu međusobno korelisane. Udeo objašnjene varijanse komponente j je λⱼ / Σλ, gde su λ sopstvene vrednosti kovarijacione (ili korelacione) matrice.',
+      'PCA je osetljiva na skalu atributa, pa atribut izražen u većim jedinicama dominira prvom komponentom. Zato je atribute potrebno standardizovati pre PCA kada su njihove merne jedinice različite, imajući na umu da je cena redukcije dimenzionalnosti delimično izgubljena informacija i teže tumačenje komponenti.'
+    ],
+    formulas: [
+      ['Kovarijaciona matrica', 'Σ = (1/(n − 1)) XᵀX', 'X centrirano'],
+      ['Glavne komponente', 'Σ vⱼ = λⱼ vⱼ,  PCⱼ = X vⱼ'],
+      ['Objašnjena varijansa', 'udeoⱼ = λⱼ / Σₖ λₖ', 'za 2 standardizovana atributa: λ = 1 ± |r|']
+    ],
+    exampleIntro: ['Dva standardizovana atributa sa korelacijom r = 0,8.'],
+    guided: [
+      'Korelaciona matrica dva atributa sa jedinicama na dijagonali i korelacijom 0,8 van dijagonale ima sopstvene vrednosti 1,8 i 0,2.',
+      'Prva glavna komponenta objašnjava 1,8/2 = 90% varijanse, a njen pravac (1, 1)/√2 predstavlja „zajednički nivo“ oba atributa.',
+      'PC2 = (1, −1)/√2 objašnjava 10% - „razlika” između atributa.',
+      'Ako zadržimo samo PC1, iz dva atributa pravimo jedan uz gubitak 10% varijanse.'
+    ],
+    experiment: ['Menjajte korelaciju i jedinice drugog atributa. Uključite i isključite standardizaciju i pratite kako se menja ugao PC1 i udeo objašnjene varijanse.'],
+    practice: ['U finansijama PCA nad prinosima više akcija daje „tržišni faktor” kao prvu komponentu (sve akcije se kreću zajedno) i sektorske faktore kao sledeće. Za strategije trgovanja PCA se koristi za sažimanje velikog broja indikatora, ali parametri PCA (sredine, σ, sopstveni vektori) računaju se samo na treningu.'],
+    pitfalls: ['PCA bez standardizacije nad atributima u različitim jedinicama.', 'Fitovanje PCA na celom skupu pre podele (curenje).', 'Tumačenje komponenti kao da imaju ekonomsko značenje bez provere opterećenja.'],
+    task: 'Podesite r = 0,9 i drugi atribut 100 puta veći. Zapišite udeo PC1 bez i sa standardizacijom i objasnite zašto se pravac PC1 menja.'
+  }
+});
+/* Simulacije ove lekcije */
+/* P3 · Nedostajuće vrednosti u vremenskoj seriji */
+stepWidgets.nedostajuci = {
+  render: key => pgShell(key, 'Popunjavanje praznina u seriji cena', 'nedostajući podaci', [
+    ['select', 'method', 'Metod', [['ffill', 'Prenos prethodne vrednosti (forward fill)'], ['bfill', 'Prenos naredne vrednosti (backward fill)'], ['linear', 'Linearna interpolacija'], ['mean', 'Prosek cele serije'], ['median', 'Medijana cele serije'], ['drop', 'Brisanje redova']], 'ffill'],
+    ['select', 'pattern', 'Obrazac nedostajanja', [['mcar', 'Nasumično (MCAR)'], ['block', 'Blok od 6 uzastopnih dana'], ['mnar', 'Nedostaju dani velikih padova (MNAR)']], 'mcar'],
+    ['range', 'share', 'Udeo nedostajućih', 0.05, 0.3, 0.05, 0.1, 'pct']
+  ], `<canvas class="ta-canvas" data-c aria-label="Serija sa popunjenim vrednostima"></canvas>
+     ${pgLegend([['Stvarna (skrivena) serija', '#cfdbe4'], ['Opaženo', pgPalette.a], ['Popunjeno', pgPalette.gold]])}<div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rng = pgRng(31), n = 80; let p = 100;
+    const truth = Array.from({length: n}, () => (p *= 1 + 0.012 * pgNormal(rng)));
+    const rets = truth.map((v, i) => i ? v / truth[i - 1] - 1 : 0);
+    const missing = new Set(), k = Math.round(n * s.share);
+    if (s.pattern === 'block') for (let i = 0; i < Math.min(6, k); i++) missing.add(40 + i);
+    else if (s.pattern === 'mnar') rets.map((r, i) => [r, i]).filter(([, i]) => i > 0 && i < n - 1).sort((a, b) => a[0] - b[0]).slice(0, k).forEach(([, i]) => missing.add(i));
+    else { const r2 = pgRng(77); while (missing.size < k) { const i = 1 + Math.floor(r2() * (n - 2)); missing.add(i); } }
+    const obs = truth.map((v, i) => missing.has(i) ? null : v);
+    const known = obs.filter(v => v !== null);
+    const filled = obs.map((v, i) => {
+      if (v !== null) return v;
+      if (s.method === 'drop') return null;
+      if (s.method === 'mean') return pgMean(known);
+      if (s.method === 'median') return pgMedian(known);
+      let a = i - 1; while (a >= 0 && obs[a] === null) a--;
+      let b = i + 1; while (b < n && obs[b] === null) b++;
+      if (s.method === 'ffill') return a >= 0 ? obs[a] : obs[b];
+      if (s.method === 'bfill') return b < n ? obs[b] : obs[a];
+      if (a < 0) return obs[b]; if (b >= n) return obs[a];
+      return obs[a] + (obs[b] - obs[a]) * (i - a) / (b - a);
+    });
+    const errs = [...missing].map(i => filled[i] === null ? null : filled[i] - truth[i]).filter(v => v !== null);
+    const rmse = errs.length ? Math.sqrt(pgMean(errs.map(e => e * e))) : NaN;
+    const usesFuture = ['bfill', 'linear', 'mean', 'median'].includes(s.method);
+    const fr = filled.map((v, i) => i && v !== null && filled[i - 1] !== null ? v / filled[i - 1] - 1 : null).filter(v => v !== null);
+    pgChart(root.querySelector('[data-c]'), {height: 280, n, panels: [{label: 'Cena', lines: [
+      {values: truth, color: '#cfdbe4', width: 3}, {values: filled, color: pgPalette.a, width: 1.6, dots: i => missing.has(i) && filled[i] !== null}
+    ]}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Nedostaje', missing.size + ' od ' + n], ['RMSE popune', pgFix(rmse, 3)],
+      ['Volatilnost stvarna', pgPct(pgStd(rets.slice(1)), 2)], ['Volatilnost posle popune', pgPct(pgStd(fr), 2)],
+      ['Koristi buduće podatke?', usesFuture ? 'Da, curenje' : 'Ne', usesFuture ? 'neg' : 'pos']
+    ]) + `<p class="ta-feedback">${s.method === 'ffill' ? 'Prenos prethodne vrednosti koristi samo prošlost, ali pravi „ravne” dane sa prinosom 0, što veštački smanjuje volatilnost, a sledeći stvarni dan dobija ceo nagomilani skok.' :
+      s.method === 'linear' ? 'Interpolacija daje najmanju grešku na istorijskom grafikonu, ali u trenutku praznine desna tačka još nije postojala, pa bi njeno korišćenje u backtestu značilo curenje informacija iz budućnosti.' :
+      s.method === 'bfill' ? 'Prenos naredne vrednosti direktno ugrađuje budućnost u prošlost, što je u istorijskoj simulaciji strategije nedopustivo.' :
+      s.method === 'drop' ? 'Brisanje redova je opravdano samo kada je nedostajanje malo i slučajno (MCAR). U seriji cena brisanje spaja dva udaljena dana u jedan „prinos”.' :
+      'Prosek ili medijana cele serije zanemaruju redosled i trend, pa popunjena tačka može biti daleko od susednih cena, a pritom se računa iz celog uzorka, uključujući i budućnost.'} ${s.pattern === 'mnar' ? 'Kod MNAR obrasca nedostaju upravo dani velikih padova, pa svaka popuna potcenjuje rizik, jer je mehanizam nedostajanja vezan za samu vrednost.' : ''}</p>`;
+  })
+};
+
+/* P3 · Skaliranje bez curenja */
+stepWidgets.skaliranje = {
+  render: key => pgShell(key, 'Normalizacija i standardizacija na treningu i testu', 'skaliranje', [
+    ['select', 'method', 'Transformacija', [['mm', 'Min-maks'], ['z', 'Z-skor (standardizacija)'], ['robust', 'Robusno: (x − medijana) / IQR'], ['max', 'Deljenje maksimumom']], 'mm'],
+    ['range', 'split', 'Kraj trening perioda (dan)', 60, 160, 5, 120, 'raw'],
+    ['check', 'leak', 'Parametri izračunati na celoj seriji (pogrešno)', false]
+  ], `<canvas class="ta-canvas" data-c aria-label="Skalirana serija"></canvas>
+     ${pgLegend([['Skalirana serija', pgPalette.a], ['Trening period (osenčeno)', 'rgba(14,219,172,.35)']])}<div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rng = pgRng(41), n = 200; let p = 80;
+    const xs = Array.from({length: n}, (_, t) => (p = p * (1 + 0.004 + 0.015 * pgNormal(rng)) + (t > 150 ? 0.25 : 0)));
+    const fit = s.leak ? xs : xs.slice(0, s.split);
+    const mn = Math.min(...fit), mx = Math.max(...fit), m = pgMean(fit), sd = pgStd(fit), med = pgMedian(fit), iqr = pgQuantile(fit, 0.75) - pgQuantile(fit, 0.25);
+    const f = x => s.method === 'mm' ? (x - mn) / (mx - mn) : s.method === 'z' ? (x - m) / sd : s.method === 'robust' ? (x - med) / iqr : x / mx;
+    const scaled = xs.map(f), test = scaled.slice(s.split);
+    const outside = s.method === 'mm' || s.method === 'max' ? test.filter(v => v > 1 || v < 0).length : test.filter(v => Math.abs(v) > 3).length;
+    const guides = s.method === 'mm' ? [{y: 0}, {y: 1, label: '1'}] : s.method === 'max' ? [{y: 1, label: '1'}] : [{y: 0}, {y: 3, label: '+3'}, {y: -3, label: '−3'}];
+    pgChart(root.querySelector('[data-c]'), {height: 280, n, shade: {from: 0, to: s.split - 1}, panels: [{label: 'Skalirana vrednost', lines: [{values: scaled, color: pgPalette.a}], hlines: guides}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Parametri iz', s.leak ? 'cele serije (curenje!)' : 'samo treninga', s.leak ? 'neg' : 'pos'],
+      ['min / max', pgFix(mn, 1) + ' / ' + pgFix(mx, 1)], ['μ / σ', pgFix(m, 1) + ' / ' + pgFix(sd, 1)],
+      ['Max skalirano u testu', pgFix(Math.max(...test), 2)],
+      [s.method === 'z' || s.method === 'robust' ? 'Test tačaka |z| > 3' : 'Test tačaka izvan [0, 1]', String(outside)]
+    ]) + `<p class="ta-feedback">${s.leak ? 'Kada min, max, μ i σ računamo na celoj seriji, trening „zna” buduće ekstreme, pa test izgleda uredno ograničen, a model dobija informaciju koju u realnom vremenu ne bi imao.' : 'Parametre učimo samo na treningu i istu formulu primenjujemo na test. Ako cena u testu nadmaši raniji maksimum, skalirana vrednost prelazi 1, što je ispravan signal da smo izvan iskustva modela, a ne greška.'} Kod rastućih serija cena bolje je skalirati prinose nego nivoe.</p>`;
+  })
+};
+
+/* P3 · Detekcija i tretman outliera */
+stepWidgets.outlieri = {
+  render: key => pgShell(key, 'IQR, z-skor i robusni z (MAD)', 'ekstremne vrednosti', [
+    ['range', 'k', 'IQR množilac k', 1, 3, 0.25, 1.5, 'raw'],
+    ['range', 'zt', 'Prag |z|', 2, 4, 0.25, 3, 'raw'],
+    ['range', 'ext', 'Broj ekstremnih tačaka', 0, 8, 1, 3, 'raw'],
+    ['select', 'treat', 'Tretman', [['keep', 'Zadrži'], ['wins', 'Winsorizacija na ograde IQR'], ['drop', 'Ukloni označene']], 'keep']
+  ], `<canvas class="ta-canvas" data-c aria-label="Tačke i oznake outliera"></canvas>
+     ${pgLegend([['Obična tačka', '#9cc3de'], ['Označeno IQR pravilom', pgPalette.down], ['Ograde Q1 − k·IQR i Q3 + k·IQR', pgPalette.a]])}<div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rng = pgRng(52), base = Array.from({length: 60}, () => 20 + 2.5 * pgNormal(rng));
+    const xs = [...base]; for (let i = 0; i < s.ext; i++) xs[5 + i * 7] = 34 + i * 3 * (i % 2 ? -1 : 1) * (i % 3 ? 1 : -1);
+    const q1 = pgQuantile(xs, 0.25), q3 = pgQuantile(xs, 0.75), iqr = q3 - q1, lo = q1 - s.k * iqr, hi = q3 + s.k * iqr;
+    const m = pgMean(xs), sd = pgStd(xs), med = pgMedian(xs), mad = pgMedian(xs.map(x => Math.abs(x - med)));
+    const fI = xs.map(x => x < lo || x > hi), fZ = xs.map(x => Math.abs((x - m) / sd) > s.zt), fM = xs.map(x => Math.abs(0.6745 * (x - med) / mad) > 3.5);
+    const treated = s.treat === 'wins' ? xs.map(x => Math.min(hi, Math.max(lo, x))) : s.treat === 'drop' ? xs.filter((_, i) => !fI[i]) : xs;
+    pgChart(root.querySelector('[data-c]'), {height: 260, n: xs.length, panels: [{label: 'Vrednost', hlines: [{y: lo, color: pgPalette.a}, {y: hi, color: pgPalette.a}],
+      markers: xs.map((x, i) => ({i, y: x, type: 'dot', color: fI[i] ? pgPalette.down : '#9cc3de', r: fI[i] ? 5 : 3.5}))}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['IQR označava', String(fI.filter(Boolean).length)], ['z-skor označava', String(fZ.filter(Boolean).length)], ['Robusni z (MAD) označava', String(fM.filter(Boolean).length)],
+      ['Sredina pre / posle', pgFix(m, 2) + ' / ' + pgFix(pgMean(treated), 2)], ['s pre / posle', pgFix(sd, 2) + ' / ' + pgFix(pgStd(treated), 2)]
+    ]) + `<p class="ta-feedback">Z-skor koristi sredinu i standardnu devijaciju koje su i same pod uticajem ekstrema, pa dolazi do takozvanog maskiranja, kod koga σ raste sa brojem outliera, a z-skor ih zbog toga sve teže otkriva. Medijana i MAD, nasuprot tome, ostaju stabilni. Označena vrednost je signal da treba proveriti izvor podataka, a ne dokaz greške, jer je u finansijama ekstremni dan često sasvim stvaran i upravo najvažniji za procenu rizika.</p>`;
+  })
+};
+/* P3 · PCA na dva atributa */
+stepWidgets.pca = {
+  render: key => pgShell(key, 'Glavne komponente dva korelisana atributa', 'redukcija dimenzionalnosti', [
+    ['range', 'rho', 'Korelacija atributa', -0.95, 0.95, 0.05, 0.8, 'raw'],
+    ['select', 'scale', 'Jedinica drugog atributa', [[1, 'Ista skala'], [10, '10 × veća'], [100, '100 × veća']], 1],
+    ['check', 'std', 'Standardizujte atribute pre PCA', false]
+  ], `<canvas class="ta-canvas" data-c aria-label="Dijagram rasipanja i pravac PC1"></canvas><div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rng = pgRng(64), n = 150;
+    let xs = [], ys = [];
+    for (let i = 0; i < n; i++) { const a = pgNormal(rng), b = pgNormal(rng); xs.push(a); ys.push((s.rho * a + Math.sqrt(1 - s.rho ** 2) * b) * s.scale); }
+    if (s.std) { const mx = pgMean(xs), sx = pgStd(xs), my = pgMean(ys), sy = pgStd(ys); xs = xs.map(x => (x - mx) / sx); ys = ys.map(y => (y - my) / sy); }
+    const mx = pgMean(xs), my = pgMean(ys);
+    const cxx = pgSum(xs.map(x => (x - mx) ** 2)) / (n - 1), cyy = pgSum(ys.map(y => (y - my) ** 2)) / (n - 1), cxy = pgSum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / (n - 1);
+    const tr = cxx + cyy, det = cxx * cyy - cxy ** 2, l1 = tr / 2 + Math.sqrt(tr ** 2 / 4 - det), l2 = tr - l1;
+    const vx = cxy !== 0 ? l1 - cyy : (cxx >= cyy ? 1 : 0), vy = cxy !== 0 ? cxy : (cxx >= cyy ? 0 : 1);
+    const angle = Math.atan2(vy, vx) * 180 / Math.PI;
+    const canvas = root.querySelector('[data-c]');
+    pgScatter(canvas, xs, ys, {height: 300, xName: 'Atribut 1', yName: 'Atribut 2', pointTitle: i => 'Opservacija ' + (i + 1)});
+    const {ctx, } = {ctx: canvas.getContext('2d')};
+    const w = canvas.clientWidth, h = 300, left = 48, right = w - 12, top = 8, bottom = h - 28;
+    const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys);
+    const X = v => left + (v - xmin) / ((xmax - xmin) || 1) * (right - left), Y = v => bottom - (v - ymin) / ((ymax - ymin) || 1) * (bottom - top);
+    const len = Math.hypot(vx, vy) || 1, t = 3 * Math.sqrt(l1);
+    ctx.strokeStyle = pgPalette.b; ctx.lineWidth = 3; ctx.beginPath();
+    ctx.moveTo(X(mx - vx / len * t), Y(my - vy / len * t)); ctx.lineTo(X(mx + vx / len * t), Y(my + vy / len * t)); ctx.stroke();
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['λ₁ / λ₂', pgFix(l1, 3) + ' / ' + pgFix(l2, 3)], ['PC1 objašnjava', pgPct(l1 / tr, 1)], ['Ugao PC1', pgFix(angle, 1) + '°'],
+      ['Pirsonov r', pgFix(pgPearson(xs, ys), 3)]
+    ]) + `<p class="ta-feedback">Narandžasta linija je pravac PC1. ${!s.std && s.scale > 1 ? 'Bez standardizacije drugi atribut ima mnogo veću varijansu samo zbog jedinica, pa PC1 gotovo poklapa njegovu osu i „objašnjava” skoro svu varijansu, što je artefakt skale, a ne struktura podataka.' : 'Za standardizovane atribute PC1 leži na dijagonali (45° ili −45°), a objašnjeni udeo je (1 + |r|)/2.'}</p>`;
+  })
+};
 Object.assign(dopuna, {
   'p3-nedostajuci': {
     teorija: [

@@ -1,4 +1,131 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+Object.assign(koraci, {
+  'p5-forex': {
+    context: [
+      'Finansijska tržišta su organizovana mesta na kojima se susreću ponuda i tražnja za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.',
+      'FOREX je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji (pauza traje od zatvaranja njujorške sesije u petak do otvaranja azijsko-pacifičkih tržišta na početku nove nedelje). Pristup je preko platformi brokera, a regulativa se razlikuje od države do države. U ovom kursu FOREX koristimo zbog dostupnosti besplatnih demo naloga i istorijskih podataka.'
+    ],
+    theory: [
+      'Valutni par izražava cenu bazne valute u kotacionoj, tako da EUR/USD = 1,0850 znači da 1 evro košta 1,0850 dolara. Trgovati se može u oba smera, putem kupovine bazne valute (BUY) ili njene prodaje (SELL). Broker kotira dve cene, pri čemu je Bid cena po kojoj vi prodajete (broker kupuje od vas), a Ask cena po kojoj vi kupujete, gde uvek važi Ask > Bid. Njihova razlika je spred, koji predstavlja prihod brokera i vaš neposredni trošak.',
+      'Osnovna ideja trgovine je kupiti po niskoj Ask ceni, sačekati rast i prodati po višoj Bid ceni. Dobit se realizuje tek zatvaranjem pozicije, dok je tokom trajanja pozicije samo nerealizovana. Upravo pitanja kada je Ask dovoljno nizak, kada je Bid dovoljno visok, koliko čekati i kada se povući čine suštinu analize i pravila trgovanja.',
+      'Pip je osnovna jedinica promene kursa i za većinu parova predstavlja četvrtu decimalu (0,0001), dok za parove sa japanskim jenom predstavlja drugu decimalu (0,01), a mnogi brokeri prikazuju i petu decimalu (pipetu). Standardni lot iznosi 100.000 jedinica bazne valute (mini 10.000, mikro 1.000). Pošto su pojedinačne promene kursa male, ali česte, profit se ostvaruje velikom nominalnom vrednošću, zbog čega brokeri nude leveridž, pri kome je kupovna moć uz odnos 1:X čak X puta veća od uloženih sredstava, odnosno margine.'
+    ],
+    formulas: [
+      ['Spred', 'spred = Ask − Bid', 'u pipsima: (Ask − Bid) / pip'],
+      ['Vrednost pipa (kotaciona valuta USD)', 'vrednost pipa = lot · 100.000 · pip', 'EUR/USD, 1 lot: 10 USD'],
+      ['Potrebna margina', 'margina = nominalna vrednost / X'],
+      ['P/L BUY pozicije', 'P/L = (Bid_izlaz − Ask_ulaz) / pip · vrednost pipa']
+    ],
+    exampleIntro: ['Kupujete 1 lot EUR/USD po kotaciji Bid 1,0850 i Ask 1,0852, što znači da je spred 2 pipsa, uz leveridž 1:30.'],
+    guided: [
+      'Nominalna vrednost pozicije iznosi 100.000 EUR · 1,0852 = 108.520 USD, pa je potrebna margina 108.520 / 30 ≈ 3.617 USD.',
+      'Vrednost jednog pipa iznosi 100.000 · 0,0001 = 10 USD, pa je odmah po otvaranju pozicija u minusu 2 pipsa, odnosno −20 USD zbog spreda.',
+      'Ako Bid poraste na 1,0890 (+40 pipsa), P/L = (1,0890 − 1,0852)/0,0001 · 10 = 38 · 10 = 380 USD.',
+      'Relativno na marginu to je 380/3.617 ≈ 10,5%, dok je Bid porastao oko 0,37% u odnosu na početni Bid. Viši leveridž ostavlja isti novčani rezultat za isti lot, ali menja njegov odnos prema potrebnoj margini.'
+    ],
+    experiment: ['Menjajte lot, leveridž, spred i smer. Proverite da leveridž menja samo marginu, a ne vrednost pipa, i da je tačka pokrića pomerena za spred.'],
+    practice: [
+      'Platforme se razlikuju po uslovima trgovanja koji uključuju marginu, leveridž, rolover (kamatu za držanje pozicije preko noći), spred i proviziju. Pri niskom nivou margine (odnosu equity-ja i margine) platforma automatski zatvara pozicije putem margin call-a ili stop out-a.',,
+      'Za backtest je ključno da model izvršenja poštuje razliku između Bid i Ask cene, pa se BUY otvara po Ask i zatvara po Bid, a SELL obrnuto. Strategija koja često trguje sa malim ciljem u pipsima može biti profitabilna bez spreda, a gubitna kada se spred uračuna.'
+    ],
+    pitfalls: ['Računanje dobiti iz srednje cene, bez spreda.', 'Poistovećivanje leveridža sa profitabilnošću.', 'Zaboravljena konverzija vrednosti pipa za parove čija kotaciona valuta nije valuta računa (USD/JPY).', 'Mešanje pipa i pipete (4. i 5. decimala).'],
+    task: 'Za USD/JPY = 151,20, spred 1,5 pipsa i 0,5 lota izračunajte vrednost pipa u USD, trošak spreda i P/L ako kurs padne 30 pipsa, a vi ste u SELL poziciji. Proverite rezultat simulacijom.'
+  },
+  'p5-nalozi': {
+    context: ['Platforme za trgovanje (MetaTrader, SAXO Trader, FOREX Trader i druge) objedinjuju kotacije, grafikone, unos naloga, praćenje otvorenih pozicija i istoriju trgovanja. Za učenje se koristi demo nalog koji ima isti tok kao i trgovanje pravim novcem, ali bez finansijskog rizika. Ovde obrađujemo opšte elemente svake platforme, nezavisno od proizvođača i jezika za automatizaciju.'],
+    theory: [
+      'Platforma za trgovanje sadrži listu instrumenata sa Bid i Ask cenama, navigator sa nalozima, indikatorima i strategijama, grafikone (sveće, barove ili liniju, u vremenskim okvirima od jednog minuta do jednog meseca) i terminal sa otvorenim pozicijama, istorijom zatvorenih pozicija i izveštajima. Izveštaj o istoriji računa osnova je za merenje performansi.',
+      'Nalog definiše instrument, količinu (lot), smer (BUY ili SELL), tip izvršenja i zaštitne nivoe. Tržišni nalog (market) izvršava se odmah po tekućoj ceni, dok se nalozi na čekanju (pending) aktiviraju kada cena dostigne zadati nivo. Među njima razlikujemo Buy Limit (kupovina ako cena padne do nivoa ispod tekuće), Buy Stop (kupovina ako cena poraste do nivoa iznad tekuće radi hvatanja proboja), Sell Limit (prodaja ako cena poraste do nivoa iznad tekuće) i Sell Stop (prodaja ako cena padne do nivoa ispod tekuće).',
+      'Stop loss (SL) ograničava gubitak, a take profit (TP) određuje tačku izlaska sa dobitkom, i oba se izvršavaju automatski kada cena dostigne zadati nivo. Pri brzom kretanju ili jazu (gap) stop nalog se izvršava po prvoj dostupnoj ceni, koja može biti lošija od zadate, a ta razlika naziva se proklizavanje (slippage).'
+    ],
+    table: {headers: ['Nalog', 'Položaj nivoa', 'Logika', 'Pokreće ga'], rows: [
+      ['Buy Limit', 'ispod tekuće Ask', 'kupi jeftinije, očekuje odbijanje od podrške', 'Ask ≤ nivo'],
+      ['Buy Stop', 'iznad tekuće Ask', 'kupi na proboju otpora', 'Ask ≥ nivo'],
+      ['Sell Limit', 'iznad tekuće Bid', 'prodaj skuplje, očekuje odbijanje od otpora', 'Bid ≥ nivo'],
+      ['Sell Stop', 'ispod tekuće Bid', 'prodaj na proboju podrške', 'Bid ≤ nivo']
+    ]},
+    exampleIntro: ['Neka je na paru EUR/USD kotacija Bid 1,0850 / Ask 1,0852, a očekujete proboj otpora na 1,0880.'],
+    guided: [
+      'Postavljate Buy Stop na 1,0880, SL na 1,0855 (25 pipsa ispod) i TP na 1,0930 (50 pipsa iznad), pa je planirani odnos rizika i dobiti 1:2 ako se ulaz izvrši po 1,0880.',
+      'Cena raste, a kada Ask dostigne 1,0880, nalog postaje tržišni BUY nalog.',
+      'Ako cena nastavi do Bid 1,0930, TP zatvara poziciju sa dobitkom od +50 pipsa, dok u slučaju povratka do Bid 1,0855 SL zatvara poziciju sa gubitkom od −25 pipsa.',
+      'Pri vesti sa jazom cena može otvoriti na 1,0840, pa ako je to prva raspoloživa Bid cena i izvršenje je na njoj moguće, gubitak iznosi 40 pipsa.'
+    ],
+    experiment: ['Birajte tip naloga i nivo, pa posmatrajte na kom se baru nalog aktivira i po kojoj bi ceni bio izvršen.'],
+    practice: ['Automatizovana strategija u suštini radi isto što i trgovac u terminalu, jer prati cenu, otvara nalog kada je uslov ispunjen i zatvara ga na nivou TP ili SL. Prednost automatizacije je disciplina i doslednost, a mana to što se pravilo izvršava i onda kada se okruženje, na primer spred ili likvidnost, razlikuje od pretpostavljenog.'],
+    pitfalls: ['Zamena Limit i Stop naloga (Buy Limit iznad tekuće cene se odmah izvršava kao tržišni).', 'SL postavljen unutar spreda - zatvaranje odmah posle otvaranja.', 'Pretpostavka da se SL uvek izvršava tačno na nivou.'],
+    task: 'Za scenario „očekujem odbijanje od podrške na 1,0820” izaberite tip naloga, nivoe SL i TP sa odnosom 1 : 1,5 i opišite šta se dešava ako cena probije podršku jazom.'
+  }
+});
+/* Simulacije ove lekcije */
+/* P5 · FOREX kalkulator: pip, lot, spred, leveridž, margina */
+stepWidgets.forex = {
+  render: key => pgShell(key, 'Kalkulator FOREX pozicije', 'valutni par, pip, lot, leveridž', [
+    ['select', 'pair', 'Valutni par', [['eurusd', 'EUR/USD (pip = 0,0001)'], ['usdjpy', 'USD/JPY (pip = 0,01)']], 'eurusd'],
+    ['select', 'dir', 'Smer', [['buy', 'BUY - kupujem baznu valutu'], ['sell', 'SELL - prodajem baznu valutu']], 'buy'],
+    ['range', 'lot', 'Veličina u lotovima', 0.01, 3, 0.01, 1, 'raw'],
+    ['range', 'spread', 'Spred, pips', 0.2, 5, 0.1, 1.3, 'raw'],
+    ['range', 'lev', 'Leveridž 1:X', 1, 500, 1, 30, 'x'],
+    ['range', 'move', 'Pomeraj Bid cene, pips', -150, 150, 1, 40, 'raw'],
+    ['range', 'balance', 'Stanje računa, USD', 1000, 100000, 1000, 10000, 'raw']
+  ], `<canvas class="ta-canvas" data-c aria-label="Dobitak ili gubitak u zavisnosti od pomeraja"></canvas><div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const jpy = s.pair === 'usdjpy', pip = jpy ? 0.01 : 0.0001, bid = jpy ? 151.2 : 1.0850, ask = bid + s.spread * pip;
+    const units = s.lot * 100000;
+    const pipValueUSD = jpy ? units * pip / bid : units * pip;
+    const notionalUSD = jpy ? units : units * ask;
+    const margin = notionalUSD / s.lev;
+    const sign = s.dir === 'buy' ? 1 : -1;
+    const pl = m => (sign * m - s.spread) * pipValueUSD;
+    const xs = Array.from({length: 61}, (_, i) => -150 + i * 5);
+    const ys = xs.map(pl);
+    const cur = pl(s.move), equity = s.balance + cur, level = equity / margin;
+    pgChart(root.querySelector('[data-c]'), {height: 230, n: xs.length, xTick: i => String(xs[i]), xLabel: 'Pomeraj cene u pipsima',
+      panels: [{label: 'P/L u USD', lines: [{values: ys, color: pgPalette.a, dots: i => Math.abs(xs[i] - s.move) < 2.5}], hlines: [{y: 0}],
+        zones: [{from: Math.min(0, ...ys), to: 0, color: 'rgba(168,62,45,.06)'}]}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Bid / Ask', pgFix(bid, jpy ? 3 : 5) + ' / ' + pgFix(ask, jpy ? 3 : 5)], ['Jedinica bazne valute', num(units)],
+      ['Vrednost 1 pipa', pgFix(pipValueUSD, 2) + ' USD'], ['Trošak spreda', pgFix(s.spread * pipValueUSD, 2) + ' USD'],
+      ['Nominalna vrednost', num(Math.round(notionalUSD)) + ' USD'], ['Potrebna margina', num(Math.round(margin)) + ' USD', margin > s.balance ? 'neg' : ''],
+      ['P/L pri pomeraju', pgFix(cur, 2) + ' USD', cur < 0 ? 'neg' : 'pos'], ['Promena računa', pgPct(cur / s.balance, 2), cur < 0 ? 'neg' : 'pos'],
+      ['Nivo margine', margin ? pgPct(level, 0) : '-', level < 1 ? 'neg' : '']
+    ]) + `<p class="ta-feedback">${margin > s.balance ? 'Margina je veća od stanja računa, pa platforma ne bi dozvolila otvaranje ove pozicije. ' : ''}Pozicija se otvara po Ask (kupovina) a zatvara po Bid (prodaja) ceni, pa trgovina počinje sa gubitkom jednakim spredu i cena mora da se pomeri ${pgFix(s.spread, 1)} pipsa u vašu korist samo da biste stigli do nule. Leveridž menja potrebnu marginu, ali ne i vrednost pipa, pa isti pomeraj od ${s.move} pipsa daje isti iznos u USD, dok je efekat u odnosu na uloženu marginu ${s.lev} puta jači.</p>`;
+  })
+};
+/* P5 · Vrste naloga */
+stepWidgets.nalozi = {
+  render: key => pgShell(key, 'Kada se nalog aktivira i po kojoj ceni', 'tržišni i nalozi na čekanju', [
+    ['select', 'type', 'Tip naloga', [['bl', 'Buy Limit'], ['bs', 'Buy Stop'], ['sl', 'Sell Limit'], ['ss', 'Sell Stop']], 'bs'],
+    ['range', 'level', 'Nivo naloga, pips od početne Bid cene', -60, 60, 2, 20, 'raw'],
+    ['range', 'spread', 'Spred, pips', 0.5, 5, 0.5, 2, 'raw'],
+    ['check', 'gap', 'Ubacite jaz (gap) od 25 pipsa naniže na baru 30', false]
+  ], `<canvas class="ta-canvas" data-c aria-label="Putanja cene i nivo naloga"></canvas><div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const rows = pgForexSeries(17, 60, {vol: 0.0007}), pip = 0.0001, base = rows[0][0];
+    if (s.gap) for (let i = 29; i < rows.length; i++) rows[i] = rows[i].map(v => v - 25 * pip);
+    const lvl = base + s.level * pip, sp = s.spread * pip;
+    const buy = s.type[0] === 'b', isLimit = s.type[1] === 'l';
+    const valid = buy ? (isLimit ? lvl < base + sp : lvl > base + sp) : (isLimit ? lvl > base : lvl < base);
+    let fill = null, at = null;
+    if (valid) for (let i = 1; i < rows.length && at === null; i++) {
+      const [o, h, l] = rows[i], askO = o + sp, askH = h + sp, askL = l + sp;
+      if (s.type === 'bl' && askL <= lvl) { at = i; fill = Math.min(askO, lvl); }
+      if (s.type === 'bs' && askH >= lvl) { at = i; fill = Math.max(askO, lvl); }
+      if (s.type === 'sl' && h >= lvl) { at = i; fill = Math.max(o, lvl); }
+      if (s.type === 'ss' && l <= lvl) { at = i; fill = Math.min(o, lvl); }
+    }
+    pgChart(root.querySelector('[data-c]'), {height: 270, n: rows.length, panels: [{candles: rows, label: 'Bid sveće', fmt: v => pgFix(v, 4),
+      hlines: [{y: lvl, color: buy ? pgPalette.up : pgPalette.down, label: 'nivo naloga'}],
+      markers: at !== null ? [{i: at, y: fill, type: 'dot', color: pgPalette.gold, r: 6}] : []}]});
+    const slip = fill !== null ? Math.abs(fill - lvl) / pip : 0;
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Početni Bid / Ask', pgFix(base, 5) + ' / ' + pgFix(base + sp, 5)], ['Nivo naloga', pgFix(lvl, 5)],
+      ['Ispravan položaj nivoa?', valid ? 'Da' : 'Ne, izvršio bi se odmah kao tržišni', valid ? 'pos' : 'neg'],
+      ['Aktiviran na baru', at !== null ? String(at + 1) : 'nije aktiviran'], ['Cena izvršenja', fill !== null ? pgFix(fill, 5) : '-'],
+      ['Proklizavanje', fill !== null ? pgFix(slip, 1) + ' pips' : '-', slip > 0.05 ? 'neg' : '']
+    ]) + `<p class="ta-feedback">Nalozi za kupovinu porede se sa Ask cenom (Bid + spred), a nalozi za prodaju sa Bid cenom. Ako bar otvori „preko“ zadatog nivoa, odnosno sa jazom, nalog se izvršava po ceni otvaranja, a ne po zadatom nivou, a razlika između te dve cene naziva se proklizavanje.</p>`;
+  })
+};
 Object.assign(dopuna, {
   'trzista-vreme': {
     teorija: [
