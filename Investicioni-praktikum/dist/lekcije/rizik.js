@@ -64,7 +64,7 @@ Object.assign(dopuna, {
       naslov: 'Odluka u tri koraka',
       koraci: [
         'Procenjena vrednost akcije na osnovu FCF-a je 120, a cena 95, pa je margina sigurnosti oko 21%.',
-        'Cena je na podršci kod 93, a RSI pokazuje bikovsku divergenciju, pa je ulaz po 95 sa stopom na 89 tehnički opravdan.',
+        'Cena je na podršci kod 93, a RSI pokazuje pozitivnu divergenciju, pa je ulaz po 95 sa stopom na 89 tehnički opravdan.',
         'Cilj od 115 daje odnos nagrade i rizika (115 − 95)/(95 − 89) ≈ 3,3.',
         'Uz kapital od 1.000.000 i rizik od 1%, količina je 10.000 / 6 ≈ 1.666 akcija.'
       ],

@@ -6,7 +6,7 @@ const technicalLabLesson = {
     s('Čitajte preokret sveću po sveću', [
       'Analizu preokreta započnite od tržišne strukture. Tokom pada tražite niz nižih vrhova i nižih dna, imajući na umu da prvi oporavak samo stvara kandidata za dno, dok zatvaranje iznad prethodnog nižeg vrha i kasnije formirano više dno pružaju dodatne dokaze o promeni strukture. Kod slabljenja rasta redosled je obrnut. Zona prethodne reakcije cene služi kao referentni okvir za procenu, a granicu na kojoj hipoteza prestaje da važi zapišite unapred.',
       'Telo sveće iznosi |C − O|, donja senka min(O, C) − L, gornja senka H − max(O, C), a raspon H − L. U ovoj laboratoriji hammer ima donju senku najmanje dvostruko dužu od tela, gornju senku najviše jednaku telu i prethodni pad od tri uzastopno niža zatvaranja, dok shooting star ima obrnut odnos senki i prethodni rast. Boja tela sama po sebi ne menja klasifikaciju. Potvrda u laboratorijskoj vežbi podrazumeva da neka od narednih sveća zatvori iznad maksimuma hammer sveće, odnosno ispod minimuma zvezde, dok zatvaranje preko suprotnog ekstrema poništava hipotezu.',
-      'Bikovsko obuhvatanje (bullish engulfing) nastaje kada telo rastuće sveće u potpunosti obuhvati telo prethodne opadajuće sveće, a medveđe obuhvatanje je njegov odraz u ogledalu. Doji u ovoj laboratoriji označava sveću čije telo zauzima najviše 10% raspona. Obuhvatanje i doji beleže se isključivo prema obliku, dok prethodni trend, lokacija na grafikonu i kasnija potvrda ostaju deo tumačenja.'
+      'Rastući engulfing nastaje kada telo rastuće sveće u potpunosti obuhvati telo prethodne opadajuće sveće, a opadajući engulfing je njegov odraz u ogledalu. Doji u ovoj laboratoriji označava sveću čije telo zauzima najviše 10% raspona. Obuhvatanje i doji beleže se isključivo prema obliku, dok prethodni trend, lokacija na grafikonu i kasnija potvrda ostaju deo tumačenja.'
     ], 'Uporedite prva dva scenarija, čiji su podaci identični do završetka hammer sveće. Zapišite isti plan za obe putanje, a zatim otkrijte trenutak u kome opadajući scenario poništava hipotezu.', 'Potvrda sveće i promena tržišne strukture imaju različite pragove, jer prelazak preko maksimuma jedne hammer sveće sam po sebi ne odgovara na pitanje da li je probijen i prethodni niži vrh.', [
       q('Šta možeš znati na zatvaranju hammera?', ['Da sledeća sveća raste','OHLC, oblik i dotadašnji kontekst','Da je formirano više dno'], 1, 'Naredna sveća i njeno zatvaranje postaju poznati tek u replay-u.')
     ], {marketLab:true}),
@@ -102,8 +102,8 @@ function candlePatterns(rows,i) {
   const labels = [];
   if (body>0 && bottom>=2*body && top<=body && falling) labels.push('Hammer');
   if (body>0 && top>=2*body && bottom<=body && rising) labels.push('Shooting star');
-  if (prev && prev.c<prev.o && c>o && o<=prev.c && c>=prev.o) labels.push('Bullish engulfing');
-  if (prev && prev.c>prev.o && c<o && o>=prev.c && c<=prev.o) labels.push('Bearish engulfing');
+  if (prev && prev.c<prev.o && c>o && o<=prev.c && c>=prev.o) labels.push('Rastući engulfing');
+  if (prev && prev.c>prev.o && c<o && o>=prev.c && c<=prev.o) labels.push('Opadajući engulfing');
   if (h>l && body<=(h-l)*0.10) labels.push('Doji');
   return labels;
 }
@@ -348,7 +348,7 @@ const strategyRules = {
   rsi:{label:'RSI(14) · povratak ka proseku', description:'Ulaz kada RSI(14) padne ispod praga za ulaz, a izlaz kada poraste iznad praga za izlaz.'},
   bands:{label:'Bollinger trake · povratak ka proseku', description:'Ulaz kada cena zatvori ispod donje trake SMA(20) − k × s, a izlaz pri zatvaranju iznad SMA(20).'},
   rsi2:{label:'RSI(2) · kratkoročni pad', description:'Ulaz kada RSI(2) padne ispod praga, a izlaz pri zatvaranju iznad SMA(5), uz početno uključen trend filter SMA(200).'},
-  candle:{label:'Sveće · hammer ili engulfing uz potvrdu', description:'Ulaz kada sveća koja sledi posle hammer ili bullish engulfing formacije zatvori iznad maksimuma formacije, a izlaz pri zatvaranju ispod njenog minimuma ili iznad SMA(20).'}
+  candle:{label:'Sveće · hammer ili engulfing uz potvrdu', description:'Ulaz kada sveća koja sledi posle hammer sveće ili rastućeg engulfing obrasca zatvori iznad maksimuma formacije, a izlaz pri zatvaranju ispod njenog minimuma ili iznad SMA(20).'}
 };
 
 function renderStrategyLab() {
@@ -396,7 +396,7 @@ function simulateStrategy(rows,ind,start,end,config) {
       case 'bands': entry=yesterday.c<data.mid-config.width*data.sd;exit=yesterday.c>data.mid;break;
       case 'candle': {
         const pattern=candlePatterns(rows,signalIndex-1);
-        entry=(pattern.includes('Hammer') || pattern.includes('Bullish engulfing')) && yesterday.c>crossForm.h;
+        entry=(pattern.includes('Hammer') || pattern.includes('Rastući engulfing')) && yesterday.c>crossForm.h;
         exit=yesterday.c<stop || yesterday.c>data.mid;
         break;
       }

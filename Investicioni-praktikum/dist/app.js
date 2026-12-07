@@ -140,7 +140,7 @@ function renderLesson(lesson,topic) {
     <header class="panel lesson-header">
      ${topic?`<p class="lesson-module">${esc(topic.title)}</p>`:''}
      <h2>${esc(lesson.title)}</h2><p class="lead">${esc(lesson.intro)}</p>
-     <p class="pg-howto">Svaki deo lekcije vodi kroz isti tok: najpre ideja i pojmovi, zatim rešen primer, simulacija u kojoj možete sami da isprobate postupak, i, na kraju, primena u praksi kroz realne slučajeve koje možete da pratite korak po korak.</p>
+     <p class="pg-howto">Svaki deo lekcije gradi znanje istim redom. Prvo saznajete zašto je tema važna i koje pojmove uvodi, zatim pratite rešen primer kroz pojedinačne korake, a onda isti postupak sami isprobate u simulaciji. Deo se završava primerima koji pokazuju kako se ideja primenjuje i gde se najčešće greši.</p>
     </header>
     ${total>1?`<nav class="panel pg-route" aria-label="Tok lekcije">
       <p class="pg-route-title">Delovi lekcije</p>
@@ -210,7 +210,7 @@ function renderClassicSteps(item,key) {
     if (worked) blocks.push(['Primer korak po korak', worked]);
     blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)+dopunaCitanje(item.sourceKey)]);
     const example=renderSlucaj(item.sourceKey);
-    if (example) blocks.push(['U praksi', example]);
+    if (example) blocks.push(['Primeri', example]);
   } else {
     blocks.push(['Ideja', text]);
     const lessonFormula=renderLessonFormula(item.sourceKey,key);
@@ -222,7 +222,7 @@ function renderClassicSteps(item,key) {
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
     if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
     const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
-    blocks.push(['U praksi', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}${renderSlucaj(item.sourceKey)}`]);
+    blocks.push(['Primeri', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}${renderSlucaj(item.sourceKey)}`]);
   }
   return pgStepList(blocks,key);
 }

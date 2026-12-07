@@ -127,7 +127,7 @@ Object.assign(dopuna, {
       ['Relativna snaga', 'RS = prosečan dobitak(n) / prosečan gubitak(n)'],
       ['RSI', 'RSI = 100 − 100 / (1 + RS)'],
       ['Vajlderovo izglađivanje', 'Ḡₜ = (Ḡₜ₋₁ · (n − 1) + Gₜ) / n'],
-      ['Medveđa divergencija', 'Vrh₂ > Vrh₁ cene i RSI₂ < RSI₁']
+      ['Negativna divergencija', 'Vrh₂ > Vrh₁ cene i RSI₂ < RSI₁']
     ],
     primer: {
       naslov: 'Računanje RSI',
@@ -136,7 +136,7 @@ Object.assign(dopuna, {
         'Prosečan dobitak je 18/14 ≈ 1,29, a prosečan gubitak 6/14 ≈ 0,43.',
         'RS iznosi 1,29 / 0,43 = 3.',
         'RSI iznosi 100 − 100/(1 + 3) = 75, pa je indikator u zoni preteranog rasta.',
-        'Ako cena za dve nedelje napravi novi maksimum, a RSI na tom maksimumu iznosi 64, imate medveđu divergenciju.'
+        'Ako cena za dve nedelje napravi novi maksimum, a RSI na tom maksimumu iznosi 64, imate negativnu divergenciju, jer zamah slabi iako cena još raste.'
       ],
       zakljucak: 'Ista vrednost RSI ima različito značenje u trendu i u konsolidaciji, pa pragove 70 i 30 koristite u kontekstu, a ne mehanički.'
     },

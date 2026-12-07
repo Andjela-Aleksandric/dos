@@ -1,4 +1,4 @@
-/* Sekcija „U praksi“: konkretan slučaj sa vizualom i poređenjem greške i ispravnog postupka.
+/* Deo „Primeri“: konkretan slučaj sa vizualom i poređenjem greške i ispravnog postupka.
    Podaci su u praksaSlucaj, dodatni slučajevi u praksaSlucaj2, a koraci analize kroz vreme u praksaTok. Vizual se crta kao SVG, a kartice greške i ispravnog postupka ističu svoj deo grafikona.
    Sadržaj svake lekcije stoji u lekcije/<id>.js i dopunjuje ove objekte kad se lekcija otvori. Ključ je sourceKey dela lekcije.
    U dopuna su polja teorija, formule [[naziv, formula, napomena]], primer {naslov, uvod, koraci, zakljucak} i citanje [stavke]. */
@@ -86,9 +86,15 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
     return s;
   }
   function oznake(v, x, yOf, vrh) {
+    const zauzeto = [];
     return (v.oznake || []).filter(m => m.i < LIM).map(m => {
       const c = BOJE[m.uloga || 'osnova'], cx = x(m.i), cy = m.y != null ? m.y : yOf(m.i, m.serija);
-      const up = cy > T + 40, ty = vrh ? T + 6 : up ? cy - 16 : cy + 24;
+      const up = cy > T + 40;
+      let ty = vrh ? T + 6 : up ? cy - 16 : cy + 24;
+      // susedne oznake na istoj visini spuštamo u sledeći red da se tekst ne preklapa
+      const sir = String(m.tekst).length * 6.6;
+      while (zauzeto.some(z => Math.abs(z.y - ty) < 13 && Math.abs(z.x - cx) < (z.s + sir) / 2 + 6)) ty += vrh || !up ? 14 : -14;
+      zauzeto.push({x: cx, y: ty, s: sir});
       const anchor = cx > W - 150 ? 'end' : cx < L + 90 ? 'start' : 'middle';
       return `<g class="mk r-${m.uloga || 'osnova'}"><circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="${c}" stroke-width="2.4"/><text class="mk-t" x="${cx}" y="${ty}" text-anchor="${anchor}" fill="${c}">${e(m.tekst)}</text></g>`;
     }).join('');
@@ -163,7 +169,7 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
     return `<div class="pg-case${drugi ? ' second' : ''}" data-case="${id}">
       <div class="pg-case-head"><span class="pg-case-tag">${drugi ? 'Dodatni primer' : 'Ilustrativni slučaj'}</span><h4>${e(c.naslov)}</h4><p>${e(c.situacija)}</p></div>
       <div class="pg-case-switch" role="group" aria-label="Šta prikazati na grafikonu">
-        <span>Prikaz:</span><button type="button" data-pin="" aria-pressed="true">Sve</button><button type="button" data-pin="greska" aria-pressed="false">Pogrešan pristup</button><button type="button" data-pin="ispravno" aria-pressed="false">Ispravan postupak</button>
+        <span>Na grafikonu istaknite</span><button type="button" data-pin="" aria-pressed="true">Sve</button><button type="button" data-pin="greska" aria-pressed="false">Pogrešan pristup</button><button type="button" data-pin="ispravno" aria-pressed="false">Ispravan postupak</button>
       </div>
       <div class="pg-case-grid${wide}">
         <figure class="pg-case-fig">${svg(c.vizual)}${vreme}${c.vizual.opis ? `<figcaption>${e(c.vizual.opis)}</figcaption>` : ''}</figure>
@@ -172,12 +178,13 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
           <div class="pg-case-card good" tabindex="0" data-focus="ispravno"><span class="pg-case-label">Ispravan postupak</span><strong>${e(c.ispravno.naslov)}</strong><p>${e(c.ispravno.tekst)}</p></div>
         </div>
       </div>
-      ${tokHtml ? `<div class="pg-case-walk"><h5>Analiza kroz vreme</h5>${tokHtml}</div>` : ''}
+      ${tokHtml ? `<div class="pg-case-walk"><h5>Kako se slučaj razvijao</h5><p class="pg-case-walk-uvod">Pređite mišem preko koraka ili ga dodirnite, pa će grafikon prikazati stanje u tom trenutku.</p>${tokHtml}</div>` : ''}
     </div>`;
   }
-  function postavi(box, t) {
+  function postavi(box, t, proba) {
     const c = registar[box.dataset.case];
     if (!c) return;
+    if (!proba) box._t = t;
     const fig = box.querySelector('.pg-case-fig');
     fig.querySelector('svg').outerHTML = svgOnly(c.vizual, t);
     box.querySelector('[data-time]').value = t;
@@ -191,8 +198,8 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
     if (r) postavi(r.closest('.pg-case'), Number(r.value));
   });
   document.addEventListener('click', ev => {
-    const j = ev.target.closest?.('.pg-case [data-jump]');
-    if (j) { const box = j.closest('.pg-case'); if (box.querySelector('[data-time]')) postavi(box, Number(j.dataset.jump)); return; }
+    const j = ev.target.closest?.('.pg-case-tok li[data-at]');
+    if (j) { const box = j.closest('.pg-case'); if (box.querySelector('[data-time]')) postavi(box, Number(j.dataset.at)); return; }
     const p = ev.target.closest?.('.pg-case [data-play]');
     if (!p) return;
     const box = p.closest('.pg-case'), c = registar[box.dataset.case], n = duzina(c.vizual);
@@ -206,6 +213,25 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
       postavi(box, t);
     }, c.vizual.tip === 'stubovi' ? 1100 : 650);
   });
+  // pregled koraka pri prelasku mišem ili fokusu, a po izlasku grafikon se vraća na izabrani trenutak
+  const pregled = ev => {
+    const li = ev.target.closest?.('.pg-case-tok li[data-at]');
+    if (!li) return;
+    const box = li.closest('.pg-case');
+    if (!box.querySelector('[data-time]')) return;
+    if (box._t == null) box._t = Number(box.querySelector('[data-time]').value);
+    postavi(box, Number(li.dataset.at), true);
+  };
+  const povratak = ev => {
+    const ol = ev.target.closest?.('.pg-case-tok');
+    if (!ol || (ev.relatedTarget && ol.contains(ev.relatedTarget))) return;
+    const box = ol.closest('.pg-case');
+    if (box._t != null && box.querySelector('[data-time]')) postavi(box, box._t);
+  };
+  document.addEventListener('mouseover', pregled);
+  document.addEventListener('focusin', pregled);
+  document.addEventListener('mouseout', povratak);
+  document.addEventListener('focusout', povratak);
   window.renderSlucaj = function (k) {
     return (praksaSlucaj[k] ? jedan(praksaSlucaj[k]) : '') + (praksaSlucaj2[k] ? jedan(praksaSlucaj2[k], true) : '');
   };

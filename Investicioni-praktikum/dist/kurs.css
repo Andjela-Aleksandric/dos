@@ -250,3 +250,7 @@ table,.ta-readout dd,.pg-lab dd,output,.num{font-variant-numeric:tabular-nums}
 .sveska-dugmad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sveska-dugmad .secondary{text-decoration:none;display:inline-flex;align-items:center;min-height:46px}
 @media print{.sveska-dugmad{display:none}}
+.pg-presets-uvod{margin:0 0 8px;font-size:.92rem;color:var(--k-4a5a66,#4a5a66)}
+.pg-presets button[aria-pressed="true"]{background:var(--zelena);border-color:var(--zelena);color:var(--list)}
+.pg-case-walk-uvod{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.pg-case-tok li{cursor:pointer}

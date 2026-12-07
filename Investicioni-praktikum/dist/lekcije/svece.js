@@ -2,32 +2,37 @@
 Object.assign(koraci, {
   'p7-anatomija': {
     context: [
-      'Japanska sveća sažima jedan period u četiri cene: otvaranje (O), maksimum (H), minimum (L) i zatvaranje (C). Tehnička analiza polazi od pretpostavke da se odnos ponude i tražnje i psihologija učesnika vide u obliku sveća i njihovih nizova. Da bismo obrazac ispitali ili automatizovali, vizuelni opis moramo pretvoriti u merljive uslove nad O, H, L, C.',
-      'Prvi korak je upravo merenje, odnosno određivanje visine tela i senki i označavanje sveća čije telo pređe zadati prag. Zatim su definisane vrste doji i marubozu sveća.'
+      'Japanska sveća sažima trgovanje u jednom periodu u četiri cene, otvaranje (O), maksimum (H), minimum (L) i zatvaranje (C). Iz tih brojeva se vidi ko je vodio period i koliko je ta prednost bila uverljiva. Zatvaranje iznad otvaranja znači da su kupci završili jači, a duga senka pokazuje da je cena otišla daleko i da je odatle vraćena.',
+      'Ove oblike analitičari često prepoznaju od oka, ali oko nije dosledno, pa ista sveća jednom deluje kao doji, a drugi put ne. Zato u ovom delu svaki oblik pretvaramo u merljiv uslov nad četiri cene. Tek kada je oblik tako zapisan, može da se izbroji na istoriji, proveri statistički i prepusti programu.'
     ],
     theory: [
-      'Telo sveće iznosi |C − O|, a boja ili popunjenost pokazuje smer, pa je sveća sa C > O rastuća (bela ili zelena), a sveća sa C < O opadajuća (crna ili crvena). Gornja senka iznosi H − max(O, C), donja min(O, C) − L, a ukupan raspon H − L. Odnos tela i raspona pokazuje „ubeđenost“ tržišta, pa dugo telo ukazuje na dominaciju jedne strane, a kratko telo sa dugim senkama na neodlučnost.',
-      'Kod doji sveće važi O = C, odnosno u praksi |C − O| ≤ tolerancija. Gravestone doji ima O = C = L i H > L, što znači da je cena tokom perioda bila samo iznad otvaranja i vratila se. Dragonfly doji ima O = C = H i H > L, pa je cena bila samo ispod otvaranja. Long-legged doji ima O = C i duge, približno jednake senke, a four-price doji O = H = L = C. Marubozu nema senke. Kod rastuće varijante važi O = L i C = H, a kod opadajuće O = H i C = L. Otvaranje i zatvaranje jesu na krajevima raspona, dok redosled kretanja unutar sveće ostaje nepoznat.',
-      'Hammer i hanging man imaju isti oblik, malo telo pri vrhu i donju senku bar dvostruko dužu od tela, ali se razlikuju po kontekstu, jer se hammer javlja posle pada kao potencijalni zaokret naviše, dok se hanging man javlja posle rasta. Isto važi za inverted hammer i shooting star, što potvrđuje da oblik bez konteksta trenda nije signal.'
+      'Telo sveće je razlika između zatvaranja i otvaranja, |C − O|. Ako je C veće od O, sveća je rastuća i crta se kao bela ili zelena, a ako je manje, sveća je opadajuća i crta se kao crna ili crvena. Gornja senka je deo raspona iznad tela, H − max(O, C), a donja senka deo ispod tela, min(O, C) − L. Raspon H − L obuhvata celu sveću, pa telo i senke najlakše poredimo kao njegove delove.',
+      'Udeo tela u rasponu govori koliko je jedna strana bila uverljiva. Kada telo zauzima veći deo raspona, cena je ceo period išla u jednom smeru. Kada je telo malo, a senke duge, cena je lutala i period se završio blizu mesta na kome je počeo. Sveća pri tome ne otkriva kojim redom su dostignuti maksimum i minimum, već samo gde su bili.',
+      'Doji je sveća čije je zatvaranje praktično jednako otvaranju. Cene se na stvarnim podacima retko poklapaju do poslednje decimale, pa doji definišemo granicom i kažemo da je telo manje od zadatog dela raspona, na primer 5%. Vrstu dojija zatim određuju senke. Gravestone doji ima otvaranje i zatvaranje pri samom minimumu i dugu gornju senku, pa pokazuje da je rast tokom perioda odbijen. Dragonfly doji je njegov odraz, sa otvaranjem i zatvaranjem pri maksimumu i dugom donjom senkom. Long-legged doji ima duge senke na obe strane, a four-price doji nastaje kada su sve četiri cene iste.',
+      'Marubozu je suprotnost dojiju, jer gotovo nema senki. Beli marubozu se otvara na minimumu i zatvara na maksimumu, a crni se otvara na maksimumu i zatvara na minimumu. U oba slučaja jedna strana je vodila od prvog do poslednjeg trenutka perioda.',
+      'Hammer ima malo telo pri vrhu raspona i donju senku bar dva puta dužu od tela. Isti oblik dobija drugo ime u zavisnosti od toga šta mu je prethodilo. Posle pada to je hammer i pokazuje da su kupci odbranili niže cene, a posle rasta to je hanging man i upozorava da prodavci počinju da pritiskaju. Isti odnos važi za par inverted hammer i shooting star, koji imaju dugu gornju senku. Zato oblik nikada ne čitamo odvojeno od trenda koji mu je prethodio.'
     ],
     formulas: [
+      ['Raspon', 'R = H − L'],
       ['Telo', 'B = |C − O|'],
-      ['Gornja / donja senka', 'U = H − max(O, C),  D = min(O, C) − L'],
-      ['Doji sa tolerancijom', '|C − O| ≤ ε · (H − L)  ili  |C − O| ≤ x pipsa'],
-      ['Hammer (oblik)', 'D ≥ 2B  ∧  U ≤ mali deo raspona']
+      ['Gornja i donja senka', 'U = H − max(O, C),  D = min(O, C) − L'],
+      ['Doji uz granicu ε', 'B ≤ ε · R'],
+      ['Oblik hammer sveće', 'D ≥ 2B  i  U je kratka']
     ],
-    note: 'Long-legged doji se može definisati strogom jednakošću H − O = O − L, ali na stvarnim podacima stroga jednakost decimalnih cena gotovo se nikada ne dešava, pa u svim definicijama koristimo toleranciju izraženu u pipsima ili procentu raspona, kao i u strategiji „Trend i doji” (parametar x).',
-    exampleIntro: ['Sveća O = 1,0850, H = 1,0890, L = 1,0848, C = 1,0851.'],
+    note: 'Long-legged doji bi se mogao definisati strogom jednakošću H − O = O − L, ali takva jednakost se na decimalnim cenama gotovo nikada ne ostvaruje. Zato sve definicije u kursu koriste granicu izraženu u pipsima ili u procentu raspona, kao i strategija „Trend i doji“ kroz parametar x.',
+    exampleIntro: ['Na satnom grafikonu EUR/USD jedna sveća ima O = 1,0850, H = 1,0890, L = 1,0848 i C = 1,0851. Klasifikovaćemo je redosledom koji možete primeniti na bilo koju sveću, uz granicu za doji od 5% raspona.'],
     guided: [
-      'Telo iznosi 1 pip, a raspon 42 pipsa, pa telo čini 2,4% raspona.',
-      'Gornja senka iznosi 1,0890 − 1,0851 = 39 pipsa, a donja 1,0850 − 1,0848 = 2 pipsa.',
-      'Sa tolerancijom od 5% raspona, ova sveća predstavlja doji sa dugom gornjom senkom i gotovo bez donje senke, odnosno gravestone doji.',
-      'Tumačenje je da su kupci podigli cenu za 39 pipsa, ali su je prodavci vratili na nivo otvaranja. Posle rasta to predstavlja upozorenje, dok posle pada ima manju težinu.'
+      ['Izračunajte raspon.', 'H − L = 1,0890 − 1,0848 = 0,0042, odnosno 42 pipsa.'],
+      ['Izračunajte telo i njegov udeo u rasponu.', '|C − O| = 1,0851 − 1,0850 = 1 pip, što je 1/42 ≈ 2,4% raspona.'],
+      ['Izračunajte obe senke.', 'Gornja senka je H − C = 1,0890 − 1,0851 = 39 pipsa, a donja O − L = 1,0850 − 1,0848 = 2 pipsa.'],
+      ['Proverite uslov za doji.', 'Telo od 2,4% raspona manje je od granice od 5%, pa je sveća doji.'],
+      ['Odredite vrstu dojija prema senkama.', 'Gornja senka zauzima oko 93% raspona, a donja oko 5%, pa je ovo gravestone doji.'],
+      ['Protumačite oblik u kontekstu.', 'Kupci su tokom sata podigli cenu za 39 pipsa, a prodavci su je do zatvaranja vratili na nivo otvaranja. Posle rasta to je upozorenje da je viša cena odbijena, dok posle pada ista sveća nosi mnogo manje informacija.']
     ],
-    experiment: ['Koristite dugmad sa obrascima, pa pomerajte O, H, L, C i toleranciju. Pratite kada se klasifikacija menja i koliko je granica osetljiva.'],
-    practice: ['Sveća pruža informaciju o odnosu snaga u jednom periodu, a ne samostalan signal, pa potvrdu daju sledeća sveća (na primer zatvaranje ispod tela shooting stara) i položaj u odnosu na podršku, otpor i trend.'],
-    pitfalls: ['Stroga jednakost decimalnih cena u definiciji doji-ja.', 'Tumačenje hammer sveće bez prethodnog pada.', 'Ista tolerancija u pipsima za različite vremenske okvire i instrumente (M1 i D1 imaju potpuno različite raspone).'],
-    task: 'Napravite sveću koja je doji pri toleranciji 5%, ali ne i pri 2%. Zatim zapišite pravilo prepoznavanja shooting stara uslovima nad O, H, L, C i trendom prethodna tri bara.'
+    experiment: ['Počnite od dugmeta Hammer, a zatim podižite minimum L sve dok sveća ne prestane da bude hammer. Isto uradite sa granicom za doji i zapišite pri kojoj vrednosti sveća sa malim telom postaje doji.'],
+    practice: ['Sveća opisuje odnos snaga u jednom periodu, a ne gotov signal. Značenje dobija tek kroz položaj u trendu, blizinu podrške ili otpora i potvrdu naredne sveće, na primer zatvaranje ispod tela shooting stara. Dva primera ispod pokazuju kako se oblik čita zajedno sa trendom i šta potvrda menja u odluci.'],
+    pitfalls: ['Stroga jednakost decimalnih cena u definiciji dojija.', 'Tumačenje hammer sveće bez prethodnog pada.', 'Ista granica u pipsima za različite vremenske okvire i instrumente, iako sveće od jednog minuta i od jednog dana imaju potpuno različite raspone.'],
+    task: 'Napravite sveću koja je doji pri granici od 5%, ali ne i pri granici od 2%. Zatim zapišite pravilo prepoznavanja shooting stara kao uslove nad O, H, L, C i trendom prethodne tri sveće.'
   },
   'p7-skener': {
     context: ['Jedna sveća retko nosi dovoljno informacija, zbog čega se obrasci često kombinuju, kao što su trend od dva do tri bara istog smera, doji na određenoj poziciji ili doji posle kog sledi white marubozu. Ključno pitanje je uvek isto, a to je da li se posle obrasca dešava nešto drugačije nego u proseku.'],
@@ -58,65 +63,99 @@ Object.assign(koraci, {
 /* P7 · Anatomija i klasifikacija pojedinačne sveće */
 function pgClassify(o, h, l, c, tol) {
   const range = h - l, body = Math.abs(c - o), up = h - Math.max(o, c), dn = Math.min(o, c) - l;
-  const t = tol / 100, out = [];
-  if (range === 0) return ['Four-price doji: O = H = L = C, sve zabeležene cene su iste'];
-  const doji = body <= t * range;
-  if (doji) {
-    if (up <= t * range && dn > t * range) out.push('Dragonfly doji: O ≈ C ≈ H, duga donja senka');
-    else if (dn <= t * range && up > t * range) out.push('Gravestone doji: O ≈ C ≈ L, duga gornja senka');
-    else if (Math.abs(up - dn) <= Math.max(t * range, 0.2 * range) && up > 0.3 * range) out.push('Long-legged doji: senke slične i duge');
-    else out.push('Doji: telo zanemarljivo u odnosu na raspon');
-  } else if (up <= t * range && dn <= t * range) out.push(c > o ? 'White (bullish) marubozu: O = L i C = H' : 'Black (bearish) marubozu: O = H i C = L');
-  else if (dn >= 2 * body && up <= Math.max(body * 0.5, t * range)) out.push('Hammer / hanging man: donja senka ≥ 2 × telo (naziv zavisi od trenda pre sveće)');
-  else if (up >= 2 * body && dn <= Math.max(body * 0.5, t * range)) out.push('Inverted hammer / shooting star: gornja senka ≥ 2 × telo (naziv zavisi od trenda)');
-  else if (body <= 0.33 * range && up > body * 0.8 && dn > body * 0.8) out.push('Spinning top: malo telo, senke na obe strane, što ukazuje na neodlučnost');
-  else if (body >= 0.7 * range) out.push(c > o ? 'Duga bela sveća: dominacija kupaca' : 'Duga crna sveća: dominacija prodavaca');
-  else out.push(c > o ? 'Obična rastuća sveća' : 'Obična opadajuća sveća');
-  return out;
+  const t = tol / 100;
+  if (range === 0) return ['Four-price doji', 'Sve četiri cene su iste, pa se cena tokom perioda nije pomerila.'];
+  if (body <= t * range) {
+    if (up <= t * range && dn > t * range) return ['Dragonfly doji', 'Otvaranje i zatvaranje su na samom maksimumu. Duga donja senka pokazuje da je cena tokom perioda pala, a da su je kupci do kraja vratili na početni nivo.'];
+    if (dn <= t * range && up > t * range) return ['Gravestone doji', 'Otvaranje i zatvaranje su na samom minimumu. Duga gornja senka pokazuje da je cena tokom perioda rasla, a da su je prodavci do kraja vratili na početni nivo.'];
+    if (Math.abs(up - dn) <= Math.max(t * range, 0.2 * range) && up > 0.3 * range) return ['Long-legged doji', 'Obe senke su duge i slične. Cena se kretala široko u oba smera, a period se završio tamo gde je počeo.'];
+    return ['Doji', 'Telo je zanemarljivo u odnosu na raspon, pa su otvaranje i zatvaranje gotovo isti. Nijedna strana nije preuzela kontrolu.'];
+  }
+  if (up <= t * range && dn <= t * range) return c > o
+    ? ['Beli marubozu', 'Sveća gotovo nema senki. Otvara se na minimumu i zatvara na maksimumu, pa su kupci vodili ceo period.']
+    : ['Crni marubozu', 'Sveća gotovo nema senki. Otvara se na maksimumu i zatvara na minimumu, pa su prodavci vodili ceo period.'];
+  if (dn >= 2 * body && up <= Math.max(body * 0.5, t * range)) return ['Hammer ili hanging man', 'Donja senka je bar dva puta duža od tela, a gornje senke gotovo nema. Posle pada ovaj oblik se zove hammer i pokazuje da su kupci odbranili cenu. Posle rasta isti oblik se zove hanging man i upozorava da je prodaja počela da pritiska.'];
+  if (up >= 2 * body && dn <= Math.max(body * 0.5, t * range)) return ['Inverted hammer ili shooting star', 'Gornja senka je bar dva puta duža od tela, a donje senke gotovo nema. Posle rasta ovaj oblik se zove shooting star i pokazuje da je viša cena odbijena. Posle pada zove se inverted hammer i tek uz potvrdu narednom svećom nagoveštava preokret.'];
+  if (body <= 0.33 * range && up > body * 0.8 && dn > body * 0.8) return ['Spinning top', 'Telo je malo, a senke postoje sa obe strane. Kupci i prodavci su se smenjivali, pa sveća pokazuje neodlučnost.'];
+  if (body >= 0.7 * range) return c > o ? ['Duga rastuća sveća', 'Telo zauzima najveći deo raspona, pa su kupci vodili veći deo perioda.'] : ['Duga opadajuća sveća', 'Telo zauzima najveći deo raspona, pa su prodavci vodili veći deo perioda.'];
+  return c > o ? ['Obična rastuća sveća', 'Zatvaranje je iznad otvaranja, ali ni telo ni senke ne čine poseban obrazac.'] : ['Obična opadajuća sveća', 'Zatvaranje je ispod otvaranja, ali ni telo ni senke ne čine poseban obrazac.'];
 }
 const pgCandlePresets = {
   doji: [50, 70, 30, 50.2], grave: [40, 85, 40, 40.3], dragon: [70, 70, 25, 69.8], long: [50, 80, 20, 50], white: [30, 75, 30, 75], black: [75, 75, 30, 30], hammer: [62, 67, 25, 66], star: [40, 80, 35, 36], spin: [48, 72, 28, 53]
 };
+// razmiče oznake po visini da se ne preklapaju, a zadržava ih unutar platna
+function pgRazmakni(oznake, min, gornja, donja) {
+  const xs = oznake.map(o => ({...o, yy: o.y})).sort((a, b) => a.y - b.y);
+  for (let i = 0; i < xs.length; i++) xs[i].yy = Math.max(xs[i].yy, gornja, i ? xs[i - 1].yy + min : -Infinity);
+  for (let i = xs.length - 1; i >= 0; i--) xs[i].yy = Math.min(xs[i].yy, donja, i < xs.length - 1 ? xs[i + 1].yy - min : Infinity);
+  return xs;
+}
 stepWidgets.svece = {
   render: key => `<section class="ta-lab pg-lab" id="pg-${key}">
-    <div class="ta-heading"><h3>Konstruktor sveće</h3><span>O, H, L, C → oblik</span></div>
-    <div class="pg-presets">${[['doji', 'Doji'], ['grave', 'Gravestone'], ['dragon', 'Dragonfly'], ['long', 'Long-legged'], ['white', 'White marubozu'], ['black', 'Black marubozu'], ['hammer', 'Hammer'], ['star', 'Shooting star'], ['spin', 'Spinning top']].map(([k, n]) => `<button type="button" class="secondary" data-preset="${k}">${n}</button>`).join('')}</div>
+    <div class="ta-heading"><h3>Konstruktor sveće</h3><span>od četiri cene do oblika sveće</span></div>
+    <p class="pg-presets-uvod" id="pg-${key}-uvod">Izaberite oblik da vidite tipične cene, a zatim pomerajte klizače ili tačke na sveći i pratite kada se oblik menja.</p>
+    <div class="pg-presets" role="group" aria-labelledby="pg-${key}-uvod">${[['doji', 'Doji'], ['grave', 'Gravestone doji'], ['dragon', 'Dragonfly doji'], ['long', 'Long-legged doji'], ['white', 'Beli marubozu'], ['black', 'Crni marubozu'], ['hammer', 'Hammer'], ['star', 'Shooting star'], ['spin', 'Spinning top']].map(([k, n]) => `<button type="button" class="secondary" data-preset="${k}" aria-pressed="false">${n}</button>`).join('')}</div>
     <div class="pg-candle-grid">
-      <div class="pg-controls">${[['range', 'o', 'Otvaranje O', 0, 100, 0.1, 50, 'raw'], ['range', 'h', 'Maksimum H', 0, 100, 0.1, 70, 'raw'], ['range', 'l', 'Minimum L', 0, 100, 0.1, 30, 'raw'], ['range', 'c', 'Zatvaranje C', 0, 100, 0.1, 50.2, 'raw'], ['range', 'tol', 'Tolerancija (% raspona)', 0, 15, 0.5, 5, 'raw']].map(pgControl).join('')}</div>
-      <canvas class="ta-canvas" data-c aria-label="Nacrtana sveća sa oznakama"></canvas>
+      <div class="pg-controls">${[['range', 'o', 'Otvaranje O', 0, 100, 0.1, 50, 'raw'], ['range', 'h', 'Maksimum H', 0, 100, 0.1, 70, 'raw'], ['range', 'l', 'Minimum L', 0, 100, 0.1, 30, 'raw'], ['range', 'c', 'Zatvaranje C', 0, 100, 0.1, 50.2, 'raw'], ['range', 'tol', 'Granica za doji (% raspona)', 0, 15, 0.5, 5, 'raw']].map(pgControl).join('')}</div>
+      <canvas class="ta-canvas" data-c aria-label="Nacrtana sveća sa označenim cenama, telom i senkama"></canvas>
     </div>
     <div class="ta-feedback" data-class role="status"></div>
     <div class="ta-readout" data-read></div>
   </section>`,
   bind: key => {
     const root = byId('pg-' + key);
+    const dugmad = [...root.querySelectorAll('[data-preset]')];
     const cleanup = pgWire(key, (r, s) => {
       let {o, h, l, c} = s;
       h = Math.max(h, o, c); l = Math.min(l, o, c);
-      const {ctx, w} = pgSetup(r.querySelector('[data-c]'), 300);
-      const y = v => 280 - v / 100 * 260, x = w / 2, bw = 46;
-      ctx.strokeStyle = '#e3ebe5'; for (let k = 0; k <= 4; k++) { ctx.beginPath(); ctx.moveTo(10, y(k * 25)); ctx.lineTo(w - 10, y(k * 25)); ctx.stroke(); }
+      const H = 300, {ctx, w} = pgSetup(r.querySelector('[data-c]'), H);
+      const gore = h - Math.max(o, c), telo = Math.abs(c - o), dole = Math.min(o, c) - l;
+      const bw = Math.min(46, Math.max(26, w * 0.1));
+      // sveća stoji tako da leve oznake (delovi sveće) i desne oznake (cene) uvek stanu u platno
+      ctx.font = (w < 360 ? '11px' : '12px') + ' system-ui, sans-serif';
+      const levo = Math.max(...['gornja senka ' + pgFix(gore, 1), 'telo ' + pgFix(telo, 1), 'donja senka ' + pgFix(dole, 1)].map(t => ctx.measureText(t).width));
+      const desno = Math.max(...[h, o, l, c].map(v => ctx.measureText('H = ' + pgFix(v, 1)).width));
+      const prostor = w - levo - desno - bw - 2 * 30;
+      const x = Math.round(levo + 30 + bw / 2 + Math.max(0, prostor) / 2);
+      const y = v => 284 - v / 100 * 268;
+      ctx.strokeStyle = '#e3ebe5'; ctx.lineWidth = 1;
+      for (let k = 0; k <= 4; k++) { ctx.beginPath(); ctx.moveTo(10, y(k * 25)); ctx.lineTo(w - 10, y(k * 25)); ctx.stroke(); }
       const col = c >= o ? pgPalette.up : pgPalette.down;
       ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y(h)); ctx.lineTo(x, y(l)); ctx.stroke();
       ctx.fillStyle = c >= o ? '#fff' : col; ctx.lineWidth = 2;
       const top = y(Math.max(o, c)), bh = Math.max(2, Math.abs(y(o) - y(c)));
       ctx.fillRect(x - bw / 2, top, bw, bh); ctx.strokeRect(x - bw / 2, top, bw, bh);
-      ctx.fillStyle = pgPalette.axis; ctx.font = '12px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      [['H', h], ['L', l], ['O', o], ['C', c]].forEach(([n, v], i) => { ctx.fillText(n + ' = ' + pgFix(v, 1), x + (i < 2 ? 14 : bw / 2 + 10), y(v) + (n === 'C' && Math.abs(c - o) < 4 ? 12 : 0)); });
-      ctx.textAlign = 'right';
-      ctx.fillText('gornja senka ' + pgFix(h - Math.max(o, c), 1), x - bw / 2 - 10, (y(h) + top) / 2);
-      ctx.fillText('telo ' + pgFix(Math.abs(c - o), 1), x - bw / 2 - 10, top + bh / 2);
-      ctx.fillText('donja senka ' + pgFix(Math.min(o, c) - l, 1), x - bw / 2 - 10, (top + bh + y(l)) / 2);
-      const range = h - l;
-      r.querySelector('[data-class]').innerHTML = '<strong>Klasifikacija:</strong> ' + pgClassify(o, h, l, c, s.tol).map(esc).join('; ');
+      ctx.textBaseline = 'middle';
+      // desno su cene, levo delovi sveće, svaka oznaka ima tanku liniju do mesta na koje se odnosi
+      const crtaj = (xs, strana) => xs.forEach(o2 => {
+        const x0 = strana > 0 ? x + bw / 2 + 4 : x - bw / 2 - 4, x1 = strana > 0 ? x + bw / 2 + 22 : x - bw / 2 - 22;
+        ctx.strokeStyle = '#9fb1bd'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, o2.y); ctx.lineTo(x1, o2.yy); ctx.stroke();
+        ctx.fillStyle = o2.boja || pgPalette.axis; ctx.textAlign = strana > 0 ? 'left' : 'right';
+        ctx.fillText(o2.t, x1 + 4 * strana, o2.yy);
+      });
+      const cene = [['H', h], ['C', c], ['O', o], ['L', l]].map(([n, v]) => ({t: n + ' = ' + pgFix(v, 1), y: y(v), boja: n === 'C' ? col : null}));
+      crtaj(pgRazmakni(cene, 16, 10, H - 8), 1);
+      const delovi = [
+        {t: 'gornja senka ' + pgFix(gore, 1), y: (y(h) + top) / 2},
+        {t: 'telo ' + pgFix(telo, 1), y: top + bh / 2, boja: col},
+        {t: 'donja senka ' + pgFix(dole, 1), y: (top + bh + y(l)) / 2}
+      ];
+      crtaj(pgRazmakni(delovi, 16, 10, H - 8), -1);
+      const range = h - l, [ime, opis] = pgClassify(o, h, l, c, s.tol);
+      r.querySelector('[data-class]').innerHTML = `<strong>${esc(ime)}.</strong> ${esc(opis)}`;
       r.querySelector('[data-read]').innerHTML = pgReadout([
-        ['Raspon H − L', pgFix(range, 1)], ['Telo |C − O|', pgFix(Math.abs(c - o), 1)], ['Telo / raspon', range ? pgPct(Math.abs(c - o) / range, 0) : '-'],
-        ['Gornja senka', pgFix(h - Math.max(o, c), 1)], ['Donja senka', pgFix(Math.min(o, c) - l, 1)], ['Senka ukupno', pgFix(range - Math.abs(c - o), 1)]
+        ['Raspon H − L', pgFix(range, 1)], ['Telo |C − O|', pgFix(telo, 1)], ['Telo u odnosu na raspon', range ? pgPct(telo / range, 0) : '-'],
+        ['Gornja senka', pgFix(gore, 1)], ['Donja senka', pgFix(dole, 1)], ['Obe senke zajedno', pgFix(range - telo, 1)]
       ]);
+      // označeno ostaje dugme čiji se oblik trenutno prikazuje
+      dugmad.forEach(b => {
+        const p = pgCandlePresets[b.dataset.preset];
+        b.setAttribute('aria-pressed', String([s.o, s.h, s.l, s.c].every((v, i) => Math.abs(v - p[i]) < 0.05)));
+      });
     });
     const cv = root.querySelector('[data-c]');
     let dragKey = null;
-    const valAt = ev => Math.max(0, Math.min(100, (280 - (ev.clientY - cv.getBoundingClientRect().top)) / 260 * 100));
+    const valAt = ev => Math.max(0, Math.min(100, (284 - (ev.clientY - cv.getBoundingClientRect().top)) / 268 * 100));
     const nearestKey = ev => {
       const v = valAt(ev);
       return ['h', 'l', 'o', 'c'].map(k => [k, Math.abs(Number(root.querySelector(`[data-k="${k}"]`).value) - v)]).sort((a, b) => a[1] - b[1])[0];
@@ -132,7 +171,7 @@ stepWidgets.svece = {
     });
     cv.addEventListener('pointerup', () => { dragKey = null; });
     cv.addEventListener('pointercancel', () => { dragKey = null; });
-    root.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    dugmad.forEach(b => b.addEventListener('click', () => {
       const [o, h, l, c] = pgCandlePresets[b.dataset.preset];
       [['o', o], ['h', h], ['l', l], ['c', c]].forEach(([k, v]) => { root.querySelector(`[data-k="${k}"]`).value = v; });
       root.querySelector('[data-k="o"]').dispatchEvent(new Event('input'));
@@ -207,47 +246,40 @@ Object.assign(dopuna, {
     ]
   },
   'p7-anatomija': {
-    teorija: [
-      'Japanska sveća sažima trgovanje u jednom periodu kroz četiri cene, otvaranje, maksimum, minimum i zatvaranje. Telo sveće pokazuje odnos otvaranja i zatvaranja, pa govori ko je pobedio u periodu, kupci ili prodavci, dok senke pokazuju dokle je cena išla i odakle je vraćena, odnosno gde je jedna strana pokušala, ali nije uspela da zadrži cenu.',
-      'Jednosvećni obrasci se definišu odnosima tela, senki i raspona. Doji ima vrlo malo telo, pa označava neodlučnost, hammer ima malo telo pri vrhu i dugu donju senku, pa pokazuje odbijanje nižih cena, a marubozu nema senke, pa pokazuje snažnu dominaciju jedne strane. Isti oblik ima različito značenje u zavisnosti od toga gde se pojavljuje, pa obrazac uvek treba tumačiti u kontekstu trenda.'
-    ],
-    formule: [
-      ['Raspon', 'raspon = H − L']
-    ],
+    teorija: [],
     primer: {
-      naslov: 'Klasifikacija jedne sveće',
-      uvod: 'Sveća ima O = 50, H = 51, L = 44 i C = 50,6.',
+      naslov: 'Kada sveća ispunjava dve definicije',
+      uvod: 'Sveća ima O = 50, H = 51, L = 44 i C = 50,6, a granica za doji iznosi 10% raspona.',
       koraci: [
-        'Telo je |50,6 − 50| = 0,6, a raspon 51 − 44 = 7.',
+        'Raspon je 51 − 44 = 7, a telo 50,6 − 50 = 0,6, odnosno oko 8,6% raspona.',
         'Gornja senka je 51 − 50,6 = 0,4, a donja 50 − 44 = 6.',
-        'Odnos tela i raspona je 0,6 / 7 ≈ 8,6%, pa pri toleranciji od 10% sveća ispunjava i uslov za doji.',
-        'Donja senka je deset puta veća od tela, a gornja je manja od 10% raspona, pa sveća ispunjava i uslov za hammer, odnosno dragonfly doji.',
-        'Ako se pojavi posle pada, tumači se kao odbijanje nižih cena, a ako se pojavi posle rasta, nosi znatno slabiju poruku.'
+        'Telo je ispod granice od 10%, pa je sveća doji. Gornja senka je kratka, a donja duga, pa je to dragonfly doji.',
+        'Donja senka je deset puta duža od tela, a gornja je kratka, pa ista sveća ispunjava i uslov za hammer.',
+        'Redosled provere odlučuje koje ime sveća dobija. Konstruktor ispod prvo proverava doji, pa ovu sveću prikazuje kao dragonfly doji.'
       ],
-      zakljucak: 'Ista sveća može ispuniti više definicija, pa je važno unapred precizno zapisati pravila klasifikacije, posebno kada se obrasci prepoznaju automatski.'
+      zakljucak: 'Kada obrasce prepoznaje program, redosled uslova je deo definicije, pa ga zapišite zajedno sa granicama.'
     },
     citanje: [
-      'Sveća na slici se crta prema vrednostima koje postavite klizačima ili prevučete mišem, a brojevi ispod prikazuju telo, senke i njihov odnos prema rasponu.',
-      'Prepoznati obrasci su označeni, pa pratite kako mala promena zatvaranja može da prebaci sveću iz jedne kategorije u drugu.',
-      'Povećajte toleranciju i uočite da sve više sveća postaje doji. Previsoka tolerancija čini obrazac čestim, ali bez informacije.',
-      'Izaberite gotov obrazac iz liste i proverite koje uslove ispunjava, a zatim pomerite jednu cenu i pratite koji uslov prvi prestaje da važi.'
+      'Sveća se crta prema vrednostima sa klizača, a možete je menjati i prevlačenjem tačaka O, H, L i C mišem. Brojevi ispod sveće prikazuju raspon, telo i senke, pa svaku promenu oblika možete da proverite računom.',
+      'Ispod sveće su ime oblika i kratko tumačenje. Pratite koja promena prva menja ime, jer je to granica koju vaša definicija mora precizno da zapiše.',
+      'Povećajte granicu za doji i uočite da sve više sveća postaje doji. Preširoka granica čini obrazac čestim, ali on tada nosi sve manje informacija.'
     ]
   },
   '2-3/c2': {
     teorija: [
-      'Obrasci od dve sveće nose više informacija od jednosvećnih, jer pokazuju promenu odnosa snaga između dva perioda. Bikovski engulfing nastaje kada telo rastuće sveće potpuno obuhvati telo prethodne opadajuće sveće, što znači da su kupci ne samo zaustavili pad, već su cenu zatvorili iznad otvaranja prethodnog dana.',
+      'Obrasci od dve sveće nose više informacija od jednosvećnih, jer pokazuju promenu odnosa snaga između dva perioda. Rastući engulfing nastaje kada telo rastuće sveće potpuno obuhvati telo prethodne opadajuće sveće, što znači da su kupci ne samo zaustavili pad, već su cenu zatvorili iznad otvaranja prethodnog dana.',
       'Doji sam po sebi označava neodlučnost, pa ne predstavlja signal, već upozorenje da preovlađujuća strana gubi snagu. Zato se u praksi traži potvrda, odnosno naredna sveća koja se zatvara u smeru očekivanog preokreta. Potvrda smanjuje broj lažnih signala, ali pomera ulaz na kasniju i obično lošiju cenu, pa između pouzdanosti i cene ulaza uvek postoji kompromis.'
     ],
     formule: [
-      ['Bikovski engulfing', 'Cₜ₋₁ < Oₜ₋₁, Cₜ > Oₜ, Oₜ ≤ Cₜ₋₁, Cₜ ≥ Oₜ₋₁'],
-      ['Medveđi engulfing', 'Cₜ₋₁ > Oₜ₋₁, Cₜ < Oₜ, Oₜ ≥ Cₜ₋₁, Cₜ ≤ Oₜ₋₁'],
+      ['Rastući engulfing', 'Cₜ₋₁ < Oₜ₋₁, Cₜ > Oₜ, Oₜ ≤ Cₜ₋₁, Cₜ ≥ Oₜ₋₁'],
+      ['Opadajući engulfing', 'Cₜ₋₁ > Oₜ₋₁, Cₜ < Oₜ, Oₜ ≥ Cₜ₋₁, Cₜ ≤ Oₜ₋₁'],
       ['Potvrda posle doji', 'Cₜ₊₁ > max(Oₜ, Cₜ)', 'za preokret naviše']
     ],
     primer: {
       naslov: 'Engulfing sa i bez potvrde',
       koraci: [
         'Posle pada od 110 na 96, sveća ima O = 98 i C = 96, a naredna O = 95,5 i C = 99.',
-        'Telo druge sveće (95,5 do 99) obuhvata telo prve (96 do 98), pa je ispunjen uslov bikovskog engulfing obrasca.',
+        'Telo druge sveće (95,5 do 99) obuhvata telo prve (96 do 98), pa je ispunjen uslov rastućeg engulfing obrasca.',
         'Ulaz na zatvaranju signalne sveće je po 99, a zaštitni nalog ispod minimuma obrasca, na primer 95.',
         'Ako se čeka potvrda, ulaz je tek kada sledeća sveća zatvori iznad 99, na primer po 100,5, pa je rizik do zaštitnog naloga veći za 1,5.'
       ],
@@ -385,7 +417,7 @@ Object.assign(praksaSlucaj, {
   },
   'p7-anatomija': {
     naslov: '„Hammer“ na pogrešnom mestu',
-    situacija: 'Posle četiri rastuće sveće pojavljuje se sveća sa malim telom pri vrhu i dugom donjom senkom, pa je početnik prepoznaje kao bikovski hammer.',
+    situacija: 'Posle četiri rastuće sveće pojavljuje se sveća sa malim telom pri vrhu i dugom donjom senkom. Početnik u njoj vidi hammer i kupuje, očekujući nastavak rasta.',
     vizual: {
       tip: 'svece', jedinica: 'cena',
       svece: [[50, 52, 49.5, 51.8], [51.8, 54, 51.5, 53.6], [53.6, 56, 53.2, 55.7], [55.7, 58, 55.4, 57.5], [57.5, 58.2, 54.5, 57.9], [57.9, 58.1, 55, 55.4], [55.4, 55.8, 52.5, 53], [53, 53.4, 50.8, 51.2]],
@@ -393,12 +425,12 @@ Object.assign(praksaSlucaj, {
       opis: 'Isti oblik posle rasta naziva se hanging man i upozorava na slabljenje kupaca.'
     },
     greska: {naslov: 'Obrazac bez konteksta', tekst: 'Oblik sveće se tumači isto bez obzira na prethodni trend, pa se kupuje na vrhu, neposredno pre pada.'},
-    ispravno: {naslov: 'Oblik plus položaj u trendu', tekst: 'Hammer ima bikovsko značenje posle pada. Posle rasta isti oblik je upozorenje, a odluka se donosi tek uz potvrdu naredne sveće.'},
+    ispravno: {naslov: 'Oblik plus položaj u trendu', tekst: 'Hammer nagoveštava preokret naviše samo posle pada. Posle rasta isti oblik je hanging man i upozorava na slabljenje kupaca, a odluka se donosi tek kada ga naredna sveća potvrdi ili poništi.'},
     pouka: 'Sveća ne govori ništa sama po sebi, već tek u odnosu na trend i nivoe na kojima se pojavila.'
   },
   '2-3/c2': {
     naslov: 'Engulfing usred bočnog kretanja',
-    situacija: 'Cena se nedeljama kreće oko 100 bez jasnog smera. Pojavljuje se bikovski engulfing i trgovac odmah kupuje.',
+    situacija: 'Cena se nedeljama kreće oko 100 bez jasnog smera. Pojavljuje se rastući engulfing i trgovac odmah kupuje.',
     vizual: {
       tip: 'svece', jedinica: 'cena',
       svece: [[100, 101.5, 99, 100.8], [100.8, 101.2, 99.2, 99.5], [99.5, 100.6, 98.8, 100.2], [100.4, 100.9, 99.1, 99.4], [99.2, 101.6, 99, 101.3], [101.3, 101.5, 99.6, 99.9], [99.9, 100.4, 98.6, 98.9], [98.9, 99.8, 98.4, 99.5]],
@@ -483,8 +515,8 @@ Object.assign(praksaSlucaj2, {
       oznake: [{i: 4, tekst: 'shooting star', uloga: 'osnova'}, {i: 5, tekst: 'potvrda', uloga: 'ispravno'}],
       opis: 'Duga gornja senka pokazuje da su kupci podigli cenu na 102,6, a prodavci je vratili gotovo na otvaranje.'
     },
-    greska: {naslov: 'Ignorisanje upozorenja', tekst: 'Trgovac vidi zelenu sveću i zaključuje da je dan bio dobar za kupce. Drži poziciju bez stopa i gubi sav dobitak iz poslednje dve sveće.'},
-    ispravno: {naslov: 'Stop ispod sveće', tekst: 'Stop se pomera tik ispod dna sveće, na 98,7. Kada naredna sveća zatvori niže, pozicija se zatvara sa očuvanim dobitkom.'},
+    greska: {naslov: 'Ignorisanje upozorenja', tekst: 'Trgovac vidi da se sveća zatvorila iznad otvaranja i zaključuje da su kupci dobili dan. Drži poziciju bez stopa, a cena u naredne tri sveće pada sa 99,3 na 94,4.'},
+    ispravno: {naslov: 'Stop ispod sveće', tekst: 'Stop se pomera tik ispod dna sveće, na 98,7. Kada naredna sveća zatvori niže, pozicija se zatvara i čuva veći deo dobitka.'},
     tok: [
       {i: 4, naslov: 'Rast', tekst: 'Četiri sveće se zatvaraju blizu svojih maksimuma, pa kupci jasno vode tržište.'},
       {i: 5, naslov: 'Shooting star', tekst: 'Cena tokom perioda dostiže 102,6, a zatvara se na 99,3, pa je gornja senka oko jedanaest puta duža od tela.'},
@@ -493,7 +525,7 @@ Object.assign(praksaSlucaj2, {
     ]
   },
   '2-3/c2': {
-    naslov: 'Bullish engulfing na podršci',
+    naslov: 'Rastući engulfing na podršci',
     situacija: 'Akcija pada nekoliko dana do poznate podrške na 80 dinara. Na samoj podršci pojavljuje se velika rastuća sveća koja obuhvata telo prethodne.',
     vizual: {
       tip: 'svece', jedinica: 'din.',
@@ -562,7 +594,7 @@ Object.assign(praksaTok, {
     {i: 4, naslov: 'Četiri rastuće sveće', tekst: 'Kupci vode tržište, a sveće se zatvaraju blizu svojih maksimuma.'},
     {i: 5, naslov: 'Sveća sa dugom donjom senkom', tekst: 'Cena je tokom perioda pala do 54,5, a zatvorila se na 57,9. Pošto se ovaj oblik pojavio posle rasta, reč je o hanging man sveći, koja pokazuje da su prodavci počeli da se pojavljuju.'},
     {i: 6, naslov: 'Potvrda', tekst: 'Naredna sveća se zatvara na 55,4, ispod tela prethodne sveće, čime je upozorenje potvrđeno.'},
-    {i: 8, naslov: 'Ishod', tekst: 'Cena pada na 51,2. Pre nego što obrazac imenujete i na osnovu njega odlučite, zato uvek pogledajte kretanje koje mu je prethodilo.'}
+    {i: 8, naslov: 'Ishod', tekst: 'Cena pada na 51,2 i briše gotovo ceo prethodni rast. Ime oblika i odluku zato određujte tek pošto pogledate kretanje koje mu je prethodilo.'}
   ],
   '2-3/c2': [
     {i: 4, naslov: 'Bočni raspon', tekst: 'Cena se kreće između 99 i 101 i nema izražen trend.'},
@@ -600,7 +632,7 @@ Object.assign(praksaPrimeri, {
     'U automatizovanim sistemima swing tačke se programski određuju pravilom fiksnog broja sveća levo i desno, a datum potvrde čuva se kao posebna kolona, kako backtest ne bi koristio vrh pre nego što je on zaista bio poznat.'
   ],
   '2-3/c2': [
-    'Obrasci od dve sveće najčešće se koriste kao okidač, a ne kao samostalan signal, pa analitičar najpre odredi zonu podrške na dnevnom grafikonu, a zatim čeka bikovsko obuhvatanje upravo u toj zoni, uz stop ispod minimuma formacije. Bez zone i konteksta isti obrazac usred raspona ima mnogo manju vrednost.',
+    'Obrasci od dve sveće najčešće se koriste kao okidač, a ne kao samostalan signal, pa analitičar najpre odredi zonu podrške na dnevnom grafikonu, a zatim čeka rastući engulfing upravo u toj zoni, uz stop ispod minimuma formacije. Bez zone i konteksta isti obrazac usred raspona ima mnogo manju vrednost.',
     'Pri programskom skeniranju tržišta važno je da se definicija obrasca ne menja od instrumenta do instrumenta, jer se samo tako može izmeriti stvarna učestalost i uspešnost obrasca na većem uzorku.'
   ],
   '2-1/c2': [

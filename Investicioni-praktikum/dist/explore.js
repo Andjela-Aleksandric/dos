@@ -9,6 +9,43 @@
   const pc = (v, d = 1) => Number.isFinite(v) ? fx(v * 100, d) + '%' : '·';
   const pp = v => !Number.isFinite(v) ? '·' : v < 0.001 ? '< 0,001' : fx(v, 3);
 
+  /* Raspored oznaka na x osi. Kategorije sa dugim nazivima prelaze u dva reda, a kod vremenske ose
+     preskače se svaka oznaka koja bi dodirnula prethodnu, uz zadržavanje prve i poslednje. */
+  function rasporediX(ctx, cfg, n, xAt, left, right) {
+    if (!cfg.xTick) return {oznake: [], dve: false};
+    const ticks = cfg.xTicks || Array.from({length: 6}, (_, k) => Math.round(k * (n - 1) / 5));
+    let xs = ticks.map(i => ({i, t: String(cfg.xTick(i) ?? '')})).filter(o => o.t);
+    const sir = o => Math.max(...o.redovi.map(t => ctx.measureText(t).width));
+    const smesti = o => { const w = sir(o); o.w = w; o.x = Math.min(right - w / 2, Math.max(left + w / 2 - 4, xAt(o.i))); return o; };
+    const sudar = lista => lista.some((o, k) => k && o.x - o.w / 2 < lista[k - 1].x + lista[k - 1].w / 2 + 6);
+    xs.forEach(o => { o.redovi = [o.t]; smesti(o); });
+    let dve = false;
+    if (sudar(xs) && cfg.cat) {
+      xs.forEach(o => {
+        const t = o.t, sred = t.length / 2;
+        const mesta = [...t.matchAll(/[ +\/]/g)].map(m => m[0] === '+' ? m.index + 1 : m.index);
+        if (!mesta.length) return;
+        const k = mesta.sort((a, b) => Math.abs(a - sred) - Math.abs(b - sred))[0];
+        o.redovi = [t.slice(0, k).trim(), t.slice(k).trim()].filter(Boolean);
+        if (o.redovi.length > 1) dve = true;
+        smesti(o);
+      });
+    }
+    if (sudar(xs) && cfg.cat) {
+      // nazivi kategorija se ne izostavljaju, već se smenjuju u dva reda
+      xs.forEach((o, k) => { o.redovi = k % 2 ? ['', o.t] : [o.t]; smesti(o); });
+      const red = r => xs.filter((_, k) => k % 2 === r);
+      if (!sudar(red(0)) && !sudar(red(1))) return {oznake: xs, dve: true};
+    }
+    if (sudar(xs)) {
+      const zadnji = xs[xs.length - 1], ostaju = [xs[0]];
+      xs.slice(1).forEach(o => { const p = ostaju[ostaju.length - 1]; if (o.x - o.w / 2 >= p.x + p.w / 2 + 6) ostaju.push(o); });
+      if (ostaju[ostaju.length - 1] !== zadnji) { while (ostaju.length > 1 && zadnji.x - zadnji.w / 2 < ostaju[ostaju.length - 1].x + ostaju[ostaju.length - 1].w / 2 + 6) ostaju.pop(); ostaju.push(zadnji); }
+      xs = ostaju;
+    }
+    return {oznake: xs, dve};
+  }
+
   /* ---------- formule ---------- */
   let katexReady = null;
   function loadKatex() {
@@ -59,9 +96,11 @@
     ctx.font = '11px "IBM Plex Sans", sans-serif';
     const left = cfg.left ?? 56, right = w - 10, n = cfg.n;
     const panels = cfg.panels, total = panels.reduce((a, p) => a + (p.weight || 1), 0);
-    const usable = h - 24 - 10 * (panels.length - 1) - 6;
     // cat: kategorije (stubići) zauzimaju jednake ćelije, inače tačke idu od ivice do ivice
     const xAt = cfg.cat ? i => left + (right - left) * (i + 0.5) / n : i => left + (right - left) * (n <= 1 ? 0.5 : i / (n - 1));
+    // oznake na x osi se raspoređuju pre crtanja, da se nijedna ne preklopi sa susednom
+    const osaX = rasporediX(ctx, cfg, n, xAt, left, right);
+    const usable = h - 24 - (osaX.dve ? 13 : 0) - 10 * (panels.length - 1) - 6;
     let y0 = 6;
     const geo = [];
     panels.forEach(p => {
@@ -122,10 +161,9 @@
       if (p.label) { ctx.fillStyle = col.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(p.label, left + 6, top + 4); }
       ctx.strokeStyle = col.line; ctx.strokeRect(left, top, right - left, bottom - top);
     });
-    if (cfg.xTick) {
+    if (osaX.oznake.length) {
       ctx.fillStyle = col.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      const ticks = cfg.xTicks || Array.from({length: 6}, (_, k) => Math.round(k * (n - 1) / 5));
-      ticks.forEach(i => { const t = cfg.xTick(i); if (t) ctx.fillText(t, Math.min(right - 18, Math.max(left + 18, xAt(i))), h - 8); });
+      osaX.oznake.forEach(o => o.redovi.forEach((t, k) => ctx.fillText(t, o.x, h - 8 - (osaX.dve ? 13 : 0) + k * 13)));
     }
     if (window.chartHover && cfg.hover) {
       chartHover(canvas, {
