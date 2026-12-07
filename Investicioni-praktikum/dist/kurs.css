@@ -165,6 +165,7 @@ table,.ta-readout dd,.pg-lab dd,output,.num{font-variant-numeric:tabular-nums}
 .lk-code .lk-res{margin:0;padding:10px 14px;border-top:1px solid var(--linija);font:12.5px/1.5 var(--mono);white-space:pre;overflow-x:auto;background:var(--papir)}
 .lk-code .lk-res-lbl{display:block;padding:8px 14px 0;font-size:.8rem;color:var(--tinta-2)}
 .lk-todo-help{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.lk-hint{margin:4px 0 6px}.lk-hint summary{cursor:pointer;color:var(--tinta);font-weight:600}.lk-hint p{margin:4px 0 0}
 @media(max-width:700px){.lk-code li{grid-template-columns:1fr}.lk-code li span{padding:0 0 6px}}
 
 /* pitanja */
@@ -241,3 +242,10 @@ table,.ta-readout dd,.pg-lab dd,output,.num{font-variant-numeric:tabular-nums}
   .lk-traka .los{color:var(--crvena)}.lk-traka .dobar{color:var(--zelena-2)}
 }
 @media print{.lk-traka{display:none!important}}
+
+/* Studentska sveska za Colab */
+.sveska{margin-top:28px;padding:16px 18px;border:1px solid var(--line,#d6dde3);border-radius:10px}
+.sveska h3{margin-top:0}
+.sveska-dugmad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sveska-dugmad .secondary{text-decoration:none;display:inline-flex;align-items:center;min-height:46px}
+@media print{.sveska-dugmad{display:none}}

@@ -394,7 +394,8 @@ if ${config.trend==='on'?'True':'False'}:
 
 sma = cene.rolling(${config.fast}).mean().gt(cene.rolling(${config.slow}).mean())
 macd = cene.ewm(span=12, adjust=False).mean() - cene.ewm(span=26, adjust=False).mean()
-signal = macd.ewm(span=9, adjust=False).mean()
+# Nagoveštaj: oblik je isti kao kod dva eksponencijalna proseka u redu iznad, samo što se prosek od 9 dana računa nad serijom macd
+signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana
 sredina = cene.rolling(${config.window}).mean()
 s = cene.rolling(${config.window}).std(ddof=1)
 odluke = {

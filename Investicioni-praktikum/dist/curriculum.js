@@ -172,7 +172,19 @@ function renderPythonPractice(number,key) {
     ${number===2?renderFormulaCalculator('return','formula-'+key+'/formule'):''}
     ${number===11?renderFormulaCalculator('drawdown','formula-'+key+'/formule'):''}
     ${renderPythonLab(number)}
+    ${renderSveska(number)}
     `;
+}
+
+// Studentske sveske za Colab. Ključni red u nekoliko ćelija je prazan i označen sa TODO(ti).
+const sveske = {11: 'DOS_termin_11_studentska_verzija.ipynb', 12: 'DOS_termin_12_studentska_verzija.ipynb'};
+function renderSveska(number) {
+  const fajl = sveske[number];
+  if (!fajl) return '';
+  return `<div class="sveska"><h3>Sveska za vežbu</h3>
+    <p>Studentska verzija sveske za termin ${number} ima isti tekst i pomoćni kod kao na času. U sedam ćelija jedan red je prazan i označen sa <code>TODO(ti)</code>. Popunite ga, pokrenite ćeliju i uporedite rezultat sa tekstom iznad nje. Ispod takve ćelije je nagoveštaj koji se otvara klikom.</p>
+    <p class="sveska-dugmad"><a class="cta" href="https://colab.research.google.com/github/Andjela-Aleksandric/dos/blob/main/Investicioni-praktikum/dist/sveske/${fajl}" target="_blank" rel="noopener">Otvori u Colab-u</a>
+    <a class="secondary" href="sveske/${fajl}" download>Preuzmi svesku</a></p></div>`;
 }
 
 function bindPythonPractice(number) {

@@ -101,7 +101,7 @@ Napredak, mapa znanja i beleške čuvaju se samo u `localStorage` pregledača na
 
 Folder `materijali/` je izvan Git-a i ništa iz njega se ne objavljuje bez potvrde autorke. Pre objave se heš svakog fajla iz `dist` poredi sa fajlovima iz `materijali/` i sa slikama izvučenim iz docx i pptx fajlova.
 
-Dugme „Otvori u Colab-u“ biće dodato za studentske verzije svezaka tek kada autorka odobri koje sveske idu i kako izgleda verzija bez rešenja.
+Studentske verzije svezaka za termine 11 i 12 su u `dist/sveske/`, sa dugmadima „Otvori u Colab-u“ i „Preuzmi svesku“ u lekcijama o testiranju i optimizaciji. U sedam ćelija svake sveske ključni red je prazan i označen sa `TODO(ti)`. Generator i rešenja su samo u `materijali/alati/`. Isti redovi se ni na sajtu ne prikazuju, već stoje kao prazan red sa nagoveštajem. Provera `tools/provera-resenja.mjs` pada ako se neko rešenje pojavi van `materijali/`, a pokreće se pre svakog commita i pre svake objave.
 
 **MQL4 je isključen.** Termini V5 do V10 su na predmetu rađeni u jeziku MQL4. Sintaksa, kod, indikatori, skripte i Expert Advisor-i u MQL4 nisu deo aplikacije, a opšti koncepti su obrađeni jezički neutralno. Gde su slajdovi bili neprecizni, lekcija sadrži napomenu sa ispravnom formulacijom.
 

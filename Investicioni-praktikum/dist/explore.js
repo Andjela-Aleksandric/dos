@@ -280,22 +280,29 @@
   }
 
   /* ---------- Python kod ---------- */
+  // Red sa TODO(ti) prikazuje prazno mesto i nagoveštaj. Rešenje se može otkriti samo
+  // ako stoji u lines, a redovi iz studentskih svezaka tu stoje samo kao prazno mesto.
+  const todos = c => [].concat(c.todo || []);
+  const imaResenje = (c, t) => c.lines[t.line][0] !== t.placeholder;
   function code(c, id) {
+    const td = todos(c), nadji = i => td.find(t => t.line === i);
     return `<details class="lk-code" data-code="${id}"><summary>${H(c.title || 'Isti rezultat u Python-u')}</summary>
-      <ol>${c.lines.map(([src, why], i) => `<li${c.todo && c.todo.line === i ? ' class="todo" data-todo' : ''}><pre>${H(c.todo && c.todo.line === i ? c.todo.placeholder : src)}</pre><span>${H(why || '')}</span></li>`).join('')}</ol>
-      ${c.todo ? `<div class="lk-todo-help"><button type="button" class="lk-btn sek" data-hint>Nagoveštaj</button><button type="button" class="lk-btn sek" data-sol>Prikaži rešenje</button><p class="lk-res-lbl" data-hint-t hidden>${H(c.todo.hint)}</p></div>` : ''}
+      <ol>${c.lines.map(([src, why], i) => { const t = nadji(i);
+        return `<li${t ? ' class="todo" data-todo="' + i + '"' : ''}><pre>${H(t ? t.placeholder : src)}</pre><span>${H(why || '')}${t ? `<details class="lk-hint"><summary>Nagoveštaj</summary><p>${H(t.hint)}</p></details>` : ''}</span></li>`; }).join('')}</ol>
+      ${td.some(t => imaResenje(c, t)) ? `<div class="lk-todo-help"><button type="button" class="lk-btn sek" data-sol>Prikaži rešenje</button></div>` : ''}
       ${c.result ? `<span class="lk-res-lbl">${H(c.resultLabel || 'Rezultat izvršavanja u notebook-u')}</span><pre class="lk-res">${H(c.result)}</pre>` : ''}
     </details>`;
   }
   function bindCode(root) {
     root.querySelectorAll('.lk-code').forEach(d => {
-      const h = d.querySelector('[data-hint]'), s = d.querySelector('[data-sol]');
-      if (h) h.addEventListener('click', () => { d.querySelector('[data-hint-t]').hidden = false; });
+      const s = d.querySelector('[data-sol]');
       if (s) s.addEventListener('click', () => {
         const spec = figs[d.dataset.code] ? figs[d.dataset.code].code : codes[d.dataset.code];
-        const li = d.querySelector('[data-todo]');
-        li.querySelector('pre').textContent = spec.lines[spec.todo.line][0];
-        li.classList.remove('todo');
+        todos(spec).filter(t => imaResenje(spec, t)).forEach(t => {
+          const li = d.querySelector(`[data-todo="${t.line}"]`);
+          li.querySelector('pre').textContent = spec.lines[t.line][0];
+          li.classList.remove('todo');
+        });
         s.disabled = true; s.textContent = 'Rešenje je upisano u kod';
       });
     });

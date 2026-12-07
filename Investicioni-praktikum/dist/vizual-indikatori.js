@@ -62,9 +62,10 @@
         ['ema_b = cene.ewm(span=12, adjust=False).mean()', 'Brzi EMA, α = 2/(12 + 1).'],
         ['ema_s = cene.ewm(span=26, adjust=False).mean()', 'Spori EMA, α = 2/(26 + 1).'],
         ['macd = ema_b - ema_s', 'Razlika dva proseka.'],
-        ['signal = macd.ewm(span=9, adjust=False).mean()', 'EMA same MACD linije.'],
+        ['signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana', 'EMA same MACD linije.'],
         ['histogram = macd - signal', 'Pozitivan kada je MACD iznad signala.']
-      ]}
+      ], todo: {line: 3, placeholder: 'signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana',
+        hint: 'Oblik je isti kao kod ema_b i ema_s dva reda iznad, samo što se prosek računa nad serijom macd, a ne nad cenama.'}}
     };
   }
 
@@ -107,10 +108,12 @@
       code: {lines: [
         ['srednja = cene.rolling(20).mean()', 'SMA(20), prvih 19 dana je NaN.'],
         ['std20 = cene.rolling(20).std()', 'Standardna devijacija uzorka u istom prozoru, ddof = 1.'],
-        ['donja = srednja - 2 * std20', 'Cena ispod donje trake znači z < −2.'],
+        ['donja = ____  # TODO(ti): donja traka, simetrično gornjoj', 'Cena ispod donje trake znači z < −2.'],
         ['(cene < donja).mean()', 'Udeo dana ispod donje trake.'],
         ['stats.norm.cdf(-2)', 'Teorijski udeo pri normalnoj raspodeli, 0,0228.']
-      ], result: 'Udeo dana na SPY, 2016. do novembra 2024.\nispod donje    0.044\niznad gornje   0.044\nnormalna       0.023'}
+      ], todo: {line: 2, placeholder: 'donja = ____  # TODO(ti): donja traka, simetrično gornjoj',
+        hint: 'Srednja traka je SMA(20). Donja traka je za dve standardne devijacije iz istog prozora ispod nje.'},
+      result: 'Udeo dana na SPY, 2016. do novembra 2024.\nispod donje    0.044\niznad gornje   0.044\nnormalna       0.023'}
     };
   }
 

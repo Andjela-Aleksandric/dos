@@ -126,7 +126,7 @@
       lines: [
         ['def drzi(ulaz, izlaz):', 'Ulaz i izlaz su logičke serije sa istim indeksom kao cene.'],
         ['    stanje = ulaz.astype(float).where(ulaz | izlaz)', 'where() zadržava vrednost samo u danima sa nekim signalom. Ulaz daje 1,0, izlaz daje 0,0, a ostali dani postaju NaN.'],
-        ['    return stanje.ffill().fillna(0)', 'ffill() prenosi poslednje poznato stanje na NaN dane, a fillna(0) popunjava dane pre prvog signala.'],
+        ['    return stanje.____  # TODO(ti): prenesite poslednje stanje unapred, a početak popunite nulom', 'ffill() prenosi poslednje poznato stanje na NaN dane, a fillna(0) popunjava dane pre prvog signala.'],
         ['', ''],
         ['u = pd.Series([False, True, False, False, False])', 'Ulaz na drugi dan.'],
         ['i = pd.Series([False, False, False, True, False])', 'Izlaz na četvrti dan.'],
@@ -270,7 +270,7 @@
         ['ema12 = cene.ewm(span=12, adjust=False).mean()', 'Rekurzivni EMA, e_t = α·c_t + (1 − α)·e_{t−1} uz α = 2/13. Sa adjust=False nema dodatnog ponderisanja početka serije.'],
         ['ema26 = cene.ewm(span=26, adjust=False).mean()', 'Sporiji prosek, α = 2/27.'],
         ['macd = ema12 - ema26', 'Pozitivan kada je kraći prosek iznad dužeg.'],
-        ['signal = macd.ewm(span=9, adjust=False).mean()', 'Signalna linija je EMA same MACD linije.'],
+        ['signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana', 'Signalna linija je EMA same MACD linije.'],
         ['poz_macd = (macd > signal).astype(int).shift(1)', 'Uslov sa zatvaranja dana t određuje poziciju za prinos dana t + 1.'],
         ['', ''],
         ['def izracunaj_rsi(cene, n=14):', ''],
@@ -279,17 +279,25 @@
         ['    pad = -promena.clip(upper=0)', 'clip(upper=0) zadržava padove, a minus ih pretvara u pozitivne brojeve.'],
         ['    prosecni_rast = rast.ewm(alpha=1 / n, adjust=False).mean()', 'Vajlderovo izglađivanje sa α = 1/n, sporije od EMA istog prozora.'],
         ['    prosecni_pad = pad.ewm(alpha=1 / n, adjust=False).mean()', ''],
-        ['    return 100 - 100 / (1 + prosecni_rast / prosecni_pad)', 'RSI je između 0 i 100. Kada nema padova, deljenje daje beskonačno, pa je RSI 100.'],
+        ['    return ____  # TODO(ti): RSI iz odnosa prosečnog rasta i prosečnog pada', 'RSI je između 0 i 100. Kada nema padova, deljenje daje beskonačno, pa je RSI 100.'],
         ['', ''],
         ['rsi = izracunaj_rsi(cene)', ''],
         ['poz_rsi = drzi(rsi < 30, rsi > 50).shift(1)', 'Ulaz ispod 30, izlaz iznad 50, a između važi poslednje stanje.'],
         ['rsi2 = izracunaj_rsi(cene, 2)', ''],
-        ['poz_rsi2_trend = drzi((rsi2 < 10) & (cene > prosek200), cene > prosek5).shift(1)', 'Pravilo Larija Konorsa (Larry Connors) sa RSI(2). Ulaz posle kratkog pada samo iznad SMA(200), izlaz kada cena pređe SMA(5).'],
+        ['poz_rsi2_trend = drzi(____, cene > prosek5).shift(1)  # TODO(ti): ulaz kada je RSI(2) ispod 10, samo iznad proseka od 200 dana', 'Pravilo Larija Konorsa (Larry Connors) sa RSI(2). Ulaz posle kratkog pada samo iznad SMA(200), izlaz kada cena pređe SMA(5).'],
         ['', ''],
         ['def prinos(poz, trosak=0.001):', ''],
         ['    poz = poz.loc[r.index]', 'Merimo od januara 2016, a 2015. služi samo da se prosecima obezbedi istorija.'],
         ['    promena = poz.diff().abs().fillna(0)', 'Trošak se plaća samo na dan promene pozicije.'],
         ['    return poz * r - trosak * promena', 'Dnevni prinos strategije posle troškova.']
+      ],
+      todo: [
+        {line: 3, placeholder: 'signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana',
+          hint: 'Oblik je isti kao kod ema12 i ema26 dva reda iznad, samo što se prosek računa nad serijom macd, a ne nad cenama.'},
+        {line: 12, placeholder: '    return ____  # TODO(ti): RSI iz odnosa prosečnog rasta i prosečnog pada',
+          hint: 'Odnos RS je prosečan rast podeljen prosečnim padom. RSI je 100 − 100 / (1 + RS), pa je uvek između 0 i 100.'},
+        {line: 17, placeholder: 'poz_rsi2_trend = drzi(____, cene > prosek5).shift(1)  # TODO(ti): ulaz kada je RSI(2) ispod 10, samo iznad proseka od 200 dana',
+          hint: 'Ulaz čine dva uslova, da je rsi2 ispod 10 i da je cena iznad prosek200. Dva logička niza spajate operatorom &, a svaki uslov stavite u zagrade.'}
       ],
       resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0,1%',
       result: `                     godišnji prinos  volatilnost  Sharpe  najveći pad  uloženo  promene godišnje
@@ -700,6 +708,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
 
       <h3>Proverite zaključivanje</h3>
       ${questions('bt-b', qB)}
+      ${renderSveska(11)}
     </div>`;
   }
 
