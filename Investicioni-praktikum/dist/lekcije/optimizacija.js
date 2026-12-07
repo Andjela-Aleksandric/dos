@@ -9,13 +9,15 @@ Object.assign(dopuna, {
       ['Degradacija', 'degradacija = 1 − rezultat_test / rezultat_opt']
     ],
     primer: {
-      naslov: 'Optimizacija i test',
+      naslov: 'Degradacija na SPY u svesci za termin 12',
+      uvod: 'Isti postupak sveska za termin 12 primenjuje na MACD pravilo za SPY, sa treningom od 2016. do 2021. i testom od 2022.',
       koraci: [
-        'Na optimizacionom periodu najbolja kombinacija daje 820 pipsa uz profitni faktor 1,9.',
-        'Na test periodu iste dužine isti parametri daju 210 pipsa uz profitni faktor 1,2.',
-        'Degradacija iznosi 1 − 210/820 ≈ 74%.',
-        'Strategija je i dalje pozitivna, ali je očekivanje mnogo skromnije, pa realna procena treba da se zasniva na testu.'
-      ]
+        'Genetski algoritam na treningu bira parametre 9, 99 i 30 sa Šarpovim raciom 1,11.',
+        'Na testu isti parametri daju 0,67, pa degradacija iznosi 1 − 0,67/1,11 ≈ 40%.',
+        'Kupi i drži na istim periodima pada sa 0,98 na 0,63, odnosno za oko 35%, pa veći deo pada potiče od slabije 2022. godine, a ne od optimizacije.',
+        'MACD sa uobičajenim parametrima 12, 26 i 9 pada sa 0,87 na 0,37, za oko 58%.'
+      ],
+      zakljucak: 'Degradaciju čitajte samo uz reper na istom periodu, jer i strategija bez optimizacije može izgubiti veći deo rezultata kada se tržište promeni.'
     },
     citanje: [
       'Grafikon prikazuje kumulativni rezultat u pipsima, a osenčeni deo je optimizacioni period. Cena je u pozadini skalirana radi orijentacije.',
@@ -99,34 +101,35 @@ Object.assign(dopuna, {
 Object.assign(praksaSlucaj, {
   'p12-trenddoji': {
     naslov: 'Rezultat optimizacije kao očekivanje',
-    situacija: 'Na optimizacionom periodu strategija „Trend i doji“ donosi 820 pipsa, pa trgovac planira kapital prema tom rezultatu.',
+    situacija: 'Genetski algoritam u svesci za termin 12 pronalazi MACD parametre sa Šarpovim raciom 1,11 na treningu, pa student očekuje isti rezultat i ubuduće.',
     vizual: {
-      tip: 'stubovi', jedinica: 'pips',
+      tip: 'stubovi', jedinica: 'Šarpov racio',
       stavke: [
-        {oznaka: 'Optimizacioni period', vrednost: 820, uloga: 'greska'},
-        {oznaka: 'Test period', vrednost: 210, uloga: 'ispravno'}
+        {oznaka: 'MACD 9/99/30 · trening', vrednost: 1.112, uloga: 'greska'},
+        {oznaka: 'MACD 9/99/30 · test', vrednost: 0.670, uloga: 'ispravno'},
+        {oznaka: 'Kupi i drži · test', vrednost: 0.633, uloga: 'osnova'}
       ],
-      opis: 'Rezultat testa je oko 74% niži nego na optimizacionom periodu.'
+      opis: 'Na testu od 2022. izabrani parametri daju tek nešto više od kupi i drži.'
     },
     greska: {naslov: 'Planiranje po najboljem rezultatu', tekst: 'Rezultat na podacima na kojima su birani parametri uključuje i prilagođavanje šumu, pa je previše optimističan.'},
-    ispravno: {naslov: 'Očekivanje iz testa', tekst: 'Realna procena zasniva se na test periodu koji nije korišćen pri izboru, a velika degradacija je znak za oprez.'},
+    ispravno: {naslov: 'Očekivanje iz testa', tekst: 'Realna procena zasniva se na test periodu koji nije korišćen pri izboru, uz reper na istom periodu. Ovde test daje 0,67, a kupi i drži 0,63.'},
     pouka: 'Rezultat optimizacije je gornja granica, a test je realna procena.'
   },
   'termin-12': {
     naslov: 'Najbolja ćelija mreže na novom periodu',
-    situacija: 'Pretraga po mreži Bollinger parametara pronalazi Šarpov koeficijent 1,9 na treningu, a na testu isti parametri daju 0,3.',
+    situacija: 'Mreža Bollinger parametara u svesci za termin 12 bira prozor 15 i širinu 2,0 sa Šarpovim raciom 0,44 na treningu. Na testu ista kombinacija daje 0,82, pa student zaključuje da je pretraga pronašla stabilnu prednost.',
     vizual: {
-      tip: 'stubovi', jedinica: 'Šarpov koeficijent',
+      tip: 'stubovi', jedinica: 'Šarpov racio na testu',
       stavke: [
-        {oznaka: 'Najbolji na treningu', vrednost: 1.9, uloga: 'greska'},
-        {oznaka: 'Isti parametri na testu', vrednost: 0.3, uloga: 'ispravno'},
-        {oznaka: 'Prosek mreže na testu', vrednost: 0.25, uloga: 'osnova'}
+        {oznaka: 'Izabrana kombinacija 15 i 2,0', vrednost: 0.820, uloga: 'greska'},
+        {oznaka: 'Prosek svih 77 kombinacija', vrednost: 0.331, uloga: 'osnova'},
+        {oznaka: 'Kupi i drži', vrednost: 0.633, uloga: 'ispravno'}
       ],
-      opis: 'Na testu je izabrana kombinacija jedva bolja od proseka svih kombinacija.'
+      opis: 'Redosled kombinacija na treningu i na testu slabo se poklapa, jer Spirmanova korelacija rangova iznosi samo 0,20.'
     },
-    greska: {naslov: 'Maksimum kao procena', tekst: 'Najbolji od mnogo rezultata je i najbolje uklopljen u slučajnost, pa precenjuje buduće ponašanje.'},
-    ispravno: {naslov: 'Zamrznut izbor i pošten test', tekst: 'Parametri se biraju samo na treningu, zamrzavaju, a zatim jednom proveravaju na periodu koji nije viđen.'},
-    pouka: 'Što više kombinacija isprobate, to je veća razlika između najboljeg rezultata i stvarnog očekivanja.'
+    greska: {naslov: 'Jedan dobar test kao dokaz', tekst: 'Dobar rezultat izabrane kombinacije ne znači da trening pouzdano rangira kombinacije. Uz tako slabu vezu rangova i susedna ćelija je na testu mogla da ispadne loša.'},
+    ispravno: {naslov: 'Zamrznut izbor, reper i više perioda', tekst: 'Parametri se biraju samo na treningu, zamrzavaju i jednom proveravaju na testu uz reper na istom periodu, a zatim se postupak ponavlja kroz više godina.'},
+    pouka: 'Jedan uspešan test ne dokazuje da pretraga ume da bira. To pokazuje tek ponovljena provera na više perioda.'
   },
   'v10-optimizacija2d': {
     naslov: 'Izolovani vrh na toplotnoj mapi',
@@ -147,7 +150,7 @@ Object.assign(praksaSlucaj, {
   },
   '2-4/c3': {
     naslov: 'Izveštaj sa samo jednom varijantom',
-    situacija: 'Student je isprobao 64 varijante strategije, a u radu prikazuje samo pobedničku, sa Šarpovim koeficijentom 1,6.',
+    situacija: 'Student je isprobao 64 varijante strategije, a u izveštaju prikazuje samo pobedničku, sa Šarpovim koeficijentom 1,6.',
     vizual: {
       tip: 'stubovi', jedinica: 'Šarpov koeficijent',
       stavke: [
@@ -164,13 +167,14 @@ Object.assign(praksaSlucaj, {
 });
 Object.assign(praksaTok, {
   'p12-trenddoji': [
-    {i: 1, naslov: 'Optimizacija', tekst: 'Na podacima na kojima su parametri birani strategija ostvaruje 820 pipsa.'},
-    {i: 2, naslov: 'Test', tekst: 'Na novim podacima ostvaruje 210 pipsa, što je pad od 74%. Rezultat uporedite sa reperom na istom testnom periodu i proverite da li se ponavlja u drugim prozorima.'}
+    {i: 1, naslov: 'Trening', tekst: 'Genetski algoritam bira parametre 9, 99 i 30 sa Šarpovim raciom 1,11.'},
+    {i: 2, naslov: 'Test', tekst: 'Na testu od 2022. isti parametri daju 0,67, što je degradacija od oko 40%.'},
+    {i: 3, naslov: 'Reper', tekst: 'Kupi i drži na testu daje 0,63, pa optimizovana strategija na novim podacima jedva nadmašuje pasivno ulaganje.'}
   ],
   'termin-12': [
-    {i: 1, naslov: 'Trening', tekst: 'Najbolja kombinacija parametara u mreži ima Šarpov koeficijent od 1,9.'},
-    {i: 2, naslov: 'Test', tekst: 'Isti parametri na testu daju Šarpov koeficijent od samo 0,3.'},
-    {i: 3, naslov: 'Poređenje', tekst: 'Prosek cele mreže na testu iznosi 0,25, pa izbor najbolje kombinacije nije doneo gotovo nikakvu prednost.'}
+    {i: 1, naslov: 'Izabrana kombinacija', tekst: 'Na testu kombinacija 15 i 2,0 daje 0,82, više nego na treningu.'},
+    {i: 2, naslov: 'Prosek mreže', tekst: 'Svih 77 kombinacija na testu u proseku daje 0,33, pa je izabrana bolja od oko 90% mreže, iako rang na treningu to slabo najavljuje.'},
+    {i: 3, naslov: 'Reper', tekst: 'Kupi i drži na testu daje 0,63. Prednost izbora potvrdite na više perioda pre nego što na nju računate.'}
   ],
   'v10-optimizacija2d': [
     {i: 2, naslov: 'Izolovani vrh', tekst: 'Kombinacija na izolovanom vrhu ostvaruje 900 pipsa na optimizaciji, ali −120 pipsa na testu.'},
@@ -179,13 +183,13 @@ Object.assign(praksaTok, {
   '2-4/c3': [
     {i: 1, naslov: 'Prikazani rezultat', tekst: 'Šarpov koeficijent od 1,6 izgleda odlično.'},
     {i: 2, naslov: 'Šta daje slučajnost', tekst: 'Najbolja od 64 nasumične strategije na istim podacima u proseku postiže oko 1,5.'},
-    {i: 3, naslov: 'Novi period', tekst: 'Na novim podacima Šarpov koeficijent pada na 0,2, pa u radu uvek navedite koliko je varijanti isprobano.'}
+    {i: 3, naslov: 'Novi period', tekst: 'Na novim podacima Šarpov koeficijent pada na 0,2, pa u izveštaju uvek navedite koliko je varijanti isprobano.'}
   ]
 });
 Object.assign(praksaPrimeri, {
   '2-4/c3': [
     'U investicionoj industriji ponovljivost je preduslov za odobravanje strategije, pa tim za upravljanje rizikom samostalno ponavlja backtest sa istim podacima i parametrima, a strategija se odbacuje ako rezultat nije moguće reprodukovati. Zbog toga se uz izveštaj predaju i kod, podaci i dnevnik svih isprobanih varijanti.',
-    'Isti standard važi i u akademskim radovima i u seminarskom radu, gde čitalac mora moći da ponovi svaki korak i dobije iste brojeve.'
+    'Isti standard važi i u akademskim radovima, gde čitalac mora moći da ponovi svaki korak i dobije iste brojeve.'
   ]
 });
 Object.assign(academicNotes, {

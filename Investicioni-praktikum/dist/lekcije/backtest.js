@@ -11,13 +11,14 @@ Object.assign(dopuna, {
       ['Razlika', 'Δ = r̄ posle signala − r̄ sve sesije']
     ],
     primer: {
-      naslov: 'Tumačenje rezultata',
+      naslov: 'Kupovina posle pada na SPY, sveska za termin 3',
       koraci: [
-        'Na 1.000 sesija signal sa pragom od 2% pojavio se 48 puta.',
-        'Prosečan prinos naredne sesije posle signala je 0,35%, a prosek svih sesija 0,05%.',
-        'Ako je standardna devijacija 48 ishoda posle signala 1,5% i ishodi su približno nezavisni, standardna greška njihove sredine je 1,5/√48 ≈ 0,22 procentna poena.',
-        'Razlika od 0,30 procentnih poena manja je od dve takve standardne greške. To je gruba provera uz osnovu tretiranu kao fiksnu. Za formalni test razlike treba uvažiti da se uzorci preklapaju.'
-      ]
+        'Prosečan dnevni prinos SPY iznosi 0,061% za sve dane, 0,089% za dane posle pada i 0,039% za dane posle rasta.',
+        'Pravilo „drži SPY samo dan posle pada“ bez troškova ima Šarpov racio 0,717, što je manje od 0,866 koliko ima kupi i drži.',
+        'Pravilo je u tržištu 44,3% dana i menja poziciju 1.136 puta. Uz trošak od 0,1% po promeni Šarpov racio pada na −0,224, a godišnji prinos na −3,9%.',
+        'Za BTC je odnos obrnut, jer posle pada prosek iznosi 0,154%, a posle rasta 0,495%. Ista hipoteza zato ne važi za svako sredstvo.'
+      ],
+      zakljucak: 'Uslovni prosek pokazuje da li hipoteza ima osnova, a tek neto rezultat posle troškova pokazuje da li od nje može nastati strategija.'
     },
     citanje: [
       'Tabela prikazuje signal i ishod u odvojenim kolonama, jer se signal zna na zatvaranju, a ishod tek posle naredne sesije. Prosečan ishod posle signala uporedite sa prosekom svih sesija.',
@@ -107,20 +108,20 @@ Object.assign(dopuna, {
 });
 Object.assign(praksaSlucaj, {
   'termin-4': {
-    naslov: 'Visok prag i mali broj signala',
-    situacija: 'Sa pragom pada od 3% prosečan prinos naredne sesije je +0,9%, pa student zaključuje da se cena posle većeg pada pouzdano oporavlja.',
+    naslov: 'Dobar uslovni prosek, loša strategija',
+    situacija: 'U svesci za termin 3 SPY posle dana pada u proseku donosi 0,089%, a posle dana rasta 0,039%, pa student zaključuje da je kupovina posle pada isplativa strategija.',
     vizual: {
-      tip: 'stubovi', jedinica: '% naredne sesije',
+      tip: 'stubovi', jedinica: 'Šarpov racio',
       stavke: [
-        {oznaka: 'Prag 3% · 9 signala', vrednost: 0.9, uloga: 'greska'},
-        {oznaka: 'Prag 1% · 85 signala', vrednost: 0.12, uloga: 'ispravno'},
-        {oznaka: 'Sve sesije', vrednost: 0.05, uloga: 'osnova'}
+        {oznaka: 'Kupi i drži SPY', vrednost: 0.866, uloga: 'osnova'},
+        {oznaka: 'Posle pada · bez troškova', vrednost: 0.717, uloga: 'greska'},
+        {oznaka: 'Posle pada · trošak 0,1%', vrednost: -0.224, uloga: 'ispravno'}
       ],
-      opis: 'Na većem broju signala efekat se gotovo izjednačava sa prosekom svih sesija.'
+      opis: 'Prednost od oko 0,03 procentna poena dnevno ne pokriva 1.136 promena pozicije.'
     },
-    greska: {naslov: 'Zaključak na devet slučajeva', tekst: 'Prosek od devet signala zavisi od jednog ili dva velika dana, pa ne predstavlja pouzdan dokaz.'},
-    ispravno: {naslov: 'Broj signala i troškovi', tekst: 'Rezultat se čita zajedno sa brojem signala i standardnom greškom, a proverava se i posle troškova ulaska i izlaska.'},
-    pouka: 'Što je prag strožiji, efekat je izraženiji, ali i manje pouzdan.'
+    greska: {naslov: 'Zaključak bez troškova', tekst: 'Uslovni prosek ne pokazuje koliko često pravilo ulazi i izlazi. Ovde je to 1.136 promena, pa troškovi pojedu celu razliku.'},
+    ispravno: {naslov: 'Neto rezultat uz poređenje sa osnovom', tekst: 'Pravilo se poredi sa kupi i drži posle troškova. Uz trošak od 0,1% godišnji prinos pravila je −3,9% uz najveći pad od 39,2%, a kupi i drži donosi 14,9% godišnje uz najveći pad od 33,7%.'},
+    pouka: 'Statistička razlika postaje strategija tek kada preživi troškove i poređenje sa pasivnim ulaganjem.'
   },
   '2-5/c3': {
     naslov: 'Strategija koja „gubi“ od kupi i drži',
@@ -189,9 +190,9 @@ Object.assign(praksaSlucaj2, {
 });
 Object.assign(praksaTok, {
   'termin-4': [
-    {i: 1, naslov: 'Strog prag', tekst: 'Strog prag daje samo 9 signala sa prosekom od +0,9%, pa jedan veliki dan može da nosi ceo rezultat.'},
-    {i: 2, naslov: 'Blaži prag', tekst: 'Blaži prag daje 85 signala sa prosekom od +0,12%.'},
-    {i: 3, naslov: 'Osnova za poređenje', tekst: 'Sve sesije zajedno daju prosečno +0,05%, pa je prednost pravila mala i nestaje posle troškova.'}
+    {i: 1, naslov: 'Osnova', tekst: 'Kupi i drži SPY ima Šarpov racio 0,866, a poziciju menja samo jednom.'},
+    {i: 2, naslov: 'Pravilo bez troškova', tekst: 'Držanje samo posle dana pada daje 0,717, uz 44,3% dana u tržištu.'},
+    {i: 3, naslov: 'Pravilo sa troškom', tekst: 'Uz trošak od 0,1% po promeni i 1.136 promena Šarpov racio pada na −0,224.'}
   ],
   '2-5/c3': [
     {i: 3, naslov: 'Rast', tekst: 'Strategija kupi i drži dostiže 115, a aktivna strategija 108.'},

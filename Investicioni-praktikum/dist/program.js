@@ -1186,7 +1186,7 @@ const pgDocItems = [
 ];
 stepWidgets.dokumentacija = {
   render: key => `<section class="ta-lab pg-lab" id="pg-${key}">
-    <div class="ta-heading"><h3>Struktura seminarskog rada i šablon</h3><span>dokumentacija</span></div>
+    <div class="ta-heading"><h3>Struktura dokumentacije i šablon</h3><span>dokumentacija</span></div>
     <ul class="pg-doc-outline">${pgDocItems.map(([t, d]) => `<li><strong>${esc(t)}</strong> - ${esc(d)}</li>`).join('')}</ul>
     <pre class="pg-template" data-out aria-label="Primer šablona dokumentacije"></pre>
     <div class="ta-controls"><button type="button" class="secondary" data-copy>Kopirajte šablon</button></div>
@@ -1196,7 +1196,7 @@ stepWidgets.dokumentacija = {
     const root = byId('pg-' + key);
     const fill = () => {
       const v = {name: 'Trend i doji', inst: 'EUR/USD, USD/JPY', tf: 'M15', opt: '1.1.2019. - 31.12.2020.', test: '1.1.2021. - 30.6.2021.', par: 'n = 10 : 1 : 20, x = 0 : 1 : 10, TP = 400 : 50 : 1000, SL = −1000 : 50 : −400'};
-      root.querySelector('[data-out]').textContent = `Seminarski rad - strategija „${v.name}”
+      root.querySelector('[data-out]').textContent = `Dokumentacija strategije „${v.name}”
 Početni kapital: 100.000 USD
 
 1. Teorijske osnove

@@ -44,8 +44,15 @@
     'filter-trenda': 'Filter trenda SMA(200)',
     'raspodela-prinosa': 'Raspodela prinosa i debeli repovi',
     'sharpe': 'Šarpov racio',
-    'ttest': 't-test razlike prema Kupi i drži'
+    'ttest': 't-test razlike prema Kupi i drži',
+    'trening-test': 'Podela na trening i test',
+    'pristrasnost-izbora': 'Izbor najboljeg od mnogo pokušaja',
+    'plato': 'Plato i usamljeni vrh na mapi parametara',
+    'spirman': 'Rang na treningu i rang na testu',
+    'genetski': 'Genetski algoritam',
+    'walk-forward': 'Walk-forward provera'
   };
+  let pitanjaUcitana = false;
   const STATES = {razumem: 'razumem', vezbam: 'vežbam', upoznata: 'upoznata', jos: 'još ne'};
 
   function stateOf(keys, d) {
@@ -56,7 +63,7 @@
 
   function allQuestions() {
     const out = [];
-    if (window.lekcijaBacktest) [...lekcijaBacktest.qA, ...lekcijaBacktest.qB].forEach(q => out.push(q));
+    [window.lekcijaBacktest, window.lekcijaOptimizacija].filter(Boolean).forEach(l => [...l.qA, ...l.qB].forEach(q => out.push(q)));
     return out;
   }
 
@@ -75,7 +82,10 @@
     const weak = Object.entries(kn).filter(([, s]) => lk.conceptState(s) === 'vezbam').map(([k]) => k);
     if (now - last > 2 * 864e5 && weak.length) {
       // pitanja su u skriptama lekcija, pa ih po potrebi prvo učitavamo
-      if (!window.lekcijaBacktest && window.ipUcitaj) Promise.all([ipUcitaj(), ipGrupa('backtest')]).then(() => { const m = document.querySelector('#putanja'); if (m) { m.outerHTML = renderPath(); bindHome(); } });
+      if (!pitanjaUcitana && window.ipUcitaj) {
+        pitanjaUcitana = true;
+        Promise.all([ipUcitaj(), ipGrupa('backtest'), ipGrupa('optimizacija')]).then(() => { const m = document.querySelector('#putanja'); if (m) { m.outerHTML = renderPath(); bindHome(); } });
+      }
       const qs = allQuestions().filter(q => (q.concepts || []).some(c => weak.includes(c))).slice(0, 3);
       if (qs.length) review = `<div class="ponavljanje"><h3>Kratko ponavljanje</h3><p class="putanja-uvod">Od poslednje posete prošlo je više od dva dana, a ovi pojmovi su vam ostali u stanju „vežbam“.</p>${lk.questions('ponavljanje', qs)}</div>`;
     }

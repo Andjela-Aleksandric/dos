@@ -142,6 +142,7 @@ table,.ta-readout dd,.pg-lab dd,output,.num{font-variant-numeric:tabular-nums}
 .lk-table{border-collapse:collapse;width:100%;font-size:.86rem}
 .lk-table th,.lk-table td{padding:6px 10px;border-bottom:1px solid var(--linija);text-align:right;white-space:nowrap}
 .lk-table th:first-child,.lk-table td:first-child{text-align:left}
+.lk-table-tekst{margin:14px 0}.lk-table-tekst th,.lk-table-tekst td{white-space:normal;text-align:left;vertical-align:top}
 .lk-table thead th{position:sticky;top:0;background:var(--povrsina);font-weight:600}
 .lk-data{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;font-size:.86rem;color:var(--tinta-2)}
 .lk-data .lk-seg button{min-height:36px;font-size:.84rem}

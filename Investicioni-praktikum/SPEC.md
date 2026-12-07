@@ -25,6 +25,7 @@ Komandu `open` pokrenite u drugom prozoru Terminala. Kada se radi na kodu, dodaj
 | `dist/explore.js` | Zajednička komponenta za interaktivne slike (`lk.figure`), lokalni KaTeX, blokovi koda sa objašnjenjem po redovima, analitička pitanja i učitavanje CSV fajla |
 | `dist/strategije.js` | Pravila trgovanja, backtest i metrike prevedeni iz sveske za termin 11 u JavaScript |
 | `dist/lekcija-backtest.js`, `dist/podaci/spy-t11.js` | Lekcija o testiranju strategija (V11 i P11) i izvedeni SPY rezultati bez cena |
+| `dist/lekcija-optimizacija.js`, `dist/podaci/spy-t12.js` | Lekcija o optimizaciji strategija (V12 i P12), sa mapom parametara, walk-forward proverom i izvedenim SPY rezultatima iz sveske za termin 12 bez cena |
 | `dist/vizual-indikatori.js` | Interaktivni MACD i Bolindžerovi opsezi umesto ranijih PNG slika |
 | `dist/napredak.js`, `dist/qr.svg` | Putanja P1 do P13 i V1 do V13, mapa znanja, ponavljanje posle pauze, brisanje napretka i QR kod sa adresom sajta |
 | `dist/manifest.webmanifest`, `dist/sw.js`, `dist/ikone/` | Instalacija sajta i rad bez mreže posle prve posete |

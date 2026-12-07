@@ -11,7 +11,7 @@ Ovi skriptovi se pokreću lokalno i ne objavljuju se. Na sajt ide samo ono što 
 
 ## Kako se ponovo prave SPY rezultati
 
-Cene se nikad ne objavljuju. U `dist/podaci/spy-t11.js` idu samo izvedene metrike.
+Cene se nikad ne objavljuju. U `dist/podaci/spy-t11.js` i `dist/podaci/spy-t12.js` idu samo izvedene metrike.
 
 Cene se preuzimaju u praznom privremenom folderu, uz paket yfinance.
 
@@ -39,6 +39,8 @@ python3 /putanja/do/materijali/alati/spy_t11.py
 Prvi korak pravi `spy-t11-izvedeno.json`. Njegov sadržaj ide u `dist/podaci/spy-t11.js` kao `window.spyT11 = …`. Drugi korak daje iste brojeve iz pandas-a. Poslednja provera je dala najveću razliku 5e-6 na 105 kombinacija pravila, troška i perioda.
 
 Kontrola u pandas-u je u `materijali/alati/`, jer sadrži rešenja ćelija koje su u studentskoj svesci prazne.
+
+Za lekciju o optimizaciji iz istog foldera se pokreće `python3 /putanja/do/materijali/alati/spy_t12.py`. Skript ponavlja svesku za termin 12 i pravi `spy-t12-izvedeno.json`, čiji sadržaj ide u `dist/podaci/spy-t12.js` kao `window.spyT12 = …`.
 
 Yahoo povremeno ispravlja istorijske cene, pa novo preuzimanje može da pomeri treću decimalu. Ako se to desi, brojeve u tekstu lekcije treba ponovo proveriti.
 

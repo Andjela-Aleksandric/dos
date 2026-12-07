@@ -11,7 +11,7 @@ function practiceChapter(term,title) {
 }
 
 // Lekcija o testiranju ima sopstvene skripte, koje stižu tek kada se lekcija otvori.
-const lazyLk = part => ({render: key => lekcijaBacktest[part].render(key), bind: key => lekcijaBacktest[part].bind(key)});
+const lazyLk = (part, ime = 'lekcijaBacktest') => ({render: key => window[ime][part].render(key), bind: key => window[ime][part].bind(key)});
 
 function combinedLesson(id,title,intro,sections,project) {
   const references = {
@@ -95,11 +95,9 @@ const course = [
   combinedLesson('optimizacija','Strategija i optimizacija',
     'Razvoj kompletne strategije, od opisa do testa, i izbor parametara na način koji omogućava da rezultat izdrži i proveru na periodu koji nismo koristili.',[
     ...strategijaSections,
-    practiceChapter(12,'Mreža parametara i izdvojeni test'),
+    {title:'Mreža parametara i izdvojeni test',sourceKey:'termin-12',lk:lazyLk('a','lekcijaOptimizacija'),refs:[]},
     optimizacija2dStep,
-    {...originalChapter('2-4/c3'),title:'Ponovljiva provera i dokumentacija',addedTheory:[
-      'Za sledeću proveru zapišite datume trening i test perioda, mrežu kandidata, merilo izbora, troškove, pretpostavku o izvršenju i rezultat nezavisnog testa. Ako vremenski prozor pomerate, u svakom koraku parametre ponovo birate na ranijim podacima, zamrzavate ih i proveravate na kasnijim.'
-    ]}
+    {title:'Pretraga parametara i provere izbora',sourceKey:'2-4/c3',lk:lazyLk('b','lekcijaOptimizacija'),refs:[]}
   ], 'Izaberite kombinaciju parametara sa mape, zapišite njen rezultat i rezultate dve susedne kombinacije, i tek nakon toga otkrijte rezultat testa.'),
 
   combinedLesson('rizik','Plan trgovine i rizik',
@@ -111,7 +109,7 @@ const course = [
   ], 'Predajte kratku investicionu belešku koja sadrži pretpostavke, računicu rizika, odluku i uslov koji bi je promenio.'),
 
   combinedLesson('dokumentacija','Dokumentacija strategije',
-    'Struktura seminarskog rada, od teorije, modela, optimizacije i testa do programskog koda i literature, uz primer popunjenog šablona.',
+    'Struktura dokumentacije strategije, od teorije, modela, optimizacije i testa do programskog koda i literature, uz primer popunjenog šablona.',
     dokumentacijaSections, 'Predajte dokumentaciju svoje strategije prema šablonu, sa dvodimenzionalnim mapama optimizacije, tabelama najboljih kombinacija i testom na najmanje dva instrumenta.')
 ];
 

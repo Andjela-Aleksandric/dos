@@ -425,7 +425,7 @@ const algoritamskoSections = [
       'Ako je Pozicija = 1, proveravamo isključivo izlaz, pa čim je P/L iznad TP ili ispod SL, zatvaramo poziciju i vraćamo Pozicija = 0, bez otvaranja novih ulaza dok je pozicija aktivna.'
     ],
     experiment: ['Pomerajte bar po bar i čitajte stanje automata i dnevnik događaja. Uporedite tri pravila ulaza i proverite kako spred menja zbir u pipsima.'],
-    practice: ['Pre programiranja na bilo kojoj platformi pravilo se zapisuje kao u dokumentaciji seminarskog rada, kroz verbalni opis, logički model i dijagram toka. Ako dva člana tima iz opisa ne mogu da dobiju iste naloge na istim podacima, opis nije dovoljno precizan.'],
+    practice: ['Pre programiranja na bilo kojoj platformi pravilo se zapisuje kao u dokumentaciji strategije, kroz verbalni opis, logički model i dijagram toka. Ako dva člana tima iz opisa ne mogu da dobiju iste naloge na istim podacima, opis nije dovoljno precizan.'],
     pitfalls: ['Korišćenje zatvaranja tekućeg bara u uslovu koji se proverava na početku bara.', 'Nedefinisano ponašanje kada su TP i SL dodirnuti u istom baru.', 'Više otvorenih pozicija zbog nedostatka promenljive stanja.', 'Pragovi u pipsima koji ne odgovaraju broju decimala instrumenta.'],
     task: 'Zapišite pseudokod za presek MA(5) i MA(20) sa izlazom na TP/SL i najviše jednom pozicijom. Zatim u simulaciji pronađite prvi bar na kome bi se otvorila pozicija i proverite da li vaš pseudokod daje isti bar.'
   }, 'automat', [
@@ -479,7 +479,7 @@ const sveceSections = [
       ['Doji sa tolerancijom', '|C − O| ≤ ε · (H − L)  ili  |C − O| ≤ x pipsa'],
       ['Hammer (oblik)', 'D ≥ 2B  ∧  U ≤ mali deo raspona']
     ],
-    note: 'Long-legged doji se može definisati strogom jednakošću H − O = O − L, ali na stvarnim podacima stroga jednakost decimalnih cena gotovo se nikada ne dešava, pa u svim definicijama koristimo toleranciju izraženu u pipsima ili procentu raspona, kao i u primeru seminarskog rada (parametar x).',
+    note: 'Long-legged doji se može definisati strogom jednakošću H − O = O − L, ali na stvarnim podacima stroga jednakost decimalnih cena gotovo se nikada ne dešava, pa u svim definicijama koristimo toleranciju izraženu u pipsima ili procentu raspona, kao i u strategiji „Trend i doji” (parametar x).',
     exampleIntro: ['Sveća O = 1,0850, H = 1,0890, L = 1,0848, C = 1,0851.'],
     guided: [
       'Telo iznosi 1 pip, a raspon 42 pipsa, pa telo čini 2,4% raspona.',
@@ -625,18 +625,18 @@ const performanseSections = [
 /* ===== Strategije ===== */
 const strategijaSections = [
   stepSection('p12-trenddoji', 'Kompletna strategija „Trend i doji”', {
-    context: ['Primer seminarskog rada spaja elemente iz cele druge polovine kursa, pa pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju, od opisa i modela do optimizacije i testa, kao šablon za sopstveni rad.'],
+    context: ['Strategija „Trend i doji” spaja elemente iz cele druge polovine kursa, pa pokretni prosek identifikuje trend, doji ukazuje na njegov mogući kraj, a pozicija se otvara suprotno trendu i zatvara na TP/SL. Prolazimo kroz celu strategiju, od opisa i modela do optimizacije i testa, kao šablon za sopstveni rad.'],
     theory: [
       'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja za određivanje trenda, pa ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se pojavi doji sa tolerancijom x, smatra se da je trend prekinut i otvara se pozicija suprotna trendu, odnosno BUY posle silaznog i SELL posle uzlaznog trenda. Istovremeno je otvorena najviše jedna pozicija. U našoj simulaciji toleranciju doji sveće, udaljenost cilja i udaljenost stopa dosledno merimo u pipsima. Pozicija koja je i dalje otvorena na kraju testnog prozora zatvara se po modelovanoj kotaciji tog zatvaranja.',
-      'Parametri strategije su n (period proseka), x (tolerancija doji sveće), TP i SL. U primeru rada optimizovani su na intervalima x = 0 : 1 : 10, n = 10 : 1 : 20, TP = 400 : 50 : 1000 i SL = −400 : −50 : −1000 (kako su zabeleženi u radu), na paru EUR/USD, vremenskom okviru M15 i periodu od 18 meseci. Puna mreža sadrži 13 · 13 · 11 · 11 = 20.449 mogućih kombinacija. Rad navodi genetsku pretragu i 253 profitabilna rezultata. Veličina mreže sama po sebi ne pokazuje koliko je jedinstvenih kombinacija algoritam zaista ocenio.',
-      'Najbolje kombinacije u primeru rada imale su TP = 500 i x = 0 („pravi” doji), uz profitni faktor između 3 i 4,2, ali na svega 24 transakcije. Takav rezultat mora se tumačiti oprezno, jer mali broj naloga i hiljade isprobanih kombinacija znače da je deo ostvarenog uspeha verovatno slučajan, pa je test na kasnijem periodu i drugim valutnim parovima obavezan.'
+      'Parametri strategije su n (period proseka), x (tolerancija doji sveće), TP i SL. U izvornom testu strategije parametri su optimizovani na intervalima x = 0 : 1 : 10, n = 10 : 1 : 20, TP = 400 : 50 : 1000 i SL = −400 : −50 : −1000 (kako su zabeleženi u izvornom testu), na paru EUR/USD, vremenskom okviru M15 i periodu od 18 meseci. Puna mreža sadrži 13 · 13 · 11 · 11 = 20.449 mogućih kombinacija. Rad navodi genetsku pretragu i 253 profitabilna rezultata. Veličina mreže sama po sebi ne pokazuje koliko je jedinstvenih kombinacija algoritam zaista ocenio.',
+      'Najbolje kombinacije u izvornom testu imale su TP = 500 i x = 0 („pravi” doji), uz profitni faktor između 3 i 4,2, ali na svega 24 transakcije. Takav rezultat mora se tumačiti oprezno, jer mali broj naloga i hiljade isprobanih kombinacija znače da je deo ostvarenog uspeha verovatno slučajan, pa je test na kasnijem periodu i drugim valutnim parovima obavezan.'
     ],
     formulas: [
       ['Uslov za BUY', 'SMA_n(0) < SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
       ['Uslov za SELL', 'SMA_n(0) > SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
       ['Izlaz', 'P/L u pipsima ≥ TP  ∨  P/L u pipsima ≤ −SL']
     ],
-    exampleIntro: ['Prolazak kroz jedan nalog:'],
+    exampleIntro: ['Pratimo jedan nalog od signala do zatvaranja.'],
     guided: [
       'Pri vrednosti SMA(11) nad otvaranjima od 1,08420 na tekućem baru i 1,08510 pre pet barova, trend je silazni.',
       'Prethodni bar ima O = 1,08395 i C = 1,08399, pa razlika |O − C| = 0,4 pipsa ne prelazi prag x = 0,5 i bar je doji.',
@@ -645,14 +645,14 @@ const strategijaSections = [
     ],
     experiment: ['Menjajte parametre i granicu optimizacionog perioda. Pratite razliku između rezultata na optimizaciji i testu i broj naloga u svakom periodu.'],
     practice: [
-      'Moguća unapređenja koja se navode i u poglavlju „Unapređenja” primera rada obuhvataju filter volatilnosti (ATR), potvrdu sledećom svećom, izlaz na suprotan signal, određivanje veličine pozicije prema riziku kao procenat kapitala po SL-u, kao i test na više parova i vremenskih okvira.',
+      'Moguća unapređenja obuhvataju filter volatilnosti (ATR), potvrdu sledećom svećom, izlaz na suprotan signal, određivanje veličine pozicije prema riziku kao procenat kapitala po SL-u, kao i test na više parova i vremenskih okvira.',
       'Upravljanje rizikom (sledeća lekcija) određuje koliki deo kapitala sme da se izgubi po trgovini i pokazuje kako niz gubitaka utiče na kapital čak i kada je očekivanje strategije pozitivno.'
     ],
     pitfalls: ['Proglašavanje strategije uspešnom na osnovu optimizacionog perioda.', 'Mali broj naloga (npr. 24) kao osnova za zaključak.', 'Kontra-trend ulaz bez potvrde u snažnom trendu.', 'Fiksni TP/SL u pipsima kroz periode vrlo različite volatilnosti.'],
     task: 'Pronađite parametre koji na optimizaciji daju PF > 1,3 i bar 30 naloga. Zabeležite rezultat na testu. Zatim pomerite svaki parametar za jedan korak i zapišite da li se rezultat na optimizaciji drastično menja (nestabilnost) - to je priprema za sledeću celinu o optimizaciji.'
   }, 'trenddoji', [
     q('Kada strategija „Trend i doji” otvara BUY?', ['Kad je trend uzlazni i pojavi se doji', 'Kad je trend silazni i pojavi se doji', 'Na svakom doji-ju', 'Kad SMA raste'], 1, 'Doji posle silaznog trenda tumači se kao kraj pada - pozicija suprotna trendu.'),
-    q('Najbolja kombinacija u primeru rada imala je PF 4,2 na 24 naloga. Šta je ispravan zaključak?', ['Strategija je dokazano profitabilna', 'Rezultat je obećavajući, ali nepouzdan - potreban je test na novom periodu i drugim parovima', 'Treba povećati lot', 'PF je pogrešno izračunat'], 1, 'Mali broj naloga i mnogo isprobanih kombinacija.')
+    q('Najbolja kombinacija u izvornom testu imala je PF 4,2 na 24 naloga. Šta je ispravan zaključak?', ['Strategija je dokazano profitabilna', 'Rezultat je obećavajući, ali nepouzdan - potreban je test na novom periodu i drugim parovima', 'Treba povećati lot', 'PF je pogrešno izračunat'], 1, 'Mali broj naloga i mnogo isprobanih kombinacija.')
   ])
 ];
 
@@ -686,7 +686,7 @@ const optimizacija2dStep = stepSection('v10-optimizacija2d', 'Optimizacija dva p
 
 /* ===== Dokumentacija ===== */
 const dokumentacijaSections = [
-  stepSection('p13-dokumentacija', 'Struktura dokumentacije i seminarskog rada', {
+  stepSection('p13-dokumentacija', 'Struktura dokumentacije strategije', {
     context: ['Strategija koja nije dokumentovana ne može se proveriti, ponoviti niti unaprediti. Dokumentacija ima propisanu strukturu (sa početnim kapitalom od 100.000 USD) i istovremeno služi kao obrazac za ozbiljan istraživački izveštaj koji objašnjava šta je ideja, kako strategija tačno radi, kako su izabrani parametri i kako se ponaša na podacima koje nije „videla”.'],
     theory: [
       'Prvo poglavlje, teorijske osnove, predstavlja sve korišćene koncepte, kao što su indikatori, obrasci, statističke veličine i fazi logika, sa formulama i referencama. Drugo poglavlje opisuje model kroz verbalni opis koji kaže kada strategija otvara i zatvara poziciju, zatim kroz matematički ili logički model ili pseudokod, koji je obavezan kod složenijih modela, i na kraju kroz algoritam ili dijagram toka.',

@@ -8,7 +8,8 @@
   const DODACI = {
     backtest: ['python-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'lekcija-backtest.js'],
     indikatori: ['strategije.js', 'vizual-indikatori.js'],
-    statistika: ['python-lab.js'], pretprocesiranje: ['python-lab.js'], optimizacija: ['python-lab.js']
+    statistika: ['python-lab.js'], pretprocesiranje: ['python-lab.js'],
+    optimizacija: ['strategije.js', 'podaci/spy-t12.js', 'lekcija-optimizacija.js']
   };
   const GRUPE = {};
   window.kursMeta.forEach(({id}) => { GRUPE[id] = [...(DODACI[id] || []), 'lekcije/' + id + '.js']; });

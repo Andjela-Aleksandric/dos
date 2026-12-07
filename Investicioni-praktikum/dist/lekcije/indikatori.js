@@ -189,16 +189,17 @@ Object.assign(dopuna, {
 Object.assign(praksaSlucaj, {
   '2-2/c1': {
     naslov: 'Prekratak prosek i troškovi',
-    situacija: 'Trgovac koristi presek cene i EMA(5) jer „brzo reaguje“, a na kraju godine shvata da je napravio 46 naloga.',
+    situacija: 'U svesci za termin 3 pravilo „cena iznad proseka 200 dana“ na SPY donosi 11,6% godišnje posle troškova. Student skraćuje prosek na 5 dana, jer takav prosek brže reaguje.',
     vizual: {
-      tip: 'stubovi', jedinica: '% posle troškova',
+      tip: 'stubovi', jedinica: '% godišnje posle troškova',
       stavke: [
-        {oznaka: 'EMA(5) · 46 naloga', vrednost: -4, uloga: 'greska'},
-        {oznaka: 'EMA(30) · 9 naloga', vrednost: 6, uloga: 'ispravno'}
+        {oznaka: 'Prosek 5 · 609 promena', vrednost: -2.9, uloga: 'greska'},
+        {oznaka: 'Prosek 200 · 47 promena', vrednost: 11.6, uloga: 'ispravno'},
+        {oznaka: 'Kupi i drži', vrednost: 14.9, uloga: 'osnova'}
       ],
-      opis: 'Kratak prosek hvata mnogo šuma, pa troškovi i lažni preseci pojedu rezultat.'
+      opis: 'SPY od 2016. do novembra 2024, uz trošak od 0,1% po promeni pozicije.'
     },
-    greska: {naslov: 'Brzina bez računanja troškova', tekst: 'Svaki mali talas proizvodi presek, pa se plaća spred na desetinama naloga koji ne nose informaciju.'},
+    greska: {naslov: 'Brzina bez računanja troškova', tekst: 'Prosek od 5 dana menja poziciju oko 68 puta godišnje. Bez troškova donosi 4,0% godišnje, a trošak od 0,1% po promeni pretvara to u gubitak od 2,9%.'},
     ispravno: {naslov: 'Period usklađen sa horizontom', tekst: 'Period proseka bira se prema dužini trenda koji želite da pratite, a test se uvek radi posle troškova.'},
     pouka: 'Brži indikator nije bolji ako veći deo njegovih signala reaguje na šum.'
   },
@@ -338,8 +339,9 @@ Object.assign(praksaSlucaj2, {
 });
 Object.assign(praksaTok, {
   '2-2/c1': [
-    {i: 1, naslov: 'Brzi prosek', tekst: 'Brzi prosek generiše 46 naloga godišnje, pa uz spred od 0,2% po nalogu troškovi iznose oko 9%, a neto rezultat je −4%.'},
-    {i: 2, naslov: 'Sporiji prosek', tekst: 'EMA(30) generiše 9 naloga i ostvaruje +6% posle troškova. Period proseka zato birajte prema trendu koji pratite i strategiju uvek testirajte sa uračunatim troškovima.'}
+    {i: 1, naslov: 'Brzi prosek', tekst: 'Prosek od 5 dana menja poziciju 609 puta za skoro devet godina. Bez troškova donosi 4,0% godišnje, a posle troškova −2,9%.'},
+    {i: 2, naslov: 'Prosek 200 dana', tekst: 'Prosek od 200 dana menja poziciju 47 puta i posle troškova donosi 11,6% godišnje uz najveći pad od 21,6%.'},
+    {i: 3, naslov: 'Reper', tekst: 'Kupi i drži donosi 14,9% godišnje uz najveći pad od 33,7%. Duži prosek ne pobeđuje po prinosu, ali smanjuje pad, a kratki gubi po oba merila.'}
   ],
   '2-2/c2': [
     {i: 3, naslov: 'RSI prelazi 70', tekst: 'Trgovac prodaje kada RSI dostigne 72, jer smatra da je cena previsoka.'},

@@ -17,7 +17,7 @@ const materialTopics = [
   },
   {
     id:'strategije', title:'Strategije, testiranje i dokumentacija', terms:'P6, P11-P13 · V10-V13',
-    intro:'Od pravila koje računar može da izvrši, preko backtesta, merenja performansi i optimizacije, do upravljanja rizikom i pisanja seminarskog rada.',
+    intro:'Od pravila koje računar može da izvrši, preko backtesta, merenja performansi i optimizacije, do upravljanja rizikom i dokumentacije strategije.',
     lessons:['algoritamsko','backtest','optimizacija','rizik','dokumentacija']
   }
 ];
