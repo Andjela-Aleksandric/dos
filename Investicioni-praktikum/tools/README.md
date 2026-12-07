@@ -1,0 +1,41 @@
+# Alati
+
+Ovi skriptovi se pokreću lokalno i ne objavljuju se. Na sajt ide samo ono što upišu u `dist`.
+
+| Skript | Šta radi |
+| --- | --- |
+| `paleta.mjs` | Pretvara boje iz `dist/styles.css` u tokene sa svetlom i tamnom vrednošću i menja porodice fontova u lokalne. Može da se pokrene više puta bez štete. |
+| `sw.mjs` | Pravi `dist/sw.js` sa spiskom svih fajlova i novim imenom keša. Pokreće se posle svake izmene u `dist`, inače posetioci ostaju na staroj verziji. |
+| `spy_t11.py` | Ponavlja računicu iz sveske za termin 11 u pandas-u, kao kontrola za JavaScript verziju. |
+| `spy-izvedeno.js` | Iz lokalnih SPY cena računa metrike za lekciju o testiranju strategija. |
+
+## Kako se ponovo prave SPY rezultati
+
+Cene se nikad ne objavljuju. U `dist/podaci/spy-t11.js` idu samo izvedene metrike.
+
+Cene se preuzimaju u praznom privremenom folderu, uz paket yfinance.
+
+```bash
+python3 - <<'EOF'
+import yfinance as yf, json
+tickeri = {"SPY": "SPY", "NVDA": "NVDA", "BTC-USD": "BTC", "EURUSD=X": "EURUSD"}
+df = yf.download(list(tickeri), start="2015-01-01", end="2024-11-30", auto_adjust=True, progress=False)["Close"]
+df = df.rename(columns=tickeri)
+df.to_pickle("cene_raw.pkl")
+c = df[["SPY", "NVDA", "BTC", "EURUSD"]].dropna()
+json.dump({"dates": [str(d.date()) for d in c.index], "close": list(c["SPY"])}, open("spy_local.json", "w"))
+EOF
+```
+
+Zajednički dani sa NVDA, BTC i EURUSD zadržavaju se namerno, jer tako radi i sveska. Zato period od 2016. ima 2240 dana.
+
+Zatim se iz istog foldera računaju metrike i pokreće kontrola u pandas-u.
+
+```bash
+node /putanja/do/tools/spy-izvedeno.js /putanja/do/dist/strategije.js
+python3 /putanja/do/tools/spy_t11.py
+```
+
+Prvi korak pravi `spy-t11-izvedeno.json`. Njegov sadržaj ide u `dist/podaci/spy-t11.js` kao `window.spyT11 = …`. Drugi korak daje iste brojeve iz pandas-a. Poslednja provera je dala najveću razliku 5e-6 na 105 kombinacija pravila, troška i perioda.
+
+Yahoo povremeno ispravlja istorijske cene, pa novo preuzimanje može da pomeri treću decimalu. Ako se to desi, brojeve u tekstu lekcije treba ponovo proveriti.

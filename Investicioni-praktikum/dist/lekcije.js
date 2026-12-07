@@ -10,6 +10,9 @@ function practiceChapter(term,title) {
   return {title,pythonTerm:term,sourceKey:'termin-'+term,text:[dosTerms[term].theory],refs:[]};
 }
 
+// Lekcija o testiranju ima sopstvene skripte, koje stižu tek kada se lekcija otvori.
+const lazyLk = part => ({render: key => lekcijaBacktest[part].render(key), bind: key => lekcijaBacktest[part].bind(key)});
+
 function combinedLesson(id,title,intro,sections,project) {
   const references = {
     svece:[nisonReading,kdReading],indikatori:[nisonReading,kdReading],
@@ -85,8 +88,8 @@ const course = [
     'Od hipoteze o oporavku cene posle pada, preko pravila sa uračunatim troškovima, do pokazatelja koji pokazuju koliko je strategija zaista uspešna.',[
     practiceChapter(4,'Hipoteza i pravilo posle pada'),
     originalChapter('2-5/c3'),
-    practiceChapter(11,'Poređenje Python strategija'),
-    ...performanseSections
+    {title:'Od indikatora do pozicije uz funkciju drzi',sourceKey:'termin-11',lk:lazyLk('a'),refs:[]},
+    {title:'Merenje performansi i poređenje sa Kupi i drži',sourceKey:'p11-merila',lk:lazyLk('b'),refs:[]}
   ], 'Uporedite pravilo kupovine posle pada i RSI strategiju sa trend filterom na istom periodu, prema broju naloga, neto prinosu, profitnom faktoru i maksimalnom padu kapitala.'),
 
   combinedLesson('optimizacija','Strategija i optimizacija',

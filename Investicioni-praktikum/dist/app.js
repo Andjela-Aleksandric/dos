@@ -1,14 +1,9 @@
-const byId = id => document.getElementById(id);
 const storageKey = 'investicioni-praktikum-course-v2';
 const format = new Intl.NumberFormat('sr-Latn-RS',{maximumFractionDigits:3});
 const chartColors = ['#206342','#644b8a','#156b8c','#993c38'];
 let observer;
 let navigationInitialized = false;
 
-function escapeHtml(value) {
-  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-}
-const esc = escapeHtml;
 const num = value => format.format(value);
 
 function readProgress() {
@@ -156,7 +151,7 @@ function renderLesson(lesson,topic) {
       const key = sectionKey(lesson,i);
       return `<section class="lesson-chapter jump-target" data-chapter="${key}" id="section-${key}" tabindex="-1" hidden>
         <h2>${esc(item.title)}</h2>
-        ${item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
+        ${item.lk ? item.lk.render(key) : item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
         ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
           ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}" title="${esc(lesson.sections[i-1].title)}"><span aria-hidden="true">←</span><span class="ca-t">${esc(lesson.sections[i-1].title)}</span></a>`:'<span></span>'}
           ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}" title="${esc(lesson.sections[i+1].title)}"><span class="ca-t">${esc(lesson.sections[i+1].title)}</span><span aria-hidden="true">→</span></a>`:''}
@@ -184,6 +179,10 @@ function renderLesson(lesson,topic) {
 }
 
 function bindChapter(item,key) {
+  if (item.lk) {
+    lessonCleanup.push(item.lk.bind(key));
+    return;
+  }
   if (item.steps) {
     lessonCleanup.push(...bindSteps(item,key));
     return;
@@ -197,6 +196,7 @@ function bindChapter(item,key) {
   if (item.marketLab) lessonCleanup.push(bindMarketLab());
   if (item.strategyLab) lessonCleanup.push(bindStrategyLab());
   if (item.chart?.type) bindChart(item.chart,key);
+  if (item.sourceVisuals) lessonCleanup.push(lk.bindAll(byId('section-'+key)));
 }
 
 function renderClassicSteps(item,key) {
@@ -369,6 +369,9 @@ let lessonCleanup = [];
 const boundChapters = new Set();
 function render() {
   const {lesson,sectionId,anchor,hash} = route();
+  // lekcija koja ima sopstvene skripte crta se tek kada one stignu
+  const ceka = lesson && window.ipGrupa && ipGrupa(lesson.id);
+  if (ceka) { ceka.then(render); return; }
   if (hash==='sadrzaj' && navigationInitialized) {
     byId('sadrzaj').focus();
     return;
@@ -431,6 +434,9 @@ function render() {
   navigationInitialized = true;
 }
 
-renderHeroCandles();
+// Početnu je već nacrtao ucitaj.js, pa je ovde ne crtamo ponovo.
+if (window.ipPocetna && !route().lesson) renderedRoute = 'kurs';
+else renderHeroCandles();
 window.addEventListener('hashchange',render);
 render();
+document.dispatchEvent(new CustomEvent('ip-ucitano'));

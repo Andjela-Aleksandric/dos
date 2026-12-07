@@ -112,17 +112,7 @@ function marketOptions() {
   return marketNames.map((label,i)=>`<option value="${i}">${label}</option>`).join('');
 }
 
-function renderTechnicalVisuals(kind) {
-  const figures = {
-    macd:['macd.png','MACD','Odnos brzog i sporog proseka, MACD, signalne linije i histograma'],
-    bolindzer:['bolindzer.png','Bollinger trake','Donja, srednja i gornja traka na grafikonu cene']
-  };
-  if (!figures[kind]) return Object.keys(figures).map(renderTechnicalVisuals).join('');
-  const [file,title,description]=figures[kind];
-  return `<details class="ta-source"><summary>${title} · ilustracija</summary>
-    <figure><img loading="lazy" src="tehnicka/${file}" alt="${description}"><figcaption>${title}</figcaption></figure>
-  </details>`;
-}
+/* renderTechnicalVisuals je u vizual-indikatori.js */
 
 function renderMarketLab() {
   return `<div class="ta-lab" id="market-lab">

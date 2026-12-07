@@ -1,3 +1,9 @@
+const byId = id => document.getElementById(id);
+function escapeHtml(value) {
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+}
+const esc = escapeHtml;
+
 const materialTopics = [
   {
     id:'osnove', title:'Podaci i statistika', terms:'P1-P3 · V2-V3',
@@ -76,7 +82,7 @@ function renderMaterialHub() {
           <span class="pg-terms">${topic.lessons.length} ${topic.lessons.length<5?'lekcije':'lekcija'}</span>
           <h3>${esc(topic.title)}</h3>
           <p>${esc(topic.intro)}</p>
-          <ul class="pg-card-lessons">${topic.lessons.map(id=>`<li><a href="#${id}">${esc(course.find(l=>l.id===id).title)}</a></li>`).join('')}</ul>
+          <ul class="pg-card-lessons">${topic.lessons.map(id=>`<li><a href="#${id}">${esc((typeof course!=='undefined'?course:window.kursMeta).find(l=>l.id===id).title)}</a></li>`).join('')}</ul>
           <a class="topic-action" href="#${topic.lessons[0]}" aria-label="Otvorite modul ${esc(topic.title)}">Otvorite modul</a>
         </div>
       </article>`).join('')}</div>

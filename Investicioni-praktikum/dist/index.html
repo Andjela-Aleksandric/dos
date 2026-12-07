@@ -7,33 +7,19 @@
 <title>Dinamika organizacionih sistema</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261207c">
-<script src="hover.js?v=20261207c"></script>
-  <script src="fundamentals.js?v=20261207c" defer></script>
-<script src="technical.js?v=20261207c" defer></script>
-<script src="technical-lab.js?v=20261207c" defer></script>
-<script src="synthesis.js?v=20261207c" defer></script>
-<script src="python-lab.js?v=20261207c" defer></script>
-<script src="curriculum.js?v=20261207c" defer></script>
-<script src="trzista.js?v=20261207c" defer></script>
-<script src="nastava.js?v=20261207c" defer></script>
-<script src="program-lekcije.js?v=20261207c" defer></script>
-<script src="lekcije.js?v=20261207c" defer></script>
-<script src="materiali.js?v=20261207c" defer></script>
-<script src="dopuna-1.js?v=20261207c" defer></script>
-<script src="dopuna-2.js?v=20261207c" defer></script>
-<script src="dopuna-3.js?v=20261207c" defer></script>
-<script src="slucaj-vizual.js?v=20261207c" defer></script>
-<script src="slucaj-1.js?v=20261207c" defer></script>
-<script src="slucaj-2.js?v=20261207c" defer></script>
-<script src="slucaj-3.js?v=20261207c" defer></script>
-<script src="slucaj-tok.js?v=20261207c" defer></script>
-<script src="program.js?v=20261207c" defer></script>
-<script src="praksa.js?v=20261207c" defer></script>
-<script src="app.js?v=20261207c" defer></script>
+<meta name="theme-color" content="#032943">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261207e">
+<link rel="stylesheet" href="kurs.css?v=20261207e">
+<script src="theme.js?v=20261207e"></script>
+<script src="okvir.js?v=20261207e"></script>
+<script src="explore.js?v=20261207e" defer></script>
+<script src="materiali.js?v=20261207e" defer></script>
+<script src="podaci/kurs-meta.js?v=20261207e" defer></script>
+<script src="ucitaj.js?v=20261207e" defer></script>
+<script src="napredak.js?v=20261207e" defer></script>
 </head>
 <body>
 <a class="skip" href="#sadrzaj">Pređite na sadržaj</a>
@@ -55,6 +41,8 @@
 <aside aria-label="Sadržaj kursa" class="outline" id="program"></aside>
 <main class="stack" id="sadrzaj" tabindex="-1"></main>
 </div>
+<script>/* Početna se prepoznaje pre učitavanja skripti, da naslovna traka ne bi naknadno gurala sadržaj nadole. */(()=>{const h=location.hash.slice(1).split('/')[0];if(h&&!/^(kurs|materijali|putanja|pocetna)$/.test(h))return;document.getElementById('overview-hero').hidden=false;document.getElementById('program').hidden=true;document.getElementById('content-layout').classList.add('materials-home');})();</script>
+<p class="print-dno" id="print-dno"></p>
 <footer class="site-footer">
   <div class="wrap footer-bottom">
     <span>Dinamika organizacionih sistema</span>

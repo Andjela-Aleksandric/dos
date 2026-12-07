@@ -1,46 +1,51 @@
 # Investicioni praktikum
 
-Investicioni praktikum je statička veb aplikacija za predmet Dinamika organizacionih sistema. U zaglavlju aplikacije prikazuje se naziv Laboratorija za sisteme. Aplikacija je objavljena preko GitHub Pages: https://andjela-aleksandric.github.io/dos/
+Investicioni praktikum je statička veb aplikacija za predmet Dinamika organizacionih sistema na Katedri za upravljanje sistemima FON-a. Objavljena je preko GitHub Pages na https://andjela-aleksandric.github.io/dos/ i ostaje besplatna, bez naloga, analitike, praćenja i spoljnih servisa.
 
 ## Pokretanje na macOS-u
 
-Posle pokretanja skripte otvorite `dist/index.html` u pregledaču. Nema instaliranja paketa, kompajliranja ni konfiguracije servera. Za pouzdano ponašanje lokalnog skladišta poslužite stranicu preko HTTP-a. Ako imate Python 3, iz korenskog foldera pokrenite:
+Stranica se poslužuje preko HTTP-a, jer offline rad i lokalno skladište ne rade pouzdano kada se `index.html` otvori direktno. Iz korenskog foldera pokrenite
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 open 'http://127.0.0.1:8000/'
 ```
 
-Komandu `open` pokrenite u drugom prozoru Terminala dok prvi služi stranicu. Python 3 je potreban samo za ovaj primer lokalnog servera. Skripta za izvoz se izvršava bez mreže.
+Komandu `open` pokrenite u drugom prozoru Terminala. Kada se radi na kodu, dodajte `?nosw` na adresu da pregledač ne bi služio staru verziju iz keša.
 
 ## Arhitektura
 
 | Fajl | Uloga |
 | --- | --- |
-| `dist/index.html`, `dist/styles.css` | HTML okvir, zajednički izgled, prilagodljiv raspored, stilovi padajućih menija i ostalih kontrola |
+| `dist/index.html`, `dist/styles.css` | HTML okvir i zajednički izgled. Boje u `styles.css` su tokeni koje generiše `tools/paleta.mjs` |
+| `dist/kurs.css`, `dist/fonts/` | Lokalni fontovi, paleta, tamni režim, projektor, štampa i izgled novih interaktivnih lekcija |
+| `dist/theme.js`, `dist/okvir.js` | Preslikavanje starih boja u paletu za svetli i tamni režim, dugmad Projektor i Tamni režim, štampa u svetlom režimu i registracija rada bez mreže |
 | `dist/app.js` | Rute zasnovane na fragmentu URL-a, prikaz lekcija i navigacije, formule, grafikoni i beleške |
-| `dist/lekcije.js`, `dist/materiali.js` | Program, grupisanje po modulima, veze između lekcija, dostupne formule i podrška za ranije adrese |
+| `dist/lekcije.js`, `dist/materiali.js` | Program, grupisanje po modulima, veze između lekcija i podrška za ranije adrese |
+| `dist/explore.js` | Zajednička komponenta za interaktivne slike (`lk.figure`), lokalni KaTeX, blokovi koda sa objašnjenjem po redovima, analitička pitanja i učitavanje CSV fajla |
+| `dist/strategije.js` | Pravila trgovanja, backtest i metrike prevedeni iz sveske za termin 11 u JavaScript |
+| `dist/lekcija-backtest.js`, `dist/podaci/spy-t11.js` | Lekcija o testiranju strategija (V11 i P11) i izvedeni SPY rezultati bez cena |
+| `dist/vizual-indikatori.js` | Interaktivni MACD i Bolindžerovi opsezi umesto ranijih PNG slika |
+| `dist/napredak.js`, `dist/qr.svg` | Putanja P1 do P13 i V1 do V13, mapa znanja, ponavljanje posle pauze, brisanje napretka i QR kod sa adresom sajta |
+| `dist/manifest.webmanifest`, `dist/sw.js`, `dist/ikone/` | Instalacija sajta i rad bez mreže posle prve posete |
+| `dist/vendor/katex/` | KaTeX sa licencom, učitava se tek kada lekcija ima formulu |
 | `dist/nastava.js` | Dodatna objašnjenja, primeri, literatura i izvori po celinama |
 | `dist/trzista.js` | Finansijska tržišta i simulator knjige naloga |
 | `dist/fundamentals.js`, `dist/technical.js`, `dist/synthesis.js` | Nastavni sadržaj o finansijskim izveštajima, tehničkoj analizi i proceni rizika |
-| `dist/technical-lab.js`, `dist/tehnicka/` | Generisane OHLCV serije, grafikoni, tržišni scenariji, simulacije i dve PNG ilustracije |
+| `dist/technical-lab.js` | Generisane OHLCV serije, grafikoni, tržišni scenariji i simulacije |
 | `dist/curriculum.js`, `dist/python-lab.js` | Interaktivne vežbe, ograničeni evaluator izraza, izračunavanja u pregledaču i izvoz Python primera |
-| `dist/program-lekcije.js` | Delovi lekcija po koracima: ideja, pojmovi i formule, primer korak po korak, isprobajte i u praksi |
-| `dist/hover.js` | Zajednički interaktivni sloj za sve grafikone: nišan, istaknute tačke i oblačić sa vrednostima pri prelasku mišem ili dodiru |
-| `dist/praksa.js` | Primeri primene u praksi za delove lekcija koji nisu pisani po koracima |
-| `dist/dopuna-1.js` … `dist/dopuna-3.js` | Za svaki od 57 delova: detaljnija teorija, formule označene žutim markerom, dodatni rešeni primer i uputstvo „Kako da čitate rezultat“ za simulacije |
-| `dist/slucaj-vizual.js`, `dist/slucaj-1.js`, `dist/slucaj-2.js`, `dist/slucaj-3.js`, `dist/slucaj-tok.js` | Sekcija „U praksi“: za svaki deo konkretan slučaj sa SVG vizualom (linije, stubovi ili uvećane sveće), prekidačem prikaza, klizačem vremena sa dugmetom „Pustite“ i očitavanjem vrednosti, karticama „Pogrešan pristup“ i „Ispravan postupak“ i analizom kroz vreme vezanom za tačke grafikona. `slucaj-3.js` dodaje drugi slučaj za odabrane delove, a `slucaj-tok.js` analizu kroz vreme za prve slučajeve. Pouka i lista čestih grešaka se ne prikazuju |
-| `dist/favicon.svg` | Ikonica sajta sa svećama |
-| `dist/program.js` | Prikaz delova po koracima, biblioteka grafikona na platnu i 20 simulacija (agregacija, statistika, ACF, korelacija, PCA, pretprocesiranje, FOREX i nalozi, automat strategije, model izvršenja, sveće i skener obrazaca, oscilatori, sentiment, performanse, „Trend i doji”, 2D optimizacija, dokumentacija) |
+| `dist/program-lekcije.js`, `dist/program.js` | Delovi lekcija po koracima, biblioteka grafikona na platnu i 20 ranijih simulacija |
+| `dist/hover.js` | Nišan i oblačić sa vrednostima na grafikonima pri prelasku mišem ili dodiru |
+| `dist/praksa.js`, `dist/dopuna-1.js` … `dist/dopuna-3.js` | Primeri primene, detaljnija teorija, dodatni rešeni primeri i uputstva za čitanje simulacija |
+| `dist/slucaj-vizual.js`, `dist/slucaj-1.js` … `dist/slucaj-3.js`, `dist/slucaj-tok.js` | Sekcija „U praksi“ sa slučajevima, SVG vizualima, klizačem vremena i analizom kroz vreme |
+| `tools/` | Lokalni alati za paletu, keš i SPY rezultate, opisani u `tools/README.md`. Ne objavljuju se |
 | `../.github/workflows/pages.yml` | Objava foldera `dist` na GitHub Pages pri svakom push-u na `main` |
 
-Skripte koriste običan JavaScript i učitavaju se redosledom navedenim u HTML-u. Nema servera aplikacije ni baze. Beleške se čuvaju u `localStorage` za dati pregledač i adresu. Izvoz obuhvata kod koji upravlja ovim podacima. Beleške iz drugih pregledača nisu deo izvornog koda.
-
-Aktivne vežbe se računaju u pregledaču. Dugme za preuzimanje sastavlja `.py` primer sa trenutno izabranim vrednostima. Za izvršavanje tih primera u Jupyteru potrebni su Python, NumPy i pandas.
+Skripte koriste običan JavaScript i učitavaju se redosledom iz HTML-a. Posle svake izmene u `dist` pokreće se `node tools/sw.mjs`, a broj verzije u `index.html` se podiže.
 
 ## Moduli i lekcije
 
-Gradivo prati plan predmeta, ali bez oznaka termina. Kurs ima tri modula i 13 lekcija. Svaka lekcija je podeljena na delove, a na vrhu lekcije je pregled delova, kako bi student uvek znao gde se nalazi i šta sledi.
+Kurs ima tri modula i 13 lekcija, a `rizik` je dodatna lekcija posle P9, bez oznake P.
 
 | Modul | Lekcije (identifikatori) |
 | --- | --- |
@@ -48,18 +53,69 @@ Gradivo prati plan predmeta, ali bez oznaka termina. Kurs ima tri modula i 13 le
 | Tržišta i analiza | `trzista`, `svece`, `indikatori`, `izvestaji`, `sentiment` |
 | Strategije, testiranje i dokumentacija | `algoritamsko`, `backtest`, `optimizacija`, `rizik`, `dokumentacija` |
 
-Svaki deo lekcije ima iste sekcije: ideja, pojmovi i formule, primer korak po korak, isprobajte (simulacija sa tumačenjem rezultata) i u praksi. Sekcije se ne numerišu, a numerisane liste koriste se samo za stvarne korake postupka. Aplikacija nema polja za označavanje završenih lekcija ni zadatke za vežbu. U bočnom meniju se ispod otvorene lekcije vide svi njeni delovi, pa se između njih prelazi jednim klikom. Tekst je pisan akademskim stilom, obraćanjem sa „vi“, povezanim rečenicama bez tačke-zareza, a formule su označene žutim markerom koji se prostire samo ispod teksta formule. Natpisi o izvornim materijalima predmeta se ne prikazuju.
+Oznake P1 do P13 i V1 do V13 vide se samo na putanji na početnoj strani, gde je svaka oznaka vezana za deo lekcije. U samim lekcijama oznaka termina nema.
 
-Izgled prati vizuelni identitet FON-a: tamnoplava #032943, mint akcenat #0EDBAC, plava #0967A0, fontovi Crimson Pro i Inter.
+Lekcije se postepeno prepisuju u novi oblik, redom V11 i P11, V12 i P12, P13, pa od P1. Prepisan deo ima pet celina.
 
-**MQL4 je isključen.** Termini V5-V10 su na predmetu rađeni u jeziku MQL4 (folderi `DOS - vezbe - 01 MT4` do `06 MT4`). Sintaksa, kod, indikatori, skripte i Expert Advisor-i u MQL4 nisu deo aplikacije, a preuzeti su samo opšti koncepti (FOREX, nalozi, telo i senke sveće, doji i marubozu, trend od N barova, pravila ulaza i izlaza, konačni automat strategije, testiranje, presek MA, Envelope, stohastik, profit, profitni faktor, drawdown, optimizacija i struktura dokumentacije) i obrađeni jezički neutralno. Gde su slajdovi bili neprecizni (prost prinos, standardizacija na testu, definicija drawdown-a, stroga jednakost kod doji-ja, tumačenje stohastika ispod 20), lekcija sadrži napomenu sa ispravnom formulacijom.
+1. Veza sa ranijim gradivom i problem koji deo rešava.
+2. Matematička formulacija i pretpostavke, sa formulama u KaTeX-u.
+3. Interaktivna slika i Python kod.
+4. Tumačenje i zamke.
+5. Dva ili tri analitička pitanja.
 
-Kvizovi se za sada ne prikazuju, a ako se vrate, biće samo na kraju modula. Stari identifikatori (`1-1` … `3-3`, `termin-1` … `termin-13`, `modul-*`, kao i spojene lekcije `prinosi`, `podaci`, `forex`, `price-action`, `obrasci`, `oscilatori`, `vrednovanje`, `crvene-zastavice`, `performanse`, `strategija`) preusmeravaju se na nove lokacije.
+Interaktivna slika ima klizače i prekidače koji ponovo računaju grafikon, tabelu i brojeve u tekstu, kao i objašnjenje od dve do četiri rečenice koje se menja sa parametrima. Pre promene student može dugmetom da izabere šta očekuje. Svaka slika ima dugme za vraćanje početnih vrednosti i dugme za tabelu podataka. Python kod je dat uz izračunate rezultate i objašnjenje po redovima, a jedan red je označen kao `TODO(ti)` sa nagoveštajem i rešenjem na klik. Kod se ne izvršava u pregledaču.
 
-Nastavni tekstovi, formule, primeri, vizuali i simulacije izrađeni ili integrisani u aplikaciji nalaze se u svojim izvornim fajlovima. Prethodni radni paketi predstavljaju ranije verzije projekta. Korisnički prilozi koji su služili kao literatura, uključujući izvorne prezentacije, scenarije vežbi, knjigu i nastavne sveske, nisu dodatne datoteke aplikacije. Referentni linkovi koji već postoje u lekcijama promeniće sadržaj samo ako ga promeni njihov izdavač.
+Analitička pitanja nemaju ocenu. Za svaku ponuđenu opciju student dobija obrazloženje zašto je tačna ili netačna. Odgovori pomeraju pojam na mapi znanja u stanje razumem, vežbam, upoznata ili još ne. Kada se student vrati posle više od dva dana, početna strana nudi ponavljanje pojmova koji su u stanju vežbam.
 
-## Sledeći koraci
+Delovi koji još nisu prepisani zadržavaju raniji oblik sa sekcijama ideja, pojmovi i formule, primer korak po korak, isprobajte i u praksi.
 
-1. Zabeležiti očekivane rezultate ključnih računica i provere navigacije kao automatizovane regresione provere.
-2. Ako se uvode istorijski tržišni podaci, dokumentovati izvor, dozvolu za korišćenje, vremensku zonu, prilagođavanje cena i datum dostupnosti.
-3. Pri dodavanju novih lekcija zadržati postojeće identifikatore i preusmerenja kako bi ranije veze i beleške ostale upotrebljive.
+Tekst je pisan akademskim stilom, latinicom, ekavicom i obraćanjem sa „vi“, povezanim rečenicama bez tačke-zareza i bez dugih crta. Strani termin se u zagradi navodi samo pri prvom pominjanju.
+
+## Izgled
+
+Paleta je papir #FAF8F3, tinta #1A1D1A, zelena #14452F i zlatna #B68D40. Zlatna se koristi samo za linije, okvire i ukrase, a tekst, linkovi i male oznake u toj boji koriste #8A6A2E, sa kontrastom 4,73:1 na papiru. Svaka nova nijansa koja nosi tekst meri se za kontrast u svetlom i tamnom režimu i mora da ispuni WCAG AA. Identitet FON-a, tamnoplava #032943 i mint #0EDBAC, ostaje samo u zaglavlju i podnožju.
+
+Naslovi su u fontu Newsreader, tekst u IBM Plex Sans, a brojevi u JetBrains Mono sa ciframa iste širine. Svi fontovi i KaTeX se učitavaju sa sajta, bez Google Fonts i CDN-a.
+
+Sajt ima tamni režim koji prati sistem ili izbor u zaglavlju, radi sa tastature, na telefonu jednim palcem i poštuje smanjeno kretanje.
+
+Dugme Projektor uvećava tekst i grafikone i skriva bočne elemente. Na ekranu 1280×720 grafikon i objašnjenje staju bez skrolovanja.
+
+Štampana verzija prikazuje formule i vrednosti simulacije u trenutku štampe, bez kontrola, uvek u svetlom režimu i sa adresom lekcije u podnožju.
+
+## Podaci
+
+Sveska je izvor istine. Period je od januara 2016. do 29. novembra 2024, trening od 2016. do 2021, a test od 2022. Svaka razlika između sveske i lekcije prijavljuje se pre izmene.
+
+SPY cene se računaju lokalno kodom iz sveske, a objavljuju se samo izvedeni rezultati. Postupak je u `tools/README.md`. Interaktivni grafikoni rade na sintetičkoj seriji kalibrisanoj na SPY (GARCH(1,1) sa Studentovim t šumom), koja je na slici jasno označena.
+
+Dugme „Učitaj svoj CSV“ obrađuje fajl samo u pregledaču, bez slanja na mrežu. Fajl mora imati kolonu Date i kolonu Close ili Adj Close, bar 260 redova i najviše 20 MB.
+
+Naknade se uzimaju iz zvaničnog cenovnika Beogradske berze i jednog brokera kao primera, uz datum provere.
+
+## Napredak i privatnost
+
+Napredak, mapa znanja i beleške čuvaju se samo u `localStorage` pregledača na tom uređaju. Dugme „Obriši moj napredak“ na početnoj strani briše sve te podatke.
+
+## Materijali predmeta
+
+Folder `materijali/` je izvan Git-a i ništa iz njega se ne objavljuje bez potvrde autorke. Pre objave se heš svakog fajla iz `dist` poredi sa fajlovima iz `materijali/` i sa slikama izvučenim iz docx i pptx fajlova.
+
+Dugme „Otvori u Colab-u“ biće dodato za studentske verzije svezaka tek kada autorka odobri koje sveske idu i kako izgleda verzija bez rešenja.
+
+**MQL4 je isključen.** Termini V5 do V10 su na predmetu rađeni u jeziku MQL4. Sintaksa, kod, indikatori, skripte i Expert Advisor-i u MQL4 nisu deo aplikacije, a opšti koncepti su obrađeni jezički neutralno. Gde su slajdovi bili neprecizni, lekcija sadrži napomenu sa ispravnom formulacijom.
+
+Stari identifikatori (`1-1` … `3-3`, `termin-1` … `termin-13`, `modul-*`, kao i spojene lekcije `prinosi`, `podaci`, `forex`, `price-action`, `obrasci`, `oscilatori`, `vrednovanje`, `crvene-zastavice`, `performanse`, `strategija`) preusmeravaju se na nove lokacije.
+
+## Provera pre objave
+
+Za svaku prepisanu lekciju proverava se sledeće.
+
+1. Svaki broj u tekstu je izračunat kodom i poređen sa sveskom.
+2. Svaka slika je proverena na bar tri kombinacije parametara, uključujući krajnje vrednosti.
+3. Snimci ekrana na telefonu, računaru, sa tastature i u tamnom režimu.
+4. Lighthouse za telefon i računar.
+5. Rad bez mreže, sa isključenom mrežom u DevTools.
+6. Učitavanje CSV fajla ne šalje nijedan mrežni zahtev.
+7. Kontrast svake boje koja nosi tekst, u oba režima.
+8. Nijedan fajl iz `materijali/` nije u `dist`.
