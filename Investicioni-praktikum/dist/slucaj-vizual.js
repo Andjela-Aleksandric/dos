@@ -1,7 +1,14 @@
 /* Sekcija „U praksi“: konkretan slučaj sa vizualom i poređenjem greške i ispravnog postupka.
-   Podaci su u praksaSlucaj (slucaj-1.js, slucaj-2.js) i dodatni slučajevi u praksaSlucaj2 (slucaj-3.js). Vizual se crta kao SVG, a kartice greške i ispravnog postupka ističu svoj deo grafikona. */
+   Podaci su u praksaSlucaj, dodatni slučajevi u praksaSlucaj2, a koraci analize kroz vreme u praksaTok. Vizual se crta kao SVG, a kartice greške i ispravnog postupka ističu svoj deo grafikona.
+   Sadržaj svake lekcije stoji u lekcije/<id>.js i dopunjuje ove objekte kad se lekcija otvori. Ključ je sourceKey dela lekcije.
+   U dopuna su polja teorija, formule [[naziv, formula, napomena]], primer {naslov, uvod, koraci, zakljucak} i citanje [stavke]. */
+const dopuna = {};
 const praksaSlucaj = {};
 const praksaSlucaj2 = {};
+const praksaTok = {};
+const praksaPrimeri = {};
+// koraci analize kroz vreme idu uz slučaj iz iste lekcije
+function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksaSlucaj[k]) praksaSlucaj[k].tok = v; }); }
 
 (function () {
   const BOJE = {greska: '#d64545', ispravno: '#0a9e7c', osnova: '#6f8394'};

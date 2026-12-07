@@ -36,12 +36,12 @@ Komandu `open` pokrenite u drugom prozoru Terminala. Kada se radi na kodu, dodaj
 | `dist/curriculum.js`, `dist/python-lab.js` | Interaktivne vežbe, ograničeni evaluator izraza, izračunavanja u pregledaču i izvoz Python primera |
 | `dist/program-lekcije.js`, `dist/program.js` | Delovi lekcija po koracima, biblioteka grafikona na platnu i 20 ranijih simulacija |
 | `dist/hover.js` | Nišan i oblačić sa vrednostima na grafikonima pri prelasku mišem ili dodiru |
-| `dist/praksa.js`, `dist/dopuna-1.js` … `dist/dopuna-3.js` | Primeri primene, detaljnija teorija, dodatni rešeni primeri i uputstva za čitanje simulacija |
-| `dist/slucaj-vizual.js`, `dist/slucaj-1.js` … `dist/slucaj-3.js`, `dist/slucaj-tok.js` | Sekcija „U praksi“ sa slučajevima, SVG vizualima, klizačem vremena i analizom kroz vreme |
+| `dist/slucaj-vizual.js` | Sekcija „U praksi“ sa SVG vizualima i klizačem vremena, kao i prazni objekti `dopuna`, `praksaSlucaj`, `praksaSlucaj2`, `praksaTok` i `praksaPrimeri` koje pune fajlovi lekcija |
+| `dist/lekcije/<id>.js` | Sadržaj jedne lekcije koji stiže tek kad se ona otvori. To su detaljnija teorija, rešeni primeri, uputstva za čitanje simulacija, slučajevi iz prakse sa analizom kroz vreme, primeri primene i akademske beleške. Ključ je `sourceKey` dela lekcije |
 | `tools/` | Lokalni alati za paletu, keš i SPY rezultate, opisani u `tools/README.md`. Ne objavljuju se |
 | `../.github/workflows/pages.yml` | Objava foldera `dist` na GitHub Pages pri svakom push-u na `main` |
 
-Skripte koriste običan JavaScript i učitavaju se redosledom iz HTML-a. Posle svake izmene u `dist` pokreće se `node tools/sw.mjs`, a broj verzije u `index.html` se podiže.
+Skripte koriste običan JavaScript. Početna strana učitava samo osnovu iz HTML-a, a `dist/ucitaj.js` dodaje zajednički sadržaj kursa i, posebno za svaku lekciju, njen fajl iz `dist/lekcije/` sa dodatnim skriptama iz spiska `DODACI`. Fajl lekcije se izvršava posle osnove jer puni objekte koje osnova pravi. Posle svake izmene u `dist` pokreće se `node tools/sw.mjs`, a broj verzije u `index.html` se podiže.
 
 ## Moduli i lekcije
 

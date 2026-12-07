@@ -3,14 +3,15 @@
 (function () {
   const ver = (document.currentScript?.src.split('?')[1]) || '';
   const SADRZAJ = ['hover.js', 'fundamentals.js', 'technical.js', 'technical-lab.js', 'synthesis.js', 'curriculum.js',
-    'trzista.js', 'nastava.js', 'program-lekcije.js', 'lekcije.js', 'dopuna-1.js', 'dopuna-2.js', 'dopuna-3.js', 'slucaj-vizual.js',
-    'slucaj-1.js', 'slucaj-2.js', 'slucaj-3.js', 'slucaj-tok.js', 'program.js', 'praksa.js', 'app.js'];
-  // skripte koje trebaju samo pojedinim lekcijama
-  const GRUPE = {
+    'trzista.js', 'nastava.js', 'program-lekcije.js', 'lekcije.js', 'slucaj-vizual.js', 'program.js', 'app.js'];
+  // skripte koje trebaju samo pojedinim lekcijama, uz sadržaj same lekcije iz lekcije/<id>.js
+  const DODACI = {
     backtest: ['python-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'lekcija-backtest.js'],
     indikatori: ['strategije.js', 'vizual-indikatori.js'],
     statistika: ['python-lab.js'], pretprocesiranje: ['python-lab.js'], optimizacija: ['python-lab.js']
   };
+  const GRUPE = {};
+  window.kursMeta.forEach(({id}) => { GRUPE[id] = [...(DODACI[id] || []), 'lekcije/' + id + '.js']; });
   const stanje = {};
   function dodaj(lista) {
     const nove = lista.filter(f => !stanje[f]);
@@ -39,11 +40,18 @@
     window.ipPocetna = true;
     const cilj = location.hash.slice(1);
     if (cilj === 'materijali' || cilj === 'putanja') addEventListener('DOMContentLoaded', () => document.getElementById(cilj)?.scrollIntoView({block: 'start', behavior: 'instant'}));
-  } else { const g = location.hash.slice(1).split('/')[0]; if (GRUPE[g]) window.ipGrupa(g); ucitaj(); }
+  } else { const g = location.hash.slice(1).split('/')[0]; ucitaj(); if (GRUPE[g]) window.ipGrupa(g); }
 
   addEventListener('hashchange', () => { if (!pocetna(location.hash.slice(1))) ucitaj(); });
   // čim student krene ka lekciji, skripte počinju da stižu
-  const unapred = e => { if (e.target.closest?.('a[href^="#"]:not([href="#materijali"]):not([href="#putanja"])')) ucitaj(); };
+  // lekcija se izvršava posle osnove jer dopunjuje objekte koje osnova pravi
+  const unapred = e => {
+    const a = e.target.closest?.('a[href^="#"]:not([href="#materijali"]):not([href="#putanja"])');
+    if (!a) return;
+    ucitaj();
+    const g = a.getAttribute('href').slice(1).split('/')[0];
+    if (GRUPE[g]) window.ipGrupa(g);
+  };
   addEventListener('pointerdown', unapred, {passive: true});
   addEventListener('focusin', unapred);
 })();

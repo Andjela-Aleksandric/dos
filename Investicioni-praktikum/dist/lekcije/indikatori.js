@@ -1,0 +1,438 @@
+/* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+Object.assign(dopuna, {
+  '2-2/c1': {
+    teorija: [
+      'Pokretni proseci izglađuju cenu i otkrivaju smer trenda. Prosti pokretni prosek (SMA) svim cenama u prozoru daje istu težinu, pa svaki stari podatak koji izlazi iz prozora može da pomeri prosek jednako kao i novi koji ulazi. Eksponencijalni prosek (EMA) daje geometrijski opadajuće težine, pa brže reaguje na novu cenu i nema skokova zbog izlaska starih podataka.',
+      'Parametar α određuje koliko se EMA oslanja na novu cenu. Za period od 20 dana α iznosi 2/21 ≈ 9,5%, pa nova cena ima udeo od 9,5%, a prethodni EMA od 90,5%. Duži periodi daju glađu, ali sporiju liniju, pa izbor perioda zavisi od toga da li vam je važnije da rano prepoznate promenu ili da izbegnete lažne signale.'
+    ],
+    formule: [
+      ['SMA', 'SMAₜ(n) = (Cₜ + Cₜ₋₁ + … + Cₜ₋ₙ₊₁) / n'],
+      ['EMA', 'EMAₜ = α · Cₜ + (1 − α) · EMAₜ₋₁'],
+      ['Faktor izglađivanja', 'α = 2 / (n + 1)'],
+      ['Težina cene stare k perioda', 'wₖ = α (1 − α)ᵏ']
+    ],
+    primer: {
+      naslov: 'Reakcija na skok cene',
+      uvod: 'Cena je dugo bila 100, pa su SMA(10) i EMA(10) oba jednaki 100. Danas cena skoči na 120.',
+      koraci: [
+        'SMA(10) postaje (9 · 100 + 120)/10 = 102.',
+        'EMA(10) ima α = 2/11 ≈ 0,182, pa postaje 0,182 · 120 + 0,818 · 100 ≈ 103,6.',
+        'Ako cena ostane na 120, SMA posle 10 dana dostiže 120, dok EMA posle 10 dana iznosi oko 117,3 i tek se asimptotski približava 120.',
+        'Ako je skok bio samo jednodnevni, kada ta vrednost izađe iz prozora, SMA se menja u jednom koraku, dok njen uticaj na EMA postepeno slabi.'
+      ],
+      zakljucak: 'EMA brže reaguje u prvim danima, a SMA posle punog prozora potpuno zaboravlja prošlost, pa izbor zavisi od željenog ponašanja indikatora.'
+    },
+    citanje: [
+      'Težina nove cene pokazuje koliki je udeo današnje cene u novom EMA, a zavisi samo od perioda.',
+      'Smanjite period i uočite da težina raste, pa novi EMA prilazi novoj ceni. Za period 2 težina iznosi 67%.',
+      'Novi EMA uvek leži između prethodnog EMA i nove cene, a udaljenost od prethodnog EMA jednaka je težini puta razlika cene i prethodnog EMA.'
+    ]
+  },
+  '2-2/c2': {
+    teorija: [
+      'RSI (indeks relativne snage) poredi izglađene dobitke i apsolutne gubitke, uz period koji određuje koliko brzo reaguje i izražava ih na skali od 0 do 100. Vrednost blizu 100 znači da su u posmatranom periodu preovladavali dobici, a vrednost blizu 0 da su preovladavali gubici. Uobičajeni pragovi 70 i 30 označavaju preterani rast i preterani pad, ali u jakom trendu RSI može dugo ostati u tim zonama.',
+      'Divergencija nastaje kada cena napravi novi vrh, a RSI ne napravi novi vrh, ili obrnuto na dnu. Ona pokazuje da se novi ekstrem cene ostvaruje uz slabiji zamah, pa upozorava na mogući preokret. Divergencija nije signal za ulaz sama po sebi, već informacija koju treba potvrditi ponašanjem cene.'
+    ],
+    formule: [
+      ['Relativna snaga', 'RS = prosečan dobitak(n) / prosečan gubitak(n)'],
+      ['RSI', 'RSI = 100 − 100 / (1 + RS)'],
+      ['Vajlderovo izglađivanje', 'Ḡₜ = (Ḡₜ₋₁ · (n − 1) + Gₜ) / n'],
+      ['Medveđa divergencija', 'Vrh₂ > Vrh₁ cene i RSI₂ < RSI₁']
+    ],
+    primer: {
+      naslov: 'Računanje RSI',
+      uvod: 'U poslednjih 14 dana bilo je 9 rastućih dana sa ukupnim rastom od 18 i 5 opadajućih dana sa ukupnim padom od 6.',
+      koraci: [
+        'Prosečan dobitak je 18/14 ≈ 1,29, a prosečan gubitak 6/14 ≈ 0,43.',
+        'RS iznosi 1,29 / 0,43 = 3.',
+        'RSI iznosi 100 − 100/(1 + 3) = 75, pa je indikator u zoni preteranog rasta.',
+        'Ako cena za dve nedelje napravi novi maksimum, a RSI na tom maksimumu iznosi 64, imate medveđu divergenciju.'
+      ],
+      zakljucak: 'Ista vrednost RSI ima različito značenje u trendu i u konsolidaciji, pa pragove 70 i 30 koristite u kontekstu, a ne mehanički.'
+    },
+    citanje: [
+      'Kalkulator prikazuje kako se odnos RS pretvara u RSI. Pomerajte RS i uočite da je veza nelinearna, jer RS = 1 daje 50, RS = 3 daje 75, a RS = 9 daje 90.',
+      'Kako RS raste, RSI se sve sporije približava 100, pa je za pomak sa 80 na 90 potrebna znatno veća promena RS nego za pomak sa 50 na 60.'
+    ]
+  },
+  '2-2/c3': {
+    teorija: [
+      'MACD meri razliku između kratkog i dugog eksponencijalnog proseka. Kada je kratki prosek iznad dugog, MACD je pozitivan i pokazuje da su skorašnje cene više od dugoročnog proseka, odnosno da postoji rastući zamah. Signalna linija je EMA same MACD linije, a histogram razlika između njih, pa histogram pokazuje da li zamah jača ili slabi.',
+      'Zbog toga se MACD može čitati na tri nivoa. Znak MACD linije govori o smeru trenda, presek MACD i signalne linije o promeni zamaha, a veličina i smer histograma o ubrzanju. Pošto se svi delovi zasnivaju na prosecima, MACD kasni za cenom, pa je pouzdaniji u trendu nego u bočnom kretanju, gde daje mnogo lažnih preseka.'
+    ],
+    formule: [
+      ['MACD linija', 'MACD = EMA₁₂(C) − EMA₂₆(C)'],
+      ['Signalna linija', 'Signal = EMA₉(MACD)'],
+      ['Histogram', 'Hist = MACD − Signal']
+    ],
+    primer: {
+      naslov: 'Tri dana MACD-a',
+      koraci: [
+        'Prvog dana EMA(12) = 105,0 i EMA(26) = 103,0, pa je MACD = 2,0, a signal 1,6 i histogram 0,4.',
+        'Drugog dana MACD = 2,2 i signal 1,7, pa histogram raste na 0,5 i zamah jača.',
+        'Trećeg dana MACD = 2,1 i signal 1,78, pa histogram pada na 0,32. Trend je i dalje rastući, ali ubrzanje slabi.',
+        'Presek naniže, kada histogram pređe u negativnu zonu, bio bi sledeći signal, ali MACD bi i tada mogao biti pozitivan.'
+      ],
+      zakljucak: 'Pad histograma je najraniji, ali i najmanje pouzdan znak promene, dok je promena znaka MACD linije najkasniji, ali najstabilniji.'
+    },
+    citanje: [
+      'Na grafikonu pratite odnos MACD i signalne linije, a obe vrednosti u istom danu očitavate kada pređete mišem preko grafikona.',
+      'Pronađite preseke i proverite šta je cena radila narednih dana, jer u bočnom kretanju preseci često dolaze jedan za drugim bez nastavka.',
+      'Uporedite trenutak preseka sa vrhom ili dnom cene i uočite koliko signal kasni.'
+    ]
+  },
+  '2-2/c4': {
+    teorija: [
+      'Bollinger trake postavljaju se na rastojanju od k standardnih devijacija iznad i ispod pokretnog proseka. Pošto se standardna devijacija računa na istom prozoru, trake se šire kada volatilnost raste i sužavaju kada opada. Pravilo od oko 95% važi za normalnu raspodelu oko poznate sredine i standardne devijacije. Kod Bollinger traka parametri se procenjuju u pokretnom prozoru koji može uključivati i trenutno zatvaranje. Zato udeo dodira i proboja merimo na datoj seriji, bez očekivanja da mora iznositi 5%.',
+      'Sužavanje traka označava period niske volatilnosti, koji često prethodi snažnijem pomeranju cene, ali ne govori u kom smeru. Dodir gornje trake u trendu ne znači da je cena previsoka, već da je trend snažan, dok u bočnom kretanju dodir trake češće prethodi povratku ka proseku. Tumačenje zato zavisi od režima tržišta.'
+    ],
+    formule: [
+      ['Srednja traka', 'SMAₜ(20)'],
+      ['Gornja i donja traka', 'SMAₜ ± k · σₜ(20)'],
+      ['Širina traka', 'BW = (gornja − donja) / SMA'],
+      ['Položaj u trakama', '%B = (C − donja) / (gornja − donja)']
+    ],
+    primer: {
+      naslov: '%B i širina traka',
+      uvod: 'SMA(20) iznosi 50, standardna devijacija 1,5, a cena zatvaranja 52,4.',
+      koraci: [
+        'Za k = 2 gornja traka je 53, a donja 47.',
+        'Širina traka je 6/50 = 12%.',
+        '%B je (52,4 − 47)/6 = 0,9, pa je cena blizu gornje trake.',
+        'Ako se standardna devijacija za mesec dana smanji na 0,6, širina traka pada na 4,8%, što je signal sabijanja koji često prethodi većem pomeranju.'
+      ],
+      zakljucak: '%B i širina traka pretvaraju vizuelni utisak u brojeve koji se mogu koristiti u pravilima strategije.'
+    },
+    citanje: [
+      'Na grafikonu su cena i trake, a gornju, srednju i donju traku u istom danu očitavate kada pređete mišem preko grafikona.',
+      'Potražite delove gde se trake sužavaju i pratite šta se dešava neposredno posle toga.',
+      'Prebrojte zatvaranja izvan traka i navedite koliko ste sveća posmatrali, uz period i vrednost k. Zatim uporedite isti pokazatelj u trendu i bočnom kretanju.'
+    ]
+  },
+  '2-2/c5': {
+    teorija: [
+      'ATR (prosečni pravi raspon) meri uobičajenu veličinu dnevnog kretanja cene, uključujući i jazove između dana. Pravi raspon je najveća od tri veličine: dnevnog raspona, rastojanja od prethodnog zatvaranja do današnjeg maksimuma i rastojanja od prethodnog zatvaranja do današnjeg minimuma. Tako se jaz posle vesti uračunava u volatilnost, iako se ne vidi unutar same sveće.',
+      'ATR se ne koristi za predviđanje smera, već za prilagođavanje rizika. Zaštitni nalog postavljen na 2 · ATR od ulaza automatski je širi u burnim, a uži u mirnim periodima, pa je udaljenost stopa uporediva u jedinicama ATR-a. Učestalost aktiviranja i dalje zavisi od raspodele kretanja, jaza i tržišnog režima. Isto važi za veličinu pozicije, koja se može računati tako da gubitak do zaštitnog naloga bude fiksan procenat kapitala.'
+    ],
+    formule: [
+      ['Pravi raspon', 'TR = max(H − L, |H − Cₜ₋₁|, |L − Cₜ₋₁|)'],
+      ['ATR', 'ATRₜ = (ATRₜ₋₁ · (n − 1) + TRₜ) / n'],
+      ['Zaštitni nalog', 'SL = ulaz − m · ATR'],
+      ['Veličina pozicije', 'količina = (kapital · rizik %) / (m · ATR)']
+    ],
+    primer: {
+      naslov: 'Pozicija prema ATR-u',
+      uvod: 'Kapital iznosi 1.000.000 dinara, rizik po poziciji 1%, ATR(14) akcije 25 dinara, a ulaz po 1.200.',
+      koraci: [
+        'Zaštitni nalog na 2 · ATR je 1.200 − 50 = 1.150 dinara.',
+        'Dozvoljeni gubitak je 1% · 1.000.000 = 10.000 dinara.',
+        'Količina je 10.000 / 50 = 200 akcija, odnosno pozicija vredi 240.000 dinara.',
+        'Ako se ATR udvostruči na 50, ista pravila daju zaštitni nalog na 1.100 i samo 100 akcija.'
+      ],
+      zakljucak: 'Kada se volatilnost poveća, pozicija se automatski smanjuje, pa rizik u dinarima ostaje isti.'
+    },
+    citanje: [
+      'Dnevni raspon pokazuje samo H − L, a True Range uključuje i jaz od prethodnog zatvaranja.',
+      'Pri početnim vrednostima prethodno zatvaranje od 100 leži ispod današnjeg minimuma od 107, pa True Range iznosi 10, a ne 3, jer obuhvata i jaz od 7. Spuštajte prethodno zatvaranje i pratite kako True Range raste zajedno sa jazom.',
+      'Podignite prethodno zatvaranje u današnji raspon, između 107 i maksimuma, i uočite da su dve veličine tada jednake, pa razlika postoji samo kod jazova.'
+    ]
+  },
+  '2-5/c2': {
+    teorija: [
+      'Tokom promene smera trenda indikatori iz različitih grupa reaguju u različitom trenutku. Oscilatori kao što su RSI i Stochastic reaguju najranije, jer mere zamah, pa često pokazuju divergenciju pre nego što se cena okrene. Indikatori zasnovani na prosecima, kao što su MACD i preseci proseka, reaguju kasnije, ali uz manje lažnih signala.',
+      'Zbog toga se u praksi indikatori ne koriste pojedinačno, već kao niz upozorenja i potvrda. Rani indikator upozorava da trend slabi, cena potvrđuje promenu probojem nivoa, a spori indikator potvrđuje novi trend. Važno je izbeći da više indikatora iste vrste, na primer RSI i Stochastic, smatrate nezavisnim potvrdama, jer mere gotovo istu stvar.'
+    ],
+    formule: [
+      ['Redosled reakcije', 'oscilator → cena → MACD → presek proseka'],
+      ['Korelacija indikatora', 'Corr(RSI, Stoh) obično > 0,8', 'nisu nezavisne potvrde']
+    ],
+    primer: {
+      naslov: 'Hronologija promene smera',
+      koraci: [
+        'Cena pravi novi vrh, ali RSI ostaje niži nego na prethodnom vrhu, što je divergencija i prvo upozorenje.',
+        'Nekoliko dana kasnije cena probija poslednje dno, pa je preokret potvrđen na nivou cene.',
+        'MACD prelazi ispod signalne linije dva dana posle proboja, a histogram postaje negativan.',
+        'SMA(20) prelazi ispod SMA(50) tek posle desetak dana, kada je veći deo pada već završen.'
+      ],
+      zakljucak: 'Rani signali su manje pouzdani, a kasni skuplji, pa strategija treba unapred da odredi koji signal služi za upozorenje, a koji za odluku.'
+    },
+    citanje: [
+      'Na slikama uporedite trenutak u kome se svaki indikator okreće sa trenutkom preokreta cene.',
+      'Obratite pažnju na indikatore koji se okreću istovremeno, jer to obično znači da mere istu informaciju.'
+    ]
+  },
+  'p8-oscilatori': {
+    teorija: [
+      'Presek pokretnih proseka je trend-sledbenička metoda. Kada kraći prosek pređe iznad dužeg, kratkoročni zamah je postao jači od dugoročnog, pa se signal tumači kao početak rastućeg trenda. Envelope postavlja trake na fiksnom procentualnom rastojanju od proseka, pa zatvaranje izvan trake ukazuje na neuobičajeno udaljavanje cene od proseka.',
+      'Stochastic oscilator meri gde se trenutno zatvaranje nalazi u odnosu na raspon poslednjih n perioda. Vrednost blizu 100 znači da je zatvaranje blizu najvišeg nivoa raspona, a blizu 0 da je blizu najnižeg. Linija %D je prosek linije %K i služi kao signalna linija. Kao i RSI, Stochastic je koristan u bočnom kretanju, a u jakom trendu može dugo ostati u ekstremnoj zoni.'
+    ],
+    primer: {
+      naslov: 'Računanje Stochastic-a',
+      uvod: 'U poslednjih 14 dana maksimum je 1,1050, minimum 1,0900, a današnje zatvaranje 1,1020.',
+      koraci: [
+        'Raspon je 1,1050 − 1,0900 = 0,0150, odnosno 150 pipsa.',
+        'Zatvaranje je 120 pipsa iznad minimuma.',
+        '%K = 120/150 · 100 = 80, pa se zatvaranje nalazi na 80% raspona, blizu njegovog maksimuma.',
+        'Ako je %D, odnosno prosek poslednje tri vrednosti %K, jednak 85, a %K pada ispod njega, to je signal slabljenja zamaha.'
+      ],
+      zakljucak: 'Stochastic ne govori da je cena previsoka, već samo gde je zatvaranje u odnosu na nedavni raspon, pa je informativniji kada se poklapa sa nivoima podrške ili otpora.'
+    },
+    citanje: [
+      'Na grafikonu cene označeni su signali izabranog indikatora, zeleni za kupovinu i crveni za prodaju, a brojači prikazuju koliko ih je bilo.',
+      'Kod preseka proseka povećajte razliku između perioda i uočite da je preseka manje, ali da dolaze kasnije.',
+      'Kod Envelope trake povećajte procenat i pratite kako broj zatvaranja izvan trake opada. Prag treba da odražava uobičajenu volatilnost instrumenta.',
+      'Kod Stochastic-a pratite odnos %K i %D u zonama iznad 80 i ispod 20 i uporedite signale sa narednim kretanjem cene.',
+      'Promenite seme serije i proverite da li isti parametri daju sličan broj signala, jer nestabilan broj signala ukazuje na osetljivost na šum.'
+    ]
+  }
+});
+Object.assign(praksaSlucaj, {
+  '2-2/c1': {
+    naslov: 'Prekratak prosek i troškovi',
+    situacija: 'Trgovac koristi presek cene i EMA(5) jer „brzo reaguje“, a na kraju godine shvata da je napravio 46 naloga.',
+    vizual: {
+      tip: 'stubovi', jedinica: '% posle troškova',
+      stavke: [
+        {oznaka: 'EMA(5) · 46 naloga', vrednost: -4, uloga: 'greska'},
+        {oznaka: 'EMA(30) · 9 naloga', vrednost: 6, uloga: 'ispravno'}
+      ],
+      opis: 'Kratak prosek hvata mnogo šuma, pa troškovi i lažni preseci pojedu rezultat.'
+    },
+    greska: {naslov: 'Brzina bez računanja troškova', tekst: 'Svaki mali talas proizvodi presek, pa se plaća spred na desetinama naloga koji ne nose informaciju.'},
+    ispravno: {naslov: 'Period usklađen sa horizontom', tekst: 'Period proseka bira se prema dužini trenda koji želite da pratite, a test se uvek radi posle troškova.'},
+    pouka: 'Brži indikator nije bolji ako veći deo njegovih signala reaguje na šum.'
+  },
+  '2-2/c2': {
+    naslov: 'Prodaja jer je RSI iznad 70',
+    situacija: 'U snažnom rastućem trendu RSI pređe 70, pa trgovac prodaje, iako cena i dalje pravi nove vrhove.',
+    vizual: {
+      tip: 'linije', jedinica: 'RSI', xIme: 'Dan', x: ['1', '', '3', '', '5', '', '7', '', '9', '', '11', ''],
+      serije: [{ime: 'RSI(14)', uloga: 'osnova', vrednosti: [62, 68, 72, 75, 78, 74, 76, 80, 77, 79, 82, 78]}],
+      nivoi: [{y: 70, tekst: 'prag 70', uloga: 'greska'}],
+      oznake: [{i: 2, serija: 0, tekst: 'prodaja na 72', uloga: 'greska'}],
+      opis: 'U jakom trendu RSI može nedeljama ostati iznad 70, dok cena nastavlja da raste.'
+    },
+    greska: {naslov: 'Prag kao automatski signal', tekst: 'Vrednost iznad 70 tumači se kao „previsoka cena“, iako u trendu ona samo potvrđuje snagu kupaca.'},
+    ispravno: {naslov: 'Divergencija i proboj', tekst: 'U trendu se prati divergencija između cene i RSI, a prodaja se razmatra tek kada cena probije poslednje dno.'},
+    pouka: 'Oscilator meri zamah, a ne vrednost, pa njegove pragove čitajte u kontekstu trenda.'
+  },
+  '2-2/c3': {
+    naslov: 'MACD u bočnom kretanju',
+    situacija: 'Strategija trguje svaki presek MACD i signalne linije, bez obzira na to da li tržište ima trend.',
+    vizual: {
+      tip: 'stubovi', jedinica: '% uspešnih signala',
+      stavke: [
+        {oznaka: 'Preseci u bočnom kretanju', vrednost: 34, uloga: 'greska'},
+        {oznaka: 'Preseci u trendu', vrednost: 58, uloga: 'ispravno'}
+      ],
+      opis: 'Isti indikator ima vrlo različitu pouzdanost u zavisnosti od režima tržišta.'
+    },
+    greska: {naslov: 'Indikator trenda bez trenda', tekst: 'U bočnom kretanju proseci se stalno prepliću, pa preseci dolaze jedan za drugim i uglavnom donose gubitke.'},
+    ispravno: {naslov: 'Filter režima', tekst: 'Signal se prihvata samo kada postoji trend, na primer kada je cena iznad SMA(200) ili kada je ADX iznad praga.'},
+    pouka: 'Svaki indikator ima tržište za koje je napravljen, pa uz signal proverite i režim.'
+  },
+  '2-2/c4': {
+    naslov: 'Prodaja na gornjoj traci u trendu',
+    situacija: 'Cena dodiruje gornju Bollinger traku, pa trgovac prodaje, očekujući povratak ka proseku, ali cena nastavlja da „hoda“ uz traku.',
+    vizual: {
+      tip: 'linije', jedinica: 'cena', xIme: 'Dan', x: ['1', '', '3', '', '5', '', '7', '', '9'],
+      serije: [
+        {ime: 'Cena', uloga: 'osnova', vrednosti: [100, 102, 104, 106, 107, 109, 111, 112, 114]},
+        {ime: 'Gornja traka (lažni signal prodaje)', uloga: 'greska', vrednosti: [101, 103, 105, 107, 108, 110, 112, 113, 115]},
+        {ime: 'Srednja traka (izlaz u trendu)', uloga: 'ispravno', vrednosti: [97, 98, 99, 100, 101, 102, 103, 104, 105]}
+      ],
+      opis: 'U snažnom trendu cena dugo ostaje uz gornju traku.'
+    },
+    greska: {naslov: 'Traka kao granica cene', tekst: 'Dodir gornje trake tumači se kao preterivanje, iako u trendu znači da kupci dominiraju.'},
+    ispravno: {naslov: 'Tumačenje prema režimu', tekst: 'U trendu se srednja traka koristi kao pomični stop, a povratak ka proseku traži se samo u bočnom kretanju.'},
+    pouka: 'Bollinger trake mere volatilnost, a ne „pravu“ cenu.'
+  },
+  '2-2/c5': {
+    naslov: 'Isti stop za mirne i burne dane',
+    situacija: 'Trgovac uvek postavlja stop na 20 pipsa od ulaza, bez obzira na to da li je tržište mirno ili nemirno.',
+    vizual: {
+      tip: 'stubovi', jedinica: 'Udeo aktiviranih stopova (%)',
+      stavke: [
+        {oznaka: 'Fiksni stop 20 pipsa', vrednost: 62, uloga: 'greska'},
+        {oznaka: 'Stop 2 × ATR', vrednost: 18, uloga: 'ispravno'}
+      ],
+      opis: 'U burnim periodima fiksni stop je unutar uobičajenog dnevnog kretanja.'
+    },
+    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'Kada ATR iznosi 40 pipsa, stop od 20 pipsa udaljen je samo pola uobičajenog raspona. Na grafikonu su ilustrativni udeli aktiviranja, koji sami po sebi ne govore koji bi stop dao bolji neto rezultat.'},
+    ispravno: {naslov: 'Stop i veličina prema ATR-u', tekst: 'Stop se postavlja na nekoliko ATR-a od ulaza, a veličina pozicije smanjuje se tako da planirani gubitak do stopa ostane isti procenat kapitala. Proverite i kako bi jaz ili proklizavanje promenili stvarni gubitak.'},
+    pouka: 'Rastojanje do stopa treba da odražava uobičajeno kretanje tržišta, a rizik se kontroliše veličinom pozicije.'
+  },
+  '2-5/c2': {
+    naslov: 'Dve potvrde koje su zapravo jedna',
+    situacija: 'Trgovac kupuje jer su i RSI i Stochastic u zoni preprodatosti, pa smatra da ima dve nezavisne potvrde.',
+    vizual: {
+      tip: 'stubovi', jedinica: 'korelacija',
+      stavke: [
+        {oznaka: 'RSI i Stochastic', vrednost: 0.88, uloga: 'greska'},
+        {oznaka: 'RSI i relativni obim', vrednost: 0.12, uloga: 'ispravno'}
+      ],
+      opis: 'Oscilatori zamaha mere gotovo istu stvar, pa njihova saglasnost ne donosi novu informaciju.'
+    },
+    greska: {naslov: 'Brojanje sličnih indikatora', tekst: 'Dva oscilatora iste vrste skoro uvek se slažu, pa „dvostruka potvrda“ daje lažni osećaj sigurnosti.'},
+    ispravno: {naslov: 'Potvrda iz druge grupe', tekst: 'Signal zamaha potvrđuje se informacijom druge vrste, na primer probojem nivoa na cenovnom grafikonu ili povećanim obimom.'},
+    pouka: 'Potvrda vredi samo ako nosi informaciju koju prvi indikator nema.'
+  },
+  'p8-oscilatori': {
+    naslov: 'Stochastic ispod 20 u padu',
+    situacija: 'Tržište je u jasnom padu, a trgovac kupuje svaki put kada Stochastic padne ispod 20.',
+    vizual: {
+      tip: 'linije', jedinica: '%K', xIme: 'Bar', x: ['1', '', '3', '', '5', '', '7', '', '9', ''],
+      serije: [{ime: 'Stochastic %K', uloga: 'osnova', vrednosti: [35, 18, 12, 22, 15, 9, 17, 8, 14, 11]}],
+      nivoi: [{y: 20, tekst: 'prag 20', uloga: 'greska'}],
+      oznake: [{i: 1, serija: 0, tekst: 'kupovina', uloga: 'greska'}, {i: 5, serija: 0, tekst: 'opet kupovina', uloga: 'greska'}],
+      opis: 'U padu Stochastic dugo ostaje nizak, pa svaki „signal“ kupovine dolazi usred kretanja naniže.'
+    },
+    greska: {naslov: 'Kontra-trend bez filtera', tekst: 'Nizak Stochastic tumači se kao jeftina cena, pa se kupuje više puta dok tržište nastavlja da pada.'},
+    ispravno: {naslov: 'Oscilator u smeru trenda', tekst: 'U padu se nizak Stochastic ignoriše, a koristi se izlazak iznad 80 kao trenutak za prodaju u smeru trenda.'},
+    pouka: 'Oscilatori najbolje rade u bočnom kretanju ili za ulaz u smeru trenda posle korekcije.'
+  }
+});
+Object.assign(praksaSlucaj2, {
+  '2-2/c2': {
+    naslov: 'Divergencija koja je zaista upozorila',
+    situacija: 'Cena pravi novi vrh na 128, a RSI ostaje ispod svog prethodnog vrha. Trgovac drži poziciju iz ranijeg rasta.',
+    vizual: {
+      tip: 'linije', jedinica: 'vrednost', xIme: 'Nedelja', x: ['1', '', '3', '', '5', '', '7', '', '9', '', '11', ''],
+      serije: [
+        {ime: 'Cena', uloga: 'osnova', vrednosti: [100, 108, 116, 121, 117, 123, 128, 124, 119, 113, 109, 106]},
+        {ime: 'RSI(14)', uloga: 'greska', vrednosti: [55, 68, 76, 79, 63, 68, 66, 54, 46, 40, 37, 35]}
+      ],
+      oznake: [{i: 6, serija: 1, tekst: 'niži vrh RSI-a', uloga: 'greska'}],
+      opis: 'Viši vrh cene uz niži vrh RSI-a pokazuje da rast gubi snagu.'
+    },
+    greska: {naslov: 'Gledanje samo cene', tekst: 'Novi vrh cene deluje kao potvrda trenda, pa trgovac ne pomera stop i vraća veći deo dobiti.'},
+    ispravno: {naslov: 'Divergencija plus probijeno dno', tekst: 'Divergencija je upozorenje, a izlaz sledi kada cena probije poslednje dno na 117. Tako se izlazi oko 117 umesto na 106.'},
+    tok: [
+      {i: 4, naslov: 'Prvi vrh', tekst: 'Cena dostiže prvi vrh na 121, a RSI je na 79.'},
+      {i: 7, naslov: 'Drugi vrh', tekst: 'Cena pravi viši vrh na 128, a RSI dostiže samo 66, što je divergencija, pa stop podignite ispod dna od 117.'},
+      {i: 9, naslov: 'Potvrda', tekst: 'Cena pada na 119, a sledećeg dana probija 117, pa se pozicija zatvara.'},
+      {i: 12, naslov: 'Ishod', tekst: 'Cena pada na 106, pa je izlaz na potvrdi sačuvao oko 11 dinara po akciji.'}
+    ]
+  },
+  'p8-oscilatori': {
+    naslov: 'Stochastic u bočnom rasponu',
+    situacija: 'Akcija se tri meseca kreće između 40 i 46 dinara. Trgovac koristi Stochastic za ulaze na krajevima raspona.',
+    vizual: {
+      tip: 'linije', jedinica: 'vrednost', xIme: 'Nedelja', x: ['1', '', '3', '', '5', '', '7', '', '9', ''],
+      serije: [
+        {ime: 'Cena', uloga: 'osnova', vrednosti: [43, 41, 40.4, 42.5, 45.2, 45.8, 43.6, 40.8, 41.6, 44.4]},
+        {ime: 'Stochastic', uloga: 'ispravno', vrednosti: [45, 22, 12, 48, 84, 90, 52, 15, 28, 74]}
+      ],
+      nivoi: [{y: 20, tekst: 'zona 20'}, {y: 80, tekst: 'zona 80'}],
+      opis: 'U rasponu bez trenda oscilator radi upravo ono za šta je napravljen.'
+    },
+    greska: {naslov: 'Isti alat i u trendu', tekst: 'Kada se raspon jednom probije, isti signali počinju da daju gubitke, a trgovac nastavlja jer je alat ranije radio.'},
+    ispravno: {naslov: 'Pravilo za raspon i izlaz', tekst: 'Kupovina kada Stochastic izađe iznad 20 blizu 40, prodaja blizu 46. Ako se cena zatvori van raspona, strategija se pauzira.'},
+    tok: [
+      {i: 3, naslov: 'Dno raspona', tekst: 'Cena je na dnu raspona, na 40,4, a Stochastic na 12.'},
+      {i: 4, naslov: 'Kupovina', tekst: 'Stochastic izlazi iznad 20, pa se kupuje na 42,5 sa stopom ispod 39,5.'},
+      {i: 6, naslov: 'Prodaja', tekst: 'Stochastic dostiže 90, a cena 45,8, blizu vrha raspona, pa se pozicija zatvara sa dobitkom od 3,3 dinara.'},
+      {i: 10, naslov: 'Pravilo', tekst: 'Oscilator koristite u rasponu, a pre svakog ulaza proverite da li raspon i dalje postoji.'}
+    ]
+  }
+});
+Object.assign(praksaTok, {
+  '2-2/c1': [
+    {i: 1, naslov: 'Brzi prosek', tekst: 'Brzi prosek generiše 46 naloga godišnje, pa uz spred od 0,2% po nalogu troškovi iznose oko 9%, a neto rezultat je −4%.'},
+    {i: 2, naslov: 'Sporiji prosek', tekst: 'EMA(30) generiše 9 naloga i ostvaruje +6% posle troškova. Period proseka zato birajte prema trendu koji pratite i strategiju uvek testirajte sa uračunatim troškovima.'}
+  ],
+  '2-2/c2': [
+    {i: 3, naslov: 'RSI prelazi 70', tekst: 'Trgovac prodaje kada RSI dostigne 72, jer smatra da je cena previsoka.'},
+    {i: 8, naslov: 'Trend traje', tekst: 'RSI se zadržava između 74 i 80, a cena nastavlja da raste, pa pozicija ostaje u gubitku.'},
+    {i: 12, naslov: 'Šta raditi umesto toga', tekst: 'Pre prodaje sačekajte divergenciju, odnosno niži vrh RSI-a uz viši vrh cene, a zatim i probijanje poslednjeg dna cene.'}
+  ],
+  '2-2/c3': [
+    {i: 1, naslov: 'Bočno kretanje', tekst: 'U bočnom tržištu samo 34% preseka donosi dobitak, jer se proseci stalno prepliću.'},
+    {i: 2, naslov: 'Trend', tekst: 'U trendu uspešnost raste na 58%, pa strategiji dodajte filter režima tržišta, na primer uslov da je cena iznad SMA(200).'}
+  ],
+  '2-2/c4': [
+    {i: 3, naslov: 'Dodir gornje trake', tekst: 'Cena dodiruje gornju Bollinger traku i trgovac prodaje, očekujući povratak ka sredini.'},
+    {i: 6, naslov: 'Hod uz traku', tekst: 'Cena nastavlja da raste zajedno sa trakom i svakog dana se zatvara blizu nje, pa prodaja ostaje u gubitku.'},
+    {i: 9, naslov: 'Šta raditi', tekst: 'U trendu koristite srednju traku kao pomični stop, a prodaju protiv trenda razmatrajte tek kada se trake suze i tržište pređe u bočno kretanje.'}
+  ],
+  '2-2/c5': [
+    {i: 1, naslov: 'Fiksni stop', tekst: 'Kada ATR poraste na 40 pipsa, stop od 20 pipsa nalazi se unutar uobičajenog dnevnog kretanja i aktivira se u 62% slučajeva.'},
+    {i: 2, naslov: 'Stop prema ATR-u', tekst: 'Stop na udaljenosti od 2 · ATR aktivira se zbog šuma u 18% slučajeva, a manja pozicija čuva isti rizik izražen u novcu.'}
+  ],
+  '2-5/c2': [
+    {i: 1, naslov: 'Dve iste potvrde', tekst: 'Korelacija od 0,88 pokazuje da RSI i Stochastic gotovo uvek daju isti signal, pa druga potvrda ne donosi novu informaciju.'},
+    {i: 2, naslov: 'Prava dopuna', tekst: 'Relativni obim ima korelaciju od samo 0,12 sa RSI-jem, pa donosi novu informaciju o snazi kretanja.'}
+  ],
+  'p8-oscilatori': [
+    {i: 2, naslov: 'Prva kupovina', tekst: 'Stochastic pada ispod 20 i trgovac kupuje, smatrajući da je tržište preprodato.'},
+    {i: 6, naslov: 'Druga kupovina', tekst: 'Stochastic je na 9, a cena i dalje pada, pa su obe pozicije u gubitku.'},
+    {i: 10, naslov: 'Šta raditi', tekst: 'U padajućem trendu sačekajte da Stochastic poraste iznad 80, a zatim tražite prodaju u smeru trenda.'}
+  ]
+});
+Object.assign(praksaPrimeri, {
+  '2-2/c1': [
+    'Pokretni prosek od 200 dana jedan je od najpraćenijih pokazatelja na svetskim tržištima, pa finansijski mediji redovno izveštavaju kada indeks poput S&P 500 padne ispod njega, dok ga mnogi fondovi koriste kao jednostavan filter režima i smanjuju izloženost akcijama kada je cena ispod proseka.',
+    'Kraći proseci, poput EMA 20, češće se koriste za praćenje dinamičke podrške u trendu i za određivanje trenutka ulaza, pri čemu trgovac čeka da se cena povuče do proseka pre nego što kupi.'
+  ],
+  '2-2/c2': [
+    'RSI se u praksi najčešće koristi kao filter, a ne kao samostalan signal. Strategije povratka ka proseku na akcijama, poput kupovine kada RSI(2) padne ispod 10 dok je cena iznad SMA(200), godinama su bile predmet istraživanja upravo zato što kombinuju kratkoročnu preprodatost sa dugoročnim uzlaznim trendom.',
+    'Divergencije analitičari koriste kao upozorenje da treba pooštriti upravljanje rizikom, na primer pomeriti stop ili delimično realizovati dobit, a ne kao znak za trenutni ulaz u suprotnom smeru.'
+  ],
+  '2-2/c3': [
+    'MACD je široko rasprostranjen na platformama za trgovanje jer jednim pogledom pokazuje i smer i promenu zamaha. Mnogi trgovci prate presek histograma i nule kao rani signal slabljenja trenda, dok presek MACD i nule koriste kao potvrdu promene smera.',
+    'Pošto je MACD izražen u jedinicama cene, pri skeniranju većeg broja akcija praktičari ga često normalizuju, na primer deljenjem sa cenom ili sa ATR-om, kako bi vrednosti bile uporedive.'
+  ],
+  '2-2/c4': [
+    'Bollinger trake koriste se na dva suprotna načina, tako da na tržištima koja se kreću u rasponu, poput nekih valutnih parova tokom azijske sesije, trgovci kupuju blizu donje i prodaju blizu gornje trake, dok na tržištima sa trendom suženje traka posmatraju kao najavu proboja.',
+    'Opcioni trgovci posebno prate suženje traka, jer niska istorijska volatilnost često znači jeftinije opcije, pa se kupovina opcija pre očekivanog širenja smatra povoljnijom.'
+  ],
+  '2-2/c5': [
+    'ATR je jedan od najkorisnijih alata za upravljanje rizikom, pa mnogi trgovci stop postavljaju na udaljenosti od 1,5 do 3 ATR od ulaza i veličinu pozicije prilagođavaju tako da gubitak do stopa uvek iznosi isti procenat računa, bez obzira na to koliko je instrument volatilan.',
+    'Upravnici fondova ATR koriste i za poređenje volatilnosti različitih instrumenata, pa u portfoliju sa više valutnih parova manju poziciju dobijaju oni čiji je ATR, izražen u procentima cene, veći.'
+  ],
+  '2-5/c2': [
+    'U praksi se nekoliko indikatora obično posmatra zajedno na istom grafikonu, ali iskusni analitičari biraju po jedan indikator za svaku dimenziju: pokretne proseke za trend, RSI ili MACD za zamah, ATR za volatilnost i obim za potvrdu. Tako izbegavaju da im tri indikatora izvedena iz iste cene daju lažan utisak tri nezavisne potvrde.',
+    'Pri pisanju istraživačkog izveštaja o preokretu uobičajeno je da se za svaki indikator navede tačan trenutak signala, kako bi čitalac mogao da proceni koliko je svaki od njih kasnio za cenom.'
+  ]
+});
+Object.assign(academicNotes, {
+ '2-2/c1':[
+  ['Zašto se proseci razilaze','SMA daje jednaku težinu svim podacima u prozoru, dok EMA zadržava opadajući uticaj starijih posmatranja i brže reaguje na skorije cene. Zato proseke poredite pri istim periodima i obezbedite dovoljno prethodne istorije za takozvano zagrevanje, kako početne vrednosti ne bi iskrivile rezultat.'],
+  ['Trend i raspon','Na delu serije sa izraženim trendom i na delu u rasponu prebrojte preseke i izmerite koliko se cena pomerila pre nego što je presek potvrđen. Zatim proverite da li brža reakcija EMA opravdava dodatne naloge kada se uračunaju troškovi trgovanja.']
+ ],
+ '2-2/c2':[
+  ['Kako nastaje RS','Pozitivne promene cene čine niz rasta, a apsolutne vrednosti negativnih promena niz pada. Wilderovo izglađivanje koristi α = 1/n, pa ako je prosečan pad jednak nuli, a prosečan rast pozitivan, RSI iznosi 100. Na potpuno ravnoj seriji oba proseka mogu biti nula, pa u Python vežbi u tom slučaju dogovorno koristimo RSI od 50.'],
+  ['Signal, potvrda i izlaz','Uporedite RSI(2) i RSI(14) na istom nizu i uočite koliko kraći period češće dostiže ekstremne vrednosti. Kada analizirate divergenciju, dokumentujte koje vrhove upoređujete i kada su oni postali poznati. Ako strategiju gradite na pragu za ulaz, odredite i posebno pravilo za izlaz, na primer zatvaranje iznad kratkog pokretnog proseka.']
+ ],
+ '2-2/c3':[
+  ['Dva različita preseka','MACD prelazi nulu kada se dva EMA izjednače, a histogram prelazi nulu kada se izjednače MACD i signalna linija. Histogram, prema tome, može rasti i dok je brzi EMA još ispod sporog, što znači da pad gubi zamah. Na Python vežbi uporedite broj naloga i neto učinak strategije zasnovane na MACD-u i strategije preseka SMA u istom scenariju.']
+ ],
+ '2-2/c4':[
+  ['Trake kao standardizovano odstupanje','Kada je standardna devijacija pozitivna, zatvaranje ispod donje trake ekvivalentno je uslovu z = (C − SMA)/s < −k, pa se Bollinger trake mogu tumačiti kao standardizovano odstupanje od proseka. Unapred zapišite i kako se pravilo ponaša kada je s = 0, i imajte na umu da isto odstupanje u rasponu i u ubrzanom padu nosi sasvim različit kontekst.'],
+  ['ATR uključuje jaz','Ako je jučerašnje zatvaranje bilo 100, a današnji minimum i maksimum 104 i 109, dnevni raspon iznosi 5, dok je true range 9, jer obuhvata i jaz na otvaranju. ATR izglađuje takve raspone i omogućava da planiranu udaljenost do stopa uporedite sa uobičajenim kretanjem cene, dok se smer kretanja procenjuje zasebno.']
+ ]
+});
+Object.assign(appliedNotes, {
+ '2-2/c1':[
+  ['Brži prosek menja i signal i trošak',[
+   'Uz prethodni EMA od 100 i novu cenu od 110, EMA(9) koristi težinu 0,2 i raste na 102, dok EMA(49) koristi težinu 0,04 i raste samo na 100,40. Kraći prozor zato na preokretu često reaguje ranije, ali ista ta osobina u bočnom rasponu proizvodi više kratkih preseka koji se brzo poništavaju. Promenu proseka, sam presek i izvršenje naloga posmatrajte kao tri različita trenutka.'
+  ]]
+ ],
+ '2-2/c2':[
+  ['Osmislite dva različita pravila iz istog RSI',[
+   'Prvo pravilo testira da li se prinosi u narednih pet sesija posle pada RSI-ja ispod 30 razlikuju od prinosa u uporedivim danima. Drugo pravilo kupuje na sledećem otvaranju ako je RSI(2) ispod 10, a zatvaranje iznad SMA(200), i izlazi prema kratkom proseku. Prvo pravilo, dakle, meri uslovni ishod, a drugo generiše tok stvarnih pozicija, i tabela rezultata iz Python vežbe pomaže vam da ove dve računice jasno razlikujete.'
+  ]]
+ ],
+ '2-2/c3':[
+  ['Pročitajte oba preseka na istom primeru',[
+   'Neka MACD raste sa −1,2 na −0,6, a signalna linija sa −1,0 na −0,8, tako da histogram prelazi sa −0,2 na +0,2. Kratki EMA je i dalje ispod dugog, ali se razlika između njih oporavlja brže od signalne linije, što ukazuje na slabljenje pada. U laboratoriji pronađite takvu situaciju i proverite da li je cena do tog dana probila poslednji lokalni otpor.'
+  ]]
+ ],
+ '2-2/c4':[
+  ['Ista cena, različite trake i isti smer bez ATR',[
+   'Za sredinu od 100, standardnu devijaciju 2 i k = 2 donja traka se nalazi na 96, a ako devijacija poraste na 3 uz istu sredinu, donja traka pada na 94. Zatvaranje na 95 se u prvom slučaju nalazi van traka, a u drugom unutar njih, iako se cena nije promenila. Za razliku od traka, ATR raste i posle velikog skoka i posle velikog pada, pa je koristan za procenu veličine pomaka, dok se smer proverava strukturom i zatvaranjem.',
+   'Indikator uvek treba povezati sa konkretnim pravilom. Strategija povratka ka proseku može zahtevati zatvaranje ispod donje trake i izlaz tek iznad srednje, dok strategija proboja koristi sasvim drugi mehanizam, u kome suženje traka prati izlazak iz zone u smeru promene. Ove strategije testirajte odvojeno, kako biste znali koja je hipoteza zaista dala rezultat.'
+  ]]
+ ]
+});
+spojiTok();
