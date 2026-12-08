@@ -81,7 +81,7 @@ stepWidgets.dokumentacija = {
   ], `<div class="ta-readout" data-r></div>
      <p class="ta-feedback" data-f></p>
      <details><summary>Obavezna poglavlja dokumentacije</summary><ul class="pg-doc-outline">${pgDocItems.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join('')}</ul></details>
-     <pre class="pg-template" data-out role="region" aria-label="Generisani šablon dokumentacije"></pre>
+     <pre class="pg-template" data-template role="region" aria-label="Generisani šablon dokumentacije"></pre>
      <div class="ta-controls"><button type="button" class="secondary" data-copy>Kopirajte šablon</button></div>
      <p class="status" role="status" data-status></p>`),
   bind: key => {
@@ -133,7 +133,7 @@ stepWidgets.dokumentacija = {
 
       const parovi = ['EUR/USD', 'USD/JPY', 'GBP/USD', 'AUD/USD'].slice(0, s.inst).join(', ');
       const ime = (pgDocPresets[s.primer] || pgDocPresets.potpun).ime;
-      r.querySelector('[data-out]').textContent = `Dokumentacija strategije „${ime}“
+      r.querySelector('[data-template]').textContent = `Dokumentacija strategije „${ime}“
 Početni kapital 100.000 USD
 
 1. Teorijske osnove
@@ -156,7 +156,7 @@ Početni kapital 100.000 USD
     });
     root.querySelector('[data-copy]').addEventListener('click', async () => {
       const st = root.querySelector('[data-status]');
-      try { await navigator.clipboard.writeText(root.querySelector('[data-out]').textContent); st.textContent = 'Šablon je kopiran.'; }
+      try { await navigator.clipboard.writeText(root.querySelector('[data-template]').textContent); st.textContent = 'Šablon je kopiran.'; }
       catch { st.textContent = 'Kopiranje nije uspelo, pa označite tekst i kopirajte ga ručno.'; }
     });
     return cleanup;

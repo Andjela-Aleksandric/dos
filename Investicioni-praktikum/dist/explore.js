@@ -208,7 +208,7 @@
 
   function figure(spec) {
     figs[spec.id] = spec;
-    const pred = spec.predict ? `<div class="lk-predict lk-sporedno" data-pred><p>${H(spec.predict.q)}</p><div class="lk-seg" data-pred-opts>${spec.predict.options.map(([v, l]) => `<button type="button" data-v="${H(v)}" aria-pressed="false">${H(l)}</button>`).join('')}</div></div>` : '';
+    const pred = '';
     return `<figure class="lk-fig" id="fig-${spec.id}" aria-labelledby="fig-${spec.id}-t">
       <div class="lk-fig-head"><h4 id="fig-${spec.id}-t">${H(spec.title)}</h4>${spec.tag ? `<span class="lk-oznaka">${H(spec.tag)}</span>` : ''}</div>
       <div class="lk-traka" aria-hidden="true"><div data-traka></div></div>
@@ -272,16 +272,6 @@
         .map(([k, v, tone]) => `<span${tone ? ` class="${tone}"` : ''}><small>${H(k)}</small>${H(v)}</span>`).join('');
       root.querySelector('[data-read]').innerHTML = ro.map(([k, v, tone]) => `<div${tone ? ` class="${tone}"` : ''}><dt>${H(k)}</dt><dd>${H(v)}</dd></div>`).join('');
       let paras = spec.explain(p, r, prevP, prevR);
-      if (spec.predict && guess !== null && guessFrom && trigger === 'user') {
-        const res = spec.predict.outcome(guessFrom.p, guessFrom.r, p, r);
-        if (res) {
-          const label = spec.predict.options.find(o => o[0] === guess)?.[1];
-          const hit = res.id === guess;
-          paras = [`<span class="ocek">Vaše očekivanje bilo je „${H(label)}“. Stvarni ishod je „${H(spec.predict.options.find(o => o[0] === res.id)?.[1])}“${hit ? ', isto kao što ste očekivali' : ''}. ${res.text}</span>`, ...paras];
-          guess = null; guessFrom = null;
-          root.querySelectorAll('[data-pred-opts] button').forEach(b => b.setAttribute('aria-pressed', 'false'));
-        }
-      }
       root.querySelector('[data-explain]').innerHTML = paras.map(s => `<p>${s}</p>`).join('');
       if (spec.table && !root.querySelector('[data-tblwrap]').hidden) table(r, p);
       document.querySelectorAll(`[data-lk^="${id}."]`).forEach(el => {
@@ -371,37 +361,8 @@
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
   const qs = {};
-  function questions(id, items) {
-    qs[id] = items;
-    return items.map((q, i) => `<div class="lk-q" data-q="${id}.${i}">
-      <p>${q.q}</p>
-      <div class="lk-q-opts">${q.options.map((o, j) => `<button type="button" data-j="${j}" aria-pressed="false">${o.t}</button>`).join('')}</div>
-      <div class="lk-q-why" data-why hidden aria-live="polite"></div>
-    </div>`).join('');
-  }
-  function bindQuestions(root = document) {
-    root.querySelectorAll('[data-q]').forEach(box => {
-      const [id, i] = box.dataset.q.split('.');
-      const q = qs[id][Number(i)];
-      box.querySelectorAll('[data-j]').forEach(b => b.addEventListener('click', () => {
-        const j = Number(b.dataset.j), o = q.options[j];
-        box.querySelectorAll('[data-j]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        const why = box.querySelector('[data-why]');
-        why.hidden = false;
-        why.innerHTML = `<p class="${o.ok ? 'tacno' : 'netacno'}">${o.ok ? 'Ovo je tačno obrazloženje.' : 'Ovo nije tačno.'}</p><p>${o.why}</p>`
-          + q.options.map((x, k) => k === j ? '' : `<p><strong>${x.ok ? 'Tačan odgovor' : 'Ponuđeno'}</strong> „${x.t}“. ${x.why}</p>`).join('');
-        const d = load();
-        (q.concepts || []).forEach(c => {
-          const s = d[c] || {ok: 0, miss: 0};
-          if (o.ok) s.ok++; else s.miss++;
-          s.t = Date.now();
-          d[c] = s;
-        });
-        save(d);
-        document.dispatchEvent(new CustomEvent('ip-znanje'));
-      }));
-    });
-  }
+  function questions() { return ''; }
+  function bindQuestions() {}
   function conceptState(s) {
     if (!s) return 'jos';
     if (s.ok >= 2 && s.ok > s.miss) return 'razumem';

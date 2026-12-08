@@ -657,8 +657,6 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <div class="lk-zamka"><p><strong>Troškovi su linearni u broju promena.</strong> Gubitak godišnjeg prinosa približno je jednak proizvodu broja promena pozicije godišnje i troška po promeni. Pravilo sa 20 promena godišnje gubi oko 2 procentna poena za svakih 0,1% troška.</p></div>
       <div class="lk-zamka"><p><strong>Sintetička serija nije SPY.</strong> Ona ima iste prve momente i debele repove, ali ne i iste tržišne događaje. Služi da vidite mehanizam pravila, a brojeve za SPY čitate u sledećem delu, iz izvedenih rezultata vežbe.</p></div>
 
-      <h3>Proverite zaključivanje</h3>
-      ${questions('bt-a', qA)}
     </div>`;
   }
 
@@ -706,8 +704,6 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <div class="lk-zamka"><p><strong>Pet pravila nije pet nezavisnih ideja.</strong> Dnevni prinosi RSI(14) 30/50 i Bollinger pravila imaju korelaciju ${fx(D.korelacija.r[2][5], 2)}, jer oba kupuju posle pada ispod proseka, dok MACD &gt; signal i RSI(2) bez filtera imaju korelaciju ${fx(D.korelacija.r[1][3], 2)}. Kombinacija pravila sa visokom korelacijom ne donosi diversifikaciju.</p></div>
       <div class="lk-zamka"><p><strong>Režim tržišta.</strong> RSI(14) 30/50 je po Šarpovom raciju najslabiji na treningu, a najbolji na testu. Poredak pravila na jednom periodu zato nije dokaz da će isti poredak važiti i na sledećem.</p></div>
 
-      <h3>Proverite zaključivanje</h3>
-      ${questions('bt-b', qB)}
       ${renderSveska(11)}
     </div>`;
   }

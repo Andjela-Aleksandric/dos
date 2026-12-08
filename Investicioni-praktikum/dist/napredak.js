@@ -76,19 +76,7 @@
     }).join('');
     const concepts = Object.entries(CONCEPTS).map(([k, label]) => { const s = lk.conceptState(kn[k]); return `<li data-s="${s}">${H(label)} <span class="sr-only">, ${STATES[s]}</span></li>`; }).join('');
 
-    // kratko ponavljanje posle pauze od bar dva dana
-    let review = '';
-    const now = Date.now(), last = d.lastVisit || now;
-    const weak = Object.entries(kn).filter(([, s]) => lk.conceptState(s) === 'vezbam').map(([k]) => k);
-    if (now - last > 2 * 864e5 && weak.length) {
-      // pitanja su u skriptama lekcija, pa ih po potrebi prvo učitavamo
-      if (!pitanjaUcitana && window.ipUcitaj) {
-        pitanjaUcitana = true;
-        Promise.all([ipUcitaj(), ipGrupa('backtest'), ipGrupa('optimizacija')]).then(() => { const m = document.querySelector('#putanja'); if (m) { m.outerHTML = renderPath(); bindHome(); } });
-      }
-      const qs = allQuestions().filter(q => (q.concepts || []).some(c => weak.includes(c))).slice(0, 3);
-      if (qs.length) review = `<div class="ponavljanje"><h3>Kratko ponavljanje</h3><p class="putanja-uvod">Od poslednje posete prošlo je više od dva dana, a ovi pojmovi su vam ostali u stanju „vežbam“.</p>${lk.questions('ponavljanje', qs)}</div>`;
-    }
+    const review = '';
     return `<section class="putanja" id="putanja" aria-labelledby="putanja-t">
       <h2 id="putanja-t">Putanja kroz predmet</h2>
       <p class="putanja-uvod">Predavanja su označena slovom P, a vežbe slovom V, istim redom kao u planu predmeta. Krug je pun kada pročitate sve delove do kraja.</p>

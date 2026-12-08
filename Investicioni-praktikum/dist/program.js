@@ -497,7 +497,7 @@ function renderSteps(item, key) {
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
     ['Primeri', paras(st.practice) + renderSlucaj(item.sourceKey)],
-    ['Proverite zaključivanje', item.kraj ? item.kraj(key) : '']
+    ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);
 }
 function bindSteps(item, key) {
@@ -507,39 +507,6 @@ function bindSteps(item, key) {
   return out;
 }
 
-/* ---------- Kvizovi (iz postojećih i novih celina) ---------- */
-function renderQuiz(item, key) {
-  if (!item.questions?.length) return '';
-  return `<section class="quiz" id="quiz-${key.replace('/', '-')}"><h3>Proveri razumevanje</h3>
-    ${item.questions.map((qq, i) => `<fieldset data-q="${i}"><legend>${i + 1}. ${esc(qq.prompt)}</legend>
-      <div class="options">${qq.options.map((o, j) => `<label><input type="radio" name="q-${key}-${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div>
-      <p class="explanation" hidden></p></fieldset>`).join('')}
-    <p class="quiz-status" role="status"></p></section>`;
-}
-function bindQuiz(item, key) {
-  const root = byId('quiz-' + key.replace('/', '-'));
-  if (!root) return;
-  const status = root.querySelector('.quiz-status');
-  const show = (fs, qq, chosen) => {
-    fs.querySelectorAll('label').forEach((l, j) => {
-      l.classList.toggle('correct-answer', j === qq.correct);
-      l.classList.toggle('wrong-answer', j === chosen && j !== qq.correct);
-    });
-    const ex = fs.querySelector('.explanation');
-    ex.hidden = false;
-    ex.textContent = (chosen === qq.correct ? 'Tačno. ' : 'Nije tačno. ') + qq.why;
-  };
-  const update = () => {
-    const done = item.questions.filter((qq, i) => progress.answers[item.sourceKey + '/q' + i] === qq.correct).length;
-    status.textContent = done + ' od ' + item.questions.length + ' tačnih odgovora.';
-  };
-  item.questions.forEach((qq, i) => {
-    const fs = root.querySelector(`[data-q="${i}"]`), saved = progress.answers[item.sourceKey + '/q' + i];
-    if (Number.isInteger(saved)) { fs.querySelector(`input[value="${saved}"]`).checked = true; show(fs, qq, saved); }
-    fs.addEventListener('change', e => {
-      const v = Number(e.target.value);
-      progress.answers[item.sourceKey + '/q' + i] = v; saveProgress(); show(fs, qq, v); update();
-    });
-  });
-  update();
-}
+/* ---------- Kvizovi isključeni (čisto edukativni prikaz bez testiranja) ---------- */
+function renderQuiz() { return ''; }
+function bindQuiz() {}

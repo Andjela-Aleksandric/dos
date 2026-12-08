@@ -49,9 +49,15 @@
     ctx.strokeStyle = C.line; ctx.lineWidth = 1;
     for (let i = 0; i <= P.length; i++) { ctx.beginPath(); ctx.moveTo(L, T + i * ch); ctx.lineTo(L + K.length * cw, T + i * ch); ctx.stroke(); }
     for (let j = 0; j <= K.length; j++) { ctx.beginPath(); ctx.moveTo(L + j * cw, T); ctx.lineTo(L + j * cw, T + P.length * ch); ctx.stroke(); }
+    const poPolju = new Map();
     oznake.forEach(([i, j, slovo]) => {
+      const klj = i + '/' + j;
+      poPolju.set(klj, poPolju.has(klj) ? poPolju.get(klj) + '/' + slovo : slovo);
+    });
+    poPolju.forEach((tekst, klj) => {
+      const [i, j] = klj.split('/').map(Number);
       ctx.fillStyle = C.ink; ctx.font = 'bold 9px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillText(slovo, L + j * cw + 2, T + i * ch + 1);
+      ctx.fillText(tekst, L + j * cw + 2, T + i * ch + 1);
     });
     ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.strokeRect(L + sel[1] * cw + 1.5, T + sel[0] * ch + 1.5, cw - 3, ch - 3);
     ctx.fillStyle = C.muted; ctx.font = '11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
@@ -76,6 +82,21 @@
         st.root.querySelector('[data-zamrznuto]').textContent = `Zamrznut izbor je ${par(p.p, p.kk)}. Sada možete da pogledate test i ceo period.`;
         st.update('user');
       });
+      const cv = st.root.querySelector('canvas');
+      if (cv) {
+        cv.style.cursor = 'pointer';
+        cv.addEventListener('click', e => {
+          const rect = cv.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          const L = 46, T = 6, B = 34, cw = (rect.width - L - 8) / K.length, ch = (rect.height - T - B) / P.length;
+          const j = Math.floor((x - L) / cw), i = Math.floor((y - T) / ch);
+          if (i >= 0 && i < P.length && j >= 0 && j < K.length) {
+            st.root.querySelector('[data-k="p"]').value = String(P[i]);
+            st.root.querySelector('[data-k="kk"]').value = String(K[j]);
+            st.update('user');
+          }
+        });
+      }
     },
     onReset(st) { st.zamrznuto = null; st.root.querySelector('[data-zamrznuto]').textContent = 'Test i ceo period se prikazuju tek kada zamrznete izabranu kombinaciju.'; },
     params: [
@@ -530,8 +551,6 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <div class="lk-zamka"><p><strong>Šarpov racio umesto prinosa.</strong> Kada bi funkcija cilja bila samo prinos, optimizacija bi birala najrizičnija pravila. Šarpov racio meri prinos po jedinici rizika, ali i on ima standardnu grešku, pa razlike manje od nje ne razlikuju pravila.</p></div>
       <div class="lk-zamka"><p><strong>Nedozvoljene kombinacije.</strong> Kod MACD brzi prosek mora biti kraći od sporog. U svesci takve kombinacije dobijaju NaN ili −9, a ne nulu, da ih izbor nikada ne bi proglasio najboljim.</p></div>
 
-      <h3>Proverite zaključivanje</h3>
-      ${questions('op-a', qA)}
       ${renderSveska(12)}
     </div>`;
   }
@@ -585,9 +604,6 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
         <li><strong>Periodi.</strong> Trening od 2016. do 2021, test od 2022. do 29. novembra 2024, bez ikakve izmene parametara posle otvaranja testa.</li>
         <li><strong>Isprobano.</strong> Mreža od 77 kombinacija, merilo izbora Šarpov racio na treningu, rezultati svih 77 kombinacija u prilogu, seme 0 za genetski algoritam.</li>
       </ul>
-
-      <h3>Proverite zaključivanje</h3>
-      ${questions('op-b', qB)}
     </div>`;
   }
 
