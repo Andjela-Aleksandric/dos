@@ -22,10 +22,9 @@ Object.assign(dopuna, {
       zakljucak: 'Razlika između realne uspešnosti i praga je stvarna marža sigurnosti strategije.'
     },
     citanje: [
-      'Očekivani rezultat je prosečan dobitak ili gubitak po akciji ako se ista odluka ponavlja mnogo puta.',
-      'Prag uspešnosti ne zavisi od stope dobitnih ishoda, već samo od dobitka, gubitka i troška.',
-      'Pomerite stopu dobitnih ishoda tačno na prag i proverite da je očekivani rezultat jednak nuli.',
-      'Povećajte trošak i uočite da prag raste, pa strategija mora biti uspešnija da bi ostala profitabilna.'
+      'Očekivani rezultat je prosečan dobitak ili gubitak po akciji ako se ista odluka ponavlja mnogo puta, dok prag uspešnosti zavisi samo od dobitka, gubitka i troška.',
+      'Pomerite stopu dobitnih ishoda tačno na izračunati prag uspešnosti i proverite da očekivani rezultat iznosi tačno 0.',
+      'Povećajte trošak po akciji sa 0,30 na 1,00 i zapišite za koliko procentnih poena raste prag uspešnosti.'
     ]
   },
   '3-2/c2': {
