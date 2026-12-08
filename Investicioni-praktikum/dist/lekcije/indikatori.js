@@ -1,30 +1,34 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
 Object.assign(koraci, {
   'p8-oscilatori': {
-    context: ['Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a (prethodni delovi ove lekcije), obrađujemo i tri indikatora koja se često koriste u automatskim strategijama: presek dva pokretna proseka (trend), Envelope (odstupanje od proseka) i stohastički oscilator (položaj zatvaranja u rasponu). Ovde ih pretvaramo u precizna pravila.'],
+    context: [
+      'Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a iz prethodnih delova ove lekcije, u automatskim strategijama posebno često se koriste presek dva pokretna proseka za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.'
+    ],
     theory: [
-      'Kod preseka proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći MA pređe preko dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL signal nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo „MA_k > MA_d” opisivalo stanje (režim), a ne događaj preseka.',
-      'Envelope se sastoji od dva pokretna proseka pomerena za fiksni procenat p naviše i naniže. Proboj gornje trake tumači se kao znak za prodaju (kontra-trend, očekivanje povratka ka proseku), proboj donje kao znak za kupovinu. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti.',
-      'Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova, pri čemu 0 znači minimum, a 100 maksimum, dok je %D pokretni prosek linije %K. Presek linija ukazuje na moguću promenu smera, prelazak iznad 80 na ulazak u zonu prekupljenosti, a dugotrajni boravak iznad 80 na snažan uzlazni trend. Analogno tome, prelazak ispod 20 označava zonu preprodatosti, a boravak ispod 20 snažan silazni trend.'
+      'Kod preseka pokretnih proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA_k > MA_d opisivalo stanje režima, a ne trenutak preseka.',
+      'Envelope postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.',
+      'Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog.'
     ],
     formulas: [
-      ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)'],
-      ['Envelope', 'gornja = MA · (1 + p),  donja = MA · (1 − p)'],
-      ['Stochastic %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL, HH: najniži minimum i najviši maksimum n barova'],
-      ['Stochastic %D', '%D = SMA_m(%K)', 'usporeni: %K se prethodno izgladi sa 3']
+      ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)', 'događaj preseka zahteva proveru dva uzastopna bara'],
+      ['Envelope trake', 'gornja = MA · (1 + p),  donja = MA · (1 − p)', 'fiksno procentualno odstupanje od proseka'],
+      ['Stochastic %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL i HH su najniži minimum i najviši maksimum u n barova'],
+      ['Stochastic %D', '%D = SMA_m(%K)', 'kod usporenog oscilatora %K se prethodno izgladi sa 3']
     ],
-    note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona. U silaznom trendu to može trajati više barova, pa sam prag ne potvrđuje preokret. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
-    exampleIntro: ['Sledeća strategija kombinuje više indikatora, a njena logika može se rekonstruisati na sledeći način:'],
+    note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona i u silaznom trendu može trajati više barova. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
+    exampleIntro: ['Razložimo logiku strategije koja kombinuje pokretni prosek, Envelope traku i stohastički oscilator.'],
     guided: [
-      'BUY nastaje kada je na prethodnom baru MA(20) bio iznad donje Envelope(10) trake, a na tekućem je ispod nje, što znači da je prosek „propao“ kroz donju traku, uz dodatni uslov da je prethodni bar bio izrazito silazni (Open = High).',
-      'SELL signal nastaje kada je stohastički oscilator iznad 80, što ukazuje na zonu prekupljenosti.',
-      'Izlaz iz pozicije nastupa na nivou TP ili SL.',
-      'Pre testiranja treba uočiti da je BUY uslov kontra-trend strategija (kupovina tokom pada), dok je SELL zasnovan na prekupljenosti koja u snažnom trendu može potrajati, pa pravila nisu simetrična i moraju se testirati odvojeno.'
+      ['Definišite ulazni BUY uslov.', 'BUY nastaje kada je na prethodnom baru MA(20) bio iznad donje Envelope(10) trake, a na tekućem je ispod nje, uz dodatni uslov da je prethodni bar bio izrazito silazni (Open = High).'],
+      ['Definišite ulazni SELL uslov.', 'SELL signal nastaje kada stohastički oscilator pređe iznad 80, što označava ulazak u zonu prekupljenosti.'],
+      ['Odredite mehanizam izlaza.', 'Pozicija se zatvara dostizanjem unapred zadatog nivoa TP ili SL.'],
+      ['Proverite simetriju pravila pre testa.', 'BUY uslov deluje kontra-trend (kupovina tokom pada), dok SELL reaguje na prekupljenost koja u snažnom trendu može potrajati, pa svaki smer treba testirati i odvojeno.']
     ],
-    experiment: ['Prebacujte indikatore i menjajte periode. Posebno uočite koliko preseka MA nastaje u bočnom delu serije i koliko dugo Stochastic ostaje u zonama tokom trenda.'],
-    practice: ['Oscilatori (Stochastic, RSI) rade bolje u bočnom tržištu, dok indikatori trenda (presek MA) rade bolje u trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski signal prihvata samo u smeru dužeg trenda, na primer BUY na preprodatosti samo kada je cena iznad MA(200).'],
-    pitfalls: ['Presek definisan samo uslovom na tekućem baru (stanje umesto događaja).', 'Prodaja čim Stochastic pređe 80 u snažnom trendu.', 'Envelope sa istim p za mirne i burne periode.', 'Kombinovanje mnogo indikatora bez testa svakog dela.'],
-    task: 'Zapišite potpuno pravilo „Stochastic presek ispod 20 u smeru MA(50)” sa ulazom na otvaranju sledećeg bara i izlazom na TP/SL. Prebrojte u simulaciji koliko signala daje svaki deo pravila odvojeno.'
+    experiment: [
+      'Ostavite seriju sa semenom 3 i u prikazu „Presek kraćeg i dužeg MA“ zapišite broj preseka naviše i naniže za MA(5) i MA(20), a zatim povećajte kraći MA na 10 i duži na 40 i uporedite ukupan broj preseka. Potom prebacite indikator na „Stohastički oscilator %K / %D“ (periodi 14 i 3, seme 3) i zapišite broj barova iznad 80, broj barova ispod 20 i ukupan broj signala.'
+    ],
+    practice: [
+      'Oscilatori poput Stochastic-a i RSI-ja pouzdaniji su u bočnom tržištu, dok indikatori trenda poput preseka MA bolje rade u izraženom trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski BUY signal prihvata samo kada cena potvrđuje uzlazni dugoročni trend, na primer iznad MA(200).'
+    ]
   }
 });
 /* Simulacije ove lekcije */
@@ -201,7 +205,7 @@ Object.assign(dopuna, {
   },
   '2-2/c5': {
     teorija: [
-      'ATR (prosečni pravi raspon) meri uobičajenu veličinu dnevnog kretanja cene, uključujući i jazove između dana. Pravi raspon je najveća od tri veličine: dnevnog raspona, rastojanja od prethodnog zatvaranja do današnjeg maksimuma i rastojanja od prethodnog zatvaranja do današnjeg minimuma. Tako se jaz posle vesti uračunava u volatilnost, iako se ne vidi unutar same sveće.',
+      'ATR (prosečni pravi raspon) meri uobičajenu veličinu dnevnog kretanja cene, uključujući i jazove između dana. Pravi raspon je najveća od tri veličine, odnosno dnevnog raspona, rastojanja od prethodnog zatvaranja do današnjeg maksimuma i rastojanja od prethodnog zatvaranja do današnjeg minimuma. Tako se jaz posle vesti uračunava u volatilnost, iako se ne vidi unutar same sveće.',
       'ATR se ne koristi za predviđanje smera, već za prilagođavanje rizika. Zaštitni nalog postavljen na 2 · ATR od ulaza automatski je širi u burnim, a uži u mirnim periodima, pa je udaljenost stopa uporediva u jedinicama ATR-a. Učestalost aktiviranja i dalje zavisi od raspodele kretanja, jaza i tržišnog režima. Isto važi za veličinu pozicije, koja se može računati tako da gubitak do zaštitnog naloga bude fiksan procenat kapitala.'
     ],
     formule: [
@@ -252,10 +256,6 @@ Object.assign(dopuna, {
     ]
   },
   'p8-oscilatori': {
-    teorija: [
-      'Presek pokretnih proseka je trend-sledbenička metoda. Kada kraći prosek pređe iznad dužeg, kratkoročni zamah je postao jači od dugoročnog, pa se signal tumači kao početak rastućeg trenda. Envelope postavlja trake na fiksnom procentualnom rastojanju od proseka, pa zatvaranje izvan trake ukazuje na neuobičajeno udaljavanje cene od proseka.',
-      'Stochastic oscilator meri gde se trenutno zatvaranje nalazi u odnosu na raspon poslednjih n perioda. Vrednost blizu 100 znači da je zatvaranje blizu najvišeg nivoa raspona, a blizu 0 da je blizu najnižeg. Linija %D je prosek linije %K i služi kao signalna linija. Kao i RSI, Stochastic je koristan u bočnom kretanju, a u jakom trendu može dugo ostati u ekstremnoj zoni.'
-    ],
     primer: {
       naslov: 'Računanje Stochastic-a',
       uvod: 'U poslednjih 14 dana maksimum je 1,1050, minimum 1,0900, a današnje zatvaranje 1,1020.',
@@ -268,11 +268,9 @@ Object.assign(dopuna, {
       zakljucak: 'Stochastic ne govori da je cena previsoka, već samo gde je zatvaranje u odnosu na nedavni raspon, pa je informativniji kada se poklapa sa nivoima podrške ili otpora.'
     },
     citanje: [
-      'Na grafikonu cene označeni su signali izabranog indikatora, zeleni za kupovinu i crveni za prodaju, a brojači prikazuju koliko ih je bilo.',
-      'Kod preseka proseka povećajte razliku između perioda i uočite da je preseka manje, ali da dolaze kasnije.',
-      'Kod Envelope trake povećajte procenat i pratite kako broj zatvaranja izvan trake opada. Prag treba da odražava uobičajenu volatilnost instrumenta.',
-      'Kod Stochastic-a pratite odnos %K i %D u zonama iznad 80 i ispod 20 i uporedite signale sa narednim kretanjem cene.',
-      'Promenite seme serije i proverite da li isti parametri daju sličan broj signala, jer nestabilan broj signala ukazuje na osetljivost na šum.'
+      'Na grafikonu cene strelice naviše označavaju signale za kupovinu, a strelice naniže signale za prodaju, dok brojači ispod prikazuju ukupan broj signala.',
+      'Kod preseka proseka povećajte periode MA i uočite da broj preseka opada, ali signali dolaze kasnije.',
+      'Kod Stochastic-a pratite koliko barova ostaje iznad 80 ili ispod 20 i koliko preseka linija %K i %D nastaje unutar tih zona.'
     ]
   }
 });
@@ -483,7 +481,7 @@ Object.assign(praksaPrimeri, {
     'Upravnici fondova ATR koriste i za poređenje volatilnosti različitih instrumenata, pa u portfoliju sa više valutnih parova manju poziciju dobijaju oni čiji je ATR, izražen u procentima cene, veći.'
   ],
   '2-5/c2': [
-    'U praksi se nekoliko indikatora obično posmatra zajedno na istom grafikonu, ali iskusni analitičari biraju po jedan indikator za svaku dimenziju: pokretne proseke za trend, RSI ili MACD za zamah, ATR za volatilnost i obim za potvrdu. Tako izbegavaju da im tri indikatora izvedena iz iste cene daju lažan utisak tri nezavisne potvrde.',
+    'U praksi se nekoliko indikatora obično posmatra zajedno na istom grafikonu, ali iskusni analitičari biraju po jedan indikator za svaku dimenziju, odnosno pokretne proseke za trend, RSI ili MACD za zamah, ATR za volatilnost i obim za potvrdu. Tako izbegavaju da im tri indikatora izvedena iz iste cene daju lažan utisak tri nezavisne potvrde.',
     'Pri pisanju istraživačkog izveštaja o preokretu uobičajeno je da se za svaki indikator navede tačan trenutak signala, kako bi čitalac mogao da proceni koliko je svaki od njih kasnio za cenom.'
   ]
 });
