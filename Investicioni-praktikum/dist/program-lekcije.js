@@ -157,19 +157,21 @@ const backtestSections = [
     () => lk.questions('bt-b', window.lekcijaBacktest.qB) + renderSveska(11))
 ];
 
-/* ===== Strategije ===== */
-const strategijaSections = [
+/* ===== Strategija i optimizacija ===== */
+const optimizacijaSections = [
   stepSection('p12-trenddoji', 'Kompletna strategija „Trend i doji”', null, 'trenddoji', [
-    q('Kada strategija „Trend i doji” otvara BUY?', ['Kad je trend uzlazni i pojavi se doji', 'Kad je trend silazni i pojavi se doji', 'Na svakom doji-ju', 'Kad SMA raste'], 1, 'Doji posle silaznog trenda tumači se kao kraj pada - pozicija suprotna trendu.'),
-    q('Najbolja kombinacija u izvornom testu imala je PF 4,2 na 24 naloga. Šta je ispravan zaključak?', ['Strategija je dokazano profitabilna', 'Rezultat je obećavajući, ali nepouzdan - potreban je test na novom periodu i drugim parovima', 'Treba povećati lot', 'PF je pogrešno izračunat'], 1, 'Mali broj naloga i mnogo isprobanih kombinacija.')
-  ])
+    q('Kada strategija „Trend i doji” otvara BUY poziciju?', ['Kada je trend uzlazni i pojavi se doji', 'Kada je trend silazni i pojavi se doji', 'Na svakoj doji sveći', 'Čim SMA poraste'], 1, 'Doji posle silaznog trenda tumači se kao slabljenje pada, pa se otvara kupovna pozicija suprotna trendu.'),
+    q('Najbolja kombinacija u izvornom testu imala je profitni faktor 4,2 na 24 naloga. Šta je ispravan zaključak?', ['Strategija je dokazano profitabilna', 'Rezultat je obećavajući, ali nepouzdan, pa je potreban test na novom periodu i drugim parovima', 'Treba odmah povećati veličinu lota', 'Profitni faktor je pogrešno izračunat'], 1, 'Mali broj naloga i hiljade isprobanih kombinacija znače da je deo rezultata verovatno slučajan.')
+  ]),
+  stepSection('termin-12', 'Mreža parametara i izdvojeni test', null, ['opMapa', 'opProzor', 'opSreca'], [], [],
+    () => lk.questions('op-a', window.lekcijaOptimizacija.qA) + renderSveska(12)),
+  stepSection('v10-optimizacija2d', 'Optimizacija dva parametra i 2D mape rezultata', null, 'optimizacija2d', [
+    q('Zašto biramo polje na platou, a ne izolovan maksimum?', ['Zbog brzine proračuna', 'Jer je stabilna oblast dobrih suseda manje verovatno posledica šuma', 'Jer uvek ima najviše naloga', 'Nema razlike između vrha i platoa'], 1, 'Okolina dobrih rezultata ukazuje na otpornost strategije na male promene tržišta.'),
+    q('Kada je dozvoljeno pogledati rezultat na test periodu?', ['Pre izbora parametara', 'Tokom pretrage mreže', 'Tek posle zamrzavanja izabranih parametara', 'Nikada'], 2, 'Ako test utiče na izbor, prestaje da bude nezavisna provera.')
+  ]),
+  stepSection('2-4/c3', 'Pretraga parametara i provere izbora', null, ['opGenetski', 'opWf'], [], [],
+    () => lk.questions('op-b', window.lekcijaOptimizacija.qB))
 ];
-
-/* V10 / V12 · dopuna lekcije Optimizacija */
-const optimizacija2dStep = stepSection('v10-optimizacija2d', 'Optimizacija dva parametra i 2D mape rezultata', null, 'optimizacija2d', [
-  q('Zašto biramo polje na „platou”, a ne izolovan maksimum?', ['Zbog brzine', 'Jer je stabilan rezultat manje verovatno posledica šuma', 'Jer ima više naloga', 'Nema razlike'], 1, 'Okolina dobrih rezultata ukazuje na stvarnu, a ne slučajnu zavisnost.'),
-  q('Kada je dozvoljeno pogledati rezultat na test periodu?', ['Pre izbora', 'Tokom izbora', 'Tek posle zamrzavanja izabranih parametara', 'Nikada'], 2, 'Inače test postaje deo optimizacije.')
-]);
 
 /* ===== Dokumentacija ===== */
 const dokumentacijaSections = [

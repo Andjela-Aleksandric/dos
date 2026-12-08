@@ -82,12 +82,8 @@ const course = [
     backtestSections, 'Uporedite pravilo kupovine posle pada i RSI strategiju sa trend filterom na istom periodu, prema broju naloga, neto prinosu, profitnom faktoru i maksimalnom padu kapitala.'),
 
   combinedLesson('optimizacija','Strategija i optimizacija',
-    'Razvoj kompletne strategije, od opisa do testa, i izbor parametara na način koji omogućava da rezultat izdrži i proveru na periodu koji nismo koristili.',[
-    ...strategijaSections,
-    {title:'Mreža parametara i izdvojeni test',sourceKey:'termin-12',lk:lazyLk('a','lekcijaOptimizacija'),refs:[]},
-    optimizacija2dStep,
-    {title:'Pretraga parametara i provere izbora',sourceKey:'2-4/c3',lk:lazyLk('b','lekcijaOptimizacija'),refs:[]}
-  ], 'Izaberite kombinaciju parametara sa mape, zapišite njen rezultat i rezultate dve susedne kombinacije, i tek nakon toga otkrijte rezultat testa.'),
+    'Razvoj kompletne strategije, od opisa do testa, i izbor parametara na način koji omogućava da rezultat izdrži i proveru na periodu koji nismo koristili.',
+    optimizacijaSections, 'Izaberite kombinaciju parametara sa mape, zapišite njen rezultat i rezultate dve susedne kombinacije, i tek nakon toga otkrijte rezultat testa.'),
 
   combinedLesson('rizik','Plan trgovine i rizik',
     'Ideju o ulaganju u akciju pretvaramo u odluku sa procenjenim ishodima, veličinom pozicije i jasno definisanim uslovom za promenu plana.',[
