@@ -15,7 +15,7 @@ const file = path.join(dist, 'styles.css');
 let css = fs.readFileSync(file, 'utf8');
 css = css.replace(/\n\/\* tokeni boja: generisano[\s\S]*?\/\* kraj tokena \*\/\n/, '\n');
 
-const FON = {'var(--dark)': '#032943', 'var(--mint)': '#0edbac', 'var(--navy-2)': '#0b3a5c'};
+const FON = {'var(--dark)': '#032943', 'var(--mint)': '#7cc4eb', 'var(--navy-2)': '#0b3a5c'};
 const fonRule = sel => sel.split(',').every(s => /^\s*(\.top(?![\w-])|\.top-link|\.site-header|\.site-footer|\.footer-|footer|\.skip)/.test(s));
 const colorRe = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\bwhite\b(?![-\w])/g;
 const used = new Set();

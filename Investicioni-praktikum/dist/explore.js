@@ -97,8 +97,8 @@
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   const C = () => ({
     ink: css('--tinta') || '#1a1d1a', muted: css('--tinta-2') || '#4f534c', line: css('--linija') || '#e3ddcf',
-    green: css('--zelena-2') || '#1f6b47', gold: css('--zlatna') || '#b68d40', red: css('--crvena') || '#a8402f',
-    paper: css('--list') || '#fffefb', soft: css('--povrsina') || '#f3efe5', dark: css('--zelena') || '#14452f'
+    green: css('--zelena-2') || '#0967a0', gold: css('--zlatna') || '#0967a0', red: css('--crvena') || '#a8402f',
+    paper: css('--list') || '#fffefb', soft: css('--povrsina') || '#eaf0f5', dark: css('--zelena') || '#032943'
   });
 
   // Jednostavan linijski grafikon sa jednim ili više panela, senčenjem i oznakama.

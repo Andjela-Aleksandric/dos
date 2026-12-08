@@ -65,25 +65,25 @@
     return pts[pts.length - 1][1];
   };
 
-  const INK = 145, PAPER = 88, GREEN = 158, GOLD = 78;
+  const INK = 232, PAPER = 232, BLUE = 238, GOLD = 78;
 
   function mapLight([L, C, h]) {
     if (C < 0.025) {
-      // neutralne sive postaju tople, a tamne prelaze u ton teksta #1A1D1A
-      if (L > 0.985) return [0.993, 0.006, PAPER];
-      if (L > 0.9) return [0.975 - (1 - L) * 0.3, 0.008, PAPER];
-      if (L < 0.4) return [Math.max(L, 0.2), 0.008, INK];
-      return [L, 0.01, PAPER];
+      // neutralne sive sa blagim hladnim tonom usklađenim sa plavom
+      if (L > 0.985) return [0.996, 0.003, PAPER];
+      if (L > 0.9) return [0.975 - (1 - L) * 0.25, 0.006, PAPER];
+      if (L < 0.4) return [Math.max(L, 0.2), 0.01, INK];
+      return [L, 0.008, PAPER];
     }
     if (h >= 185 && h <= 275) {
-      // FON plava postaje tamnozelena, svetle plave postaju zelenkasti tonovi papira
-      if (L > 0.88) return [L, Math.min(C, 0.03) * 0.8, 120];
-      return [L * 0.95, C * 0.8, GREEN];
+      // zadržavamo FON plavu paletu bez pretvaranja u zelenu
+      if (L > 0.88) return [L, Math.min(C, 0.03) * 0.85, BLUE];
+      return [L, C, BLUE];
     }
     if (h > 150 && h < 185) {
-      // mint akcenat postaje zagasito zlatna
-      if (L > 0.88) return [L, Math.min(C, 0.04), GOLD + 10];
-      return [Math.min(L, 0.62), Math.min(C, 0.11), GOLD];
+      // mint akcenat prelazi u svetloplavu
+      if (L > 0.88) return [L, Math.min(C, 0.04), BLUE];
+      return [Math.min(L, 0.68), Math.min(C, 0.11), BLUE];
     }
     return [L, C, h];
   }
@@ -104,9 +104,9 @@
 
   // tačne vrednosti iz palete za boje koje nose osnovu stranice
   const EXACT = {
-    'f5f7f9': 'faf8f3', 'f0f2f4': 'faf8f3', 'f6f4ec': 'faf8f3', 'ffffff': 'fffefb',
-    '292929': '1a1d1a', '13222c': '1a1d1a', '12212b': '1a1d1a',
-    '032943': '14452f', '10222f': '14452f', '0edbac': 'b68d40'
+    'f5f7f9': 'f4f7fa', 'f0f2f4': 'f4f7fa', 'f6f4ec': 'f4f7fa', 'ffffff': 'ffffff',
+    '292929': '13222c', '13222c': '13222c', '12212b': '13222c',
+    '032943': '032943', '10222f': '032943', '0edbac': '0967a0'
   };
 
   function map(color, mode = 'light') {

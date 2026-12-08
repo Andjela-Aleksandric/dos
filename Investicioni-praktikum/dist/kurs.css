@@ -18,24 +18,32 @@
   --serif:"Newsreader","Source Serif 4",Georgia,serif;
   --sans:"IBM Plex Sans","Inter",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --papir:#faf8f3;--list:#fffefb;--tinta:#1a1d1a;--tinta-2:#4f534c;--zelena:#14452f;--zelena-2:#1f6b47;
-  --zlatna:#b68d40;--zlatna-tekst:#8a6a2e;--crvena:#a8402f;--linija:#e3ddcf;--linija-2:#cfc6b2;--povrsina:#f3efe5;
-  --fon-navy:#032943;--fon-mint:#0edbac;
+  --papir:#f4f7fa;--list:#ffffff;--tinta:#13222c;--tinta-2:#455866;--zelena:#032943;--zelena-2:#0967a0;
+  --zlatna:#0967a0;--zlatna-tekst:#0b4f7c;--crvena:#a8402f;--linija:#d6e0e8;--linija-2:#bccbd6;--povrsina:#eaf0f5;
+  --fon-navy:#032943;--fon-mint:#7cc4eb;
   color-scheme:light
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --papir:#1b1c19;--list:#232420;--tinta:#e9e5da;--tinta-2:#bdb8ab;--zelena:#8fd0aa;--zelena-2:#a7dcbd;
-  --zlatna:#c9a35c;--zlatna-tekst:#d8b673;--crvena:#f08a78;--linija:#3a3a33;--linija-2:#4d4c43;--povrsina:#2a2b26;color-scheme:dark}}
+  --papir:#111922;--list:#18232f;--tinta:#e8eef4;--tinta-2:#b0c0ce;--zelena:#7cc4eb;--zelena-2:#a2d6f2;
+  --zlatna:#7cc4eb;--zlatna-tekst:#9ad1ef;--crvena:#f08a78;--linija:#2a3a4a;--linija-2:#3b4f63;--povrsina:#1e2c3a;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --papir:#1b1c19;--list:#232420;--tinta:#e9e5da;--tinta-2:#bdb8ab;--zelena:#8fd0aa;--zelena-2:#a7dcbd;
-  --zlatna:#c9a35c;--zlatna-tekst:#d8b673;--crvena:#f08a78;--linija:#3a3a33;--linija-2:#4d4c43;--povrsina:#2a2b26;color-scheme:dark}
+  --papir:#111922;--list:#18232f;--tinta:#e8eef4;--tinta-2:#b0c0ce;--zelena:#7cc4eb;--zelena-2:#a2d6f2;
+  --zlatna:#7cc4eb;--zlatna-tekst:#9ad1ef;--crvena:#f08a78;--linija:#2a3a4a;--linija-2:#3b4f63;--povrsina:#1e2c3a;color-scheme:dark}
 
-/* Jedna ujednačena boja za sve lekcije i module u obe teme (bez preliva i mešanja boja) */
+/* Jedna ujednačena plava boja za naslovnu stranu, module i sve lekcije (bez zelene i bez preliva) */
+.hero{background:#032943!important;color:#ffffff}
+.hero h1{color:#ffffff}
+.hero .eyebrow{color:#9ad1ef}
+.hero p:not(.eyebrow){color:#dce7f0}
+.hero mark{color:#9ad1ef}
+.hero mark::after,.hero h1 mark::after{background:#7cc4eb!important}
+.site-footer{border-top-color:#7cc4eb}
+.site-footer a:is(:hover,:focus-visible){color:#9ad1ef}
 [data-theme="osnove"],[data-topic="osnove"],body[data-modul="osnove"],
 [data-theme="analiza"],[data-topic="analiza"],body[data-modul="analiza"],
 [data-theme="strategije"],[data-topic="strategije"],body[data-modul="strategije"]{
-  --mod:#14452f;--mod-soft:#e6f0eb;--mod-deep:#14452f;
-  --mod-banner:#14452f;--mod-eyebrow:#e0c686;--mod-title:#ffffff;--mod-lead:#e6eee9
+  --mod:#032943;--mod-soft:#e6f0f7;--mod-deep:#032943;
+  --mod-banner:#032943;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#dce7f0
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) [data-theme="osnove"],
@@ -47,8 +55,8 @@
   :root:not([data-theme="light"]) [data-theme="strategije"],
   :root:not([data-theme="light"]) [data-topic="strategije"],
   :root:not([data-theme="light"]) body[data-modul="strategije"]{
-    --mod:#8fd0aa;--mod-soft:#223028;--mod-deep:#183024;
-    --mod-banner:#183024;--mod-eyebrow:#e0c686;--mod-title:#f3f6f4;--mod-lead:#d4dfd8
+    --mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;
+    --mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#f2f6fa;--mod-lead:#cfe0ec
   }
 }
 :root[data-theme="dark"] [data-theme="osnove"],
@@ -60,8 +68,8 @@
 :root[data-theme="dark"] [data-theme="strategije"],
 :root[data-theme="dark"] [data-topic="strategije"],
 :root[data-theme="dark"] body[data-modul="strategije"]{
-  --mod:#8fd0aa;--mod-soft:#223028;--mod-deep:#183024;
-  --mod-banner:#183024;--mod-eyebrow:#e0c686;--mod-title:#f3f6f4;--mod-lead:#d4dfd8
+  --mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;
+  --mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#f2f6fa;--mod-lead:#cfe0ec
 }
 body[data-modul] .lesson-header{background:var(--mod-banner);color:var(--mod-title);box-shadow:none}
 body[data-modul] .lesson-header h2{color:var(--mod-title)}
@@ -300,3 +308,5 @@ span[data-tex]:not([data-done]) .tex-izvor{display:inline-block;max-width:7em;ov
 .pg-presets button[aria-pressed="true"]{background:var(--zelena);border-color:var(--zelena);color:var(--list)}
 .pg-case-walk-uvod{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
 .pg-case-tok li{cursor:pointer}
+.sidebar-modules details[data-topic] .pg-side-parts a[aria-current="step"]{color:var(--mod-title)}
+.pg-presets-uvod{color:var(--tinta-2)}
