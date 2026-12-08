@@ -30,22 +30,45 @@
   --papir:#1b1c19;--list:#232420;--tinta:#e9e5da;--tinta-2:#bdb8ab;--zelena:#8fd0aa;--zelena-2:#a7dcbd;
   --zlatna:#c9a35c;--zlatna-tekst:#d8b673;--crvena:#f08a78;--linija:#3a3a33;--linija-2:#4d4c43;--povrsina:#2a2b26;color-scheme:dark}
 
-/* Jednobojna zaglavlja lekcija po modulu za obe teme (bez preliva) */
-body[data-modul="osnove"]{--mod-banner:#134e63;--mod-accent:#5cc8e6;--mod-eyebrow:#9ee2f5;--mod-title:#ffffff;--mod-lead:#e6f3f7}
-body[data-modul="analiza"]{--mod-banner:#144d38;--mod-accent:#52c99d;--mod-eyebrow:#8ee6c3;--mod-title:#ffffff;--mod-lead:#e4f5ee}
-body[data-modul="strategije"]{--mod-banner:#382866;--mod-accent:#b39ddb;--mod-eyebrow:#d1c2f0;--mod-title:#ffffff;--mod-lead:#ece8f7}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) body[data-modul="osnove"]{--mod-banner:#153442;--mod-accent:#6ecbe3;--mod-eyebrow:#8dd8ec;--mod-title:#f3f7f9;--mod-lead:#d0e0e8}
-  :root:not([data-theme="light"]) body[data-modul="analiza"]{--mod-banner:#16372b;--mod-accent:#66d1a5;--mod-eyebrow:#87dfb9;--mod-title:#f2f8f5;--mod-lead:#cfe3da}
-  :root:not([data-theme="light"]) body[data-modul="strategije"]{--mod-banner:#2b2147;--mod-accent:#b9a4e8;--mod-eyebrow:#cbbaf2;--mod-title:#f5f2fa;--mod-lead:#dcd4ee}
+/* Jedna ujednačena boja za sve lekcije i module u obe teme (bez preliva i mešanja boja) */
+[data-theme="osnove"],[data-topic="osnove"],body[data-modul="osnove"],
+[data-theme="analiza"],[data-topic="analiza"],body[data-modul="analiza"],
+[data-theme="strategije"],[data-topic="strategije"],body[data-modul="strategije"]{
+  --mod:#14452f;--mod-soft:#e6f0eb;--mod-deep:#14452f;
+  --mod-banner:#14452f;--mod-eyebrow:#e0c686;--mod-title:#ffffff;--mod-lead:#e6eee9
 }
-:root[data-theme="dark"] body[data-modul="osnove"]{--mod-banner:#153442;--mod-accent:#6ecbe3;--mod-eyebrow:#8dd8ec;--mod-title:#f3f7f9;--mod-lead:#d0e0e8}
-:root[data-theme="dark"] body[data-modul="analiza"]{--mod-banner:#16372b;--mod-accent:#66d1a5;--mod-eyebrow:#87dfb9;--mod-title:#f2f8f5;--mod-lead:#cfe3da}
-:root[data-theme="dark"] body[data-modul="strategije"]{--mod-banner:#2b2147;--mod-accent:#b9a4e8;--mod-eyebrow:#cbbaf2;--mod-title:#f5f2fa;--mod-lead:#dcd4ee}
-body[data-modul] .lesson-header{background:var(--mod-banner);color:var(--mod-title);box-shadow:inset 0 5px 0 var(--mod-accent)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) [data-theme="osnove"],
+  :root:not([data-theme="light"]) [data-topic="osnove"],
+  :root:not([data-theme="light"]) body[data-modul="osnove"],
+  :root:not([data-theme="light"]) [data-theme="analiza"],
+  :root:not([data-theme="light"]) [data-topic="analiza"],
+  :root:not([data-theme="light"]) body[data-modul="analiza"],
+  :root:not([data-theme="light"]) [data-theme="strategije"],
+  :root:not([data-theme="light"]) [data-topic="strategije"],
+  :root:not([data-theme="light"]) body[data-modul="strategije"]{
+    --mod:#8fd0aa;--mod-soft:#223028;--mod-deep:#183024;
+    --mod-banner:#183024;--mod-eyebrow:#e0c686;--mod-title:#f3f6f4;--mod-lead:#d4dfd8
+  }
+}
+:root[data-theme="dark"] [data-theme="osnove"],
+:root[data-theme="dark"] [data-topic="osnove"],
+:root[data-theme="dark"] body[data-modul="osnove"],
+:root[data-theme="dark"] [data-theme="analiza"],
+:root[data-theme="dark"] [data-topic="analiza"],
+:root[data-theme="dark"] body[data-modul="analiza"],
+:root[data-theme="dark"] [data-theme="strategije"],
+:root[data-theme="dark"] [data-topic="strategije"],
+:root[data-theme="dark"] body[data-modul="strategije"]{
+  --mod:#8fd0aa;--mod-soft:#223028;--mod-deep:#183024;
+  --mod-banner:#183024;--mod-eyebrow:#e0c686;--mod-title:#f3f6f4;--mod-lead:#d4dfd8
+}
+body[data-modul] .lesson-header{background:var(--mod-banner);color:var(--mod-title);box-shadow:none}
 body[data-modul] .lesson-header h2{color:var(--mod-title)}
 body[data-modul] .lesson-header .lesson-module,body[data-modul] .lesson-header .eyebrow{color:var(--mod-eyebrow)}
 body[data-modul] .lesson-header .lead,body[data-modul] .lesson-header p:not(.lesson-module):not(.eyebrow){color:var(--mod-lead)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sidebar-modules details[data-topic]>summary{color:var(--mod)}}
+:root[data-theme="dark"] .sidebar-modules details[data-topic]>summary{color:var(--mod)}
 .pg-lab .ta-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
 .pg-lab .ta-heading>*{min-width:0;max-width:100%}
 .pg-template{box-sizing:border-box;max-width:100%;overflow-x:auto}

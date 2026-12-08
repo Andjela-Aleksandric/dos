@@ -132,7 +132,7 @@
 
   function onRoute() {
     setTimeout(() => {
-      mountHome(); trackLesson();
+      trackLesson();
       const pd = document.getElementById('print-dno');
       if (pd) pd.textContent = 'Lekcija je odštampana sa adrese ' + location.href + ' · Dinamika organizacionih sistema, Katedra za upravljanje sistemima';
     }, 0);
