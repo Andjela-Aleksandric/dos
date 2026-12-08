@@ -93,8 +93,8 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
       const up = cy > T + 40;
       let ty = vrh ? T + 6 : up ? cy - 16 : cy + 24;
       // susedne oznake na istoj visini spuštamo u sledeći red da se tekst ne preklapa
-      const sir = String(m.tekst).length * 6.6;
-      while (zauzeto.some(z => Math.abs(z.y - ty) < 13 && Math.abs(z.x - cx) < (z.s + sir) / 2 + 6)) ty += vrh || !up ? 14 : -14;
+      const sir = String(m.tekst).length * 7.2;
+      while (zauzeto.some(z => Math.abs(z.y - ty) < 16 && Math.abs(z.x - cx) < (z.s + sir) / 2 + 8)) ty += vrh || !up ? 18 : -18;
       zauzeto.push({x: cx, y: ty, s: sir});
       const anchor = cx > W - 150 ? 'end' : cx < L + 90 ? 'start' : 'middle';
       return `<g class="mk r-${m.uloga || 'osnova'}"><circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="${c}" stroke-width="2.4"/><text class="mk-t" x="${cx}" y="${ty}" text-anchor="${anchor}" fill="${c}">${e(m.tekst)}</text></g>`;

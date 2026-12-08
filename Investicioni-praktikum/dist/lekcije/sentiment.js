@@ -47,7 +47,7 @@ stepWidgets.sentiment = {
     root.querySelector('[data-out="bear"]').textContent = String(bears);
     const spread = s.bull - bears;
     /* Ilustrativni dugoročni proseci i standardne devijacije, ne zvanični podaci. */
-    const z = [(spread - 6) / 15, (s.pc - 0.95) / 0.18 * -1, (s.vol - 19) / 7 * -1];
+    const z = [((spread - 6) / 15) || 0, ((0.95 - s.pc) / 0.18) || 0, ((19 - s.vol) / 7) || 0];
     const names = ['Bull − bear', 'Put/call', 'Volatilnost', 'Indeks'];
     const comp = pgMean(z);
     pgChart(root.querySelector('[data-c]'), {height: 200, n: 4, xTick: i => names[i],
