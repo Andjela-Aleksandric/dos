@@ -37,7 +37,8 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
     let out = '';
     for (const v of ticks(lo, hi)) {
       const y = T + (H - T - B) * (hi - v) / (hi - lo);
-      out += `<line class="g" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text class="t" x="${L - 6}" y="${y + 4}" text-anchor="end">${e(fmt(v))}</text>`;
+      const val = Math.abs(v) < 1e-9 ? 0 : v;
+      out += `<line class="g" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text class="t" x="${L - 6}" y="${y + 4}" text-anchor="end">${e(fmt(val))}</text>`;
     }
     return out;
   }
@@ -47,7 +48,7 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
     const [lo, hi] = nice(Math.min(...sve), Math.max(...sve));
     const x = i => L + (W - L - R) * i / Math.max(1, n - 1), y = val => T + (H - T - B) * (hi - val) / (hi - lo);
     let s = osa(lo, hi);
-    (v.x || []).forEach((lab, i) => { if (lab !== '') s += `<text class="t" x="${x(i)}" y="${H - B + 16}" text-anchor="middle">${e(lab)}</text>`; });
+    (v.x || []).forEach((lab, i) => { if (lab !== '') s += `<text class="t" x="${x(i)}" y="${H - B + 16}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${e(lab)}</text>`; });
     (v.nivoi || []).forEach(r => {
       s += `<g class="r-${r.uloga || 'osnova'}"><line class="ref" x1="${L}" x2="${W - R}" y1="${y(r.y)}" y2="${y(r.y)}" stroke="${BOJE[r.uloga || 'osnova']}"/><text class="t ref-t" x="${W - R - 4}" y="${y(r.y) - 5}" text-anchor="end" fill="${BOJE[r.uloga || 'osnova']}">${e(r.tekst)}</text></g>`;
     });

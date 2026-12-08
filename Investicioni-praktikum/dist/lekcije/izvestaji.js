@@ -24,9 +24,8 @@ Object.assign(dopuna, {
     },
     citanje: [
       'Neto dobit ostaje ista bez obzira na naplatu, a CFO raste sa svakim milionom koji kupci plate, pa razlika između njih pokazuje koliko dobiti je ostalo u potraživanjima.',
-      'Povećajte naplatu i pratite kako potraživanja opadaju, a CFO i završna gotovina rastu.',
-      'Povećajte CapEx i uočite da se menjaju samo FCF i završna gotovina, dok CFO ostaje isti, jer CapEx pripada investicionim aktivnostima.',
-      'Kada je FCF negativan, kompanija mora da se finansira spolja, pa uz to proverite i kretanje duga.'
+      'U kalkulatoru iznad smanjite naplatu od kupaca i proverite pri kom nivou CFO prelazi u negativnu zonu iako neto dobit ostaje pozitivna.',
+      'Povećajte CapEx i uočite da se menjaju samo FCF i završna gotovina, dok CFO ostaje isti, jer CapEx pripada investicionim aktivnostima.'
     ]
   },
   '1-1/c3': {
