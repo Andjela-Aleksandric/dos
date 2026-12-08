@@ -10,7 +10,7 @@
     backtest: ['technical-lab.js', 'python-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'lekcija-backtest.js'],
     indikatori: ['technical.js', 'technical-lab.js', 'strategije.js', 'vizual-indikatori.js'],
     statistika: ['technical-lab.js', 'python-lab.js'], pretprocesiranje: ['technical-lab.js', 'python-lab.js'],
-    svece: ['technical.js', 'technical-lab.js'], izvestaji: ['fundamentals.js', 'synthesis.js'],
+    svece: ['technical-lab.js'], izvestaji: ['fundamentals.js', 'synthesis.js'],
     sentiment: ['synthesis.js'], rizik: ['synthesis.js'],
     optimizacija: ['strategije.js', 'podaci/spy-t12.js', 'lekcija-optimizacija.js']
   };

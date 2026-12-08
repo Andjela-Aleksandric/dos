@@ -129,7 +129,7 @@ function pgChart(canvas, cfg) {
   const xAt = i => left + (right - left) * (i + 0.5) / n;
   let y0 = 6;
   const hoverPanels = [];
-  cfg.panels.forEach(p => {
+  cfg.panels.forEach((p, pi) => {
     const ph = usable * (p.weight || 1) / total, top = y0, bottom = y0 + ph;
     y0 = bottom + 8;
     const vals = [];
@@ -160,6 +160,8 @@ function pgChart(canvas, cfg) {
     for (let k = 0; k <= 4; k++) {
       const v = lo + (hi - lo) * k / 4, y = yAt(v);
       ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+      // najniža vrednost gornjeg panela bi udarila u najvišu vrednost donjeg
+      if (k === 0 && pi < cfg.panels.length - 1) continue;
       ctx.fillText(p.fmt ? p.fmt(v) : pgFix(v, Math.abs(hi - lo) < 0.05 ? 4 : Math.abs(hi - lo) < 5 ? 2 : 0), left - 5, y, left - 10);
     }
     if (p.label) { ctx.textAlign = 'left'; ctx.fillStyle = '#546b7c'; ctx.fillText(p.label, left + 6, top + 9, right - left - 12); }
@@ -327,6 +329,7 @@ function pgFormat(value, fmt) {
   if (fmt === 'p0') return pgFix(value, 0) + '%';
   if (fmt === 'pip') return pgFix(value, 1) + ' pips';
   if (fmt === 'x') return '×' + pgFix(value, 0);
+  if (fmt === 'd1') return pgFix(value, 1);
   if (fmt === 'raw') return String(value);
   return pgFix(value, 3);
 }

@@ -43,13 +43,8 @@ const course = [
   ], 'Za jednu poziciju na paru EUR/USD sastavite plan trgovine koji sadrži tip naloga, ulaznu cenu, nivoe SL i TP i veličinu pozicije u lotovima, tako da rizik ne pređe 1% računa.'),
 
   combinedLesson('svece','Sveće, trend i obrasci',
-    'Kako se trend prepoznaje na grafikonu, šta nam govore pojedinačne sveće i njihove kombinacije i kako statistički proveravamo da li obrazac zaista ima prediktivnu vrednost.',[
-    {...originalChapter('2-1/c1'),title:'Trend, nivoi i vremenski okvir', addedTheory:[
-      'Podršku i otpor posmatrajte kao zone, a ne kao precizne linije, i pre provere zapišite da li proboj zahteva samo dodir ili zatvaranje izvan zone. Pri promeni vremenskog okvira koristite isključivo završene sveće, tako da je u sredu, na primer, poznata sveća prethodne nedelje, dok zatvaranje tekuće nedelje još nije poznato.'
-    ]},
-    sveceSections[0], originalChapter('2-3/c2'), sveceSections[1],
-    originalChapter('2-1/c2'), originalChapter('2-3/c3'), originalChapter('2-5/c1')
-  ], 'Uporedite dva scenarija koja počinju istom hammer svećom i za svaki zapišite uslov potvrde i prvu sveću koja taj uslov ispunjava ili poništava.'),
+    'Kako se trend prepoznaje na grafikonu, šta nam govore pojedinačne sveće i njihove kombinacije i kako statistički proveravamo da li obrazac zaista ima prediktivnu vrednost.',
+    sveceSections, 'Uporedite dva scenarija koja počinju istom hammer svećom i za svaki zapišite uslov potvrde i prvu sveću koja taj uslov ispunjava ili poništava.'),
 
   combinedLesson('indikatori','Tehnički indikatori',
     'Istu cenovnu putanju posmatramo kroz trend, zamah i volatilnost, a zatim ove ideje pretvaramo u precizna, proverljiva pravila.',[
@@ -114,7 +109,7 @@ const course = [
 const legacyDestinations = {
   '1-1':'izvestaji', '1-2':'izvestaji/c4', '1-3':'izvestaji', '1-4':'izvestaji/c6',
   '2-1':'svece', '2-2':'indikatori', '2-3':'svece/c3', '2-4':'optimizacija/c5',
-  '2-5':'svece/c7', '3-1':'izvestaji/c7', '3-2':'rizik', '3-3':'sentiment/c3',
+  '2-5':'svece/c6', '3-1':'izvestaji/c7', '3-2':'rizik', '3-3':'sentiment/c3',
   'termin-1':'uvod', 'termin-5':'trzista/c3', 'termin-6':'algoritamsko', 'termin-7':'svece',
   'termin-8':'indikatori', 'termin-9':'izvestaji', 'termin-10':'sentiment', 'termin-13':'dokumentacija',
   'povezivanje':'izvestaji/c1', 'simulacija':'izvestaji/c1', 'apple':'izvestaji/c3', 'vezba':'izvestaji/c3', 'lekcija':'izvestaji'

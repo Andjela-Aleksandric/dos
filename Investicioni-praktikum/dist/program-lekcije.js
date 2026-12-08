@@ -89,14 +89,38 @@ const algoritamskoSections = [
 
 /* ===== Candlestick obrasci ===== */
 const sveceSections = [
-  stepSection('p7-anatomija', 'Anatomija sveće i jednosvećni obrasci', null, 'svece', [
-    q('O = C = H i H > L. Koja je to sveća?', ['Gravestone doji', 'Dragonfly doji', 'White marubozu', 'Four-price doji'], 1, 'Cena je bila samo ispod otvaranja i vratila se - duga donja senka.'),
-    q('Hammer i hanging man se razlikuju po…', ['obliku', 'boji tela', 'trendu pre sveće', 'obimu'], 2, 'Isti oblik dobija naziv i značenje prema kontekstu.'),
-    q('White marubozu znači…', ['O = H, C = L', 'O = L, C = H', 'O = C', 'H = L'], 1, 'Rastuća sveća otvara se na minimumu i zatvara na maksimumu.')
+  stepSection('2-1/c1', 'Trend, swing tačke i vremenski okvir', null, 'swing', [
+    q('Vrh se priznaje kada su dve sveće levo i dve sveće desno od njega niže. Kada se taj vrh može koristiti u pravilu trgovanja?', ['Na zatvaranju sveće vrha', 'Na zatvaranju prve sveće posle vrha', 'Na zatvaranju druge sveće posle vrha', 'Tek kada cena probije vrh'], 2, 'Pravilo traži dve završene sveće sa desne strane, pa je vrh poznat tek dve sveće posle svog datuma.'),
+    q('Koji niz opisuje uzlaznu strukturu?', ['Vrhovi 100, 108 i 114, dna 93, 99 i 105', 'Vrhovi 100, 108 i 114, dna 99, 96 i 93', 'Vrhovi 114, 108 i 100, dna 105, 99 i 93', 'Vrhovi 100, 100 i 100, dna 90, 90 i 90'], 0, 'I vrhovi i dna uzastopno rastu. U drugom nizu vrhovi rastu, a dna padaju, pa je to širenje raspona.'),
+    q('Nedeljni trend je rastući, a satni grafikon pokazuje pad od nekoliko sati. Šta je najbolje tumačenje?', ['Trend se promenio, pa treba prodati', 'Satni pad je verovatno korekcija koju treba pratiti do poslednjeg dna višeg okvira', 'Satni grafikon je uvek važniji', 'Vremenski okviri nisu povezani'], 1, 'Smer se čita na višem okviru, a niži služi za izbor trenutka ulaza.')
   ]),
-  stepSection('p7-skener', 'Obrasci u nizu, trend od N barova i statistička provera', null, 'skener', [
-    q('Obrazac ima prosečan ishod +4 pipsa, n = 16, s = 20 pipsa. Da li je efekat pouzdan?', ['Da, pozitivan je', 'Ne, ±2·SE ≈ ±10 pipsa obuhvata nulu', 'Da, n > 10', 'Ne može se reći'], 1, 'SE = 20/4 = 5; interval 4 ± 10 obuhvata 0.'),
-    q('Šta je „osnova” u proveri obrasca?', ['Najbolji slučaj', 'Prosečan ishod posle svih barova', 'Ishod posle doji-ja', 'Spred'], 1, 'Uslovni ishod poredimo sa bezuslovnim.')
+  stepSection('2-1/c2', 'Podrška, otpor i proboj', null, 'proboj', [
+    q('Zona otpora je od 104 do 105, a pravilo traži dnevno zatvaranje iznad 105. Maksimum dana je 106, a zatvaranje 103. Kako se dan klasifikuje?', ['Potvrđen proboj', 'Pokušaj proboja bez ispunjenog uslova', 'Potvrđen test podrške', 'Početak novog trenda'], 1, 'Maksimum je prešao zonu, ali zatvaranje nije ispunilo unapred zadat uslov.'),
+    q('Koji postupak najviše smanjuje naknadno prilagođavanje zone podacima?', ['Pomeranje zone posle svakog proboja', 'Crtanje zone tek posle više meseci', 'Zapisivanje zone i uslova proboja pre naredne sveće', 'Brisanje zona koje nisu uspele'], 2, 'Unapred zapisano pravilo zadržava i neuspele proboje, pa procena ostaje poštena.'),
+    q('Dan proboja ima obim 1,8 miliona akcija, a prosek prethodnih 20 dana iznosi 0,9 miliona. Koliki je relativni obim?', ['0,5', '0,9', '1,8', '2,0'], 3, 'Relativni obim je 1,8 / 0,9 = 2,0, dakle dvostruko više od proseka.')
+  ]),
+  stepSection('p7-anatomija', 'Anatomija sveće i jednosvećni obrasci', null, 'svece', [
+    q('Za sveću važi O = C = H i H > L. Koja je to sveća?', ['Gravestone doji', 'Dragonfly doji', 'Beli marubozu', 'Four-price doji'], 1, 'Cena je trgovana samo ispod otvaranja i vratila se do njega, pa sveća ima samo dugu donju senku.'),
+    q('Po čemu se razlikuju hammer i hanging man?', ['Po obliku', 'Po boji tela', 'Po trendu pre sveće', 'Po obimu'], 2, 'Oblik je isti, a ime i značenje zavise od toga da li je sveći prethodio pad ili rast.'),
+    q('Šta važi za beli marubozu?', ['O = H i C = L', 'O = L i C = H', 'O = C', 'H = L'], 1, 'Rastuća sveća bez senki otvara se na minimumu i zatvara na maksimumu.')
+  ]),
+  stepSection('2-3/c2', 'Obrasci od dve sveće i potvrda', null, 'potvrda', [
+    q('Šta telo nove sveće mora da obuhvati kod rastućeg engulfing obrasca?', ['Telo prethodne sveće', 'Sve senke prethodne sveće', 'Prethodni mesečni maksimum', 'Raspon poslednjih pet sveća'], 0, 'Engulfing se definiše preko tela, a senke mogu izlaziti izvan njega.'),
+    q('Šta doji pouzdano govori?', ['Da će naredna sveća rasti', 'Da su otvaranje i zatvaranje blizu', 'Da je obim nizak', 'Da je počeo silazni trend'], 1, 'Doji opisuje samo bliskost otvaranja i zatvaranja, a očekivanje se gradi iz konteksta.'),
+    q('Ulaz posle potvrde je po 100,5, a na zatvaranju signalne sveće bi bio po 99. Stop je na 95. Za koliko potvrda povećava rizik?', ['Za 0,5', 'Za 1,5', 'Za 4', 'Ne menja ga'], 1, 'Rizik raste sa 99 − 95 = 4 na 100,5 − 95 = 5,5, dakle za 1,5.')
+  ]),
+  stepSection('2-3/c3', 'Dvostruki vrh i glava i ramena', null, 'formacija', [
+    q('Vrhovi su na 110 i 109, linija vrata na 100, a tekuće zatvaranje na 101. Prema pravilu zatvaranja ispod 100 formacija je', ['potvrđena', 'još nepotvrđena', 'već stigla do cilja', 'poništena rastom obima'], 1, 'Granica je 100, a zatvaranje je i dalje iznad nje.'),
+    q('Levo rame je na 140, glava na 152, desno rame na 141, a linija vrata na 130. Koliki je projektovani cilj?', ['118', '108', '111', '100'], 1, 'Visina je 152 − 130 = 22, pa je cilj 130 − 22 = 108.'),
+    q('Kako se koristi projektovani cilj iz visine formacije?', ['Kao siguran ishod', 'Kao scenario za odnos nagrade i rizika koji se proverava uz naredne zone', 'Kao zamena za stop', 'Kao dokaz da troškovi ne utiču na rezultat'], 1, 'Projekcija je okvir za planiranje, a cena često zastane ranije, na prvoj sledećoj zoni.')
+  ]),
+  stepSection('2-5/c1', 'Preokret sveću po sveću', null, 'preokret', [
+    q('Šta znate u trenutku zatvaranja hammer sveće?', ['Da će naredna sveća rasti', 'Četiri cene sveće, njen oblik i kretanje do tog trenutka', 'Da je nastalo više dno'], 1, 'Naredna sveća i njeno zatvaranje postaju poznati tek kada ih otkrijete.'),
+    q('Doji se pojavio posle četiri snažne rastuće sveće. Šta je razumna odluka za postojeću kupovnu poziciju?', ['Odmah otvoriti prodaju', 'Podići stop i sačekati potvrdu', 'Dokupiti jer je trend jak', 'Ukloniti stop'], 1, 'Doji je upozorenje, a preokret potvrđuje tek zatvaranje ispod poslednjeg dna.')
+  ]),
+  stepSection('p7-skener', 'Skener obrazaca i statistička provera', null, 'skener', [
+    q('Obrazac ima prosečan ishod od +4 pipsa, n = 16 i s = 20 pipsa. Da li je efekat pouzdan?', ['Da, jer je pozitivan', 'Ne, jer interval od ±2 standardne greške, oko ±10 pipsa, obuhvata nulu', 'Da, jer je n veće od 10', 'Ne može se reći'], 1, 'Standardna greška je 20 / 4 = 5, pa interval 4 ± 10 obuhvata nulu.'),
+    q('Šta je osnova u proveri obrasca?', ['Najbolji pronađeni slučaj', 'Prosečan ishod posle svih barova', 'Ishod posle doji sveće', 'Spred'], 1, 'Ishod posle obrasca poredimo sa ishodom posle bilo kog bara.')
   ])
 ];
 

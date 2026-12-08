@@ -34,29 +34,180 @@ Object.assign(koraci, {
     pitfalls: ['Stroga jednakost decimalnih cena u definiciji dojija.', 'Tumačenje hammer sveće bez prethodnog pada.', 'Ista granica u pipsima za različite vremenske okvire i instrumente, iako sveće od jednog minuta i od jednog dana imaju potpuno različite raspone.'],
     task: 'Napravite sveću koja je doji pri granici od 5%, ali ne i pri granici od 2%. Zatim zapišite pravilo prepoznavanja shooting stara kao uslove nad O, H, L, C i trendom prethodne tri sveće.'
   },
-  'p7-skener': {
-    context: ['Jedna sveća retko nosi dovoljno informacija, zbog čega se obrasci često kombinuju, kao što su trend od dva do tri bara istog smera, doji na određenoj poziciji ili doji posle kog sledi white marubozu. Ključno pitanje je uvek isto, a to je da li se posle obrasca dešava nešto drugačije nego u proseku.'],
+  '2-1/c1': {
+    context: [
+      'Pre nego što pročitate bilo koju sveću ili obrazac, treba da znate u kakvom se okruženju cena kreće. Isti signal ima drugo značenje u rastućem trendu, u padu i u bočnom kretanju, pa analiza počinje opisom strukture tržišta, odnosno rasporeda vrhova i dna.',
+      'Taj opis mora biti zapisan kao pravilo. Oko lako prepozna trend na završenom grafikonu, ali u trenutku odluke poslednji vrh često još nije poznat. Zato u ovom delu vrh i dno definišemo preko broja sveća, pratimo kada postaju poznati i biramo vremenski okvir na kome ih čitamo.'
+    ],
     theory: [
-      'Trend od N barova predstavlja N uzastopnih rastućih (C > O) ili opadajućih (C < O) barova. Pri tome treba odlučiti da li su dva ili tri bara dovoljna, da li je potrebno četiri od pet, ili da razlika između otvaranja prvog i zatvaranja poslednjeg bara bude veća od zadatog praga. Svaka takva definicija je hipoteza koju treba testirati, a ne unapred prihvaćena činjenica.',
-      'U okviru vremenskog konteksta ispitujemo da li se trgovanje petkom, pred praznike ili u satima otvaranja tržišta razlikuje od ostalih perioda, kao i da li treba trgovati pri visokoj ili niskoj volatilnosti. Vremenske promenljive poput dana u nedelji ili sata mogu se dodati u pravilo, ali svako dodatno grananje povećava rizik od prilagođavanja šumu.',
-      'Statistička provera obrasca sprovodi se tako što uporedimo prosečnu promenu cene h barova posle obrasca sa prosekom posle svih barova (osnovom). Razlika je ubedljiva samo ako je veća od nesigurnosti procene (standardna greška = s/√n) i ako se održava i posle troškova i na drugom periodu.'
+      'Swing vrh je sveća čije je zatvaranje više od zatvaranja k sveća levo i k sveća desno od nje, a swing dno je sveća čije je zatvaranje niže od svih tih suseda. Umesto zatvaranja mogu se koristiti maksimumi i minimumi, ali izbor treba zapisati i ne menjati ga usred analize. Parametar k određuje osetljivost pravila. Sa k = 1 pravilo pronalazi i sitna kolebanja, a sa k = 3 ili 4 vidi samo glavne talase.',
+      'Desni deo pravila ima važnu posledicu. Vrh postaje poznat tek kada se završi k sveća posle njega, pa svaki vrh ima dva datuma, datum vrha i datum potvrde. U backtestu pravilo sme da koristi vrh tek od datuma potvrde. Ako bi koristilo datum vrha, gledalo bi u budućnost, a rezultat bi izgledao bolje nego što bi bio u stvarnom trgovanju.',
+      'Struktura se čita iz poslednja dva potvrđena vrha i poslednja dva potvrđena dna. Kada su i vrh i dno viši od prethodnih, struktura je uzlazna, a kada su oba niža, silazna. U svim ostalim slučajevima cena je u rasponu ili prelazi iz jednog trenda u drugi, pa je poštenije to i zapisati nego tražiti trend na silu. Uzlazni trend je narušen kada se cena zatvori ispod poslednjeg potvrđenog dna, zbog čega je taj nivo i prirodno mesto za stop.',
+      'Struktura zavisi od vremenskog okvira. Akcija može biti u rastućem trendu na nedeljnom grafikonu, a u padu na satnom, i oba opisa su tačna. Uobičajen postupak je da se smer odredi na višem okviru, a trenutak ulaza traži na nižem, kako se ne bi kupovalo u kratkom oporavku usred velikog pada ili prodavalo u korekciji jakog rasta. Na višem okviru koriste se samo završene sveće, pa je u sredu poznata sveća prethodne nedelje, a tekuća još nije.',
+      'Kada serija obuhvata više godina, koristite logaritamsku osu cene. Pomak sa 50 na 60 i pomak sa 100 na 120 jednaki su u procentima, pa na logaritamskoj osi zauzimaju isti razmak, dok bi na linearnoj osi kasniji pomak izgledao dvostruko veći.'
     ],
     formulas: [
-      ['Uzlazni trend od N barova', '∀k ∈ {1…N}: C₋ₖ > O₋ₖ'],
-      ['Ishod obrasca', 'Δₕ = (Cₜ₊ₕ − Cₜ) / pip'],
-      ['Standardna greška proseka', 'SE = s / √n,  interval ≈ x̄ ± 2·SE']
+      ['Swing vrh', 'Cᵢ > Cⱼ za svako j od i − k do i + k, j ≠ i'],
+      ['Trenutak potvrde', 'vrh iz sveće i poznat je posle sveće i + k'],
+      ['Uzlazna struktura', 'V₂ > V₁ i D₂ > D₁'],
+      ['Narušen uzlazni trend', 'Cₜ < poslednje potvrđeno dno']
     ],
-    exampleIntro: ['Obrazac „doji posle tri opadajuća bara” pojavio se 18 puta.'],
+    exampleIntro: ['Dnevna serija zatvaranja ima vrhove na 100, 108 i 114 i dna na 93, 99 i 105. Vrh i dno priznajemo pravilom sa k = 2. Opisaćemo strukturu i odrediti nivo na kome bi ona bila narušena, redom koji važi za bilo koji grafikon.'],
     guided: [
-      'Prosečna promena tri bara posle obrasca iznosi +4,1 pipsa, a posle svih barova +0,2 pipsa.',
-      'Uz standardnu devijaciju od 22 pipsa standardna greška iznosi 22/√18 ≈ 5,2 pipsa, pa približan interval od 4,1 ± 10,4 pipsa obuhvata i osnovu.',
-      'Razlika od 3,9 pipsa mala je u odnosu na procenjenu nesigurnost. Tek kad imamo pouzdaniju procenu, poredimo je sa ukupnim troškom ulaza i izlaza.',
-      'Da poluširina približnog intervala bude manja od 3,9 pipsa, uz s = 22 i nezavisne ishode potrebno je najmanje 128 slučajeva, jer je (2 · 22/3,9)² ≈ 127,3. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'
+      ['Zapišite pravilo pre gledanja grafikona.', 'Vrh je zatvaranje više od dva zatvaranja sa svake strane, a dno zatvaranje niže od njih. Vrh postaje poznat dve sveće posle svog datuma.'],
+      ['Uporedite poslednja dva vrha.', 'Vrh na 114 viši je od vrha na 108.'],
+      ['Uporedite poslednja dva dna.', 'Dno na 105 više je od dna na 99, pa je struktura uzlazna.'],
+      ['Odredite nivo koji menja procenu.', 'Uzlazna struktura je narušena zatvaranjem ispod poslednjeg potvrđenog dna, dakle ispod 105.'],
+      ['Proverite kako je nivo pređen.', 'Ako cena tokom dana padne na 104, a zatvori se na 106, pravilo zasnovano na zatvaranju strukturu ne menja. Ako se zatvori na 104, struktura je narušena, a sveća postaje kandidat za novo dno, koje će biti potvrđeno tek dve sveće kasnije.'],
+      ['Pogledajte viši okvir.', 'Ako je nedeljna struktura i dalje uzlazna, pad do 104 se tretira kao korekcija koju treba pratiti, a ne kao signal za prodaju.']
     ],
-    experiment: ['Menjajte toleranciju doji sveće, broj barova N i horizont ishoda, pri čemu pratite broj slučajeva i širinu intervala poverenja. Zatim promenite seriju (seme) i proverite da li obrazac koji je delovao uspešno zadržava svoju prednost i na novim podacima.'],
-    practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada, u kome se od hipoteze dolazi do pravila sa unapred zadatim pragom, zatim se uslovni ishod poredi sa bezuslovnim, a pravilo se na kraju testira na drugom periodu. Tek obrazac koji preživi ovu proveru ulazi u strategiju.'],
-    pitfalls: ['Zaključak iz nekoliko upečatljivih primera na grafikonu.', 'Podešavanje tolerancije dok obrazac „ne proradi”.', 'Poređenje bez osnove (bezuslovnog proseka).', 'Ignorisanje spreda kada je efekat nekoliko pipsa.'],
-    task: 'Pronađite kombinaciju (x, N, h) gde obrazac izgleda profitabilno, a zatim promenite seme serije tri puta. Zapišite koliko puta je efekat ostao istog znaka i šta to govori o obrascu.'
+    experiment: ['Pomerajte klizač „Danas je sveća“ od 17 do 48 i zapišite prvu sveću na kojoj struktura prelazi iz uzlazne u silaznu. Ponovite isto za k = 1 i uporedite koliko ranije pravilo menja procenu. Zatim izaberite k = 4 i objasnite zašto ovo pravilo do kraja serije ne stiže do silazne strukture, iako je pad na grafikonu jasan.'],
+    practice: ['Trgovci na deviznom tržištu obično smer i važne zone određuju na dnevnom grafikonu, a trenutak ulaza traže na satnom. U automatizovanim sistemima swing tačke se računaju istim pravilom sa fiksnim k, a trenutak potvrde čuva se kao posebna kolona, da backtest ne bi koristio vrh pre nego što je postao poznat. Primer ispod pokazuje šta se dešava kada se smer čita samo sa nižeg okvira.']
+  },
+  '2-1/c2': {
+    context: [
+      'Podrška i otpor su nivoi na kojima je cena ranije menjala smer. Podrška je zona u kojoj je tražnja više puta zaustavila pad, a otpor zona u kojoj je ponuda zaustavljala rast. Učesnici pamte cene po kojima su trgovali, pa se na te nivoe vraćaju sa novim nalozima.',
+      'Najveći praktični problem nije crtanje nivoa, nego odluka šta se računa kao njegov proboj. Cena često kratko pređe nivo i vrati se, pa u ovom delu proboj zapisujemo kao pravilo i merimo koliko lažnih signala svako pravilo daje.'
+    ],
+    theory: [
+      'Nivo crtajte kao zonu, a ne kao liniju. Gornja ivica zone otpora je najviše zatvaranje ili maksimum u prethodnim reakcijama, a donja ivica mesto gde je cena počela da usporava. Zona je značajnija kada je testirana više puta i kada je na njoj obim trgovanja bio veći, ali iz samih OHLC podataka ne možete znati ko je postavio naloge niti koliko ih još čeka u zoni.',
+      'Proboj otpora je zatvaranje iznad gornje ivice zone. Lažni proboj nastaje kada cena pređe zonu, aktivira stop naloge prodavaca i naloge za ulaz kupaca, a zatim se vrati ispod nje. Pravilo proboja zato može tražiti samo dodir, zatvaranje iznad zone, zatvaranje iznad zone uvećane za filter f, na primer 0,3% ili deo ATR, ili uz to i povećan obim. Svako pooštravanje smanjuje broj lažnih signala, ali pomera ulaz na višu cenu i povremeno propušta pravi proboj.',
+      'Obim pomaže da se proceni koliko je učesnika stajalo iza pomaka. Relativni obim (RVOL) poredi obim dana sa prosekom prethodnih uporedivih perioda, a kod unutardnevnih podataka poredi se isto doba dana, jer je obim najveći na otvaranju i zatvaranju sesije. Visok obim sam po sebi ne određuje smer. Ako cena uz dvostruki obim pređe zonu i zatvori se na dnu dnevnog raspona, obim prati odbijanje viših cena, a ne proboj.',
+      'Posle pravog proboja nekadašnji otpor često postaje podrška, jer kupci koji su čekali ispod nivoa sada kupuju na povratku do njega. Ova zamena uloga je hipoteza koja se proverava kao i sam proboj. Stop se postavlja ispod zone, a ne tik ispod okruglog broja, gde ga postavlja većina učesnika.'
+    ],
+    formulas: [
+      ['Proboj zatvaranjem', 'Cₜ > gornja ivica zone · (1 + f)'],
+      ['Lažni proboj', 'Hₜ > gornja ivica i Cₜ < gornja ivica, ili povratak ispod zone u narednim danima'],
+      ['Relativni obim', 'RVOLₜ = Vₜ / prosek V u prethodnih 20 perioda']
+    ],
+    exampleIntro: ['Akcija se tri meseca kreće između 180 i 200 dinara, a otpor na 200 testiran je četiri puta. Pravilo proboja traži zatvaranje iznad 200 uz relativni obim od najmanje 1,5. Proverićemo dva pokušaja proboja istim redosledom.'],
+    guided: [
+      ['Zapišite zonu i pravilo pre prvog pokušaja.', 'Zona otpora je od 198 do 200. Proboj je zatvaranje iznad 200 uz RVOL od najmanje 1,5, a scenario se poništava zatvaranjem ispod 198.'],
+      ['Proverite prvi pokušaj.', 'Maksimum dana je 203, ali zatvaranje je na 197, pa uslov nije ispunjen. Kupac koji je ušao na dodir nivoa po 200 sada je u gubitku od 1,5%.'],
+      ['Proverite drugi pokušaj.', 'Cena se zatvara na 206 uz obim od 1,8 miliona akcija, dok je prosek 0,9 miliona. RVOL je 2,0, pa su oba uslova ispunjena.'],
+      ['Odredite ulaz i stop.', 'Ulaz je na zatvaranju po 206, a stop ispod donje ivice zone, na 197. Rizik je 9 dinara po akciji.'],
+      ['Pratite test zone sa druge strane.', 'Cena se vraća na 201 i ponovo raste, pa se nekadašnji otpor ponaša kao podrška. Zatvaranje ispod 198 bi i ovaj proboj proglasilo lažnim.']
+    ],
+    experiment: ['Počnite od pravila „Maksimum iznad 105“ i zapišite broj signala i lažnih signala. Zatim pređite na zatvaranje, pa na zatvaranje uz filter, i nađite najmanji filter koji izbacuje sve lažne signale. Na kraju vratite pravilo dodira, uključite uslov obima i objasnite zašto ni obim od 1,9 ne spašava lažni proboj na sveći 13.'],
+    practice: ['Profesionalni trgovci podršku i otpor posmatraju kao mesta gde se gomilaju limit nalozi i stop nalozi drugih učesnika. Zato ulaz posle proboja uslovljavaju zatvaranjem izvan zone ili testom nivoa sa druge strane, a stop ne postavljaju tik iza okruglog broja. Dva primera ispod pokazuju lažni proboj otpora i podršku koja posle proboja postaje otpor.']
+  },
+  '2-3/c2': {
+    context: [
+      'Jedna sveća opisuje odnos snaga u jednom periodu. Dve ili tri sveće zajedno pokazuju kako se taj odnos promenio, pa obrasci od više sveća nose više informacija od pojedinačnih oblika iz prethodnog dela.',
+      'Ovi obrasci se ipak ne koriste kao samostalan signal. Pitanje u ovom delu je kada obrazac zaslužuje ulaz i šta potvrda, odnosno čekanje na narednu sveću, menja u ceni ulaza i u riziku.'
+    ],
+    theory: [
+      'Rastući engulfing (bullish engulfing) nastaje posle pada, kada telo rastuće sveće potpuno obuhvati telo prethodne opadajuće sveće. Kupci tada nisu samo zaustavili pad, već su cenu zatvorili iznad otvaranja prethodnog perioda. Opadajući engulfing je njegov odraz posle rasta. Definicija gleda samo tela, a senke mogu izlaziti izvan njih. U pravilu unapred zapišite da li dopuštate jednake granice tela, jer se na decimalnim cenama to dešava češće nego što izgleda.',
+      'Srodni obrasci razlikuju se po tome koliko duboko druga sveća prodire u prvu. Kod obrasca piercing druga sveća posle pada zatvara iznad sredine prethodnog opadajućeg tela, ali ga ne obuhvata celog, a dark cloud cover je obrnut slučaj posle rasta. Harami nastaje kada je drugo telo u potpunosti unutar prethodnog i pokazuje da je pritisak oslabio. Jutarnja i večernja zvezda dodaju treću sveću, pa se posle pada i male srednje sveće promena smera vidi u trećoj sveći, koja zatvara duboko u telu prve.',
+      'Doji označava neodlučnost i sam po sebi nije signal, već upozorenje da strana koja je vodila gubi snagu. Isto važi za sve obrasce preokreta. Oni opisuju promenu ravnoteže koja se već dogodila, a ne garantuju nastavak, pa se u praksi traži potvrda, na primer zatvaranje naredne sveće iznad maksimuma obrasca.',
+      'Potvrda smanjuje broj lažnih signala, ali ulaz pomera na kasniju i obično višu cenu. Stop ostaje ispod minimuma obrasca, pa sa potvrdom rizik raste, a prostor do sledećeg otpora se smanjuje. Zato se obrazac ocenjuje zajedno sa trendom koji mu je prethodio, sa zonom na kojoj se pojavio i sa odnosom mogućeg dobitka i rizika do sledeće prepreke.',
+      'Na tržištu koje radi gotovo neprekidno, kakav je FOREX, između sveća retko postoji cenovni jaz, pa se definicije koje ga traže, poput jutarnje zvezde, ublažavaju. Takvu varijantu beležite odvojeno, da bi se rezultati mogli porediti sa literaturom.'
+    ],
+    formulas: [
+      ['Rastući engulfing', 'Cₜ₋₁ < Oₜ₋₁, Cₜ > Oₜ, Oₜ ≤ Cₜ₋₁, Cₜ ≥ Oₜ₋₁'],
+      ['Piercing', 'Cₜ₋₁ < Oₜ₋₁, (Oₜ₋₁ + Cₜ₋₁) / 2 < Cₜ < Oₜ₋₁'],
+      ['Harami', 'max(Oₜ, Cₜ) < max(Oₜ₋₁, Cₜ₋₁) i min(Oₜ, Cₜ) > min(Oₜ₋₁, Cₜ₋₁)'],
+      ['Potvrda preokreta naviše', 'Cₜ₊₁ > Hₜ'],
+      ['Odnos nagrade i rizika', '(otpor − ulaz) / (ulaz − stop)']
+    ],
+    exampleIntro: ['Posle pada sa 110 na 96 sveća ima O = 98 i C = 96, a naredna O = 95,5, H = 99,4, L = 95,2 i C = 99. Sledeći otpor je na 106. Proverićemo obrazac i uporediti ulaz bez potvrde i sa potvrdom.'],
+    guided: [
+      ['Proverite prethodni trend.', 'Cena je pala sa 110 na 96 u sedam sveća, pa postoji pad koji obrazac može da preokrene.'],
+      ['Proverite uslov obuhvatanja.', 'Prva sveća je opadajuća, druga rastuća, a telo druge, od 95,5 do 99, obuhvata telo prve, od 96 do 98. Obrazac je rastući engulfing.'],
+      ['Postavite stop.', 'Stop ide ispod minimuma obrasca od 95,2, na 95.'],
+      ['Izračunajte ulaz bez potvrde.', 'Ulaz na zatvaranju signalne sveće je 99, rizik je 99 − 95 = 4, a prostor do otpora 106 − 99 = 7. Odnos nagrade i rizika je 7 / 4 = 1,75.'],
+      ['Izračunajte ulaz sa potvrdom.', 'Naredna sveća zatvara na 100,5, iznad maksimuma obrasca od 99,4. Rizik je sada 5,5, a prostor do otpora takođe 5,5, pa je odnos 1,0.'],
+      ['Odlučite i zapišite razlog.', 'Potvrda je isključila trenutni nastavak pada, ali je odnos nagrade i rizika spustila sa 1,75 na 1,0. Kada je otpor ovako blizu, ulaz sa potvrdom više nije dobar, iako je oblik isti.']
+    ],
+    experiment: ['Za oba načina ulaza nađite najniži otpor pri kome je odnos nagrade i rizika najmanje 1,5. Zatim spustite stop na 93 i objasnite zašto širi stop smanjuje odnos, iako štiti od kratkog probijanja minimuma obrasca.'],
+    practice: ['Obrasci od dve sveće najčešće služe kao okidač unutar plana, a ne kao samostalan signal. Analitičar najpre odredi zonu podrške na dnevnom grafikonu, a zatim čeka engulfing upravo u toj zoni, sa stopom ispod minimuma obrasca. Pri skeniranju više instrumenata definicija obrasca ostaje ista, jer se samo tako može izmeriti njegova stvarna učestalost. Dva primera ispod pokazuju isti obrazac u bočnom kretanju i na podršci.']
+  },
+  '2-3/c3': {
+    context: [
+      'Sveće i obrasci od dve sveće opisuju kratke promene odnosa snaga. Formacije preokreta nastaju sporije, tokom više nedelja, i pokazuju kako trend postepeno slabi. Najpoznatije su dvostruki vrh i glava i ramena. Obe počivaju na istoj ideji, cena više ne uspeva da napravi novi vrh, a zatim probija nivo koji je do tada držao.',
+      'Kao i drugi obrasci, formacija se lako vidi tek naknadno. Zato je ovde definišemo uslovima nad vrhovima i linijom vrata, potvrđujemo zatvaranjem i iz nje izvodimo plan sa ulazom, stopom i ciljem.'
+    ],
+    theory: [
+      'Dvostruki vrh (double top) čine dva vrha približno iste visine i dno između njih. Horizontalna linija kroz to dno zove se linija vrata. Dok cena ne zatvori ispod linije vrata, dva vrha su samo zastoj unutar rastućeg trenda, jer se cena posle drugog vrha može vratiti naviše. Formacija je potvrđena prvim zatvaranjem ispod linije vrata. Dvostruko dno je isti oblik okrenut naopako.',
+      'Glava i ramena (head and shoulders) ima tri vrha. Srednji, glava, viši je od dva bočna, levog i desnog ramena, a linija vrata spaja dna između njih. I ova formacija postoji tek posle zatvaranja ispod linije vrata. U definiciji zapišite koliko se ramena smeju razlikovati po visini i da li linija vrata sme biti kosa.',
+      'Uslov sličnosti vrhova zapisuje se kao dozvoljena relativna razlika, na primer 2%. Ta granica određuje koliko formacija program pronalazi, pa se zapisuje pre gledanja grafikona. Ako je pomerate dok oblik ne „proradi“, na svakom grafikonu ćete naći formaciju koju ste želeli da vidite.',
+      'Iz formacije se izvodi plan. Visina h je razlika između najvišeg vrha i linije vrata, a projektovani cilj dobija se kada se h nanese od linije vrata naniže. Stop se postavlja iznad poslednjeg vrha, odnosno desnog ramena, pa odnos mogućeg dobitka do cilja i rizika do stopa pokazuje da li se ulaz isplati. Cilj je okvir za planiranje, a ne obećanje. Cena često zastane ranije, na prvoj sledećoj zoni podrške, pa se cilj uvek poredi sa tim zonama.',
+      'Pravougaoni raspon i trougao su srodne figure u kojima cena više puta reaguje na iste granice. Kod njih se unapred određuje i koliko dugo posmatrate figuru. Pri proveri svih ovih formacija merite učestalost potvrde, stvarno ostvaren pomak, vreme do cilja i najveći nepovoljan pomak, uz troškove i klizanje cene.'
+    ],
+    formulas: [
+      ['Sličnost vrhova', '|V₁ − V₂| / V₁ ≤ granica, na primer 2%'],
+      ['Potvrda formacije', 'Cₜ < linija vrata'],
+      ['Visina formacije', 'h = najviši vrh − linija vrata'],
+      ['Projektovani cilj', 'cilj = linija vrata − h']
+    ],
+    exampleIntro: ['Na dnevnom grafikonu levo rame je na 140, glava na 152, desno rame na 141, a oba dna između njih na 130. Dozvoljena razlika ramena je 2%. Proverićemo formaciju i napraviti plan redosledom koji važi i za dvostruki vrh.'],
+    guided: [
+      ['Proverite oblik.', 'Glava od 152 viša je od oba ramena, a ramena se razlikuju za |140 − 141| / 140 ≈ 0,7%, manje od dozvoljenih 2%.'],
+      ['Nacrtajte liniju vrata.', 'Oba dna su na 130, pa je linija vrata horizontalna na 130.'],
+      ['Sačekajte potvrdu.', 'Dok se cena zatvara iznad 130, formacija ne postoji. Prvo zatvaranje ispod 130, na 129, potvrđuje je.'],
+      ['Izračunajte visinu i cilj.', 'Visina je 152 − 130 = 22, a projektovani cilj 130 − 22 = 108.'],
+      ['Postavite stop i izračunajte odnos.', 'Stop iznad desnog ramena je na 142. Uz ulaz na 129 rizik je 13, a mogući dobitak do cilja 21, pa je odnos nagrade i rizika oko 1,6.'],
+      ['Uporedite cilj sa zonama.', 'Ako je prethodna podrška na 118, cena može tu da zastane, pa je razumno deo pozicije zatvoriti na 118, a ostatak voditi ka cilju.']
+    ],
+    experiment: ['U scenariju „Dvostruki vrh“ nađite najmanju dozvoljenu razliku pri kojoj formacija još postoji. Zatim izaberite scenario bez potvrde i zapišite šta biste uradili sa postojećom kupovnom pozicijom na drugom vrhu. Na kraju uporedite odnos nagrade i rizika dvostrukog vrha i glave i ramena.'],
+    practice: ['Ove formacije su najčešće na dnevnim i nedeljnim grafikonima akcija, gde nastaju tokom više nedelja. Profesionalni analitičari ih koriste pre svega za upravljanje rizikom, pa je proboj linije vrata signal da se smanji izloženost, a ne nužno i da se otvori kratka pozicija. Primer ispod pokazuje prodaju na drugom vrhu pre potvrde.']
+  },
+  '2-5/c1': {
+    context: [
+      'Prethodni delovi su definisali strukturu, nivoe, sveće i formacije, svaki za sebe. U stvarnom trgovanju oni se pojavljuju zajedno i jedan po jedan, a vi u trenutku odluke ne znate kako se priča završava. Ovaj deo je vežba upravo te situacije.',
+      'Grafikon u laboratoriji staje na sveći signala, a naredne sveće otkrivate jednu po jednu. Pre svakog otkrivanja zapisujete očekivanje i uslov koji bi ga potvrdio ili poništio. Tako se vidi koliko je preokret bio neizvestan dok je nastajao i koliko se prvi utisak razlikuje od ishoda.'
+    ],
+    theory: [
+      'Preokret se retko dešava u jednoj sveći. Obično prolazi kroz tri faze. Prvo dolazi usporavanje, kada se tela sveća smanjuju, a senke u smeru trenda produžavaju. Zatim dolazi neodlučnost, kada se pojavljuju doji i spinning top sveće. Na kraju je potvrda, kada cena probije poslednji važan nivo u suprotnom smeru, kod pada poslednji niži vrh, a kod rasta poslednje dno.',
+      'U laboratoriji hammer ima donju senku najmanje dvostruko dužu od tela, gornju senku najviše jednaku telu i tri uzastopno niža zatvaranja pre sebe, a shooting star ima obrnut odnos senki i rast pre sebe. Boja tela ne menja klasifikaciju. Doji je sveća čije telo zauzima najviše 10% raspona, a engulfing se beleži samo prema odnosu tela.',
+      'Potvrda sveće i promena strukture su dva različita praga. Hammer je potvrđen kada neka od narednih sveća zatvori iznad njegovog maksimuma, a poništen kada zatvori ispod njegovog minimuma. Struktura se menja tek zatvaranjem iznad prethodnog nižeg vrha, pa potvrđen hammer još ne znači da je pad završen. Zato laboratorija nudi dodatni razmak od ekstrema, najmanji relativni obim i rok za potvrdu, koje podešavate pre otkrivanja prve sveće.',
+      'Isti obrazac može voditi do sasvim različitih ishoda. Signal, potvrdu i ishod posle potvrde zato beležite u odvojenim kolonama, a u evidenciju ulaze i slučajevi u kojima je rok za potvrdu istekao. Bez njih bi procena uspešnosti bila pristrasna, jer bi u njoj ostali samo zanimljivi slučajevi.'
+    ],
+    formulas: [
+      ['Usporavanje', 'telo ₜ < telo ₜ₋₁ < telo ₜ₋₂'],
+      ['Hammer u laboratoriji', 'D ≥ 2B, U ≤ B i Cₜ₋₃ > Cₜ₋₂ > Cₜ₋₁'],
+      ['Potvrda hammer sveće', 'Cₜ₊ⱼ > H + razmak, za j do isteka roka'],
+      ['Poništenje', 'Cₜ₊ⱼ < L']
+    ],
+    exampleIntro: ['Prvi scenario u laboratoriji staje na hammer sveći sa O = 98,4, H = 99,6, L = 96 i C = 99,3, uz ATR od 2,3. Proći ćemo kroz plan koji pravite pre otkrivanja naredne sveće.'],
+    guided: [
+      ['Proverite oblik.', 'Telo je 99,3 − 98,4 = 0,9, donja senka 98,4 − 96 = 2,4, a gornja 99,6 − 99,3 = 0,3. Donja senka je duža od dvostrukog tela, a gornja kraća od tela, pa je sveća hammer.'],
+      ['Zapišite uslov potvrde.', 'Bez dodatnog razmaka potvrda je zatvaranje iznad 99,6. Uz razmak od 0,25 ATR prag je 99,6 + 0,25 · 2,3 = 100,175.'],
+      ['Zapišite uslov poništenja i rok.', 'Hipoteza je poništena zatvaranjem ispod 96. Ako u pet sesija nema ni potvrde ni poništenja, slučaj se beleži kao istekao.'],
+      ['Zapišite šta potvrda ne znači.', 'Zatvaranje iznad 99,6 potvrđuje sveću, ali struktura se menja tek zatvaranjem iznad poslednjeg nižeg vrha pre hammer sveće.'],
+      ['Otkrivajte sveće i beležite.', 'Pre svakog klika izaberite hipotezu, a posle njega upišite da li je nastupila potvrda, poništenje ili promena strukture i na kojoj sveći.']
+    ],
+    experiment: ['Izaberite prvi scenario, ostavite rok od pet sesija i bez dodatnog razmaka otkrivajte sveće do potvrde ili poništenja. Zatim isto uradite sa drugim scenarijom, čiji su podaci do hammer sveće isti, i zapišite prvu sveću na kojoj se dve putanje razlikuju i šta ste u tom trenutku mogli da znate.'],
+    practice: ['Metod sveću po sveću koriste i profesionalni trgovci u obuci. Grafikon se zaustavi na trenutku odluke, zapiše se plan sa ulazom, stopom i ciljem, i tek tada se otkriva nastavak. Isti princip važi za proveru automatskih strategija, koje se simuliraju bar po bar i u svakom trenutku vide samo završene sveće. Dva primera ispod pokazuju preuranjenu prodaju na doji sveći i ulaz posle ponovljenog odbijanja istog nivoa.']
+  },
+  'p7-skener': {
+    context: [
+      'Svaki obrazac iz ove lekcije je na kraju hipoteza da se posle njega cena ponaša drugačije nego inače. Na grafikonu se uvek nađe nekoliko upečatljivih primera koji je potvrđuju, ali oni ne govore ništa o slučajevima koje niste primetili.',
+      'Skener rešava taj problem. On primenjuje isto, unapred zapisano pravilo na celu istoriju i za svaki pronađeni slučaj meri šta se desilo posle njega. U ovom delu tako proveravamo doji, marubozu i doji posle trenda od N barova.'
+    ],
+    theory: [
+      'Trend od N barova je N uzastopnih rastućih barova, kod kojih je C veće od O, ili N uzastopnih opadajućih. To je jednostavnija zamena za strukturu vrhova i dna iz prvog dela, pogodna za skeniranje. I ona je hipoteza, pa se može tražiti i četiri od pet barova istog smera ili pomak veći od zadatog praga.',
+      'Ishod obrasca je promena cene h barova posle njega, izražena u pipsima. Prosečan ishod posle obrasca poredi se sa osnovom, odnosno sa prosečnom promenom posle svih barova, jer i bez ikakvog obrasca cena u nekom periodu može u proseku rasti ili padati.',
+      'Prosek iz malog broja slučajeva je nepouzdan. Njegova nesigurnost meri se standardnom greškom SE = s / √n, gde je s standardna devijacija ishoda, a n broj slučajeva. Razlika između obrasca i osnove ubedljiva je tek kada je veća od oko dve standardne greške, kada se održi posle troškova i kada se ponovi na drugoj seriji ili kasnijem periodu.',
+      'Kada se horizonti susednih slučajeva preklapaju, ishodi nisu nezavisni, pa je izračunati interval uži nego što bi trebalo. Tada se koriste samo slučajevi koji se ne preklapaju ili metod koji uzima u obzir vremensku zavisnost. Isto tako, ako granicu za doji podešavate dok obrazac ne „proradi“, svaki rezultat je pristrasan, pa se pravilo zapisuje pre pokretanja skenera.'
+    ],
+    formulas: [
+      ['Uzlazni trend od N barova', 'Cₜ₋ₖ > Oₜ₋ₖ za k = 1, …, N'],
+      ['Ishod obrasca', 'Δₕ = (Cₜ₊ₕ − Cₜ) / pip'],
+      ['Standardna greška proseka', 'SE = s / √n, interval ≈ x̄ ± 2 · SE'],
+      ['Razlika u odnosu na osnovu', 'z = (Δ̄ obrasca − Δ̄ svih barova) / SE']
+    ],
+    exampleIntro: ['Obrazac „doji posle tri opadajuća bara“ pojavio se 18 puta. Prosečna promena tri bara posle njega je +4,1 pipsa, a posle svih barova +0,2 pipsa, uz standardnu devijaciju ishoda od 22 pipsa. Proverićemo da li je razlika stvarna.'],
+    guided: [
+      ['Izračunajte razliku od osnove.', '4,1 − 0,2 = 3,9 pipsa.'],
+      ['Izračunajte standardnu grešku.', 'SE = 22 / √18 ≈ 5,2 pipsa.'],
+      ['Postavite interval.', 'Približan interval je 4,1 ± 2 · 5,2, odnosno od −6,3 do +14,5 pipsa, i obuhvata osnovu od +0,2.'],
+      ['Donesite zaključak.', 'Razlika od 3,9 pipsa manja je od nesigurnosti procene, pa 18 slučajeva ne dokazuje prednost obrasca.'],
+      ['Procenite potreban uzorak.', 'Da poluširina intervala bude manja od 3,9 pipsa, potrebno je (2 · 22 / 3,9)² ≈ 127,3, dakle najmanje 128 nezavisnih slučajeva. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'],
+      ['Uporedite sa troškom.', 'I potvrđena razlika od 3,9 pipsa mora da pokrije spred i proviziju ulaza i izlaza, pa se obrazac proverava i posle troškova.']
+    ],
+    experiment: ['Pri podrazumevanim podešavanjima zapišite broj slučajeva i interval za doji posle tri opadajuća bara. Zatim menjajte seriju od 1 do 10 i zapišite koliko puta se prosek obrasca razlikuje od osnove za više od dve standardne greške. Na kraju povećajte N na 4 i objasnite zašto se interval širi.'],
+    practice: ['Ovo je isti postupak kao u Python vežbi o pravilu posle pada. Od hipoteze se dolazi do pravila sa unapred zadatim pragom, uslovni ishod se poredi sa bezuslovnim, a pravilo se na kraju proverava na drugom periodu. Samo obrazac koji prođe ovu proveru ulazi u strategiju, što je tema narednih lekcija o indikatorima i backtestu.']
   }
 });
 /* Simulacije ove lekcije */
@@ -183,9 +334,9 @@ stepWidgets.svece = {
 /* P7 · Skener obrazaca na seriji i statistička provera */
 stepWidgets.skener = {
   render: key => pgShell(key, 'Skener obrazaca i šta se desilo posle njih', 'doji, marubozu, trend od N barova', [
-    ['range', 'x', 'Doji tolerancija |O − C| ≤ x pips', 0, 5, 0.5, 1, 'raw'],
-    ['range', 'm', 'Marubozu: senke ≤ m pips', 0, 3, 0.5, 1, 'raw'],
-    ['range', 'N', 'Trend: N uzastopnih barova istog smera', 2, 5, 1, 3, 'raw'],
+    ['range', 'x', 'Granica za doji, |O − C| ≤ x pipsa', 0, 5, 0.5, 1, 'raw'],
+    ['range', 'm', 'Senke marubozu sveće ≤ m pipsa', 0, 3, 0.5, 1, 'raw'],
+    ['range', 'N', 'Trend od N uzastopnih barova istog smera', 2, 5, 1, 3, 'raw'],
     ['range', 'h', 'Horizont ishoda, barova', 1, 10, 1, 3, 'raw'],
     ['range', 'seed', 'Serija (seme)', 1, 30, 1, 4, 'raw']
   ], `<canvas class="ta-canvas" data-c aria-label="Serija sa označenim obrascima"></canvas>
@@ -205,44 +356,193 @@ stepWidgets.skener = {
       if (isDoji(r) && i > s.N && run(i, 1)) { groups.revDn.push(i); markers.push({i, y: r[1] + 6 * pip, type: 'down'}); }
     });
     const view = 160;
-    pgChart(root.querySelector('[data-c]'), {height: 320, n: view, panels: [{candles: rows.slice(0, view), markers: markers.filter(m => m.i < view), label: 'Prvih 160 od 400 barova (statistika se računa na svih 400)', fmt: v => pgFix(v, 4)}]});
+    pgChart(root.querySelector('[data-c]'), {height: 320, n: view, panels: [{candles: rows.slice(0, view), markers: markers.filter(m => m.i < view), label: 'Prvih 160 od 400 barova, a statistika se računa na svih 400', fmt: v => pgFix(v, 4)}]});
     const all = rows.map((_, i) => fwd(i)).filter(v => v !== null);
     const stat = idx => { const v = idx.map(fwd).filter(x => x !== null); return {n: v.length, m: pgMean(v), up: v.filter(x => x > 0).length / v.length, se: pgStd(v) / Math.sqrt(v.length)}; };
     const lines = [['Svi barovi (osnova)', {n: all.length, m: pgMean(all), up: all.filter(x => x > 0).length / all.length, se: pgStd(all) / Math.sqrt(all.length)}],
-      ['Doji', stat(groups.doji)], ['Marubozu', stat(groups.maru)], ['Doji posle ' + s.N + ' opadajućih', stat(groups.revUp)], ['Doji posle ' + s.N + ' rastućih', stat(groups.revDn)]];
-    root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th>Uslov</th><th>Broj slučajeva</th><th>Prosečna promena za ${s.h} bar(a), pips</th><th>±2 st. greške</th><th>Udeo rasta</th></tr></thead><tbody>${
+      ['Doji', stat(groups.doji)], ['Marubozu', stat(groups.maru)], ['Doji posle ' + s.N + (s.N < 5 ? ' opadajuća' : ' opadajućih'), stat(groups.revUp)], ['Doji posle ' + s.N + (s.N < 5 ? ' rastuća' : ' rastućih'), stat(groups.revDn)]];
+    root.querySelector('[data-t]').innerHTML = `<p class="micro">Promena cene ${s.h} ${s.h === 1 ? 'bar' : s.h < 5 ? 'bara' : 'barova'} posle uslova u pipsima, broj slučajeva n i udeo slučajeva sa rastom.</p><table><thead><tr><th>Uslov</th><th>n</th><th>Prosek</th><th>±2 SE</th><th>Rast</th></tr></thead><tbody>${
       lines.map(([name, st]) => `<tr><th scope="row">${name}</th><td>${st.n}</td><td>${pgFix(st.m, 2)}</td><td>${st.n > 1 ? '±' + pgFix(2 * st.se, 2) : '-'}</td><td>${pgPct(st.up, 0)}</td></tr>`).join('')}</tbody></table>`;
     const r1 = lines[3][1];
     root.querySelector('[data-f]').textContent = r1.n < 20
-      ? `Obrazac „doji posle ${s.N} opadajućih“ zabeležen je ${r1.n} puta. Kada je uzorak mali, uporedite procenu sa širinom intervala i proverite je na drugoj seriji.`
+      ? `Obrazac „doji posle ${s.N} ${s.N < 5 ? 'opadajuća bara' : 'opadajućih barova'}“ zabeležen je ${r1.n} ${r1.n % 10 === 1 && r1.n % 100 !== 11 ? 'put' : 'puta'}. Kada je uzorak mali, uporedite procenu sa širinom intervala i proverite je na drugoj seriji.`
       : `Uporedite prosečan prinos posle obrasca sa osnovom, odnosno sa prosekom svih barova. Prikazani interval je orijentacioni i ne uzima u obzir preklapanje ishoda. Proverite razliku i na nepreklopljenim ishodima, a ekonomski značaj ocenite posle troškova i na kasnijem periodu.`;
   })
 };
+/* Putanja cene kroz zadate tačke, sa malim talasanjem između njih. Tačke ostaju tačne. */
+const pgPutanja = (tacke, talas = 0.6) => {
+  const out = [];
+  for (let k = 0; k < tacke.length - 1; k++) {
+    const [i0, v0] = tacke[k], [i1, v1] = tacke[k + 1];
+    for (let i = i0; i < i1; i++) {
+      const u = (i - i0) / (i1 - i0);
+      out.push(Math.round((v0 + (v1 - v0) * u + talas * Math.sin(Math.PI * u) * Math.sin(i * 1.9)) * 10) / 10);
+    }
+  }
+  out.push(tacke[tacke.length - 1][1]);
+  return out;
+};
+
+/* P7 · Swing tačke, struktura i trenutak potvrde */
+const pgSwingCene = pgPutanja([[0, 93], [5, 100], [8, 96], [13, 108], [17, 101], [22, 114], [26, 106], [31, 118], [35, 110], [39, 116], [44, 103], [47, 105]]);
+stepWidgets.swing = {
+  render: key => pgShell(key, 'Swing tačke i struktura trenda', 'šta je poznato kog dana', [
+    ['range', 'k', 'Sveća sa svake strane vrha (k)', 1, 4, 1, 2, 'raw'],
+    ['range', 'dan', 'Danas je sveća', 17, 48, 1, 48, 'raw'],
+    ['check', 'potvrda', 'Prikaži trenutak potvrde', true]
+  ], `<canvas class="ta-canvas" data-c aria-label="Cene zatvaranja sa potvrđenim vrhovima i dnima"></canvas>
+     ${pgLegend([['Cena zatvaranja', pgPalette.a], ['Potvrđen vrh', pgPalette.down], ['Potvrđeno dno', pgPalette.up], ['Sveća na kojoj je tačka potvrđena', pgPalette.c]])}
+     <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const c = pgSwingCene, n = c.length, k = s.k, t = s.dan - 1;
+    const ekstrem = (i, znak) => i - k >= 0 && i + k < n && Array.from({length: 2 * k + 1}, (_, j) => i - k + j).every(j => j === i || znak * (c[i] - c[j]) > 0);
+    const vrhovi = [], dna = [];
+    for (let i = 0; i < n; i++) {
+      if (i + k > t) break;
+      if (ekstrem(i, 1)) vrhovi.push(i);
+      if (ekstrem(i, -1)) dna.push(i);
+    }
+    const markers = [...vrhovi.map(i => ({i, y: c[i], type: 'down', color: pgPalette.down})), ...dna.map(i => ({i, y: c[i], type: 'up', color: pgPalette.up}))];
+    if (s.potvrda) [...vrhovi, ...dna].forEach(i => markers.push({i: i + k, y: c[i + k], type: 'dot', color: pgPalette.c}));
+    const hlines = [];
+    if (vrhovi.length) hlines.push({y: c[vrhovi.at(-1)], color: pgPalette.down});
+    if (dna.length) hlines.push({y: c[dna.at(-1)], color: pgPalette.up});
+    pgChart(root.querySelector('[data-c]'), {height: 300, n, shade: {from: 0, to: t}, panels: [{lines: [{values: c.map((v, i) => i <= t ? v : NaN), color: pgPalette.a, width: 2}], markers, hlines, min: 90, max: 124, label: 'Osenčeno je ono što je poznato do sveće ' + (t + 1)}]});
+    const dva = xs => xs.slice(-2).map(i => c[i]);
+    const [h1, h2] = dva(vrhovi), [l1, l2] = dva(dna);
+    let struktura = 'premalo potvrđenih tačaka';
+    if (vrhovi.length > 1 && dna.length > 1) struktura = h2 > h1 && l2 > l1 ? 'uzlazna' : h2 < h1 && l2 < l1 ? 'silazna' : 'bez jasnog smera';
+    const spisak = xs => xs.length ? xs.slice(-3).map(i => num(c[i])).join(', ') : 'nema';
+    root.querySelector('[data-read]').innerHTML = pgReadout([['Poslednji vrhovi', spisak(vrhovi)], ['Poslednja dna', spisak(dna)], ['Struktura', struktura], ['Potvrda kasni', k + (k === 1 ? ' sveću' : ' sveće')]]);
+    const kandidat = Array.from({length: k}, (_, j) => t - j).find(i => i > 0 && c[i] === Math.max(...c.slice(Math.max(0, i - k), t + 1)));
+    root.querySelector('[data-f]').textContent = (kandidat !== undefined
+      ? `Sveća ${kandidat + 1} je za sada najviša, ali još nije vrh, jer pravilo traži ${k} ${k === 1 ? 'nižu sveću' : 'niže sveće'} posle nje. `
+      : '') + `Sa k = ${k} pravilo je pronašlo ${vrhovi.length} vrhova i ${dna.length} dna. Manje k pronalazi i sitna kolebanja, a veće k vidi samo glavne talase, ali ih potvrđuje kasnije.`;
+  })
+};
+
+/* P7 · Podrška, otpor i pravilo proboja */
+const pgProbojSvece = [[100.2, 101.1, 99.6, 100.8], [100.8, 102, 100.5, 101.7], [101.7, 103.2, 101.4, 102.9], [102.9, 104.1, 102.6, 103.6], [103.6, 104.8, 103, 103.9], [103.9, 104.2, 102.1, 102.4], [102.4, 102.9, 101.3, 101.8], [101.8, 103, 101.5, 102.7], [102.7, 104.3, 102.4, 104], [104, 105.9, 103.8, 104.6], [104.6, 104.9, 102.9, 103.1], [103.1, 103.8, 102.4, 103.5], [103.5, 106.2, 103.3, 103.2], [103.2, 103.6, 101.9, 102.2], [102.2, 103.4, 101.8, 103.1], [103.1, 104.6, 102.9, 104.4], [104.4, 105.7, 104.1, 105.3], [105.3, 105.5, 103.6, 103.9], [103.9, 104.8, 103.5, 104.5], [104.5, 107.2, 104.3, 106.9], [106.9, 107.6, 106.2, 107.3], [107.3, 107.5, 105.2, 105.8], [105.8, 107.9, 105.6, 107.6], [107.6, 109.1, 107.3, 108.8], [108.8, 110.2, 108.4, 109.7], [109.7, 110.4, 108.9, 109.4]];
+const pgProbojObim = [1, 0.9, 1.1, 1.2, 1.3, 1, 0.8, 0.9, 1.1, 1.4, 1, 0.8, 1.9, 1.1, 0.9, 1, 1.2, 1.3, 0.9, 2.1, 1.4, 1, 1.2, 1.3, 1.1, 0.9];
+stepWidgets.proboj = {
+  render: key => pgShell(key, 'Pravilo proboja otpora', 'zona od 104 do 105', [
+    ['select', 'pravilo', 'Šta se računa kao proboj', [['dodir', 'Maksimum iznad 105'], ['zatv', 'Zatvaranje iznad 105'], ['filter', 'Zatvaranje iznad 105 uz filter']], 'zatv'],
+    ['range', 'f', 'Filter iznad zone', 0, 0.01, 0.001, 0.003, 'pct'],
+    ['check', 'obim', 'Traži relativni obim od najmanje 1,5', false]
+  ], `<canvas class="ta-canvas" data-c aria-label="Sveće sa zonom otpora i signalima proboja"></canvas>
+     ${pgLegend([['Zona otpora', 'rgba(224,162,58,.45)'], ['Proboj koji se održao', pgPalette.up], ['Lažni proboj', pgPalette.down], ['Relativni obim od najmanje 1,5', pgPalette.a]])}
+     <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const sv = pgProbojSvece, ob = pgProbojObim, gornja = 105, donja = 104;
+    const prag = s.pravilo === 'filter' ? gornja * (1 + s.f) : gornja;
+    const uslov = i => i >= 0 && (s.pravilo === 'dodir' ? sv[i][1] > gornja : sv[i][3] > prag) && (!s.obim || ob[i] >= 1.5);
+    const signali = [];
+    sv.forEach((r, i) => {
+      if (!uslov(i) || uslov(i - 1)) return;
+      const lazan = sv.slice(i + 1, i + 4).some(x => x[3] < donja);
+      const ulaz = s.pravilo === 'dodir' ? Math.max(gornja, r[0]) : r[3];
+      signali.push({i, lazan, ulaz});
+    });
+    const markers = signali.map(g => ({i: g.i, y: sv[g.i][2] - 0.4, type: 'up', color: g.lazan ? pgPalette.down : pgPalette.up, }));
+    pgChart(root.querySelector('[data-c]'), {height: 340, n: sv.length, panels: [
+      {candles: sv, zones: [{from: donja, to: gornja, color: 'rgba(224,162,58,.22)'}], hlines: s.pravilo === 'filter' && s.f > 0 ? [{y: prag, color: pgPalette.b, label: 'prag ' + pgFix(prag, 2)}] : [], markers, label: 'Dnevne sveće', fmt: v => pgFix(v, 0)},
+      {bars: {values: ob, color: v => v >= 1.5 ? pgPalette.a : '#b9c3cb'}, hlines: [{y: 1.5, label: '1,5'}], min: 0, max: 2.4, weight: 0.35, label: 'Relativni obim', fmt: v => pgFix(v, 1)}
+    ]});
+    const lazni = signali.filter(g => g.lazan).length, pravi = signali.find(g => !g.lazan);
+    root.querySelector('[data-read]').innerHTML = pgReadout([['Signala', String(signali.length)], ['Lažnih', String(lazni), lazni ? 'neg' : ''], ['Ulaz na proboju koji se održao', pravi ? pgFix(pravi.ulaz, 1) + ' (sveća ' + (pravi.i + 1) + ')' : 'propušten']]);
+    root.querySelector('[data-f]').textContent = !pravi
+      ? 'Ovako strogo pravilo propušta i proboj koji se održao. Strožiji uslov smanjuje broj lažnih signala, ali posle određene granice izbacuje i dobre.'
+      : lazni
+        ? `Pravilo daje ${lazni} ${lazni === 1 ? 'lažni signal' : 'lažna signala'}. Lažnim se smatra signal posle koga se cena u naredne tri sveće zatvori ispod 104, ispod zone. Pooštrite uslov i pratite koliko kasnije i po kojoj ceni ulazite na proboju koji se održao.`
+        : `Pravilo prepoznaje samo proboj koji se održao, a ulaz je po ${pgFix(pravi.ulaz, 1)}. Uporedite ovu cenu sa ulazom na dodir od 105, jer je ta razlika cena koju plaćate za manje lažnih signala.`;
+  })
+};
+
+/* P7 · Engulfing i ulaz sa potvrdom ili bez nje */
+const pgPotvrdaSvece = [[110, 110.6, 107.8, 108.2], [108.2, 108.8, 105.6, 106], [106, 106.9, 103.4, 103.8], [103.8, 104.6, 101.2, 101.6], [101.6, 102.3, 99.1, 99.5], [99.5, 100.1, 97.6, 98], [98, 98.4, 95.6, 96], [95.5, 99.4, 95.2, 99], [99, 100.9, 98.7, 100.5], [100.5, 102.4, 100.1, 102], [102, 103.6, 101.4, 103.1], [103.1, 104, 101.9, 102.4], [102.4, 105.2, 102.1, 104.8], [104.8, 106.3, 104.2, 105.9], [105.9, 106.2, 104.4, 104.9]];
+stepWidgets.potvrda = {
+  render: key => pgShell(key, 'Engulfing sa potvrdom i bez nje', 'ulaz, stop i prostor do otpora', [
+    ['select', 'ulaz', 'Kada ulazite', [['signal', 'Na zatvaranju engulfing sveće'], ['potvrda', 'Na zatvaranju sveće potvrde']], 'signal'],
+    ['range', 'otpor', 'Sledeći otpor', 101, 110, 0.5, 106, 'd1'],
+    ['range', 'stop', 'Stop', 93, 95.2, 0.1, 95, 'd1']
+  ], `<canvas class="ta-canvas" data-c aria-label="Pad, engulfing i nastavak sa nivoima ulaza, stopa i otpora"></canvas>
+     ${pgLegend([['Ulaz', pgPalette.up], ['Stop', pgPalette.down], ['Sledeći otpor', pgPalette.b]])}
+     <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const sv = pgPotvrdaSvece, i = s.ulaz === 'signal' ? 7 : 8, ulaz = sv[i][3];
+    const rizik = ulaz - s.stop, prostor = s.otpor - ulaz, odnos = prostor / rizik;
+    pgChart(root.querySelector('[data-c]'), {height: 320, n: sv.length, panels: [{candles: sv, fmt: v => pgFix(v, 0), label: 'Engulfing je sveća 8, potvrda sveća 9',
+      hlines: [{y: ulaz, color: pgPalette.up, label: 'ulaz ' + pgFix(ulaz, 1)}, {y: s.stop, color: pgPalette.down, label: 'stop ' + pgFix(s.stop, 1)}, {y: s.otpor, color: pgPalette.b, label: 'otpor ' + pgFix(s.otpor, 1)}],
+      markers: [{i, y: sv[i][2] - 0.6, type: 'up', color: pgPalette.up}]}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([['Ulaz', pgFix(ulaz, 1)], ['Rizik do stopa', pgFix(rizik, 1)], ['Prostor do otpora', pgFix(prostor, 1), prostor <= 0 ? 'neg' : ''], ['Odnos nagrade i rizika', prostor > 0 ? pgFix(odnos, 2) : 'nema prostora', odnos < 1 ? 'neg' : 'pos']]);
+    root.querySelector('[data-f]').textContent = prostor <= 0
+      ? 'Ulaz je već iznad otpora, pa obrazac ne ostavlja prostor za dobitak do sledeće prepreke.'
+      : odnos < 1
+        ? `Na svaku jedinicu rizika dolazi ${pgFix(odnos, 2)} jedinica mogućeg dobitka. I lep obrazac postaje loš ulaz kada je otpor ovako blizu.`
+        : `Na svaku jedinicu rizika dolazi ${pgFix(odnos, 2)} jedinica mogućeg dobitka. Uporedite oba načina ulaza pri istom otporu, jer potvrda smanjuje lažne signale, ali podiže ulaz i rizik.`;
+  })
+};
+
+/* P7 · Dvostruki vrh i glava i ramena */
+const pgFormacije = {
+  dv: {ime: 'Dvostruki vrh', cene: pgPutanja([[0, 96], [4, 104], [7, 110], [10, 104], [12, 100], [15, 105], [18, 109], [21, 104], [24, 98], [27, 94], [30, 90], [33, 92]], 0.5), vrhovi: [7, 18], oznake: ['vrh 1', 'vrh 2'], vrat: 100},
+  dvn: {ime: 'Dvostruki vrh bez potvrde', cene: pgPutanja([[0, 96], [4, 104], [7, 110], [10, 104], [12, 100], [15, 105], [18, 109], [21, 104], [23, 101], [26, 106], [29, 112], [33, 116]], 0.5), vrhovi: [7, 18], oznake: ['vrh 1', 'vrh 2'], vrat: 100},
+  gr: {ime: 'Glava i ramena', cene: pgPutanja([[0, 122], [4, 134], [6, 140], [9, 130], [13, 146], [15, 152], [18, 141], [20, 130], [23, 136], [25, 141], [28, 133], [30, 129], [33, 120], [36, 110], [39, 108]], 0.5), vrhovi: [6, 15, 25], oznake: ['levo rame', 'glava', 'desno rame'], vrat: 130}
+};
+stepWidgets.formacija = {
+  render: key => pgShell(key, 'Formacija, potvrda i projektovani cilj', 'linija vrata kao granica odluke', [
+    ['select', 'sc', 'Scenario', [['dv', 'Dvostruki vrh'], ['dvn', 'Dvostruki vrh bez potvrde'], ['gr', 'Glava i ramena']], 'dv'],
+    ['range', 'tol', 'Dozvoljena razlika vrhova ili ramena', 0.002, 0.03, 0.001, 0.02, 'pct'],
+    ['check', 'cilj', 'Prikaži projektovani cilj', true]
+  ], `<canvas class="ta-canvas" data-c aria-label="Cena sa vrhovima, linijom vrata i ciljem"></canvas>
+     ${pgLegend([['Cena zatvaranja', pgPalette.a], ['Linija vrata', pgPalette.d], ['Stop', pgPalette.down], ['Projektovani cilj', pgPalette.b]])}
+     <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const f = pgFormacije[s.sc], c = f.cene, v = f.vrhovi.map(i => c[i]);
+    const gr = v.length === 3, krajnji = gr ? [v[0], v[2]] : v, najvisi = Math.max(...v);
+    const razlika = Math.abs(krajnji[0] - krajnji[1]) / krajnji[0];
+    const oblik = razlika <= s.tol && (!gr || v[1] > Math.max(v[0], v[2]));
+    const poslednji = f.vrhovi.at(-1), potvrda = c.findIndex((x, i) => i > poslednji && x < f.vrat);
+    const h = najvisi - f.vrat, cilj = f.vrat - h, stop = Math.ceil(v.at(-1) + 1);
+    const markers = f.vrhovi.map((i, j) => ({i, y: c[i], type: 'down', color: pgPalette.down, label: f.oznake[j]}));
+    if (potvrda > 0 && oblik) markers.push({i: potvrda, y: c[potvrda], type: 'x', color: pgPalette.d});
+    const hlines = [{y: f.vrat, color: pgPalette.d, dash: [], label: 'linija vrata ' + num(f.vrat)}];
+    if (oblik) hlines.push({y: stop, color: pgPalette.down, label: 'stop ' + num(stop)});
+    if (s.cilj && oblik) hlines.push({y: cilj, color: pgPalette.b, label: 'cilj ' + num(cilj)});
+    pgChart(root.querySelector('[data-c]'), {height: 320, n: c.length, panels: [{lines: [{values: c, color: pgPalette.a, width: 2}], hlines, markers, min: Math.min(...c, cilj) - 1, max: Math.max(...c, stop) + 4, fmt: x => pgFix(x, 0)}]});
+    const ulaz = potvrda > 0 ? c[potvrda] : NaN;
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      [gr ? 'Ramena se razlikuju' : 'Vrhovi se razlikuju', pgPct(razlika, 2), oblik ? '' : 'neg'],
+      ['Visina formacije', num(h)],
+      ['Status', !oblik ? 'nije formacija po vašoj definiciji' : potvrda > 0 ? 'potvrđena na sveći ' + (potvrda + 1) : 'nije potvrđena', !oblik || potvrda < 0 ? 'neg' : 'pos'],
+      ['Odnos nagrade i rizika', oblik && potvrda > 0 ? pgFix((ulaz - cilj) / (stop - ulaz), 2) : '-']
+    ]);
+    root.querySelector('[data-f]').textContent = !oblik
+      ? `Razlika od ${pgPct(razlika, 2)} veća je od dozvoljene, pa po ovoj definiciji formacije nema. Granicu zapišite pre gledanja grafikona, jer se inače pomera dok oblik ne „proradi“.`
+      : potvrda < 0
+        ? 'Oblik postoji, ali cena se nikada nije zatvorila ispod linije vrata, pa je ovo bila konsolidacija unutar rastućeg trenda, a ne preokret.'
+        : `Ulaz na prvom zatvaranju ispod linije vrata je ${pgFix(ulaz, 1)}, stop iznad poslednjeg vrha je ${num(stop)}, a cilj ${num(cilj)}. Cilj je okvir za plan, pa ga uporedite sa prvom sledećom zonom podrške.`;
+  })
+};
+
+/* P7 · Laboratorija preokreta sveću po sveću, iz technical-lab.js */
+stepWidgets.preokret = {render: () => renderMarketLab(), bind: () => bindMarketLab()};
 Object.assign(dopuna, {
   '2-1/c1': {
-    teorija: [
-      'Trend je preovlađujući smer kretanja cene u izabranom vremenskom okviru. Rastući trend se prepoznaje po nizu sve viših vrhova i sve viših dna, a opadajući po nizu sve nižih vrhova i dna. Kada vrhovi i dna nemaju jasan smer, tržište je u fazi konsolidacije, odnosno kreće se bočno.',
-      'Isti instrument istovremeno može biti u rastućem trendu na nedeljnom grafikonu, a u opadajućem na satnom, pa analiza uvek počinje izborom vremenskog okvira koji odgovara horizontu odluke. Uobičajena praksa je da se smer određuje na višem okviru, a trenutak ulaza na nižem, kako se ne bi trgovalo protiv glavnog toka.'
-    ],
-    formule: [
-      ['Rastući trend', 'Vrhₖ > Vrhₖ₋₁ i Dnoₖ > Dnoₖ₋₁'],
-      ['Nagib linearnog trenda', 'b = Σ (t − t̄)(Pₜ − P̄) / Σ (t − t̄)²'],
-      ['Procentualni nagib', 'nagib % = b / P̄ · 100']
-    ],
     primer: {
       naslov: 'Tri vremenska okvira',
       koraci: [
-        'Na nedeljnom grafikonu akcija u poslednjih godinu dana pravi više vrhove na 92, 98 i 105 i viša dna na 80, 86 i 93, pa je dugoročni trend rastući.',
-        'Na dnevnom grafikonu poslednje dve nedelje cena pada sa 105 na 97, što je korekcija unutar rastućeg trenda.',
-        'Na satnom grafikonu cena je poslednji dan prestala da pravi niža dna i probila je kratku liniju pada.',
-        'Ulaz u kupovinu ima smisla tek kada se signal na nižem okviru poklopi sa smerom višeg okvira, a zaštitni nalog postavlja se ispod dna od 93.'
+        'Na nedeljnom grafikonu akcija u poslednjih godinu dana pravi vrhove na 92, 98 i 105 i dna na 80, 86 i 93, pa je dugoročna struktura uzlazna.',
+        'Na dnevnom grafikonu cena poslednje dve nedelje pada sa 105 na 97. Dno od 97 i dalje je iznad nedeljnog dna od 93, pa je to korekcija unutar rastućeg trenda.',
+        'Na satnom grafikonu cena je poslednjeg dana prestala da pravi niža dna i probila je kratku liniju pada.',
+        'Kupovina ima smisla tek sada, kada se signal na nižem okviru poklapa sa smerom višeg, a stop se postavlja ispod nedeljnog dna od 93.'
       ],
-      zakljucak: 'Usklađivanje vremenskih okvira smanjuje broj ulaza protiv glavnog trenda, ali ne garantuje uspeh, pa i dalje morate unapred odrediti nivo na kome je ideja pogrešna.'
+      zakljucak: 'Usklađivanje vremenskih okvira smanjuje broj ulaza protiv glavnog trenda, ali ne garantuje uspeh, pa nivo na kome je ideja pogrešna i dalje određujete unapred.'
     },
     citanje: [
-      'Linija prikazuje cene zatvaranja, a vrednost u svakoj tački očitavate kada pređete mišem preko grafikona.',
-      'Potražite redom vrhove i dna i proverite da li je svaki naredni viši ili niži od prethodnog, jer to, a ne pojedinačna sveća, određuje trend.',
-      'Mesto gde cena prvi put ne uspe da napravi novi vrh ili probije prethodno dno je prvi znak da trend slabi.'
+      'Osenčeni deo grafikona je ono što je poznato do izabrane sveće. Trouglovi označavaju potvrđene vrhove i dna, a ljubičaste tačke sveće na kojima je svaka tačka potvrđena.',
+      'Isprekidane linije pokazuju poslednji potvrđeni vrh i poslednje potvrđeno dno, čije vrednosti vidite i ispod grafikona. Zatvaranje ispod tog dna narušava uzlaznu strukturu.',
+      'Razmak između trougla i ljubičaste tačke uvek je k sveća. To kašnjenje nosi svako pravilo zasnovano na swing tačkama.'
     ]
   },
   'p7-anatomija': {
@@ -266,134 +566,80 @@ Object.assign(dopuna, {
     ]
   },
   '2-3/c2': {
-    teorija: [
-      'Obrasci od dve sveće nose više informacija od jednosvećnih, jer pokazuju promenu odnosa snaga između dva perioda. Rastući engulfing nastaje kada telo rastuće sveće potpuno obuhvati telo prethodne opadajuće sveće, što znači da su kupci ne samo zaustavili pad, već su cenu zatvorili iznad otvaranja prethodnog dana.',
-      'Doji sam po sebi označava neodlučnost, pa ne predstavlja signal, već upozorenje da preovlađujuća strana gubi snagu. Zato se u praksi traži potvrda, odnosno naredna sveća koja se zatvara u smeru očekivanog preokreta. Potvrda smanjuje broj lažnih signala, ali pomera ulaz na kasniju i obično lošiju cenu, pa između pouzdanosti i cene ulaza uvek postoji kompromis.'
-    ],
-    formule: [
-      ['Rastući engulfing', 'Cₜ₋₁ < Oₜ₋₁, Cₜ > Oₜ, Oₜ ≤ Cₜ₋₁, Cₜ ≥ Oₜ₋₁'],
-      ['Opadajući engulfing', 'Cₜ₋₁ > Oₜ₋₁, Cₜ < Oₜ, Oₜ ≥ Cₜ₋₁, Cₜ ≤ Oₜ₋₁'],
-      ['Potvrda posle doji', 'Cₜ₊₁ > max(Oₜ, Cₜ)', 'za preokret naviše']
-    ],
     primer: {
-      naslov: 'Engulfing sa i bez potvrde',
+      naslov: 'Piercing ili engulfing',
+      uvod: 'Prethodna sveća ima O = 105 i C = 100, a naredna otvara na 99 i zatvara na 103.',
       koraci: [
-        'Posle pada od 110 na 96, sveća ima O = 98 i C = 96, a naredna O = 95,5 i C = 99.',
-        'Telo druge sveće (95,5 do 99) obuhvata telo prve (96 do 98), pa je ispunjen uslov rastućeg engulfing obrasca.',
-        'Ulaz na zatvaranju signalne sveće je po 99, a zaštitni nalog ispod minimuma obrasca, na primer 95.',
-        'Ako se čeka potvrda, ulaz je tek kada sledeća sveća zatvori iznad 99, na primer po 100,5, pa je rizik do zaštitnog naloga veći za 1,5.'
+        'Sredina prethodnog tela je (105 + 100) / 2 = 102,5, a zatvaranje od 103 je iznad nje.',
+        'Drugo telo, od 99 do 103, ne obuhvata celo prvo telo, od 100 do 105, jer se završava ispod 105.',
+        'Obrazac je zato piercing, a ne engulfing. Da je druga sveća zatvorila na 105 ili više, bio bi engulfing.',
+        'Pre konačne klasifikacije proverite i pad koji je prethodio ovim svećama, jer bez njega nijedno od ova dva imena nema smisla.'
       ],
-      zakljucak: 'Potvrda menja odnos nagrade i rizika, pa je pri testiranju strategije potrebno proveriti obe varijante na istim podacima.'
+      zakljucak: 'Kada obrasce prepoznaje program, granice poput sredine tela i jednakih cena moraju biti zapisane, inače će dva analitičara istu seriju označiti različito.'
     },
     citanje: [
-      'Sveće na grafikonu prikazuju izabrani isečak, a četiri cene svake sveće vidite kada pređete mišem preko nje.',
-      'Uporedite tela dve uzastopne sveće i proverite da li drugo telo potpuno obuhvata prvo, jer senke nisu deo uslova.',
-      'Posmatrajte i šta se dešava nakon obrasca, jer obrazac bez nastavka u očekivanom smeru nije bio pouzdan signal.'
+      'Sveće prikazuju pad, engulfing na sveći 8 i potvrdu na sveći 9. Isprekidane linije označavaju ulaz, stop i sledeći otpor, a vrednost svake piše uz desnu ivicu grafikona.',
+      'Promenite način ulaza i pratite kako se pri istom otporu menjaju rizik i odnos nagrade i rizika.',
+      'Spuštajte otpor i nađite nivo na kome obrazac prestaje da bude dobar ulaz. Taj nivo zavisi od cene ulaza, a ne od oblika sveća.'
     ]
   },
   'p7-skener': {
-    teorija: [
-      'Skener obrazaca primenjuje precizno definisano pravilo na celu istoriju i za svaki pronađeni slučaj meri šta se desilo u narednih h barova. Time se subjektivni utisak, da obrazac „radi“, zamenjuje merljivim pitanjem da li je prosečna promena posle obrasca drugačija od prosečne promene posle bilo kog bara.',
-      'Pri tumačenju je ključna statistička nesigurnost. Ako se obrazac pojavio samo 15 puta, prosečna promena je vrlo nepouzdana procena, pa se uz prosek navodi i standardna greška. Uporedite ishod obrasca sa osnovom i uzmite u obzir nesigurnost obe procene. Kada se horizonti ishoda preklapaju, koristite nepreklopljene ishode ili metod koji uvažava vremensku zavisnost.'
-    ],
-    formule: [
-      ['Prosečan ishod', 'Δ̄ₕ = (1/m) Σ Δₕ,ᵢ'],
-      ['Razlika u odnosu na osnovu', 'z = (Δ̄ₕ,obrazac − Δ̄ₕ,svi) / SE']
-    ],
-    primer: {
-      naslov: 'Da li je razlika stvarna',
-      uvod: 'Doji posle tri opadajuća bara pojavio se 24 puta, a prosečna promena za 5 barova iznosi +6 pipsa uz standardnu devijaciju od 30 pipsa.',
-      koraci: [
-        'Standardna greška je 30 / √24 ≈ 6,1 pipsa.',
-        'Interval ±2 standardne greške je od −6,2 do +18,2 pipsa.',
-        'Prosečna promena svih barova iznosi +0,5 pipsa, što je unutar intervala.',
-        'Zaključak je da 24 slučaja nisu dovoljna da tvrdite da obrazac ima prednost, iako je prosek pozitivan.'
-      ],
-      zakljucak: 'Pre nego što obrazac uključite u strategiju, proverite broj slučajeva i interval nesigurnosti, a ne samo prosek.'
-    },
     citanje: [
-      'Grafikon označava mesta gde su pronađeni obrasci, a tabela za svaki uslov prikazuje broj slučajeva, prosečnu promenu i interval ±2 standardne greške.',
+      'Grafikon označava mesta gde su pronađeni obrasci, a tabela za svaki uslov prikazuje broj slučajeva, prosečnu promenu i interval od ±2 standardne greške (SE).',
       'Red „Svi barovi“ je osnova za poređenje. Obrazac je zanimljiv samo ako se njegov prosek jasno razlikuje od osnove.',
       'Udeo rasta iznad 50% sam po sebi nije dovoljan, jer i nasumična serija može dati 55% na malom broju slučajeva.',
-      'Promenite seme serije i uočite kako se rezultati menjaju. Ako se zaključak menja sa svakim semenom, obrazac nema stabilnu prednost.',
-      'Povećajte broj barova N u trendu i pratite da se broj slučajeva brzo smanjuje, a interval nesigurnosti širi.'
+      'Promenite seriju i uočite kako se rezultati menjaju. Ako se zaključak menja sa svakom serijom, obrazac nema stabilnu prednost.'
     ]
   },
   '2-1/c2': {
-    teorija: [
-      'Podrška je cenovna zona u kojoj je tražnja u prošlosti bila dovoljno jaka da zaustavi pad, a otpor zona u kojoj je ponuda zaustavljala rast. Ove zone nastaju zato što učesnici pamte cene po kojima su trgovali, pa se na njih vraćaju sa nalozima. Što je zona više puta testirana i što je pri tome obim trgovanja bio veći, to se smatra značajnijom.',
-      'Proboj nastaje kada cena zatvori jasno iznad otpora ili ispod podrške. Lažni proboj je situacija u kojoj cena kratko pređe nivo, aktivira stop naloge i naloge za ulaz, a zatim se vrati u prethodni raspon. Zato se proboj često potvrđuje zatvaranjem iznad nivoa, minimalnim procentualnim odstupanjem ili povećanim obimom, a nakon proboja nekadašnji otpor često postaje podrška.'
-    ],
-    formule: [
-      ['Filter proboja', 'Cₜ > Otpor · (1 + f)', 'f je, na primer, 0,5% ili 0,5 · ATR'],
-      ['Lažni proboj', 'Hₜ > Otpor i Cₜ < Otpor'],
-      ['Zamena uloga', 'posle proboja nova podrška ≈ stari otpor']
-    ],
     primer: {
-      naslov: 'Dva pokušaja proboja',
+      naslov: 'Filter u procentima ili u ATR',
+      uvod: 'Zona otpora je od 104 do 105, ATR iznosi 1,0, a sveća se zatvara na 105,3.',
       koraci: [
-        'Akcija se tri meseca kreće između 180 i 200 dinara, a 200 je testiran četiri puta.',
-        'U prvom pokušaju maksimum dana dostiže 203, ali zatvaranje je na 197, pa je to lažni proboj, a kupci koji su ušli iznad 200 sada su u gubitku.',
-        'U drugom pokušaju cena zatvara na 206, uz obim dvostruko veći od proseka, a sledećih dana se vraća na 201 i ponovo raste.',
-        'Povratak na 201 je test nekadašnjeg otpora kao nove podrške, a zaštitni nalog ima smisla postaviti ispod 197.'
+        'Filter od 0,3% daje prag 105 · 1,003 = 105,315, pa zatvaranje od 105,3 nije proboj.',
+        'Filter od četvrtine ATR daje prag 105 + 0,25 · 1,0 = 105,25, pa ista sveća jeste proboj.',
+        'Dva pravila sa naizgled sličnim pragom daju različite signale, pa se u izveštaju navodi i vrsta filtera, a ne samo njegova veličina.'
       ],
-      zakljucak: 'Pravilo za proboj treba da definiše i šta se smatra potvrdom i gde je ideja pogrešna, jer će lažnih proboja uvek biti.'
+      zakljucak: 'Filter izražen preko ATR prilagođava se volatilnosti, pa je pogodniji kada isto pravilo primenjujete na mirne i nemirne periode.'
     },
     citanje: [
-      'Horizontalne zone na grafikonu označavaju nivoe na kojima se cena ranije zaustavljala, a tačne vrednosti vidite kada pređete mišem preko tačaka.',
-      'Prebrojte koliko puta je cena dodirnula nivo pre proboja i uporedite zatvaranja sa maksimumima, jer razlika između njih otkriva lažne proboje.',
-      'Posle proboja pratite da li se cena vraća na stari nivo i odbija od njega, što potvrđuje zamenu uloga podrške i otpora.'
+      'Osenčena traka je zona otpora od 104 do 105. Trouglovi ispod sveća označavaju signale izabranog pravila, a njihova boja, kao u legendi, pokazuje da li se proboj održao ili je bio lažan.',
+      'Lažnim se smatra signal posle koga se cena u naredne tri sveće zatvori ispod 104. Pređite mišem preko sveće da vidite njene četiri cene.',
+      'Donji panel prikazuje relativni obim. Istaknuti stubići označavaju dane sa obimom za najmanje 50% većim od proseka.'
     ]
   },
   '2-3/c3': {
-    teorija: [
-      'Formacije preokreta nastaju tokom dužeg perioda i pokazuju postepeno slabljenje trenda. Dvostruki vrh se sastoji od dva vrha na približno istoj visini i dna između njih, koje se naziva linija vrata. Formacija je potvrđena tek kada cena zatvori ispod linije vrata, a do tada je to samo konsolidacija unutar rastućeg trenda.',
-      'Glava i ramena ima tri vrha, pri čemu je srednji najviši, a linija vrata spaja dna između njih. Uobičajena projekcija cilja polazi od visine formacije, odnosno rastojanja između vrha i linije vrata, koje se nanosi od tačke proboja naniže. Ta projekcija je samo okvirna i u praksi se koristi pre svega za procenu odnosa nagrade i rizika.'
-    ],
-    formule: [
-      ['Visina formacije', 'h = Vrh − Linija vrata'],
-      ['Projektovani cilj', 'cilj = Linija vrata − h'],
-      ['Sličnost vrhova', '|Vrh₁ − Vrh₂| / Vrh₁ ≤ 2%']
-    ],
     primer: {
-      naslov: 'Projekcija posle glave i ramena',
+      naslov: 'Dvostruki vrh koji još nije potvrđen',
+      uvod: 'Vrhovi su na 110 i 109, dno između njih na 100, a poslednje zatvaranje na 101.',
       koraci: [
-        'Levo rame je na 140, glava na 152, desno rame na 141, a linija vrata na 130.',
-        'Visina formacije je 152 − 130 = 22.',
-        'Posle zatvaranja ispod 130 projektovani cilj je 130 − 22 = 108.',
-        'Zaštitni nalog iznad desnog ramena (142) daje rizik od 12 za potencijal od 22, pa je odnos nagrade i rizika oko 1,8.'
+        'Vrhovi se razlikuju za |110 − 109| / 110 ≈ 0,9%, pa oblik ispunjava uslov sličnosti od 2%.',
+        'Linija vrata je na 100, a zatvaranje od 101 je iznad nje, pa formacija još nije potvrđena.',
+        'Ako se sledeća sveća zatvori na 99, formacija je potvrđena, visina je 110 − 100 = 10, a cilj 90.',
+        'Ako cena umesto toga ponovo pređe 110, oblik je bio zastoj u trendu, a postojeća kupovna pozicija ostaje otvorena uz stop ispod 100.'
       ],
-      zakljucak: 'Formacija ima vrednost tek kada je potvrđena probojem, a projekcija cilja služi za planiranje, a ne kao obećanje ishoda.'
+      zakljucak: 'Do potvrde formacija je samo jedna od mogućih priča, pa se pre zatvaranja ispod linije vrata menja samo zaštita postojeće pozicije, a ne smer trgovanja.'
     },
     citanje: [
-      'Na grafikonu potražite vrhove i liniju vrata i proverite da li je cena zatvorila ispod nje, jer bez toga formacija nije potvrđena.',
-      'Uporedite visinu vrhova. Ako se drugi vrh znatno razlikuje od prvog, reč je o običnom kretanju, a ne o dvostrukom vrhu.',
-      'Pratite rastojanje od proboja do najniže tačke posle njega i uporedite ga sa visinom formacije.'
+      'Trouglovi označavaju vrhove, odnosno ramena i glavu, a puna horizontalna linija je linija vrata. Krstić označava prvo zatvaranje ispod linije vrata, odnosno potvrdu.',
+      'Isprekidane linije su stop iznad poslednjeg vrha i projektovani cilj. Obe se prikazuju samo kada oblik ispunjava vašu definiciju.',
+      'Smanjujte dozvoljenu razliku vrhova i pratite trenutak kada formacija nestaje. Tako vidite koliko zaključak zavisi od granice koju ste sami izabrali.'
     ]
   },
   '2-5/c1': {
-    teorija: [
-      'Preokret trenda se retko dešava u jednoj sveći. Obično prolazi kroz faze, najpre usporavanje, kada se tela sveća smanjuju i pojavljuju se duže senke u smeru trenda, zatim neodlučnost, kada se javljaju doji i spinning top sveće, i na kraju potvrdu, kada cena probije poslednji značajan nivo u suprotnom smeru.',
-      'Čitanje sveću po sveću, bez pogleda u budućnost, najbolje uči disciplini, jer pokazuje koliko je u trenutku odluke stvarno bilo neizvesno. Isti obrazac koji naknadno izgleda očigledno, u trenutku nastanka je jedna od nekoliko mogućih priča, pa je cilj da za svaku sveću zapišete šta ona menja u vašoj proceni.'
-    ],
-    formule: [
-      ['Usporavanje', 'telo ₜ < telo ₜ₋₁ < telo ₜ₋₂'],
-      ['Odbijanje', 'senka u smeru trenda > 2 · telo'],
-      ['Potvrda preokreta naniže', 'Cₜ < poslednje dno rastućeg trenda']
-    ],
     primer: {
       naslov: 'Dnevnik jednog preokreta',
       koraci: [
-        'Sveće 1 do 3 su duge rastuće, sa zatvaranjima blizu maksimuma, pa je trend jak.',
+        'Sveće 1 do 3 su duge rastuće sveće sa zatvaranjima blizu maksimuma, pa je trend jak.',
         'Sveća 4 je rastuća, ali sa upola manjim telom i dugom gornjom senkom, što je prvi znak da prodavci vraćaju cenu.',
         'Sveća 5 je doji na novom maksimumu, pa kupci više ne uspevaju da zatvore više.',
         'Sveća 6 je opadajuća i zatvara ispod tela sveće 4, a sveća 7 probija dno pre sveće 4, čime je preokret potvrđen.'
       ],
-      zakljucak: 'Svaka sveća pomera verovatnoće, ali tek potvrda daje signal, a do tada je smisleno samo pooštriti zaštitu postojeće pozicije.'
+      zakljucak: 'Svaka sveća menja procenu, ali tek potvrda daje signal, a do tada je smisleno samo pooštriti zaštitu postojeće pozicije.'
     },
     citanje: [
-      'Grafikon otkriva sveće jednu po jednu, pa pre svakog otkrivanja zapišite šta očekujete i zašto.',
-      'Pređite mišem preko sveće kako biste videli otvaranje, maksimum, minimum i zatvaranje, a zatim uporedite telo i senke sa prethodnom svećom.',
+      'Laboratorija otkriva sveće jednu po jednu, pa pre svakog otkrivanja izaberite hipotezu i zapišite zašto.',
+      'Pređite mišem preko sveće da vidite otvaranje, maksimum, minimum i zatvaranje, a zatim uporedite telo i senke sa prethodnom svećom.',
       'Kada se vratite na signalnu sveću, uporedite svoje beleške sa onim što se zaista desilo i označite gde ste promenili mišljenje.'
     ]
   }
@@ -460,16 +706,16 @@ Object.assign(praksaSlucaj, {
   },
   '2-1/c2': {
     naslov: 'Kupovina na prvom dodiru otpora',
-    situacija: 'Otpor na 200 testiran je nekoliko puta. Čim maksimum dana pređe 200, trgovac kupuje, a cena se isti dan vraća ispod nivoa.',
+    situacija: 'Otpor na 200 testiran je nekoliko puta. Čim maksimum dana pređe 200, trgovac kupuje, a cena se istog dana vraća ispod nivoa.',
     vizual: {
-      tip: 'linije', jedinica: 'din', xIme: 'Dan', x: ['1', '', '3', '', '5', '', '7', '', '9', '', '11', '', '13', ''],
-      serije: [{ime: 'Cena', uloga: 'osnova', vrednosti: [190, 196, 199, 196, 201, 197, 193, 195, 199, 206, 203, 201, 207, 211]}],
+      tip: 'svece', jedinica: 'din.',
+      svece: [[190, 192.4, 188.6, 191.5], [191.5, 196.8, 191, 196.2], [196.2, 199.8, 195.6, 199.2], [199.2, 199.6, 195.4, 196], [196, 202.4, 195.8, 198.4], [198.4, 198.9, 194.6, 195.1], [195.1, 195.6, 192.4, 193], [193, 195.8, 192.6, 195.2], [195.2, 199.6, 194.9, 199.1], [199.1, 206.8, 198.9, 206], [206, 206.4, 202.6, 203.1], [203.1, 203.5, 200.6, 201.2], [201.2, 207.4, 200.9, 207], [207, 211.6, 206.6, 211]],
       nivoi: [{y: 200, tekst: 'otpor 200'}],
       oznake: [
-        {i: 4, serija: 0, tekst: 'ulaz na dodir', uloga: 'greska'},
-        {i: 9, serija: 0, tekst: 'ulaz posle zatvaranja i obima', uloga: 'ispravno'}
+        {i: 4, tekst: 'na dodir', uloga: 'greska'},
+        {i: 9, tekst: 'na zatvaranju', uloga: 'ispravno'}
       ],
-      opis: 'Prvi proboj bio je lažan, a drugi je potvrđen zatvaranjem, obimom i testom starog otpora kao podrške.'
+      opis: 'Prvi proboj bio je lažan, jer se sveća zatvorila ispod 200, a drugi je potvrđen zatvaranjem i testom starog otpora kao podrške.'
     },
     greska: {naslov: 'Dodir umesto potvrde', tekst: 'Kratak prelazak nivoa aktivira stop naloge i naloge za ulaz, a zatim se cena vraća, pa kupac ostaje u gubitku.'},
     ispravno: {naslov: 'Unapred definisana potvrda', tekst: 'Proboj se prihvata tek uz zatvaranje iznad nivoa, uz minimalno odstupanje ili veći obim, a stop se postavlja ispod nivoa.'},
@@ -496,8 +742,8 @@ Object.assign(praksaSlucaj, {
       tip: 'svece', jedinica: 'cena',
       svece: [[60, 62, 59.6, 61.8], [61.8, 64, 61.5, 63.7], [63.7, 65.5, 63.3, 65.2], [65.2, 66.4, 64.6, 66], [66, 67, 65.2, 66.1], [66.1, 68.5, 65.9, 68.2], [68.2, 70, 67.8, 69.6], [69.6, 70.4, 68.4, 68.8], [68.8, 69, 66.5, 66.8], [66.8, 67, 64.2, 64.5]],
       nivoi: [{y: 65.9, tekst: 'poslednje dno 65,9', uloga: 'ispravno'}],
-      oznake: [{i: 4, tekst: 'prodaja na doji-ju', uloga: 'greska'}],
-      opis: 'Posle doji-ja trend se nastavio još tri sveće, a preokret je potvrđen tek zatvaranjem ispod poslednjeg dna.'
+      oznake: [{i: 4, tekst: 'prodaja na dojiju', uloga: 'greska'}],
+      opis: 'Posle dojija trend se nastavio još tri sveće, a preokret je potvrđen tek zatvaranjem ispod poslednjeg dna.'
     },
     greska: {naslov: 'Upozorenje tretirano kao signal', tekst: 'Jedna sveća neodlučnosti proglašena je preokretom, pa je pozicija otvorena protiv trenda koji je trajao još nekoliko dana.'},
     ispravno: {naslov: 'Upozorenje, pa potvrda', tekst: 'Doji je razlog da se pooštri zaštita postojeće pozicije, a nova prodaja čeka zatvaranje ispod poslednjeg dna rastućeg trenda.'},
@@ -535,7 +781,7 @@ Object.assign(praksaSlucaj2, {
       opis: 'Isti obrazac kao u bočnom rasponu, ali sada posle pada i na nivou gde su kupci već reagovali.'
     },
     greska: {naslov: 'Odbacivanje svih obrazaca', tekst: 'Posle loših iskustava sa obrascima u bočnom kretanju trgovac ih potpuno ignoriše i propušta jasan signal.'},
-    ispravno: {naslov: 'Obrazac plus kontekst', tekst: 'Prethodni pad, poznata podrška i potvrda narednom svećom zajedno daju ulaz sa stopom ispod 80 i rizikom od oko 4%.'},
+    ispravno: {naslov: 'Obrazac plus kontekst', tekst: 'Prethodni pad, poznata podrška i potvrda narednom svećom zajedno daju ulaz sa stopom ispod 80 i rizikom od oko 6%.'},
     tok: [
       {i: 4, naslov: 'Pad do podrške', tekst: 'Četiri opadajuće sveće spuštaju cenu do 81.'},
       {i: 5, naslov: 'Engulfing', tekst: 'Telo sveće od 80,8 do 83,9 obuhvata telo prethodne sveće, a najniža cena od 80,1 ostaje iznad podrške.'},
@@ -545,7 +791,7 @@ Object.assign(praksaSlucaj2, {
   },
   '2-5/c1': {
     naslov: 'Tri sveće sa dugim donjim senkama',
-    situacija: 'Posle pada od 15% tri dana zaredom cena tokom dana pada ispod 70, ali se svakog dana zatvara iznad tog nivoa.',
+    situacija: 'Posle pada sa 80 na 72,8 cena tri dana zaredom tokom dana pada ispod 70, ali se svakog dana zatvara iznad tog nivoa.',
     vizual: {
       tip: 'svece', jedinica: 'din.',
       svece: [[80, 80.4, 77.6, 78], [78, 78.3, 75.2, 75.6], [75.6, 76, 72.4, 72.8], [72.8, 73.2, 68.6, 71.9], [71.9, 72.5, 68.9, 72.1], [72.1, 72.6, 69.2, 72.3], [72.3, 75.4, 72, 75.1], [75.1, 77.2, 74.8, 76.9], [76.9, 78.6, 76.4, 78.3], [78.3, 79.4, 77.6, 79.1]],
@@ -554,13 +800,13 @@ Object.assign(praksaSlucaj2, {
       opis: 'Ponovljeno odbijanje istog nivoa jače je od jedne sveće.'
     },
     greska: {naslov: 'Kupovina na prvoj senci', tekst: 'Kupovina na prvoj dugoj senci, uz stop odmah ispod nje, ima rizik da se stop pogodi na narednom testu nivoa.'},
-    ispravno: {naslov: 'Čekanje izlaska iz zone', tekst: 'Ulaz posle zatvaranja iznad maksimuma tri sveće, na 75, sa stopom ispod 68,5. Rizik je veći, ali je verovatnoća znatno bolja.'},
+    ispravno: {naslov: 'Čekanje izlaska iz zone', tekst: 'Ulaz je posle zatvaranja iznad maksimuma te tri sveće, na 75,1, sa stopom ispod 68,5. Rizik je veći nego kod ulaza na prvoj senci, ali stop više nije u zoni koju cena ponovo testira.'},
     tok: [
       {i: 3, naslov: 'Pad', tekst: 'Tri snažne opadajuće sveće pokazuju da prodavci vode tržište.'},
       {i: 4, naslov: 'Prvo odbijanje', tekst: 'Cena pada do 68,6, a zatvara se na 71,9, što pokazuje da su se ispod 70 pojavili kupci.'},
       {i: 6, naslov: 'Treće odbijanje', tekst: 'Tri dana zaredom cena se vraća iznad 70, jer prodavci ne uspevaju da je zadrže niže.'},
       {i: 7, naslov: 'Potvrda', tekst: 'Zatvaranje na 75,1, iznad cele zone, predstavlja trenutak za ulaz.'},
-      {i: 10, naslov: 'Ishod', tekst: 'Cena dostiže 79,1, pa je dobitak oko 4 dinara uz rizik od 6,5. Na sledećem otporu, blizu 80, razmotrite delimičan izlaz.'}
+      {i: 10, naslov: 'Ishod', tekst: 'Cena dostiže 79,1, pa je dobitak 4 dinara uz rizik od 6,6. Na sledećem otporu, blizu 80, razmotrite delimičan izlaz.'}
     ]
   },
   '2-1/c2': {
@@ -608,7 +854,7 @@ Object.assign(praksaTok, {
   ],
   '2-1/c2': [
     {i: 3, naslov: 'Otpor na 200', tekst: 'Cena dva puta prilazi nivou od 200 i oba puta se zaustavlja ispod njega.'},
-    {i: 5, naslov: 'Prvi proboj', tekst: 'Cena kratko prelazi 200, a kupovina na sam dodir nivoa ulazi upravo tamo gde se aktiviraju tuđi stop nalozi.'},
+    {i: 5, naslov: 'Prvi proboj', tekst: 'Maksimum dana je 202,4, ali se sveća zatvara na 198,4. Kupovina na sam dodir nivoa ulazi upravo tamo gde se aktiviraju tuđi stop nalozi.'},
     {i: 7, naslov: 'Lažni proboj', tekst: 'Cena se vraća na 193, pa je kupac koji je ušao na dodir u gubitku od 3,5%.'},
     {i: 10, naslov: 'Pravi proboj', tekst: 'Zatvaranje na 206 uz veliki obim trgovanja potvrđuje da je proboj stvaran.'},
     {i: 12, naslov: 'Test nivoa', tekst: 'Povratak na 201 testira stari otpor u novoj ulozi podrške, a odatle cena raste na 211.'}
@@ -622,67 +868,8 @@ Object.assign(praksaTok, {
   '2-5/c1': [
     {i: 4, naslov: 'Jak trend', tekst: 'Četiri rastuće sveće zatvaraju se blizu svojih maksimuma.'},
     {i: 5, naslov: 'Doji', tekst: 'Doji na 66 pokazuje neodlučnost tržišta, što je razlog da podignete stop postojeće pozicije, ali ne i da prodajete.'},
-    {i: 7, naslov: 'Trend se nastavlja', tekst: 'Cena raste do 69,6, pa bi prodaja na doji-ju u ovom trenutku već bila u gubitku.'},
+    {i: 7, naslov: 'Trend se nastavlja', tekst: 'Cena raste do 69,6, pa bi prodaja na dojiju u ovom trenutku već bila u gubitku.'},
     {i: 10, naslov: 'Potvrda preokreta', tekst: 'Zatvaranje na 64,5 nalazi se ispod poslednjeg dna od 65,9, i tek u tom trenutku preokret je potvrđen.'}
   ]
-});
-Object.assign(praksaPrimeri, {
-  '2-1/c1': [
-    'Trgovci na deviznom tržištu obično analizu počinju na višem vremenskom okviru, tako da na dnevnom grafikonu određuju smer trenda i ključne zone, a tek zatim na satnom grafikonu traže trenutak ulaza u smeru dnevnog trenda. Na taj način izbegavaju da kupuju u lokalnom oporavku unutar izraženog silaznog trenda.',
-    'U automatizovanim sistemima swing tačke se programski određuju pravilom fiksnog broja sveća levo i desno, a datum potvrde čuva se kao posebna kolona, kako backtest ne bi koristio vrh pre nego što je on zaista bio poznat.'
-  ],
-  '2-3/c2': [
-    'Obrasci od dve sveće najčešće se koriste kao okidač, a ne kao samostalan signal, pa analitičar najpre odredi zonu podrške na dnevnom grafikonu, a zatim čeka rastući engulfing upravo u toj zoni, uz stop ispod minimuma formacije. Bez zone i konteksta isti obrazac usred raspona ima mnogo manju vrednost.',
-    'Pri programskom skeniranju tržišta važno je da se definicija obrasca ne menja od instrumenta do instrumenta, jer se samo tako može izmeriti stvarna učestalost i uspešnost obrasca na većem uzorku.'
-  ],
-  '2-1/c2': [
-    'Institucionalni trgovci podršku i otpor često posmatraju kao zone u kojima se nalaze veliki limit nalozi ili stop nalozi drugih učesnika. Kratak proboj kroz očigledan nivo koji se brzo vrati u raspon, takozvani lažni proboj, nastaje upravo kada se aktiviraju stop nalozi, a nova tražnja izostane.',
-    'U praksi se zato ulaz posle proboja često uslovljava zatvaranjem izvan zone ili ponovnim testom nivoa sa druge strane, uz stop koji nije postavljen na najočiglednijem mestu, tik iza okruglog broja.'
-  ],
-  '2-3/c3': [
-    'Figure poput dvostrukog vrha i glave i ramena posebno su popularne među trgovcima akcijama na dnevnom i nedeljnom grafikonu, gde se formiraju tokom više nedelja. Profesionalni analitičari ih koriste prvenstveno za upravljanje rizikom, pa je probijanje linije vrata signal da treba smanjiti izloženost, a ne nužno i da treba otvoriti kratku poziciju.',
-    'Pre nego što se osloni na projektovani cilj, praktičar proverava gde se nalaze naredne zone podrške, jer cilj izveden iz visine figure često nailazi na prepreku znatno ranije.'
-  ],
-  '2-5/c1': [
-    'Metod „sveću po sveću“ koriste i profesionalni trgovci u treningu, tako što se grafikon zaustavi na trenutku odluke, zapiše se plan sa ulazom, stopom i ciljem, i tek tada se otkriva nastavak. Ovakva vežba razvija disciplinu i pokazuje koliko često se prvi utisak razlikuje od kasnijeg ishoda.',
-    'Isti pristup primenjuje se i u proveri automatskih strategija, gde se simulacija izvršava bar po bar, a strategija u svakom trenutku vidi samo završene sveće, čime se sprečava curenje informacija iz budućnosti.'
-  ]
-});
-Object.assign(academicNotes, {
- '2-1/c1':[
-  ['Od transakcije do grafikona','Primarno tržište služi izdavanju novih hartija od vrednosti, dok se na sekundarnom tržištu one razmenjuju između postojećih i novih vlasnika. Cena koju vidite na grafikonu potiče iz izvršenih transakcija, a kupovna (bid) i prodajna (ask) cena, kao i razlika između njih, pomažu vam da procenite koliko bi stvarna cena izvršenja mogla odstupiti od prikazane.'],
-  ['Kada je zona poznata','Ako lokalni vrh potvrđujete tek kada se sa njegove desne strane formiraju dve završene sveće, datum vrha i datum potvrde razlikovaće se za dve sesije, pa je neophodno sačuvati oba. Kod proboja otpora unapred zadajte uslov zatvaranja izvan zone i relativni obim trgovanja u odnosu na prethodne završene sesije, a posebno obeležite i slučajeve u kojima se cena vratila unutar zone.']
- ],
- '2-3/c2':[
-  ['Anatomija i kontekst','Telo sveće računa se kao |C − O|, gornja senka kao H − max(O, C), a donja kao min(O, C) − L. Sveća istog oblika može predstavljati hammer posle pada ili hanging man posle rasta, pa je pre analize potrebno zadati način merenja prethodnog trenda, minimalni odnos senke i tela i uslov potvrde.'],
-  ['Obrasci kroz dve i tri sesije','Obuhvatanje (engulfing) ocenjujemo poređenjem tela dve uzastopne sveće, pri čemu u pravilu eksplicitno odlučujemo da li dopuštamo jednake granice. Kod jutarnje zvezde posmatramo pad, malo telo srednje sveće i prodor treće sveće duboko u telo prve. Ako na tržištu koje radi gotovo neprekidno, kakav je FOREX, ublažite uslov za cenovni jaz, takvu varijantu beležite odvojeno. Doji opisuje bliskost otvaranja i zatvaranja, pa očekivanje o daljem kretanju uvek gradimo iz konteksta u kome se pojavio.'],
-  ['Kako proveriti obrazac','Prinose posle pojave obrasca uporedite sa prinosima u danima bez obrasca u sličnom tržišnom režimu, a horizont, broj signala i način obračuna navedite unapred. Obrazac na taj način tretirate kao hipotezu koju treba testirati, a ne kao gotov zaključak.']
- ],
- '2-5/c1':[
-  ['Protokol pre klika','Podesite dodatni razmak od ekstrema, minimalni relativni obim i najduže vreme čekanja na potvrdu, zabeležite svoje očekivanje, a zatim otkrivajte sveće jednu po jednu. Pri tome razlikujte dan na koji se obrazac formirao od dana kada je uslov prvi put bio ispunjen.'],
-  ['Dnevnik ishoda','Isti obrazac može voditi sasvim različitim putanjama cene, pa signal, potvrdu i rezultat posle potvrde beležite u odvojenim kolonama. Budući prinos služi isključivo za ocenjivanje pravila, dok se sam signal računa samo iz podataka koji su u tom trenutku bili dostupni.']
- ]
-});
-Object.assign(appliedNotes, {
- '2-1/c1':[
-  ['Od vremenske serije do zone',[
-   'Na dnevnoj seriji označite uzastopne lokalne vrhove i dna, pri čemu viši vrhovi uz viša dna ukazuju na uzlaznu strukturu, a niži vrhovi uz niža dna na silaznu. Ako serija nema dosledan smer, opišite raspon i granice čije bi probijanje promenilo vašu procenu. Imajte na umu i da kod vrha koji se potvrđuje sa dve sveće sa desne strane nalog može koristiti taj nivo tek nakon završetka druge sveće.',
-   'ZigZag indikator spaja izdvojene vrhove i dna i olakšava opis trenda, ali se njegova poslednja grana može menjati sve dok suprotni pomak ne dostigne zadati prag. Ako vrh koristite kao atribut modela, zato uz datum vrha beležite i datum njegove potvrde. Za predviđanje naredne vrednosti koristite poznata kašnjenja, sezonske atribute i meru volatilnosti, a pre klasifikacije cele putanje utvrdite koji je njen deo bio dostupan u trenutku dodele klase.',
-   'Uporedite linearni i logaritamski prikaz iste serije. Pomak sa 50 na 60 i pomak sa 100 na 120 isti su u procentima, pa na logaritamskoj osi zauzimaju isti vertikalni razmak, zbog čega je izbor ose posebno važan kada serija obuhvata više godina. Pri poređenju dnevnog i nedeljnog grafikona nedeljnu sveću formirajte od prvog otvaranja, najviše i najniže cene i poslednjeg zatvaranja u nedelji, a dok nedelja traje, za signal koji zahteva završenu sveću koristite prethodnu nedelju.'
-  ]]
- ],
- '2-3/c2':[
-  ['Kada ista sveća postavlja drugo pitanje',[
-   'Duga donja senka uz oporavak do zatvaranja pokazuje da niže cene nisu zadržane tokom sesije. Kada se takav oblik pojavi posle pada, nazivamo ga hammer, a na vrhu rasta sličan oblik nazivamo hanging man. Analogno tome, duga gornja senka posle pada daje inverted hammer, a posle rasta shooting star. Kontekst i uslov potvrde beležimo zasebno, kako bi drugi analitičar mogao da označi iste sveće na isti način.',
-   'Pogled zatim proširite na dve i tri sesije. Kod obrasca piercing druga sveća, posle pada, zatvara iznad sredine prethodnog opadajućeg tela, dok dark cloud cover predstavlja obrnut slučaj posle rasta. Harami nastaje kada se drugo telo u potpunosti nalazi unutar prethodnog, a jutarnja i večernja zvezda dodaju treću sesiju kao potvrdu promene pritiska. Pri definisanju obrasca u kodu posebno dogovorite pravila za jaz, jednaka zatvaranja i minimalnu dužinu tela.',
-   'Neka prethodna sveća ima O = 105 i C = 100, a naredna otvara na 99 i zatvara na 103. Zatvaranje je iznad sredine prethodnog tela, koja iznosi 102,50, ali drugo telo ne obuhvata ceo raspon od 100 do 105, pa se ne radi o obuhvatanju. Pre konačne klasifikacije proverite kretanje cene pre ovih sveća i da li vaša definicija zahteva otvaranje ispod prethodnog minimuma.'
-  ]]
- ],
- '2-5/c1':[
-  ['Zajednički početak, dve putanje',[
-   'Na obe putanje najpre zabeležite maksimum i minimum signalne sveće. Prvi prolaz uradite bez dodatnog uslova obima, a u drugom zahtevajte relativni obim od najmanje 1,25 i dodatnih 0,25 ATR izvan granice. Ako je ATR 2,30, a maksimum hammer sveće 99,60, viši prag iznosi 100,175, pa zatvaranje između 99,60 i 100,175 zadovoljava prvo pravilo, ali ne i drugo.',
-   'Posle laboratorije napravite tabelu sa tri kolone: prva potvrda, prva promena strukture i prva moguća cena izvršenja, a posebno upišite slučajeve u kojima je rok za potvrdu istekao. Ti slučajevi ulaze u evidenciju čak i kada vam je putanja sa potvrdom na grafikonu zanimljivija, jer bez njih procena uspešnosti postaje pristrasna.'
-  ]]
- ]
 });
 spojiTok();

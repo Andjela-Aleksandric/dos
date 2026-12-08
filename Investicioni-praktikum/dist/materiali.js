@@ -33,7 +33,7 @@ const interactiveFormulas = {
     work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunajte prinos u Pythonu','#statistika/c5/vezba-return']},
   rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:'RS = prosečan dobitak / prosečan gubitak',
     label:'Odnos RS',min:0,max:6,step:0.1,initial:3,
-    work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Pratite RSI na grafikonu','#svece/c7']},
+    work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Pratite RSI na grafikonu','#svece/c6']},
   bands:{name:'Bollinger trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:'SMA = 100, standardna devijacija s = 2',
     label:'Multiplikator k',min:0.5,max:4,step:0.1,initial:2,
     work:x=>`100 ± ${num(x)} × 2 daje ${num(100-x*2)} i ${num(100+x*2)}`,link:['Isprobajte strategiju sa trakama','#backtest/c2']},
