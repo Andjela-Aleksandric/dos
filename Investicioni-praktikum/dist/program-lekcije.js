@@ -176,7 +176,8 @@ const optimizacijaSections = [
 /* ===== Dokumentacija ===== */
 const dokumentacijaSections = [
   stepSection('p13-dokumentacija', 'Struktura dokumentacije strategije', null, 'dokumentacija', [
-    q('Koliko najmanje perioda treba da obuhvati test prema uputstvu?', ['50', '100', '500', '10.000'], 2, 'Uputstvo traži minimum 500 perioda posle optimizacionog perioda.'),
-    q('Po kojim kriterijumima se prikazuje 5 najboljih kombinacija?', ['Samo profit', 'Profit, profitni faktor i drawdown %', 'Broj naloga', 'Spred'], 1, 'Tri tabele - po profitu, PF i drawdown-u %.')
+    q('Koliko najmanje perioda treba da obuhvati test prema uputstvu?', ['50', '100', '500', '10.000'], 2, 'Uputstvo zahteva minimum 500 perioda posle kraja optimizacionog perioda.'),
+    q('Po kojim kriterijumima se prikazuje pet najboljih kombinacija u poglavlju o optimizaciji?', ['Samo po profitu', 'Po profitu, profitnom faktoru i najvećem padu u procentima', 'Samo po broju naloga', 'Po veličini spreda'], 1, 'Izveštaj sadrži tri tabele najboljih kombinacija, po profitu, profitnom faktoru i padu u procentima.'),
+    q('Isprobano je 100 kombinacija parametara uz osnovni nivo značajnosti α = 0,05. Koliki je Bonferonijev prag za pojedinačnu kombinaciju?', ['0,05', '0,005', '0,0005', '0,5'], 2, 'Po Bonferonijevoj korekciji prag je 0,05 / 100 = 0,0005.')
   ])
 ];
