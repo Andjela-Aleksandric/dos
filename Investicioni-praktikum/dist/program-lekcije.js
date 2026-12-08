@@ -34,7 +34,7 @@ const statistikaSections = [
     q('Zašto je pokretna medijana otpornija na pojedinačne skokove?', ['Koristi duži prozor', 'Zavisi od rasporeda, a ne od veličine ekstremne vrednosti', 'Koristi buduće vrednosti', 'Uvek je manja od proseka'], 1, 'Dok je manje od pola prozora zahvaćeno, ekstrem ne menja medijanu.')
   ]),
   stepSection('p2-korelacija', 'Korelacija, korelaciona matrica i autokorelacija', null, ['korelacija', 'acf'], [
-    q('Spirmanov koeficijent meri…', ['samo linearnu vezu', 'monotonu vezu na osnovu rangova', 'uzročnost', 'autokorelaciju'], 1, 'Spirman je Pirson na rangovima - hvata svaku monotonu vezu.'),
+    q('Spirmanov koeficijent meri…', ['samo linearnu vezu', 'monotonu vezu na osnovu rangova', 'uzročnost', 'autokorelaciju'], 1, 'Spirman je Pirson na rangovima, pa hvata svaku monotonu vezu.'),
     q('ACF ima izražene vrhove na kašnjenjima 12, 24, 36. Na šta to ukazuje?', ['Na šum', 'Na sezonalnost sa periodom 12', 'Na outlier', 'Na negativnu korelaciju'], 1, 'Ponavljanje na višekratnicima istog kašnjenja je znak sezonalnosti.'),
     q('Zašto korelaciju dve akcije računamo na prinosima, a ne na cenama?', ['Prinosi su veći', 'Nivoi sa trendom daju lažno visoku korelaciju', 'Cene nisu dostupne', 'Tako zahteva Pirson'], 1, 'Dva nezavisna rastuća trenda imaju visoku korelaciju nivoa.')
   ])
