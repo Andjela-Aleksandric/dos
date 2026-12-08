@@ -1,29 +1,34 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
 Object.assign(koraci, {
   'p10-sentiment': {
-  context: ['Sentiment je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.'],
-  theory: [
-    'Podaci o sentimentu prikupljaju se iz više izvora, među kojima su ankete investitora (udeo optimista i pesimista), tržišni pokazatelji (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podaci o pozicioniranju velikih i malih učesnika na terminskim tržištima, kao i analiza teksta iz vesti i sa društvenih mreža primenom obrade prirodnog jezika.',
-    'Kontrarijanski princip podrazumeva da se ekstremni sentiment tumači suprotno, pa se euforija posmatra kao rizik pada, a strah kao prilika za kupovinu, dok u srednjoj zoni sentiment ne nosi korisnu informaciju. Pošto ekstremi mogu trajati dugo, sentiment se koristi kao filter ili opis okruženja, a ne kao precizan okidač za ulaz.',
-      'Da bismo pokazatelje u različitim jedinicama sabrali, standardizujemo ih u odnosu na sopstvenu istoriju (z-skor) i usklađujemo znak (veći put/call znači više straha). To je ista logika agregacije kao u uvodnoj lekciji, zasnovana na normalizaciji, smeru kriterijuma i izboru operatora.'
-  ],
-  formulas: [
-    ['Bull-bear razlika', 'S = %optimista − %pesimista'],
-    ['Standardizovani sentiment', 'z = (S − μ_ist) / σ_ist', 'μ i σ iz prethodnog perioda'],
-    ['Složeni indeks', 'Z = (1/m) Σ sⱼ zⱼ', 'sⱼ = ±1 usklađuje smer']
-  ],
-  exampleIntro: ['Anketa pokazuje 55% optimista i 20% pesimista, odnos put i call opcija iznosi 0,6, a indeks volatilnosti 12.'],
-  guided: [
-    'Razlika između optimista i pesimista iznosi 35 procentnih poena, pa uz istorijski prosek od 6 i σ od 15 dobijamo z = 1,93, što ukazuje na izražen optimizam.',
-    'Nizak put/call (malo zaštite od pada) i niska volatilnost (samozadovoljstvo) daju istog smera z-skorove.',
-    'Kada složeni z-skor pređe 1, to je znak za kontrarijanski oprez, pa je opravdano smanjiti veličinu pozicija ili pooštriti SL, umesto automatskog otvaranja prodajne pozicije.',
-    'Potrebno je zatim istorijski proveriti koliki je bio prosečan prinos u narednih jedan do tri meseca posle sličnih očitavanja i na koliko se slučajeva taj prosek zasniva.'
-  ],
-  experiment: ['Pomerajte pokazatelje do ekstrema i nazad. Pratite kako se složeni z menja i kada prelazi pragove ±1.'],
-  practice: ['Analiza sentimenta povezuje se sa bihevioralnim finansijama (FOMO, pristrasnost potvrđivanja, averzija prema gubitku) iz narednih celina ove lekcije, jer je masovno ponašanje zbir individualnih pristrasnosti. U strategijama se sentiment najčešće koristi kao filter režima, a pravilo se testira istim postupkom kao tehnički signali.'],
-  pitfalls: ['Kontrarijanska trgovina u srednjoj zoni sentimenta.', 'Standardizacija na celom uzorku (curenje).', 'Mešanje sentimenta i fundamenta, jer visok optimizam može biti opravdan snažnim rastom zarada.', 'Previđanje da ekstrem može trajati mesecima.'],
-  task: 'Definišite pravilo filtera po kome se BUY signali tehničke strategije prihvataju samo kada je složeni sentiment z < 1, a zatim opišite kako biste proverili da li taj filter poboljšava rezultat bez curenja informacija.'
-}
+    context: [
+      'Sentiment je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od fundamentalne vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.'
+    ],
+    theory: [
+      'Podaci o sentimentu prikupljaju se iz anketa investitora (udeo optimista i pesimista), tržišnih pokazatelja (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podataka o pozicioniranju na terminskim tržištima i obrade teksta iz vesti i društvenih mreža.',
+      'Kontrarijanski princip polazi od toga da su ekstremni nivoi sentimenta znak da je većina učesnika već delovala, pa se euforija tumači kao rizik pada, a strah kao moguća prilika za kupovinu. U srednjoj zoni sentiment ne nosi korisnu informaciju, a pošto ekstremi mogu trajati mesecima, koristi se kao filter režima i upozorenje na rizik, a ne kao precizan okidač za ulaz.',
+      'Da bismo pokazatelje u različitim jedinicama objedinili u složeni indeks, standardizujemo ih prema prethodnoj istoriji (z-skor) i usklađujemo smer tako da viša vrednost svuda označava veći optimizam (znak se okreće kod put/call odnosa i volatilnosti). Time primenjujemo istu logiku normalizacije i agregacije kao u uvodnoj lekciji.'
+    ],
+    formulas: [
+      ['Bull-bear razlika', 'S = %optimista − %pesimista'],
+      ['Standardizovani sentiment', 'z = (S − μ_ist) / σ_ist', 'μ i σ iz prethodnog perioda, bez curenja'],
+      ['Složeni indeks', 'Z = (z_BB − z_put/call − z_vol) / 3', 'znak se okreće kod pokazatelja straha'],
+      ['Kontrarijanski pragovi', 'Z > 1 → oprez,  Z < −1 → prilika', 'u srednjoj zoni nema prednosti']
+    ],
+    exampleIntro: ['Anketa pokazuje 55% optimista i 20% pesimista, odnos put i call opcija iznosi 0,6, a indeks volatilnosti 12.'],
+    guided: [
+      ['Standardizujte anketni sentiment.', 'Razlika optimista i pesimista iznosi 35 procentnih poena, pa uz istorijski prosek 6 i σ od 15 dobijamo z = 1,93, što ukazuje na izražen optimizam.'],
+      ['Uskladite smer tržišnih pokazatelja.', 'Nizak put/call odnos (malo zaštite od pada) i niska volatilnost (samozadovoljstvo) posle okretanja znaka takođe daju visoke pozitivne z-skorove.'],
+      ['Primite signal kao filter rizika.', 'Kada složeni z-skor pređe 1, kontrarijanski oprez opravdava smanjenje veličine pozicije ili pooštravanje stopa, umesto automatskog otvaranja suprotne pozicije.'],
+      ['Proverite istorijski ishod.', 'Pre uvođenja filtera proverite prosečan prinos u narednih jedan do tri meseca posle sličnih ekstrema i broj zabeleženih slučajeva.']
+    ],
+    experiment: [
+      'U simulaciji sentimenta najpre zapišite složeni skor i tumačenje pri početnim vrednostima (optimisti 52%, pesimisti 22%, put/call 0,62, volatilnost 13). Zatim pomerite put/call na 0,95 i volatilnost na 19 (neutralne nivoe), ostavljajući optimiste na 52% i pesimiste na 22%, i proverite novo tumačenje. Na kraju postavite optimiste na 20%, pesimiste na 55%, put/call na 1,30 i volatilnost na 35, pa zabeležite novi složeni skor i tumačenje.'
+    ],
+    practice: [
+      'Analiza sentimenta neposredno se povezuje sa bihevioralnim finansijama (FOMO, pristrasnost potvrđivanja i averzija prema gubitku), jer je masovno raspoloženje zbir pojedinačnih pristrasnosti. U strategijama sentiment služi kao filter režima koji se uvek standardizuje na prošlim podacima i testira istim postupkom kao tehnički signali.'
+    ]
+  }
 });
 /* Simulacije ove lekcije */
 /* P10 · Sentiment: kontrarijanski pokazatelj */
@@ -51,20 +56,12 @@ stepWidgets.sentiment = {
       ['Neutralnih ispitanika', pgFix(100 - s.bull - bears, 0) + '%'], ['Bull − bear', pgFix(spread, 0) + ' p.p.'],
       ['z · bull − bear', pgFix(z[0], 2)], ['z · put/call, obrnut znak', pgFix(z[1], 2)], ['z · volatilnost, obrnut znak', pgFix(z[2], 2)],
       ['Složeni skor', pgFix(comp, 2), comp > 1 ? 'neg' : comp < -1 ? 'pos' : ''],
-      ['Tumačenje', comp > 1 ? 'Euforija - kontrarijanski oprez' : comp < -1 ? 'Strah - kontrarijanska prilika' : 'Neutralno']
+      ['Tumačenje', comp > 1 ? 'Euforija, kontrarijanski oprez' : comp < -1 ? 'Strah, kontrarijanska prilika' : 'Neutralno']
     ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski, jer kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje „gorivo“ tržišta, a ne tačan trenutak preokreta.</p>`;
   })
 };
 Object.assign(dopuna, {
   'p10-sentiment': {
-    teorija: [
-      'Sentiment opisuje preovlađujuće raspoloženje investitora, od straha do euforije. Meri se anketama, kao što je udeo optimista i pesimista, tržišnim pokazateljima, kao što su odnos opcija za prodaju i kupovinu (put/call) i indeks implicitne volatilnosti, i analizom vesti i društvenih mreža.',
-      'Kontrarijanski pristup polazi od toga da su ekstremni nivoi sentimenta znak da je većina već delovala. Kada su gotovo svi optimisti, malo je preostalih kupaca, pa je dalji rast teži, a kada su gotovo svi pesimisti, prodaja je verovatno već iscrpljena. Pošto su pojedinačni pokazatelji bučni, oni se standardizuju i kombinuju u složeni indeks.'
-    ],
-    formule: [
-      ['Složeni indeks', 'S = (z_BB − z_put/call − z_vol) / 3', 'znak se okreće kod pokazatelja straha'],
-      ['Kontrarijanski signal', 'S > 1,5 → oprez, S < −1,5 → prilika']
-    ],
     primer: {
       naslov: 'Složeni indeks',
       koraci: [
@@ -76,10 +73,9 @@ Object.assign(dopuna, {
       zakljucak: 'Sentiment je bolji kao upozorenje na rizik nego kao precizan signal za ulaz, jer ekstremno raspoloženje može trajati mesecima.'
     },
     citanje: [
-      'Stubovi prikazuju standardizovane vrednosti svakog pokazatelja, pri čemu su put/call i volatilnost prikazani sa obrnutim znakom, kako bi viša vrednost svuda značila veći optimizam.',
-      'Složeni z je prosek tri standardizovana pokazatelja, a tumačenje se menja kada pređe pragove euforije ili straha.',
-      'Pomerajte samo jedan pokazatelj do ekstrema i uočite da složeni indeks ne prelazi prag, jer su ostali neutralni. Kombinovanje smanjuje uticaj šuma jednog izvora.',
-      'Povećajte optimiste i istovremeno smanjite put/call i volatilnost, pa pratite kako sva tri pokazatelja zajedno guraju indeks u zonu euforije.'
+      'Stubovi prikazuju standardizovane vrednosti svakog pokazatelja, pri čemu su put/call i volatilnost okrenuti po znaku kako bi viša vrednost svuda označavala veći optimizam.',
+      'Složeni z predstavlja prosek tri pokazatelja, a tumačenje se menja kada pređe pragove +1 ili −1.',
+      'Pomerite samo jedan pokazatelj do ekstrema dok su ostali neutralni i uočite kako kombinovanje smanjuje uticaj šuma pojedinačnog izvora.'
     ]
   },
   'sentiment': {
