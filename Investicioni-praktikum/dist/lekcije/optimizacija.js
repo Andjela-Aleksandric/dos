@@ -3,7 +3,8 @@ Object.assign(koraci, {
   'p12-trenddoji': {
     context: [
       'Strategija „Trend i doji“ spaja elemente iz cele druge polovine kursa. Pokretni prosek određuje smer trenda, doji ukazuje na moguće slabljenje kretanja, a pozicija se otvara suprotno trendu i zatvara na unapred zadatom cilju (TP) ili stopu (SL).',
-      'Kroz ovu celinu prolazite ceo put jedne strategije, od preciznog opisa i logičkog modela do podele na optimizacioni i test period, kao obrazac koji možete primeniti na sopstveni rad.'
+      'Kroz ovu celinu prolazite ceo put jedne strategije, od preciznog opisa i logičkog modela do podele na optimizacioni i test period, kao obrazac koji možete primeniti na sopstveni rad.',
+      'Dva pojma trebaju vam odmah. Optimizacija je isprobavanje različitih vrednosti parametara da bi se našle one sa najboljim rezultatom na jednom delu podataka. Test je kasniji deo podataka koji pri tom izboru niste gledali, pa na njemu proveravate da li pravilo i dalje radi. Oba pojma detaljno obrađuje sledeći deo.'
     ],
     theory: [
       'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja. Ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se na prethodnom završenom baru pojavi doji sa tolerancijom x u pipsima, smatra se da je trend posustao i otvara se pozicija suprotna trendu, dakle BUY posle silaznog i SELL posle uzlaznog trenda.',
@@ -27,7 +28,7 @@ Object.assign(koraci, {
       ['Proverite na test periodu.', 'Kada se parametri izaberu na optimizacionom periodu, zamrzavaju se i bez izmene puštaju na kasniji test period. Veliki pad rezultata na testu znak je da je pravilo pratilo šum.']
     ],
     experiment: [
-      'Ostavite podrazumevane parametre (n = 11, x = 0,5, TP = 50, SL = 45, spred 1,3 i granica na baru 1000) i zapišite broj naloga, profit i profitni faktor na optimizaciji i na testu. Zatim promenite samo period SMA na n = 10, pa na n = 12, i zapišite koliko se menja profit na optimizaciji pri pomeraju od samo jednog bara.'
+      'Prikaz radi na simuliranim cenama koje liče na EUR/USD, pa dobijeni profit ne govori ništa o stvarnom tržištu. Ostavite podrazumevane parametre (n = 11, x = 0,5, TP = 50, SL = 45, spred 1,3 i granica na baru 1000) i zapišite broj naloga, profit i profitni faktor na optimizaciji i na testu. Zatim promenite samo period SMA na n = 10, pa na n = 12, i zapišite koliko se menja profit na optimizaciji pri pomeraju od samo jednog bara.'
     ],
     practice: [
       'Moguća unapređenja ove strategije obuhvataju filter volatilnosti pomoću ATR-a, potvrdu sledećom svećom, izlaz na suprotan signal, određivanje veličine pozicije prema procentu rizika i proveru na više valutnih parova. Primer ispod pokazuje zašto rezultat sa treninga ne sme služiti kao očekivanje buduće zarade.'
@@ -36,7 +37,7 @@ Object.assign(koraci, {
   'termin-12': {
     context: [
       'U lekciji o testiranju Bollinger trake su koristile parametre iz literature, prozor od 20 dana i dve standardne devijacije. Na treningu SPY od 2016. do 2021. to pravilo ima Šarpov racio 0,24, a pretraga mreže od 77 kombinacija nalazi prozor 15 i širinu 2,0 sa Šarpovim raciom 0,44.',
-      'Ključno pitanje je da li je pronađena kombinacija zaista bolje pravilo ili je samo najveća od 77 slučajnih procena. Zato izbor parametara posmatramo kao učenje modela, uz strogu podelu na trening i izdvojeni test.'
+      'Pitanje je da li je pronađena kombinacija zaista bolje pravilo ili je samo najveća od 77 slučajnih procena. Zato izbor parametara posmatramo kao učenje modela, uz strogu podelu na trening i izdvojeni test.'
     ],
     theory: [
       'Parametri strategije čine vektor θ, za Bollinger trake par (n, k), a funkcija cilja (objective function) meri kvalitet pravila na izabranom skupu dana T. U vežbi za termin 12 funkcija cilja je Šarpov racio dnevnih prinosa posle troškova, uz bezrizičnu stopu nula.',
@@ -90,7 +91,7 @@ Object.assign(koraci, {
       ['Zamrznite izbor i pokrenite test.', 'Tek pošto ste zapisali izbor i obrazloženje, otkrivate rezultat na barovima od 1001 do 1500. Veliki pad rezultata pokazuje da je izbor bio prilagođen šumu.']
     ],
     experiment: [
-      'Ostavite n = 11 i x = 0,5 i kriterijum „Profit“. Zapišite koje polje TP i SL ima najveći profit na optimizaciji, koliki je prosek profita njegovih 3 × 3 suseda, a zatim zamrznite izbor, otkrijte test i zapišite profit na testu. Na kraju prebacite kriterijum na „Broj naloga“ i proverite da li se najbolja ćelija pomera u drugi ugao mape.'
+      'Mapa radi na simuliranim cenama koje liče na EUR/USD, pa služi za vežbanje postupka, a ne za zaključke o tržištu. Ostavite n = 11 i x = 0,5 i kriterijum „Profit“. Zapišite koje polje TP i SL ima najveći profit na optimizaciji, koliki je prosek profita njegovih 3 × 3 suseda, a zatim zamrznite izbor, otkrijte test i zapišite profit na testu. Na kraju prebacite kriterijum na „Broj naloga“ i proverite da li se najbolja ćelija pomera u drugi ugao mape.'
     ],
     practice: [
       'U praksi se 2D mape koriste za proveru osetljivosti svake strategije, a zatim se isti izbor proverava kroz walk-forward pomeranje prozora. Primer ispod pokazuje kako se izolovani vrh raspada na testu, dok središte platoa čuva veći deo rezultata.'
@@ -132,7 +133,8 @@ Object.assign(koraci, {
       ['Donesite zaključak.', 'Tri od pet provera ne podržavaju optimizaciju. Pošten zaključak je zadržati parametre iz literature i zabeležiti svih 77 isprobanih kombinacija.']
     ],
     experiment: [
-      'U prikazu genetskog algoritma ostavite podrazumevanu populaciju i generacije, promenite seme na 1, 2 i 3 i zapišite izabrane MACD parametre i njihov Šarpov racio na treningu. Zatim u walk-forward prikazu uporedite Šarpov racio ponovljene pretrage sa fiksnim parametrima 20 i 2,0 za dužine prozora od 1, 2 i 3 godine.'
+      'U prikazu genetskog algoritma ostavite podrazumevanu populaciju i generacije, promenite seme na 1, 2 i 3 i zapišite izabrane MACD parametre i njihov Šarpov racio na treningu. Zatim u walk-forward prikazu uporedite Šarpov racio ponovljene pretrage sa fiksnim parametrima 20 i 2,0 za dužine prozora od 1, 2 i 3 godine.',
+      'Genetski algoritam u ovom prikazu radi na sintetičkoj seriji, na kojoj rezultat na testu može biti i bolji nego na treningu. Sveska za termin 12 radi na stvarnim cenama SPY i tamo parametri 9, 99 i 30 daju 1,11 na treningu i 0,67 na testu. Oba ishoda su moguća, pa zaključak ne donosite iz jednog testa.'
     ],
     practice: [
       'U investicionim fondovima i u akademskim radovima ponovljivost je preduslov za prihvatanje strategije. Tim za upravljanje rizikom ponavlja test sa istim podacima, kodom i semenom, a izveštaj koji skriva broj isprobanih varijanti odbacuje se kao pristrasan.'
@@ -145,7 +147,7 @@ Object.assign(koraci, {
 /* P12 · Strategija „Trend i doji” sa podelom na optimizaciju i test */
 const pgTDRows = pgForexSeries(2024, 1500, {vol: 0.0009, dojiRate: 0.06});
 stepWidgets.trenddoji = {
-  render: key => pgShell(key, 'Strategija „Trend i doji”', 'kompletna strategija, optimizacioni i test period', [
+  render: key => pgShell(key, 'Strategija „Trend i doji”', 'simulirane cene, optimizacioni i test period', [
     ['range', 'n', 'Period SMA n (nad cenama otvaranja)', 5, 30, 1, 11, 'raw'],
     ['range', 'x', 'Doji tolerancija x, pips', 0, 4, 0.5, 0.5, 'raw'],
     ['range', 'tp', 'Take profit, pips', 10, 100, 5, 50, 'raw'],
@@ -174,7 +176,7 @@ stepWidgets.trenddoji = {
 /* V10 · Optimizacija dva parametra i provera na testu */
 stepWidgets.optimizacija2d = {
   render: key => `<section class="ta-lab pg-lab" id="pg-${key}">
-    <div class="ta-heading"><h3>Mapa optimizacije TP × SL</h3><span>optimizacija bez curenja</span></div>
+    <div class="ta-heading"><h3>Mapa optimizacije TP × SL</h3><span>simulirane cene, optimizacija bez curenja</span></div>
     <div class="pg-controls">${[['select', 'metric', 'Kriterijum', [['net', 'Profit'], ['pf', 'Profitni faktor'], ['dd', 'Drawdown % (manje je bolje)'], ['n', 'Broj naloga']], 'net'], ['range', 'n', 'SMA period n (fiksno)', 5, 30, 1, 11, 'raw'], ['range', 'x', 'Doji tolerancija x (fiksno)', 0, 4, 0.5, 0.5, 'raw']].map(pgControl).join('')}</div>
     <p class="micro">Kliknite polje da izaberete kombinaciju. Mreža obuhvata TP i SL od 20 do 100 pipsa sa korakom 10 (9 × 9 = 81 backtest) na optimizacionom periodu od bara 1 do bara 1000.</p>
     <div class="pg-heatwrap"><div class="pg-heat" data-heat role="grid" aria-label="Rezultati optimizacije TP i SL"></div></div>

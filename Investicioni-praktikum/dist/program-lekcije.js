@@ -63,7 +63,7 @@ const pretprocesiranjeSections = [
 
 /* ===== FOREX i platforme ===== */
 const forexSections = [
-  stepSection('p5-forex', 'FOREX: valutni par, Bid i Ask, spred, pip, lot i leveridž', null, 'forex', [
+  stepSection('p5-forex', 'FOREX, valutni par, Bid i Ask, spred, pip, lot i leveridž', null, 'forex', [
     q('Po kojoj ceni se otvara BUY pozicija?', ['Bid', 'Ask', 'Srednjoj', 'Ceni zatvaranja dana'], 1, 'Kupujete od brokera po Ask ceni.'),
     q('Koliko vredi 1 pip za 1 lot EUR/USD?', ['1 USD', '10 USD', '100 USD', 'Zavisi od leveridža'], 1, '100.000 · 0,0001 = 10 USD; leveridž ne menja vrednost pipa.'),
     q('Leveridž 1:50 u odnosu na 1:10 pri istoj poziciji…', ['povećava vrednost pipa', 'smanjuje potrebnu marginu', 'smanjuje spred', 'povećava profit'], 1, 'Margina = nominalna vrednost / X.')

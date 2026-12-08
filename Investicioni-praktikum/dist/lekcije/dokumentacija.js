@@ -19,7 +19,7 @@ Object.assign(koraci, {
       ['Ponovljivost', 'podaci + kontrolni zbir + parametri + trošak + seme']
     ],
     table: {
-      headers: ['Poglavlje dokumentacije', 'Ključno pitanje recenzenta'],
+      headers: ['Poglavlje dokumentacije', 'Glavno pitanje recenzenta'],
       rows: [
         ['1. Teorijske osnove', 'Da li je svaki pojam precizno definisan i potkrepljen izvorom?'],
         ['2. Model strategije', 'Može li neko drugi iz opisa i dijagrama toka dobiti iste naloge?'],
@@ -80,7 +80,7 @@ stepWidgets.dokumentacija = {
     ['check', 'kod', 'Zapisani izvor podataka, spred, seme i kod', true]
   ], `<div class="ta-readout" data-r></div>
      <p class="ta-feedback" data-f></p>
-     <details><summary>Obavezna poglavlja dokumentacije</summary><ul class="pg-doc-outline">${pgDocItems.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join('')}</ul></details>
+     <details><summary>Obavezna poglavlja dokumentacije</summary><ul class="pg-doc-outline">${pgDocItems.map(([t, d]) => `<li><strong>${esc(t)}</strong>. ${esc(d)}</li>`).join('')}</ul></details>
      <pre class="pg-template" data-template role="region" aria-label="Generisani šablon dokumentacije"></pre>
      <div class="ta-controls"><button type="button" class="secondary" data-copy>Kopirajte šablon</button></div>
      <p class="status" role="status" data-status></p>`),
@@ -129,7 +129,7 @@ stepWidgets.dokumentacija = {
       ]);
       r.querySelector('[data-f]').textContent = proslo === 6
         ? `Svih 6 uslova je ispunjeno. Pri ${s.komb} isprobanih kombinacija pojedinačna p-vrednost mora biti ispod ${bonfTxt} da bi rezultat bio značajan na nivou 5% posle Bonferonijeve korekcije.`
-        : `Prolazi ${proslo} od 6 uslova. Potrebno je ispraviti sledeće — ${padovi.join('; ')}. Pri ${s.komb} kombinacija Bonferonijev prag iznosi ${bonfTxt}.`;
+        : `Prolazi ${proslo} od 6 uslova. Potrebno je ispraviti sledeće, ${padovi.join(', ')}. Pri ${s.komb} kombinacija Bonferonijev prag iznosi ${bonfTxt}.`;
 
       const parovi = ['EUR/USD', 'USD/JPY', 'GBP/USD', 'AUD/USD'].slice(0, s.inst).join(', ');
       const ime = (pgDocPresets[s.primer] || pgDocPresets.potpun).ime;
@@ -147,7 +147,7 @@ Početni kapital 100.000 USD
    3.2 Podaci ${parovi}, optimizacioni period do kraja ${s.optEnd}. godine.
    3.3 Rezultati ${okMape ? '2D mape, 5 najboljih po profitu, PF i padu %, obrazloženje izbora sa platoa' : 'DOPUNITI 2D mape i sve isprobane kombinacije'}.
 4. Testiranje
-   4.1 Podaci ${parovi}, početak testa ${s.testStart}. (${okPodela ? 'posle optimizacije' : 'GREŠKA — PREKLAPANJE'}), dužina ${s.barova} barova.
+   4.1 Podaci ${parovi}, početak testa ${s.testStart}. (${okPodela ? 'posle optimizacije' : 'GREŠKA, PREKLAPANJE'}), dužina ${s.barova} barova.
    4.2 Rezultati ${s.naloga} naloga, grafik ulazaka i izlazaka, kriva stanja računa, izveštaj i ograničenja.
 5. Kod strategije i ponovljivost
    ${okKod ? 'Priloženi kod, izvor podataka, kontrolni zbir, spred i seme generatora.' : 'DOPUNITI kod, izvor podataka, spred i seme.'}

@@ -7,7 +7,7 @@ Object.assign(koraci, {
     theory: [
       'Pre svake transformacije utvrđujemo tip atributa, jer od njega zavise dozvoljene operacije. Numerički podaci su kontinuirani (cena) ili diskretni (broj transakcija), dok su kategorijski nominalni bez redosleda (sektor) ili ordinalni sa redosledom (kreditni rejting). Ordinalne kategorije kodiramo rednim brojevima (label encoding), a nominalne binarnim 0/1 kolonama (one-hot encoding) kako ne bismo uveli nepostojeći redosled.',
       'Razlikujemo tri mehanizma nedostajanja. Kod MCAR nedostajanje nije povezano ni sa jednim podatkom, kod MAR zavisi od drugih posmatranih promenljivih, a kod MNAR zavisi od same nedostajuće vrednosti ili njenog neopaženog uzroka. Kada nedostaju cene upravo u danima velikih padova, svako jednostavno brisanje ili popunjavanje sistematski potcenjuje rizik.',
-      'U vremenskim serijama neradni dan berze (vikend ili praznik) nije nedostajuća vrednost i ne popunjava se; praznina postoji samo kada nedostaje zapis iz radne sesije. Prenos prethodne vrednosti (forward fill) koristi samo prošlost i dozvoljen je u simulaciji odluka, dok prenos naredne vrednosti (backward fill), linearna interpolacija i prosek cele serije koriste buduće podatke i stvaraju curenje informacija.'
+      'U vremenskim serijama neradni dan berze (vikend ili praznik) nije nedostajuća vrednost i ne popunjava se. Praznina postoji samo kada nedostaje zapis iz radne sesije. Prenos prethodne vrednosti (forward fill) koristi samo prošlost i dozvoljen je u simulaciji odluka, dok prenos naredne vrednosti (backward fill), linearna interpolacija i prosek cele serije koriste buduće podatke i stvaraju curenje informacija.'
     ],
     formulas: [
       ['Forward fill', 'x̂ₜ = poslednja poznata vrednost do trenutka t', 'koristi samo prošlost, bez curenja'],
@@ -71,7 +71,7 @@ Object.assign(koraci, {
       ['Standardizacija', 'z = (x − μ) / σ', 'μ i σ samo iz treninga'],
       ['Robusno skaliranje', 'x′ = (x − medijana) / IQR', 'otpornije na ekstremne vrednosti']
     ],
-    note: 'Tvrdnja da skalirane vrednosti imaju sredinu 0 i devijaciju 1 važi samo na trening skupu na kome su μ i σ izračunati; na test skupu te veličine po pravilu odstupaju.',
+    note: 'Tvrdnja da skalirane vrednosti imaju sredinu 0 i devijaciju 1 važi samo na trening skupu na kome su μ i σ izračunati. Na test skupu te veličine po pravilu odstupaju.',
     exampleIntro: ['Raspon cena na trening skupu je od 80 do 120, a u test periodu pojavljuje se cena 130.'],
     guided: [
       ['Primenite min-maks sa trening parametrima.', 'Dobijamo x′ = (130 − 80) / (120 − 80) = 1,25, čime vrednost jasno signalizira izlazak iznad trening maksimuma.'],

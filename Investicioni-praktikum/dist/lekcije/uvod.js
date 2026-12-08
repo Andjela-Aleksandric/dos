@@ -18,7 +18,7 @@ Object.assign(koraci, {
       ['Korekcija sa kašnjenjem', 'Uₜ = max(0, D + r · (S* − S_ef))', 'S_ef je tekuće stanje ili zbir stanja i naloga u dolasku']
     ],
     table: {
-      headers: ['Faza kursa', 'Ključno pitanje', 'Gde u kursu'],
+      headers: ['Faza kursa', 'Glavno pitanje', 'Gde u kursu'],
       rows: [
         ['Podaci', 'Kako izgledaju podaci i šta je u njima pouzdano?', 'Podaci i statistika'],
         ['Sistem', 'Kako nastaje cena i šta znače nalozi, spred i leveridž?', 'Tržišta i analiza, početak'],
@@ -54,7 +54,7 @@ Object.assign(koraci, {
     formulas: [
       ['Min-maks normalizacija', 'x′ = (x − min X) / (max X − min X)', 'za kriterijum troška koristi se 1 − x′'],
       ['Min-maks na [0,1; 0,9]', 'x′ = 0,8 · (x − min X) / (max X − min X) + 0,1', 'izbegava čistu nulu kod multiplikativnih operatora'],
-      ['Normalizacija maksimumom', 'x′ = x / max X', 'za kriterijum koristi uz nenegativne vrednosti; za trošak min X / x'],
+      ['Normalizacija maksimumom', 'x′ = x / max X', 'za kriterijum koristi uz nenegativne vrednosti, a za trošak min X / x'],
       ['Težinska suma', 'A(x) = Σ wᵢ xᵢ,  wᵢ ≥ 0  ∧  Σ wᵢ = 1', 'potpuno kompenzatorni operator'],
       ['Težinska geometrijska sredina', 'G(x) = Π xᵢ^wᵢ,  Σ wᵢ = 1', 'ako je bilo koji xᵢ = 0, ocena je 0'],
       ['OWA operator', 'A(x) = Σ wⱼ x₍ⱼ₎,  x₍₁₎ ≥ x₍₂₎ ≥ …', 'orness = Σ wⱼ (n − j) / (n − 1)'],
@@ -71,7 +71,7 @@ Object.assign(koraci, {
       'U simulaciji agregacije najpre pročitajte pobednika sa početnim težinama (4, 3, 2, 1) pod težinskom sumom i normalizacijom Min-maks [0, 1]. Zatim postavite težine na 7 za prinos i po 1 za volatilnost, P/E i obim, pa zapišite ko tada pobeđuje i sa kojom ocenom. Ne menjajući težine, promenite operator u „Minimum (neophodan uslov)“ i zabeležite novu ocenu akcije D i novog pobednika. Na kraju izaberite operator „t-norma proizvod“ i uporedite ocene akcija C i D pri normalizaciji [0, 1] i pri normalizaciji [0,1; 0,9].'
     ],
     practice: [
-      'U investicionom kontekstu agregacija se koristi za rangiranje akcija pomoću faktorskih skorova, za kreditni skoring i za spajanje više tehničkih signala u jednu ocenu. Kada različiti operatori daju isti poredak, odluka je robusna; kada menjaju poredak, odluka neposredno zavisi od stava prema kompenzaciji i to mora biti obrazloženo. Visoko korelisani atributi, poput dva pokazatelja istog rizika, dvostruko ulaze u ocenu i treba ih spojiti ili im smanjiti težine, dok se parametri normalizacije uvek uče na trening skupu, a ne na celoj seriji.'
+      'U investicionom kontekstu agregacija se koristi za rangiranje akcija pomoću faktorskih skorova, za kreditni skoring i za spajanje više tehničkih signala u jednu ocenu. Kada različiti operatori daju isti poredak, odluka je robusna, a kada menjaju poredak, odluka neposredno zavisi od stava prema kompenzaciji i to mora biti obrazloženo. Visoko korelisani atributi, poput dva pokazatelja istog rizika, dvostruko ulaze u ocenu i treba ih spojiti ili im smanjiti težine, dok se parametri normalizacije uvek uče na trening skupu, a ne na celoj seriji.'
     ]
   }
 });

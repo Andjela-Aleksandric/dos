@@ -28,13 +28,13 @@ const course = [
   combinedLesson('statistika','Statistička analiza vremenskih serija',
     'Prinosi, raspodele, pokretni proseci i korelacija kao osnovni alati za opis vremenskih serija, koje na kraju lekcije primenjujemo i u Pythonu na dve cenovne serije.',[
     ...statistikaSections,
-    practiceChapter(2,'Python vežba: prinosi i volatilnost')
+    practiceChapter(2,'Python vežba, prinosi i volatilnost')
   ], 'Za dve serije prinosa izračunajte aritmetičku sredinu, medijanu, standardnu devijaciju, asimetriju, spljoštenost i korelaciju, a zatim obrazložite koju pretpostavku o normalnosti raspodele ne biste smeli da koristite.'),
 
   combinedLesson('pretprocesiranje','Pretprocesiranje podataka',
     'Kako postupamo sa nedostajućim podacima, ekstremnim vrednostima i različitim skalama atributa, a da pritom ne „provirimo“ u budućnost. Lekcija se završava Python vežbom.',[
     ...pretprocesiranjeSections,
-    practiceChapter(3,'Python vežba: praznine, podela i skaliranje')
+    practiceChapter(3,'Python vežba, praznine, podela i skaliranje')
   ], 'Opišite redosled koraka u pripremi dnevnih podataka o akcijama i za svaki korak navedite koji se parametri uče isključivo na trening skupu.'),
 
   combinedLesson('trzista','Finansijska tržišta i FOREX',

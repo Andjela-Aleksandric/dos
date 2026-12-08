@@ -433,7 +433,7 @@ function pgRunStrategy(rows, cfg, from = 0, to = rows.length) {
       if (exit !== null) {
         const pips = pos.dir * (exit - pos.entry) / pip;
         cash += pips; trades.push({...pos, exitI: i, exit, pips, why});
-        events.push({i, text: 'Zatvoreno (' + why + '): ' + pgFix(pips, 1) + ' pips', type: pips >= 0 ? 'win' : 'loss'});
+        events.push({i, text: 'Zatvoreno (' + why + '), ' + pgFix(pips, 1) + ' pips', type: pips >= 0 ? 'win' : 'loss'});
         pos = null;
       }
     }

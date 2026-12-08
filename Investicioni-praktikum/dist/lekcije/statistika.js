@@ -135,7 +135,7 @@ stepWidgets.deskriptiva = {
     ['range', 'seed', 'Uzorak (seme)', 1, 40, 1, 7, 'raw'],
     ['check', 'outlier', 'Dodajte jedan ekstremni dan (−10%)', false]
   ], `<canvas class="ta-canvas" data-hist aria-label="Histogram prinosa"></canvas>
-     ${pgLegend([['Histogram', '#9cc3de'], ['Normalna gustina sa istom μ i σ', pgPalette.b], ['Box plot (Q1–Q3, medijana i ograde 1,5·IQR)', pgPalette.a]])}
+     ${pgLegend([['Histogram', '#9cc3de'], ['Normalna gustina sa istom μ i σ', pgPalette.b], ['Box plot (od Q1 do Q3, medijana i ograde 1,5·IQR)', pgPalette.a]])}
      <div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const rng = pgRng(s.seed * 97 + 3), sd = s.sigma / 100;
@@ -217,7 +217,7 @@ stepWidgets.acf = {
     const sig = acf.slice(1).filter(v => Math.abs(v) > band).length;
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['ρ₁', pgFix(acf[1], 3)], ['Teorijski ρ₁ za AR(1)', s.season ? '-' : pgFix(s.phi, 2)], ['ρ₂', pgFix(acf[2], 3)],
-      ['Značajnih kašnjenja (1–24)', String(sig)], ['Granica ±1,96/√n', pgFix(band, 3)]
+      ['Značajnih kašnjenja (od 1 do 24)', String(sig)], ['Granica ±1,96/√n', pgFix(band, 3)]
     ]) + `<p class="ta-feedback">Za AR(1) proces teorijski važi ρₖ = φᵏ, pa ACF opada geometrijski, a pri negativnom φ naizmenično menja znak. Sezonski period p proizvodi izražene vrhove na kašnjenjima p, 2p i tako dalje. Diferenciranje uklanja dugu memoriju nivoa serije, zbog čega se u finansijama analiziraju prinosi umesto nivoa cena.</p>`;
   })
 };

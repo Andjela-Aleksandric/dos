@@ -6,7 +6,7 @@ Object.assign(koraci, {
       'Pravila ovde zapisujemo rečima, logičkim izrazima, pseudokodom i dijagramom toka, a zatim ih proveravamo bar po bar u simulaciji. Kada je pravilo precizno definisano, njegovo prevođenje u bilo koji programski jezik postaje tehnički korak.'
     ],
     theory: [
-      'Strategija se ponaša kao konačni automat koji se u svakom trenutku nalazi u jednom od stanja — bez pozicije (RAVNO), u kupovini (KUPOVINA) ili u prodaji (PRODAJA). Životni ciklus obuhvata inicijalizaciju početnog stanja, obradu svake nove cene ili bara i zatvaranje po isteku uslova.',
+      'Strategija se ponaša kao konačni automat koji se u svakom trenutku nalazi u jednom od stanja, bez pozicije (RAVNO), u kupovini (KUPOVINA) ili u prodaji (PRODAJA). Životni ciklus obuhvata inicijalizaciju početnog stanja, obradu svake nove cene ili bara i zatvaranje po isteku uslova.',
       'Svako pravilo mora precizirati četiri dela, i to uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal ili vreme), veličinu pozicije i ograničenja poput najviše jedne otvorene pozicije ili maksimalnog spreda. Ulazni parametri poput TP, SL i praga d izdvajaju se kao spoljni parametri radi lakšeg testiranja.',
       'Zapis u obliku automata primorava autora da unapred definiše sve rubne slučajeve, na primer šta se dešava ako novi signal stigne dok je pozicija već otvorena i kako se postupa kada su u istom baru dodirnuti i TP i SL.'
     ],
