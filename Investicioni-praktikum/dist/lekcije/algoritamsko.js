@@ -2,55 +2,64 @@
 Object.assign(koraci, {
   'p6-automat': {
     context: [
-      'Algoritamsko (automatsko) trgovanje podrazumeva da se odluke o otvaranju i zatvaranju pozicija donose po unapred zapisanom pravilu, bez ručne intervencije. Njegove prednosti su to što smanjuje gubitke izazvane emocijama, ne zahteva stalno sedenje ispred ekrana, gradi disciplinu i omogućava praćenje više instrumenata istovremeno, dok je cena takvog pristupa to što pravilo mora biti potpuno precizno jer računar ne „razume” nameru.',
-      'Pravila ovde zapisujemo na način razumljiv svakome, rečima, logičkim izrazima, pseudokodom i dijagramom toka, a zatim ih proveravamo u simulaciji. Kada je pravilo jasno i nedvosmisleno zapisano, njegovo prevođenje u bilo koji programski jezik postaje čisto tehnički zadatak.'
+      'Algoritamsko (automatsko) trgovanje podrazumeva da se odluke o otvaranju i zatvaranju pozicija donose po unapred zapisanom pravilu, bez ručne intervencije. Prednosti ovakvog pristupa su doslednost, uklanjanje impulsivnih odluka i mogućnost praćenja više instrumenata istovremeno, dok je cena to što pravilo mora biti potpuno nedvosmisleno jer računar izvršava ono što je napisano, a ne ono što je autor zamislio.',
+      'Pravila ovde zapisujemo rečima, logičkim izrazima, pseudokodom i dijagramom toka, a zatim ih proveravamo bar po bar u simulaciji. Kada je pravilo precizno definisano, njegovo prevođenje u bilo koji programski jezik postaje tehnički korak.'
     ],
     theory: [
-      'Na platformama za trgovanje postoji nekoliko tipova programa, a koncept je isti na svim platformama. Strategija ili „ekspert“ prati tržište, samostalno otvara i zatvara pozicije i može se testirati na istorijskim podacima. Prilagođeni indikator izračunava i crta vrednosti, ali ne trguje, skripta jednokratno izvršava niz naredbi, a biblioteka sadrži skup korisničkih funkcija.',
-      'Životni ciklus strategije zasnovan je na događajima i obuhvata inicijalizaciju (postavljanje početnog stanja, na primer da nema otvorene pozicije), obradu svake nove cene ili novog bara i deinicijalizaciju. Strategija se pritom ponaša kao konačni automat, jer se u svakom trenutku nalazi u jednom stanju (nema pozicije, BUY ili SELL), a nova cena izaziva prelaz samo ako je propisani uslov ispunjen.',
-      'Svako pravilo ima četiri obavezna dela, i to uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal, vreme), veličinu pozicije (fiksan lot ili procenat kapitala) i ograničenja (najviše jedna otvorena pozicija, vreme trgovanja, maksimalni spred). Ulazni parametri poput TP, SL ili perioda proseka izdvajaju se kao spoljni parametri kako bi se mogli optimizovati.'
+      'Strategija se ponaša kao konačni automat koji se u svakom trenutku nalazi u jednom od stanja — bez pozicije (RAVNO), u kupovini (KUPOVINA) ili u prodaji (PRODAJA). Životni ciklus obuhvata inicijalizaciju početnog stanja, obradu svake nove cene ili bara i zatvaranje po isteku uslova.',
+      'Svako pravilo mora precizirati četiri dela, i to uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal ili vreme), veličinu pozicije i ograničenja poput najviše jedne otvorene pozicije ili maksimalnog spreda. Ulazni parametri poput TP, SL i praga d izdvajaju se kao spoljni parametri radi lakšeg testiranja.',
+      'Zapis u obliku automata primorava autora da unapred definiše sve rubne slučajeve, na primer šta se dešava ako novi signal stigne dok je pozicija već otvorena i kako se postupa kada su u istom baru dodirnuti i TP i SL.'
     ],
     formulas: [
-      ['Pravilo otvaranja bara', 'BUY ⇔ Open₀ ≥ Open₁ + d·pip, a SELL ⇔ Open₀ ≤ Open₁ − d·pip', 'indeks 0 = tekući bar, 1 = prethodni'],
-      ['Pravilo „doji posle trenda”', 'BUY ⇔ doji(bar 1) ∧ silazni(barovi 2, 3, 4) ∧ Open₀ ≥ Open₁ + d·pip'],
-      ['Izlaz', 'zatvori ⇔ P/L ≥ TP ∨ P/L ≤ −SL']
+      ['Stanja automata', 'S ∈ {RAVNO, KUPOVINA, PRODAJA}'],
+      ['Pravilo otvaranja bara', 'BUY ⇔ Open₀ ≥ Open₁ + d·pip,  SELL ⇔ Open₀ ≤ Open₁ − d·pip', 'indeks 0 je tekući bar, 1 prethodni'],
+      ['Pravilo doji posle trenda', 'BUY ⇔ doji(bar 1) ∧ silazni(barovi 2, 3, 4) ∧ Open₀ ≥ Open₁ + d·pip'],
+      ['Prelaz pri izlazu', 'zatvori ⇔ P/L ≥ TP ∨ P/L ≤ −SL', 'posle izlaza automat se vraća u RAVNO']
     ],
     flow: true,
-    note: 'Barovi se ovde numerišu unazad, tako da je 0 tekući (nezavršeni) bar, 1 prethodni završeni bar, 2 pretprethodni i tako redom. Pravilo sme da koristi Open₀ jer je ta cena poznata čim bar počne, ali ne sme da koristi High₀, Low₀ niti Close₀ tekućeg bara pošto su te vrednosti poznate tek kada se bar završi.',
-    exampleIntro: ['Prevedimo verbalni opis jedne strategije u precizan algoritam korak po korak.'],
+    note: 'Barovi se numerišu unazad, tako da je 0 tekući (nezavršeni) bar, 1 prethodni završeni bar i tako redom. Pravilo sme da koristi Open₀ čim bar počne, ali ne sme da koristi High₀, Low₀ niti Close₀ tekućeg bara jer su te cene poznate tek po njegovom zatvaranju.',
+    exampleIntro: ['Prevedimo verbalni opis strategije sa jednom pozicijom u precizan algoritam korak po korak.'],
     guided: [
-      'Promenljiva stanja „Pozicija” ima vrednost 0 kada nema otvorene pozicije ili 1 kada postoji otvorena pozicija, a inicijalizacija je postavlja na 0.',
-      'Na svaku novu cenu, ako je Pozicija = 0, proveravamo BUY uslov da je otvaranje tekućeg bara ≥ otvaranje prethodnog + d pipsa, da je prethodni bar doji i da su barovi 2, 3 i 4 opadajući (Close < Open).',
-      'Ako BUY nije ispunjen, proveravamo simetričan SELL uslov (rastući barovi od 2 do 4 i pad otvaranja za najmanje d pipsa), pa ako je ispunjen, otvaramo nalog i postavljamo Pozicija = 1.',
-      'Ako je Pozicija = 1, proveravamo isključivo izlaz, pa čim je P/L iznad TP ili ispod SL, zatvaramo poziciju i vraćamo Pozicija = 0, bez otvaranja novih ulaza dok je pozicija aktivna.'
+      ['Inicijalizujte stanje pozicije.', 'Promenljiva stanja Pozicija dobija vrednost 0 kada nema otvorene pozicije ili 1 kada je pozicija aktivna, a na početku se postavlja na 0.'],
+      ['Proverite BUY uslov kada nema pozicije.', 'Na svakoj novoj ceni pri Pozicija = 0 proveravamo da li je Open₀ ≥ Open₁ + d pipsa, da li je prethodni bar doji i da li su barovi 2, 3 i 4 opadajući (Close < Open).'],
+      ['Proverite simetričan SELL uslov.', 'Ako BUY nije ispunjen, proveravamo rastuće barove 2 do 4 i pad otvaranja za najmanje d pipsa, pa pri ispunjenju otvaramo nalog i postavljamo Pozicija = 1.'],
+      ['Proveravajte samo izlaz dok je pozicija otvorena.', 'Kada je Pozicija = 1, novi ulazni signali se ignorišu, a čim P/L dostigne TP ili SL pozicija se zatvara i Pozicija se vraća na 0.']
     ],
-    experiment: ['Pomerajte bar po bar i čitajte stanje automata i dnevnik događaja. Uporedite tri pravila ulaza i proverite kako spred menja zbir u pipsima.'],
-    practice: ['Pre programiranja na bilo kojoj platformi pravilo se zapisuje kao u dokumentaciji strategije, kroz verbalni opis, logički model i dijagram toka. Ako dva člana tima iz opisa ne mogu da dobiju iste naloge na istim podacima, opis nije dovoljno precizan.'],
-    pitfalls: ['Korišćenje zatvaranja tekućeg bara u uslovu koji se proverava na početku bara.', 'Nedefinisano ponašanje kada su TP i SL dodirnuti u istom baru.', 'Više otvorenih pozicija zbog nedostatka promenljive stanja.', 'Pragovi u pipsima koji ne odgovaraju broju decimala instrumenta.'],
-    task: 'Zapišite pseudokod za presek MA(5) i MA(20) sa izlazom na TP/SL i najviše jednom pozicijom. Zatim u simulaciji pronađite prvi bar na kome bi se otvorila pozicija i proverite da li vaš pseudokod daje isti bar.'
+    experiment: [
+      'Ostavite pravilo „Otvaranje bara iznad/ispod prethodnog za d pipsa“ (d = 6, TP = 20, SL = 20, spred 1), pa pomerite klizač „Trenutni bar“ do kraja (179) i zapišite broj zatvorenih naloga, zbir u pipsima i profitni faktor. Zatim povećajte spred sa 1 na 2 pipsa na istom baru 179 i uporedite novi zbir u pipsima i profitni faktor.'
+    ],
+    practice: [
+      'Pre programiranja na bilo kojoj platformi pravilo se zapisuje kroz verbalni opis, logički model i dijagram toka. Ako dva člana tima iz istog opisa na istim podacima ne dobiju identičan spisak naloga, opis još nije dovoljno precizan.'
+    ]
   },
   'p6-testiranje': {
-    context: ['Testiranje na istorijskim podacima (backtest) pušta strategiju kroz prošlost kao da se trgovalo u realnom vremenu. Rezultat zavisi ne samo od samog pravila već i od pretpostavki o izvršenju, odnosno po kojoj ceni ulazimo, koliki je spred i šta se dešava unutar bara. Ove pretpostavke sastavni su deo strategije i moraju biti jasno zapisane.'],
+    context: [
+      'Testiranje na istorijskim podacima (backtest) provodi strategiju kroz prošlost kao da se trgovalo u realnom vremenu. Ishod zavisi ne samo od pravila, već i od pretpostavki o izvršenju, odnosno cene ulaza, visine spreda i redosleda događaja unutar bara.'
+    ],
     theory: [
-      'Istorijske cene preuzimaju se sa platforme (kod MetaTrader-a iz „History Center“-a) ili od spoljnog dobavljača, uz jasno navođenje instrumenta, perioda, vremenske zone i perioda bara (M1, M15, H1, H4, D1). Kvalitet podataka, uključujući eventualne rupe i pogrešne cene, neposredno utiče na pouzdanost rezultata.',
-      'Poređajmo modele od najgrubljeg do najdetaljnijeg. Cene otvaranja dovoljne su kada se sve odluke i izvršenja dešavaju na otvaranju, bez izlaza unutar bara. Kontrolne tačke aproksimiraju putanju podacima nižeg vremenskog okvira. Tikovi nude detaljniji redosled događaja, ali kvalitet testa i dalje zavisi od toga da li su stvarni ili rekonstruisani i kako se modelira izvršenje. Kada su u istom baru dodirnuti i TP i SL, a putanja unutar bara nije poznata, konzervativna pretpostavka je da je prvo dodirnut SL.',
-      'Rezultat testa obuhvata listu naloga (ulaz, izlaz, razlog i P/L), krivu stanja računa i zbirna merila (profit, profitni faktor, drawdown i broj naloga). Vizuelni pregled ulazaka i izlazaka na grafikonu otkriva logičke greške koje zbirni brojevi često prikrivaju.'
+      'Istorijske cene preuzimaju se sa jasnim navođenjem instrumenta, vremenskog opsega, vremenske zone i periode bara (M15, H1, H4, D1). Kvalitet podataka, uključujući praznine i greške u kotacijama, neposredno utiče na verodostojnost testa.',
+      'Modeli izvršenja kreću se od cena otvaranja, preko kontrolnih tačaka nižeg vremenskog okvira, do tik podataka. Kada su u istom baru dodirnuti i TP i SL, a unutarbarna putanja nije poznata, konzervativna pretpostavka nalaže da je prvi dodirnut SL.',
+      'Najteža metodološka greška je curenje budućnosti (look-ahead bias), kada se signal izračunat na zatvaranju bara izvrši po ceni koja je postojala pre zatvaranja. Strategija ima realnu vrednost tek ako ostaje uspešna uz realan spred, konzervativan redosled izlaza i ulaz na otvaranju narednog bara.'
     ],
     formulas: [
-      ['BUY ulaz / izlaz', 'ulaz = Open + spred, izlaz = Bid'],
-      ['Curenje u testu', 'odluka(t) koristi podatak iz t + 1 ⇒ nevažeći test']
+      ['Ulaz bez curenja', 'signal na zatvaranju bara t → ulaz na otvaranju bara t + 1'],
+      ['BUY ulaz i izlaz', 'ulaz = Open + spred,  izlaz = Bid'],
+      ['Konzervativni redosled', 'H ≥ TP ∧ L ≤ SL u istom baru → izlaz na SL'],
+      ['Ukupni trošak spreda', 'trošak = broj naloga · spred · vrednost pipa']
     ],
-    exampleIntro: ['Uporedimo isto pravilo pod dve krajnje pretpostavke. Zatim u simulatoru promenimo jednu pretpostavku po jednu da bismo utvrdili njen uticaj.'],
+    exampleIntro: ['Uporedimo isto pravilo pod optimističnim i pod realnim pretpostavkama izvršenja.'],
     guided: [
-      'Pod optimističnim pretpostavkama spred iznosi 0, TP se izvršava pre SL u istom baru, a ulaz se beleži u baru pre nego što je signal uopšte poznat (curenje informacija).',
-      'Pod realnim pretpostavkama spred iznosi 1 do 2 pipsa, SL se izvršava pre TP kada je unutarbarna putanja nepoznata, a ulaz se obavlja na otvaranju bara posle signala.',
-      'Dobijeni rezultati mogu se razlikovati čak i po znaku, pa je strategija „dobra” samo ako ostaje uspešna pod realnim pretpostavkama.',
-      'Zbog toga se u dokumentaciji obavezno navode izvor podataka, model izvršenja i uračunati troškovi.'
+      ['Definišite optimistični scenario.', 'Spred je 0, u nejasnom baru prvo se izvršava TP umesto SL, a ulaz se beleži pre nego što je signal uopšte poznat.'],
+      ['Definišite realni scenario.', 'Spred iznosi 1 do 2 pipsa, u nejasnom baru prvo se izvršava SL, a ulaz nastupa tek na otvaranju bara posle signala.'],
+      ['Uporedite krive kapitala.', 'Razlika između dve krive često menja čak i znak rezultata, jer deo profita iz optimističnog testa u stvarnosti ne postoji.'],
+      ['Dokumentujte sve pretpostavke.', 'U izveštaju obavezno navedite izvor podataka, model izvršenja, visinu spreda i tretman nejasnih barova.']
     ],
-    experiment: ['Uključujte i isključujte pretpostavke i pratite kako se menja kriva kapitala i ukupan rezultat istog pravila.'],
-    practice: ['Kod pravila sa malim TP/SL (nekoliko pipsa) redosled unutar bara i spred dominiraju rezultatom, pa takva pravila zahtevaju tik podatke. Pravila sa ciljem od desetina ili stotina pipsa na H4 ili D1 manje su osetljiva.'],
-    pitfalls: ['Test bez spreda i provizije.', 'Odluka na osnovu zatvaranja i izvršenje na istom zatvaranju bez obrazloženja.', 'Previše kratak period (malo naloga).', 'Gledanje samo završnog profita bez krive kapitala.'],
-    task: 'Za pravilo „otvaranje bara” zapišite rezultat pod optimističnim i pod realnim pretpostavkama. Koja pretpostavka pojedinačno najviše menja rezultat?'
+    experiment: [
+      'U simulaciji pretpostavki izvršenja ostavite pravilo „Otvaranje bara ± d pipsa“ (TP = 15, SL = 15, spred 1,2) i uporedite realni rezultat u pipsima sa referentnim optimističnim rezultatom. Zatim uključite samo „Optimistično (u istom baru prvo TP)“, pa potom uključite i „Greška (ulaz jedan bar pre signala)“ i zabeležite koja pretpostavka donosi veći prividni skok rezultata.'
+    ],
+    practice: [
+      'Kod pravila sa malim ciljem i stopom (nekoliko pipsa) spred i redosled događaja unutar bara čine veliki udeo svakog naloga, pa zahtevaju tik podatke. Pravila sa širim ciljevima na H4 ili D1 znatno su manje osetljiva na sitne razlike u izvršenju.'
+    ]
   }
 });
 /* Simulacije ove lekcije */
@@ -104,7 +113,7 @@ stepWidgets.automat = {
 /* ---------- Dijagram toka algoritma (SVG) ---------- */
 function pgFlowchart() {
   const box = (x, y, w, h, t, cls = '') => `<g class="pg-fc ${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${t.split('|').map((line, i, a) => `<text x="${x + w / 2}" y="${y + h / 2 + (i - (a.length - 1) / 2) * 15 + 4}">${esc(line)}</text>`).join('')}</g>`;
-  const dia = (cx, cy, t) => `<g class="pg-fc dec"><polygon points="${cx},${cy - 32} ${cx + 92},${cy} ${cx},${cy + 32} ${cx - 92},${cy}"/>${t.split('|').map((line, i, a) => `<text x="${cx}" y="${cy + (i - (a.length - 1) / 2) * 14 + 4}">${esc(line)}</text>`).join('')}</g>`;
+  const dia = (cx, cy, t) => `<g class="pg-fc dec"><polygon points="${cx},${cy - 34} ${cx + 94},${cy} ${cx},${cy + 34} ${cx - 94},${cy}"/>${t.split('|').map((line, i, a) => `<text x="${cx}" y="${cy + (i - (a.length - 1) / 2) * 17 + 4}">${esc(line)}</text>`).join('')}</g>`;
   const arrow = (x1, y1, x2, y2, label = '') => `<line class="pg-fc-arrow" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#pg-ah)"/>${label ? `<text class="pg-fc-label" x="${(x1 + x2) / 2 + 6}" y="${(y1 + y2) / 2 - 4}">${label}</text>` : ''}`;
   return `<figure class="visual pg-flow"><figcaption>Dijagram toka strategije sa jednom pozicijom (izvršava se na svaku novu cenu)</figcaption>
   <svg viewBox="0 0 760 420" role="img" aria-label="Dijagram toka: nova cena, provera pozicije, uslovi ulaza i izlaza">
@@ -139,10 +148,10 @@ stepWidgets.izvrsenje = {
     ['select', 'rule', 'Pravilo', [['open', 'Otvaranje bara ± d pipsa'], ['cross', 'Presek MA(5) i MA(20)'], ['dojitrend', 'Doji posle 3 bara istog smera']], 'open'],
     ['range', 'tp', 'TP, pips', 5, 60, 5, 15, 'raw'], ['range', 'sl', 'SL, pips', 5, 60, 5, 15, 'raw'],
     ['range', 'spread', 'Spred, pips', 0, 3, 0.1, 1.2, 'raw'],
-    ['check', 'tpFirst', 'Optimistično: u istom baru prvo TP', false],
-    ['check', 'lookahead', 'Greška: ulaz jedan bar pre nego što je signal poznat', false]
+    ['check', 'tpFirst', 'Optimistično (u istom baru prvo TP)', false],
+    ['check', 'lookahead', 'Greška (ulaz jedan bar pre signala)', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Krive kapitala"></canvas>
-     ${pgLegend([['Izabrane pretpostavke', pgPalette.a], ['Referentno: spred 0, TP prvo, curenje', '#e0a23a'], ['Realno: zadati spred, SL prvo, bez curenja', pgPalette.up]])}<div class="ta-readout" data-read></div>`),
+     ${pgLegend([['Izabrane pretpostavke', pgPalette.a], ['Referentno (spred 0, TP prvo, curenje)', '#e0a23a'], ['Realno (zadati spred, SL prvo, bez curenja)', pgPalette.up]])}<div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const rows = pgForexSeries(55, 900, {vol: 0.0010, dojiRate: 0.1});
     const base = {rule: s.rule, d: 5, x: 1, tp: s.tp, sl: s.sl, fast: 5, slow: 20};
@@ -160,15 +169,6 @@ stepWidgets.izvrsenje = {
 };
 Object.assign(dopuna, {
   'p6-automat': {
-    teorija: [
-      'Da bi računar mogao da izvrši strategiju, ona mora biti zapisana kao konačni automat, odnosno kao skup stanja i pravila prelaza između njih. Najjednostavnija strategija ima tri stanja, bez pozicije, u kupovini i u prodaji, a pravila prelaza određuju kada se otvara i zatvara pozicija.',
-      'Ovakav zapis primorava autora da precizira sve što se u usmenom opisu podrazumeva. Mora biti jasno šta se dešava kada se signal pojavi dok je pozicija već otvorena, da li se u istom baru može izaći i ponovo ući i šta se dešava kada su i cilj i stop dostignuti u istom baru. Svaka nejasnoća u ovim pravilima kasnije se pojavljuje kao razlika između testa i stvarnog trgovanja.'
-    ],
-    formule: [
-      ['Stanja', 'S ∈ {RAVNO, KUPOVINA, PRODAJA}'],
-      ['Prelaz pri ulazu', 'RAVNO → KUPOVINA ako Open₀ ≥ Open₁ + d · pip'],
-      ['Prelaz pri izlazu', 'KUPOVINA → RAVNO ako Bid ≥ ulaz + TP ili Bid ≤ ulaz − SL']
-    ],
     primer: {
       naslov: 'Prolaz kroz pet barova',
       uvod: 'Prag d = 5 pipsa, TP = 20 i SL = 15 pipsa, a strategija je bez pozicije.',
@@ -181,23 +181,12 @@ Object.assign(dopuna, {
       zakljucak: 'Kada je strategija zapisana kao automat, svaki bar ima jednoznačan ishod, pa se rezultat može ponoviti i proveriti.'
     },
     citanje: [
-      'Dijagram stanja pokazuje u kom stanju je automat na trenutnom baru i koji je prelaz poslednji aktiviran.',
-      'Na grafikonu su ulazi i izlazi označeni strelicama, pa možete proveriti da je svaki prelaz posledica tačno jednog pravila.',
-      'Brojači pokazuju broj zatvorenih naloga, zbir u pipsima, uspešnost i profitni faktor. Profitni faktor iznad 1 znači da su dobici veći od gubitaka.',
-      'Povećajte spred i uporedite cenu ulaza, dostizanje nivoa za izlaz i broj naloga. Kod strategije sa fiksnim TP i SL promena spreda može promeniti i to da li je nalog zatvoren.',
-      'Promenite odnos TP i SL i pratite kako se menjaju uspešnost i profitni faktor. Veći TP smanjuje uspešnost, ali može povećati profitni faktor.'
+      'Indikator stanja iznad grafikona pokazuje da li je automat bez pozicije ili u otvorenoj poziciji, a dnevnik ispod beleži poslednje događaje.',
+      'Na grafikonu su ulazi označeni strelicama, a izlazi krstićem, dok brojači prikazuju broj zatvorenih naloga, zbir u pipsima, uspešnost i profitni faktor.',
+      'Pomerite trenutni bar do kraja (179) i povećajte spred kako biste videli uticaj troška na ukupan zbir i profitni faktor.'
     ]
   },
   'p6-testiranje': {
-    teorija: [
-      'Rezultat backtesta zavisi ne samo od pravila, već i od pretpostavki o izvršenju. Kada se u istom baru dostignu i cilj i stop, iz podataka na nivou bara ne možemo znati šta se desilo prvo, pa optimistična pretpostavka da je prvi dostignut cilj sistematski precenjuje rezultat.',
-      'Najteža greška je pogled u budućnost, kada se ulaz izvršava po ceni koja je postojala pre nego što je signal mogao biti poznat. Na primer, signal izračunat na zatvaranju bara izvršava se po otvaranju istog bara. Takva strategija u testu izgleda izuzetno, a u stvarnosti je neizvodljiva. Ispravan test koristi konzervativne pretpostavke, realan spred i proveru da se svaka odluka zasniva samo na podacima poznatim u tom trenutku.'
-    ],
-    formule: [
-      ['Ulaz bez curenja', 'signal na zatvaranju bara t → ulaz na otvaranju bara t + 1'],
-      ['Konzervativni redosled', 'ako H ≥ TP i L ≤ SL u istom baru → izlaz na SL'],
-      ['Ukupni trošak spreda', 'trošak = broj naloga · spred · vrednost pipa']
-    ],
     primer: {
       naslov: 'Razlika u pretpostavkama',
       koraci: [
@@ -209,10 +198,9 @@ Object.assign(dopuna, {
       zakljucak: 'Pre nego što poverujete rezultatu, ponovite test sa najnepovoljnijim realnim pretpostavkama, jer ako strategija tada ne preživi, nema stvarnu prednost.'
     },
     citanje: [
-      'Dve krive prikazuju kumulativni rezultat u pipsima za izabrane pretpostavke i za referentnu, optimističnu varijantu.',
-      'Razmak između krivih je deo rezultata koji potiče iz pretpostavki, a ne iz pravila. Što je razmak veći, to je test manje pouzdan.',
-      'Uključite grešku sa ulazom pre signala i uočite da kriva postaje gotovo prava linija naviše, što je tipičan znak curenja informacija.',
-      'Uporedite ukupan trošak spreda sa ukupnim rezultatom. Ako je trošak blizu rezultata, mala promena uslova trgovanja briše prednost.'
+      'Krive prikazuju kumulativni rezultat u pipsima za izabrane pretpostavke, realnu varijantu i referentnu optimističnu varijantu.',
+      'Razmak između krivih predstavlja deo rezultata koji potiče iz pretpostavki, a ne iz samog pravila.',
+      'Uključujte pojedinačne pretpostavke jednu po jednu i pratite koliko svaka podiže krivu kapitala.'
     ]
   }
 });
