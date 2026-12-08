@@ -7,7 +7,7 @@
     'trzista.js', 'nastava.js', 'program-lekcije.js', 'lekcije.js', 'slucaj-vizual.js', 'program.js', 'app.js'];
   // skripte koje trebaju samo pojedinim lekcijama, uz sadržaj same lekcije iz lekcije/<id>.js
   const DODACI = {
-    backtest: ['technical-lab.js', 'python-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'lekcija-backtest.js'],
+    backtest: ['technical-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'lekcija-backtest.js'],
     indikatori: ['technical.js', 'technical-lab.js', 'strategije.js', 'vizual-indikatori.js'],
     statistika: ['technical-lab.js', 'python-lab.js'], pretprocesiranje: ['technical-lab.js', 'python-lab.js'],
     svece: ['technical-lab.js'], izvestaji: ['fundamentals.js', 'synthesis.js'],

@@ -326,6 +326,7 @@ function pgControl(c) {
 }
 function pgFormat(value, fmt) {
   if (fmt === 'pct') return pgFix(value * 100, 1) + '%';
+  if (fmt === 'pct2') return pgFix(value * 100, 2) + '%';
   if (fmt === 'p0') return pgFix(value, 0) + '%';
   if (fmt === 'pip') return pgFix(value, 1) + ' pips';
   if (fmt === 'x') return '×' + pgFix(value, 0);
@@ -495,11 +496,15 @@ function renderSteps(item, key) {
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${esc(st.note)}</p>` : '')],
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
-    ['Primeri', paras(st.practice) + renderSlucaj(item.sourceKey)]
+    ['Primeri', paras(st.practice) + renderSlucaj(item.sourceKey)],
+    ['Proverite zaključivanje', item.kraj ? item.kraj(key) : '']
   ], key);
 }
 function bindSteps(item, key) {
-  return [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].bind(key.replace('/', '-') + '-' + j) : null).filter(Boolean);
+  const out = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].bind(key.replace('/', '-') + '-' + j) : null).filter(Boolean);
+  // pitanja sa obrazloženjem svake ponuđene opcije pune i mapu znanja na stranici napretka
+  if (item.kraj) lk.bindQuestions(byId('section-' + key));
+  return out;
 }
 
 /* ---------- Kvizovi (iz postojećih i novih celina) ---------- */

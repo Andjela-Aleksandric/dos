@@ -3,7 +3,7 @@
 
 // tekst koraka stiže sa lekcijom, iz lekcije/<id>.js, a ovde ostaju naslov, simulacija i pitanja
 const koraci = {};
-const stepSection = (sourceKey, title, steps, widget, questions = [], refs = []) => ({sourceKey, title, get steps() { return koraci[sourceKey] || {}; }, widget, questions, refs, text: []});
+const stepSection = (sourceKey, title, steps, widget, questions = [], refs = [], kraj = null) => ({sourceKey, title, get steps() { return koraci[sourceKey] || {}; }, widget, questions, refs, kraj, text: []});
 
 /* ===== Uvodni čas ===== */
 const uvodSections = [
@@ -138,6 +138,24 @@ const sentimentStep = stepSection('p10-sentiment', 'Merenje sentimenta i kontrar
   q('Kada je kontrarijansko tumačenje sentimenta najkorisnije?', ['U srednjoj zoni', 'Na ekstremima', 'Uvek', 'Nikada'], 1, 'Informacija je u ekstremima; u sredini nema prednosti.'),
   q('Zašto se put/call odnos uzima sa obrnutim znakom u indeksu optimizma?', ['Jer je uvek negativan', 'Jer veći odnos znači više straha', 'Jer je u procentima', 'Greška'], 1, 'Više put opcija = više zaštite od pada = pesimizam.')
 ]);
+
+/* ===== Backtest i merenje performansi ===== */
+const backtestSections = [
+  stepSection('termin-4', 'Hipoteza i pravilo posle pada', null, 'poslePada', [
+    q('Posle dana pada naredna sesija u proseku donosi +0,09%, a prosek svih sesija je +0,06%. Šta je potrebno da bi ta razlika postala isplativa strategija?', ['Ništa, pozitivan uslovni prosek je dovoljan', 'Da razlika ostane značajna na uzorku i da posle troškova izdrži poređenje sa kupi i drži', 'Da se prag poveća dok t vrednost ne pređe 1', 'Da se trošak postavi na nulu'], 1, 'Uslovni prosek ne uzima u obzir broj promena pozicije, troškove i dane kada je kapital van tržišta.'),
+    q('Zašto pravilo koje je u tržištu samo 10% dana može imati viši Šarpov racio od indeksa, a niži godišnji prinos?', ['Jer se Šarpov racio računa bez troškova', 'Jer retko učešće u tržištu smanjuje volatilnost, pa količnik prinosa i volatilnosti može biti veći iako je ukupan prinos manji', 'Jer indeks nema volatilnost', 'Jer Šarpov racio ne zavisi od prinosa'], 1, 'Manja volatilnost smanjuje imenilac Šarpovog racija, pa se prinos i Šarpov racio uvek čitaju zajedno.'),
+    q('Pravilo menja poziciju 120 puta godišnje uz trošak od 0,1% po promeni. Koliko godišnjeg prinosa približno odnosi trošak?', ['0,1 procentni poen', '1,2 procentna poena', '12 procentnih poena', '24 procentna poena'], 2, 'Približan gubitak je 120 · 0,1% = 12 procentnih poena godišnje.')
+  ]),
+  stepSection('2-5/c3', 'Pretvorite ideju u pravilo i testirajte je', null, 'pravilaTest', [
+    q('Signal se računa na zatvaranju dana t. Po kojoj ceni simulator izvršava nalog?', ['Po otvaranju dana t', 'Po maksimumu dana t', 'Po otvaranju dana t + 1', 'Po zatvaranju dana t + 1'], 2, 'Signal je poznat tek na zatvaranju dana t, pa se nalog izvršava na narednom otvaranju.'),
+    q('Izabrali ste pravilo na razvojnom periodu, otkrili test, videli da je rezultat slab i zatim promenili prag ulaza. Kakav je sada status test perioda?', ['Ostaje nezavisan test', 'Postao je deo razvojnog perioda, pa je za novu proveru potreban nov, neviđen period', 'Postaje dovoljan ako se smanji trošak', 'Nije važan ako je broj naloga veći od 5'], 1, 'Svako prilagođavanje posle pogleda na test uvodi informacije iz testa u izbor pravila.'),
+    q('Koje pravilo pri povećanju troška po nalogu po pravilu gubi više prinosa?', ['Pravilo sa manjim brojem naloga', 'Pravilo sa većim brojem naloga', 'Kupi i drži', 'Trošak jednako utiče na sva pravila'], 1, 'Trošak se naplaćuje pri svakoj promeni pozicije, pa češći ulazi i izlazi nose veći ukupan trošak.')
+  ]),
+  stepSection('termin-11', 'Od indikatora do pozicije uz funkciju drzi', null, ['btDrzi', 'btPravilo'], [], [],
+    () => lk.questions('bt-a', window.lekcijaBacktest.qA)),
+  stepSection('p11-merila', 'Merenje performansi i poređenje sa Kupi i drži', null, ['btSpy', 'btGodine', 'btNalozi'], [], [],
+    () => lk.questions('bt-b', window.lekcijaBacktest.qB) + renderSveska(11))
+];
 
 /* ===== Strategije ===== */
 const strategijaSections = [

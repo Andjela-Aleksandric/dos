@@ -78,12 +78,8 @@ const course = [
     algoritamskoSections, 'Zapišite verbalni opis, pseudokod i dijagram toka jedne strategije sa jednom otvorenom pozicijom, a zatim je proverite u simulaciji, bar po bar.'),
 
   combinedLesson('backtest','Backtest i merenje performansi',
-    'Od hipoteze o oporavku cene posle pada, preko pravila sa uračunatim troškovima, do pokazatelja koji pokazuju koliko je strategija zaista uspešna.',[
-    practiceChapter(4,'Hipoteza i pravilo posle pada'),
-    originalChapter('2-5/c3'),
-    {title:'Od indikatora do pozicije uz funkciju drzi',sourceKey:'termin-11',lk:lazyLk('a'),refs:[]},
-    {title:'Merenje performansi i poređenje sa Kupi i drži',sourceKey:'p11-merila',lk:lazyLk('b'),refs:[]}
-  ], 'Uporedite pravilo kupovine posle pada i RSI strategiju sa trend filterom na istom periodu, prema broju naloga, neto prinosu, profitnom faktoru i maksimalnom padu kapitala.'),
+    'Od hipoteze o oporavku cene posle pada, preko pravila sa uračunatim troškovima, do pokazatelja koji pokazuju koliko je strategija zaista uspešna.',
+    backtestSections, 'Uporedite pravilo kupovine posle pada i RSI strategiju sa trend filterom na istom periodu, prema broju naloga, neto prinosu, profitnom faktoru i maksimalnom padu kapitala.'),
 
   combinedLesson('optimizacija','Strategija i optimizacija',
     'Razvoj kompletne strategije, od opisa do testa, i izbor parametara na način koji omogućava da rezultat izdrži i proveru na periodu koji nismo koristili.',[
