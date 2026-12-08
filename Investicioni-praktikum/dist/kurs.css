@@ -30,6 +30,23 @@
   --papir:#1b1c19;--list:#232420;--tinta:#e9e5da;--tinta-2:#bdb8ab;--zelena:#8fd0aa;--zelena-2:#a7dcbd;
   --zlatna:#c9a35c;--zlatna-tekst:#d8b673;--crvena:#f08a78;--linija:#3a3a33;--linija-2:#4d4c43;--povrsina:#2a2b26;color-scheme:dark}
 
+/* Jednobojna zaglavlja lekcija po modulu za obe teme (bez preliva) */
+body[data-modul="osnove"]{--mod-banner:#134e63;--mod-accent:#5cc8e6;--mod-eyebrow:#9ee2f5;--mod-title:#ffffff;--mod-lead:#e6f3f7}
+body[data-modul="analiza"]{--mod-banner:#144d38;--mod-accent:#52c99d;--mod-eyebrow:#8ee6c3;--mod-title:#ffffff;--mod-lead:#e4f5ee}
+body[data-modul="strategije"]{--mod-banner:#382866;--mod-accent:#b39ddb;--mod-eyebrow:#d1c2f0;--mod-title:#ffffff;--mod-lead:#ece8f7}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body[data-modul="osnove"]{--mod-banner:#153442;--mod-accent:#6ecbe3;--mod-eyebrow:#8dd8ec;--mod-title:#f3f7f9;--mod-lead:#d0e0e8}
+  :root:not([data-theme="light"]) body[data-modul="analiza"]{--mod-banner:#16372b;--mod-accent:#66d1a5;--mod-eyebrow:#87dfb9;--mod-title:#f2f8f5;--mod-lead:#cfe3da}
+  :root:not([data-theme="light"]) body[data-modul="strategije"]{--mod-banner:#2b2147;--mod-accent:#b9a4e8;--mod-eyebrow:#cbbaf2;--mod-title:#f5f2fa;--mod-lead:#dcd4ee}
+}
+:root[data-theme="dark"] body[data-modul="osnove"]{--mod-banner:#153442;--mod-accent:#6ecbe3;--mod-eyebrow:#8dd8ec;--mod-title:#f3f7f9;--mod-lead:#d0e0e8}
+:root[data-theme="dark"] body[data-modul="analiza"]{--mod-banner:#16372b;--mod-accent:#66d1a5;--mod-eyebrow:#87dfb9;--mod-title:#f2f8f5;--mod-lead:#cfe3da}
+:root[data-theme="dark"] body[data-modul="strategije"]{--mod-banner:#2b2147;--mod-accent:#b9a4e8;--mod-eyebrow:#cbbaf2;--mod-title:#f5f2fa;--mod-lead:#dcd4ee}
+body[data-modul] .lesson-header{background:var(--mod-banner);color:var(--mod-title);box-shadow:inset 0 5px 0 var(--mod-accent)}
+body[data-modul] .lesson-header h2{color:var(--mod-title)}
+body[data-modul] .lesson-header .lesson-module,body[data-modul] .lesson-header .eyebrow{color:var(--mod-eyebrow)}
+body[data-modul] .lesson-header .lead,body[data-modul] .lesson-header p:not(.lesson-module):not(.eyebrow){color:var(--mod-lead)}
+
 body{font-family:var(--sans);font-feature-settings:"kern"}
 h1,h2,.lesson-header h2,.lesson-chapter>h2{font-family:var(--serif);letter-spacing:-.01em}
 code,pre,kbd,.mono{font-family:var(--mono)}

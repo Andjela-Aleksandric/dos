@@ -133,7 +133,7 @@
     const bar = document.querySelector('.site-header');
     if (bar && !bar.querySelector('.view-tools')) {
       bar.insertAdjacentHTML('beforeend', `<div class="view-tools">
-        <button type="button" class="view-btn" data-projektor aria-pressed="false" title="Veći tekst i grafikoni za rad na času"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg><span>Projektor</span></button>
+        <button type="button" class="view-btn" data-projektor aria-pressed="false" title="Prikaži lekciju na ceo ekran sa većim tekstom i grafikonima"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg><span>Prikaži na ceo ekran</span></button>
         <button type="button" class="view-btn" data-tema aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span>Tamni režim</span></button>
       </div>`);
       bar.querySelector('[data-tema]').addEventListener('click', () => setTheme(mode() === 'dark' ? 'light' : 'dark'));
