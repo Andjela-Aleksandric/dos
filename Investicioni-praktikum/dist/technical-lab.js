@@ -524,3 +524,4 @@ function bindStrategyLab() {
   refresh();
   return ()=>ro.disconnect();
 }
+napuniStare([technicalLabLesson]);

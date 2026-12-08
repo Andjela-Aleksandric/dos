@@ -64,16 +64,34 @@
   const tex = (src, display = false) => display
     ? `<div class="tex-blok" data-tex="${H(src)}" data-d="1"><span class="tex-izvor">${H(src)}</span></div>`
     : `<span data-tex="${H(src)}"><span class="tex-izvor">${H(src)}</span></span>`;
+  function texNode(n) {
+    if (n.dataset.done) return;
+    try {
+      katex.render(n.dataset.tex, n, {displayMode: !!n.dataset.d, throwOnError: false, output: 'htmlAndMathml', strict: false});
+      n.dataset.done = '1';
+    } catch {}
+  }
+  // Formula se slaže tek kad se približi ekranu, pa KaTeX ne usporava prvi prikaz lekcije.
+  const texPosmatrac = 'IntersectionObserver' in window ? new IntersectionObserver(unosi => {
+    const vidljivi = unosi.filter(u => u.isIntersecting).map(u => u.target);
+    if (!vidljivi.length) return;
+    vidljivi.forEach(n => texPosmatrac.unobserve(n));
+    // zahtev kreće tek posle prvog iscrtavanja, da tekst lekcije ne deli mrežu sa KaTeX-om
+    requestAnimationFrame(() => setTimeout(() => loadKatex().then(() => vidljivi.forEach(texNode)).catch(() => {}), 0));
+  }, {rootMargin: '400px 0px'}) : null;
   function renderTex(root = document) {
     const nodes = root.querySelectorAll('[data-tex]:not([data-done])');
     if (!nodes.length) return;
-    loadKatex().then(() => nodes.forEach(n => {
-      try {
-        katex.render(n.dataset.tex, n, {displayMode: !!n.dataset.d, throwOnError: false, output: 'htmlAndMathml', strict: false});
-        n.dataset.done = '1';
-      } catch {}
-    })).catch(() => {});
+    if (texPosmatrac) nodes.forEach(n => texPosmatrac.observe(n));
+    else loadKatex().then(() => nodes.forEach(texNode)).catch(() => {});
   }
+  // Na papiru moraju biti sve formule, i one do kojih čitalac nije stigao.
+  addEventListener('load', () => setTimeout(() => {
+    if (document.querySelector('[data-tex]:not([data-done])')) loadKatex().catch(() => {});
+  }, 3000));
+  addEventListener('beforeprint', () => {
+    if (window.katex) document.querySelectorAll('[data-tex]:not([data-done])').forEach(texNode);
+  });
 
   /* ---------- crtanje ---------- */
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }

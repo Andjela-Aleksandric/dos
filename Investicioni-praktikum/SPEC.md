@@ -29,10 +29,11 @@ Komandu `open` pokrenite u drugom prozoru Terminala. Kada se radi na kodu, dodaj
 | `dist/vizual-indikatori.js` | Interaktivni MACD i Bolindžerovi opsezi umesto ranijih PNG slika |
 | `dist/napredak.js`, `dist/qr.svg` | Putanja P1 do P13 i V1 do V13, mapa znanja, ponavljanje posle pauze, brisanje napretka i QR kod sa adresom sajta |
 | `dist/manifest.webmanifest`, `dist/sw.js`, `dist/ikone/` | Instalacija sajta i rad bez mreže posle prve posete |
-| `dist/vendor/katex/` | KaTeX sa licencom, učitava se tek kada lekcija ima formulu |
+| `dist/vendor/katex/` | KaTeX sa licencom. Učitava se tek kada se formula približi ekranu, posle prvog prikaza teksta, a pred štampu se iscrtavaju sve formule |
 | `dist/nastava.js` | Dodatna objašnjenja, primeri, literatura i izvori po celinama |
 | `dist/trzista.js` | Finansijska tržišta i simulator knjige naloga |
-| `dist/fundamentals.js`, `dist/technical.js`, `dist/synthesis.js` | Nastavni sadržaj o finansijskim izveštajima, tehničkoj analizi i proceni rizika |
+| `dist/stari-pomocnici.js` | Izvori, pomoćne funkcije i naslovi i pitanja starih delova kursa (`stariDelovi`, `stariIzvori`), koje osnova koristi za adrese i sadržaj kursa |
+| `dist/fundamentals.js`, `dist/technical.js`, `dist/synthesis.js` | Tekst, primeri i laboratorije starih delova o finansijskim izveštajima, tehničkoj analizi i proceni rizika. Učitavaju se samo uz lekcije koje ih koriste i funkcijom `napuniStare` dopunjuju delove kursa |
 | `dist/technical-lab.js` | Generisane OHLCV serije, grafikoni, tržišni scenariji i simulacije |
 | `dist/curriculum.js`, `dist/python-lab.js` | Interaktivne vežbe, ograničeni evaluator izraza, izračunavanja u pregledaču i izvoz Python primera |
 | `dist/program-lekcije.js`, `dist/program.js` | Naslovi i pitanja delova lekcija po koracima, prikaz koraka i biblioteka grafikona na platnu. Tekst koraka (objekat `koraci`) i 20 simulacija (`stepWidgets`) nalaze se u `dist/lekcije/<id>.js` lekcije kojoj pripadaju |
@@ -42,7 +43,7 @@ Komandu `open` pokrenite u drugom prozoru Terminala. Kada se radi na kodu, dodaj
 | `tools/` | Lokalni alati za paletu, keš i SPY rezultate, opisani u `tools/README.md`. Ne objavljuju se |
 | `../.github/workflows/pages.yml` | Objava foldera `dist` na GitHub Pages pri svakom push-u na `main` |
 
-Skripte koriste običan JavaScript. Početna strana učitava samo osnovu iz HTML-a, a `dist/ucitaj.js` dodaje zajednički sadržaj kursa i, posebno za svaku lekciju, njen fajl iz `dist/lekcije/` sa dodatnim skriptama iz spiska `DODACI`. Fajl lekcije se izvršava posle osnove jer puni objekte koje osnova pravi. Posle svake izmene u `dist` pokreće se `node tools/sw.mjs`, a broj verzije u `index.html` se podiže.
+Skripte koriste običan JavaScript. Spisak skripti osnove i dodataka po lekcijama (`SADRZAJ` i `DODACI`) nalazi se u `dist/skripte.js`, koji se učitava u zaglavlju i odmah najavljuje pregledaču skripte lekcije sa adrese. Početna strana učitava samo osnovu iz HTML-a, a `dist/ucitaj.js` dodaje zajednički sadržaj kursa i, posebno za svaku lekciju, njen fajl iz `dist/lekcije/` sa dodatnim skriptama iz spiska `DODACI`. Fajl lekcije se izvršava posle osnove jer puni objekte koje osnova pravi. Posle svake izmene u `dist` pokreće se `node tools/sw.mjs`, a broj verzije u `index.html` se podiže.
 
 ## Moduli i lekcije
 
@@ -76,7 +77,7 @@ Tekst je pisan akademskim stilom, latinicom, ekavicom i obraćanjem sa „vi“,
 
 Paleta je papir #FAF8F3, tinta #1A1D1A, zelena #14452F i zlatna #B68D40. Zlatna se koristi samo za linije, okvire i ukrase, a tekst, linkovi i male oznake u toj boji koriste #8A6A2E, sa kontrastom 4,73:1 na papiru. Svaka nova nijansa koja nosi tekst meri se za kontrast u svetlom i tamnom režimu i mora da ispuni WCAG AA. Identitet FON-a, tamnoplava #032943 i mint #0EDBAC, ostaje samo u zaglavlju i podnožju.
 
-Naslovi su u fontu Newsreader, tekst u IBM Plex Sans, a brojevi u JetBrains Mono sa ciframa iste širine. Svi fontovi i KaTeX se učitavaju sa sajta, bez Google Fonts i CDN-a.
+Naslovi su u fontu Newsreader, tekst u IBM Plex Sans, a brojevi u JetBrains Mono sa ciframa iste širine. JetBrains Mono je u `dist/mono.css` i stiže posle učitavanja strane, a do tada se koristi sistemski monospace. Svi fontovi i KaTeX se učitavaju sa sajta, bez Google Fonts i CDN-a.
 
 Sajt ima tamni režim koji prati sistem ili izbor u zaglavlju, radi sa tastature, na telefonu jednim palcem i poštuje smanjeno kretanje.
 

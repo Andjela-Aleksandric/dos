@@ -2,6 +2,7 @@
    da bi prvi crtež grafikona već imao boje izabranog režima. */
 (function () {
   const doc = document.documentElement;
+  const ver = (document.currentScript?.src.split('?')[1]) || '';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }
@@ -158,6 +159,13 @@
     }
     before = null;
   });
+
+  // Font za kod nije potreban za prvi prikaz, pa ne zauzima mrežu dok stižu tekst i skripte lekcije.
+  addEventListener('load', () => setTimeout(() => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = 'mono.css' + (ver ? '?' + ver : '');
+    document.head.append(l);
+  }, 1500));
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:' && !/[?&]nosw\b/.test(location.search)) {
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -1,18 +1,7 @@
 /* Početna strana učitava samo osnovu. Skripte sa sadržajem lekcija stižu tek kada se
    otvori lekcija ili kada student dodirne link ka njoj, pa prvi prikaz ne čeka ceo kurs. */
 (function () {
-  const ver = (document.currentScript?.src.split('?')[1]) || '';
-  const SADRZAJ = ['hover.js', 'fundamentals.js', 'technical.js', 'technical-lab.js', 'synthesis.js', 'curriculum.js',
-    'trzista.js', 'nastava.js', 'program-lekcije.js', 'lekcije.js', 'slucaj-vizual.js', 'program.js', 'app.js'];
-  // skripte koje trebaju samo pojedinim lekcijama, uz sadržaj same lekcije iz lekcije/<id>.js
-  const DODACI = {
-    backtest: ['python-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'lekcija-backtest.js'],
-    indikatori: ['strategije.js', 'vizual-indikatori.js'],
-    statistika: ['python-lab.js'], pretprocesiranje: ['python-lab.js'],
-    optimizacija: ['strategije.js', 'podaci/spy-t12.js', 'lekcija-optimizacija.js']
-  };
-  const GRUPE = {};
-  window.kursMeta.forEach(({id}) => { GRUPE[id] = [...(DODACI[id] || []), 'lekcije/' + id + '.js']; });
+  const {ver, SADRZAJ, GRUPE, pocetna} = window.kursSkripte;
   const stanje = {};
   function dodaj(lista) {
     const nove = lista.filter(f => !stanje[f]);
@@ -33,7 +22,6 @@
   window.ipGrupa = id => { const g = GRUPE[id]; if (!g || g.every(f => stanje[f]?.gotovo)) return null; return dodaj(g).then(() => g.forEach(f => { stanje[f].gotovo = true; })); };
   window.ipUcitaj = ucitaj;
 
-  const pocetna = h => !h || /^(kurs|materijali|putanja|sadrzaj|pocetna)$/.test(h.split('/')[0]);
   if (pocetna(location.hash.slice(1))) {
     const main = document.getElementById('sadrzaj');
     main.innerHTML = renderMaterialHub();

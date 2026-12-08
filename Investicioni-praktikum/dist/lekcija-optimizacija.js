@@ -277,6 +277,9 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     const o = {fast: j.brzi, slow: j.spori, sig: j.sig};
     return (s.cache[key] = {tr: sharpe(S.run(s.close, 'macd', o, s.i16, s.i22).rs), te: sharpe(S.run(s.close, 'macd', o, s.i22).rs)});
   }
+  // Rečenica o semenima 1, 2 i 3 u renderB je ishod genetski(20, 15, 0.2, seme) na ovoj seriji.
+  // Brojevi su upisani u tekst da se algoritam ne bi vrteo pri svakom otvaranju lekcije,
+  // pa ih treba ponovo izračunati ako se promeni serija ili sam algoritam.
   function genetski(pop, gen, mut, seed) {
     const r = rng(seed), ceo = (a, b) => a + Math.floor(r() * (b - a + 1));
     const nasumicna = () => ({brzi: ceo(...GR.brzi), spori: ceo(...GR.spori), sig: ceo(...GR.sig)});
@@ -550,7 +553,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <p>MACD ima tri parametra. Za brzi prosek od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima ${tex(R`29 \cdot 91 \cdot 29 = 76.531`)} kombinaciju. Genetski algoritam pretražuje taj prostor populacijom od ${tex('N')} jedinki. U svakoj generaciji računa fitnes ${tex(R`\hat S(\theta_i; T_{\text{trening}})`)}, zadržava bolju polovinu, a drugu polovinu popunjava decom. Dete svaki parametar uzima od jednog od dva roditelja sa verovatnoćom 1/2 i zatim ga sa verovatnoćom ${tex(R`p_m`)} zamenjuje nasumičnom vrednošću. Posle ${tex('G')} generacija broj pokretanja je najviše ${tex(R`N \cdot G`)}, u svesci ${tex(R`20 \cdot 15 = 300`)}.</p>
       <p>Bajesova optimizacija, na primer biblioteka Optuna, pamti sve dosadašnje pokušaje i sledeći postavlja tamo gde očekuje dobar rezultat ili gde još malo zna. Svi postupci pretrage rade samo na treningu i zato svi nose istu pristrasnost izbora, koja raste sa brojem isprobanih kombinacija.</p>
       ${figure(fig4)}
-      <p>${(() => { const t = [1, 2, 3].map(sd => genetski(20, 15, 0.2, sd)); return `Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi ${t.map(x => `${x.pobednik.brzi}/${x.pobednik.spori}/${x.pobednik.sig}`).join(', ').replace(/, ([^,]*)$/, ' i $1')}, sa Šarpovim raciom na treningu ${f2(Math.min(...t.map(x => x.tr))) === f2(Math.max(...t.map(x => x.tr))) ? 'od ' + f2(t[0].tr) + ' u sva tri slučaja' : 'od ' + f2(Math.min(...t.map(x => x.tr))) + ' do ' + f2(Math.max(...t.map(x => x.tr)))}. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.`; })()}</p>
+      <p>Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi 19/60/16, 26/36/30 i 24/89/24, sa Šarpovim raciom na treningu od 0,80 u sva tri slučaja. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.</p>
       <p>Na SPY isti postupak sa semenom 0 nalazi MACD ${D.ga.jedinka.brzi}/${D.ga.jedinka.spori}/${D.ga.jedinka.sig} sa Šarpovim raciom ${f2(D.ga.trening)} na treningu i ${f2(D.ga.test)} na testu, dok 12/26/9 ima ${f2(D.knjiga.macd.trening)} i ${f2(D.knjiga.macd.test)}.</p>
 
       <h3>Četiri provere i provera kroz vreme</h3>

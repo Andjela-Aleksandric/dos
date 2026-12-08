@@ -1,14 +1,3 @@
-const SEC = ['SEC · Čitanje finansijskih izveštaja','https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements'];
-const APPLE = ['Apple · Form 10-K, fiskalna 2024.','https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm'];
-const VAL = ['Aswath Damodaran · Materijali za vrednovanje','https://pages.stern.nyu.edu/~adamodar/'];
-const FED = ['Federalne rezerve · Kako monetarna politika deluje na ekonomiju','https://www.federalreserve.gov/faqs/money_12856.htm'];
-const FCFREF = ['KPMG · Definicije i ograničenja objavljenog FCF-a','https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/non-gaap-financial-measures.pdf#page=87'];
-const q = (prompt, options, correct, why) => ({prompt, options, correct, why});
-const s = (title, text, example, trap, questions, extra={}) => ({title, text, example, trap, questions, ...extra});
-const table = (headers, rows) => ({headers, rows});
-const lab = (label, inputs, metrics, calculate) => ({label, inputs, metrics, calculate});
-const slider = (label, min, max, step, start) => ({label,min,max,step,start});
-const bars = (label, items, unit='') => ({label, items, unit});
 const fundamentals = [
 {
  module:1, id:'1-1', title:'Tri finansijska izveštaja i FCF',
@@ -139,3 +128,4 @@ const fundamentals = [
  ],{chart:bars('Bruto marža kroz dva perioda',[['Prethodni period',40],['Tekući period',35]],'%')})
  ]}
 ];
+napuniStare(fundamentals);

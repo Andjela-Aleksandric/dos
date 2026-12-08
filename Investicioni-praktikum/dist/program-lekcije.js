@@ -115,15 +115,6 @@ const sentimentStep = stepSection('p10-sentiment', 'Merenje sentimenta i kontrar
   q('Zašto se put/call odnos uzima sa obrnutim znakom u indeksu optimizma?', ['Jer je uvek negativan', 'Jer veći odnos znači više straha', 'Jer je u procentima', 'Greška'], 1, 'Više put opcija = više zaštite od pada = pesimizam.')
 ]);
 
-/* ===== Merenje performansi ===== */
-const performanseSections = [
-  stepSection('p11-merila', 'Profit, profitni faktor, uspešnost i drawdown', null, 'performanse', [
-    q('Bruto dobit 30.000, bruto gubitak 20.000. Koliki je PF?', ['0,67', '1,5', '10.000', '50'], 1, '30.000 / 20.000 = 1,5.'),
-    q('Stanja: 100 → 80 → 150 → 120. Koliki je maks. drawdown %?', ['20%', '46,7%', '30%', '50%'], 0, '100 → 80 je 20%, 150 → 120 je 20%; razlika max − min (70) nije drawdown.'),
-    q('Uspešnost 40%, prosečan dobitak 300, prosečan gubitak 150. Očekivanje po nalogu?', ['−30', '+30', '+120', '0'], 1, '0,4·300 − 0,6·150 = 120 − 90 = 30.')
-  ])
-];
-
 /* ===== Strategije ===== */
 const strategijaSections = [
   stepSection('p12-trenddoji', 'Kompletna strategija „Trend i doji”', null, 'trenddoji', [

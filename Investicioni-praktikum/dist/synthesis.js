@@ -92,3 +92,4 @@ const synthesis = [
  ],{table:table(['Pokazatelj','Ranije','Tekuće'],[['Normalizovani EPS','4','3'],['CFO','90','65'],['Gotovinski CapEx','30','35'],['Tehnička zona','-','od 45 do 47'],['Dnevni otpor','-','52']]),notes:true})
  ]}
 ];
+napuniStare(synthesis);

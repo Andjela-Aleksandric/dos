@@ -1,7 +1,3 @@
-const TECH = ['Fidelity · Vodič kroz tehničke indikatore','https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/overview'];
-const SNOOP = ['Sullivan, Timmermann i White · Data-snooping pri testiranju pravila','https://doi.org/10.1111/0022-1082.00163'];
-const line = (label, series, guides = [], x = 'Period', y = 'Cena') => ({type:'line',label,series,guides,x,y});
-const candles = (label, rows) => ({type:'candles',label,rows});
 const technical = [
 {
  module:2,id:'2-1',title:'Trend, podrška, otpor i obim',
@@ -130,3 +126,4 @@ const technical = [
  ],{table:table(['Faza','Upotreba podataka'],[['Razvoj','Definisanje pravila i parametara'],['Provera','Osetljivost i walk-forward'],['Završni test','Neviđen period i realistični troškovi']])})
  ]}
 ];
+napuniStare(technical);

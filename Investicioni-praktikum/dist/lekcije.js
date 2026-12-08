@@ -1,9 +1,7 @@
-const originalLessons = [...fundamentals, ...technical, technicalLabLesson, ...synthesis];
-
+// naslovi i pitanja starih delova su u osnovi, a tekst stiže sa lekcijom (stari-pomocnici.js)
 function originalChapter(key) {
-  const [id,part]=key.split('/c');
-  const lesson=originalLessons.find(item=>item.id===id);
-  return {...lesson.sections[Number(part)-1],sourceKey:key,refs:lesson.refs};
+  const id=key.split('/c')[0];
+  return {...stariDelovi[key],sourceKey:key,refs:stariIzvori[id]};
 }
 
 function practiceChapter(term,title) {
