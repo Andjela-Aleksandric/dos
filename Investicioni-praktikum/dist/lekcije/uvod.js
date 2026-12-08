@@ -1,77 +1,146 @@
-/* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+/* Sadržaj lekcije koji se učitava tek kad se ona otvori: koraci, simulacije, dopune i slučajevi iz prakse. */
 Object.assign(koraci, {
   'p1-sistem': {
     context: [
-      'Dinamika organizacionih sistema posmatra organizaciju, bilo da je reč o preduzeću, banci, portfoliju ili tržištu u celini, kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili kurs valute predstavlja izlaz takvog sistema, odnosno zbir odluka hiljada učesnika koji reaguju na informacije i na kretanje same cene.',
+      'Dinamika organizacionih sistema posmatra organizaciju, bilo da je reč o preduzeću, banci, portfoliju ili tržištu u celini, kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili devizni kurs predstavlja izlaz takvog sistema, odnosno zbir odluka hiljada učesnika koji reaguju na nove informacije i na kretanje same cene.',
       'Zbog toga je ceo kurs organizovan oko jednog centralnog pitanja, a to je kako iz vremenski uređenih podataka doneti proverljivu odluku. Najpre upoznajemo podatke kroz statistiku i pretprocesiranje, zatim sistem u kome odluka nastaje na finansijskim tržištima, potom alate za izvođenje signala pomoću tehničke, fundamentalne i analize sentimenta, i na kraju postupak kojim odluku pretvaramo u pravilo, merimo i dokumentujemo.'
     ],
     theory: [
-      'Stanje sistema je skup veličina koje u datom trenutku opisuju sistem, kao što su stanje računa, otvorene pozicije ili nivo cene. Ulaz je ono što na sistem deluje spolja, poput nove informacije ili kamatne odluke, dok je izlaz ono što merimo, kao što su prinos ili profit. Povratna sprega postoji onda kada izlaz utiče na buduće ulaze, pa tako rast cene privlači nove kupce i stvara pozitivnu, pojačavajuću spregu, dok precenjenost podstiče prodaju i stvara negativnu, stabilizujuću spregu.',
-      'Vremenski uređeni podaci imaju svojstvo koje obični tabelarni podaci nemaju, jer njihov redosled nosi informaciju i svaki podatak postaje dostupan tek od određenog trenutka. Svaka analiza u ovom kursu zato mora da odgovori na pitanje šta je bilo poznato u trenutku donošenja odluke. Korišćenje podataka koji tada još nisu bili dostupni oblik je curenja informacija (engl. look-ahead bias). Takav test može dati rezultat koji se u stvarnom vremenu ne bi mogao ostvariti.',
-      'Problem odlučivanja može biti jednokriterijumski, kada se odluka donosi na osnovu jedne vrednosti, kao kada unapred zadato pravilo bira alternativu isključivo prema trošku, ili višekriterijumski, kada istovremeno vrednujemo prinos, rizik, likvidnost i cenu. Višekriterijumski problem rešavamo agregacijom, kojom se više atributa sažima u jednu ocenu.'
+      'Stanje sistema čini skup veličina koje u datom trenutku opisuju sistem, kao što su stanje računa, otvorene pozicije, nivo zaliha ili tekuća cena. Ulaz je ono što na sistem deluje spolja ili putem odluke, poput nove informacije, kamatne stope ili poslate porudžbine, dok je izlaz ono što merimo, kao što su ostvareni prinos ili profit. Stanje u narednom trenutku zavisi od tekućeg stanja i ulaza koji su delovali u međuvremenu, pa se dinamika sistema zapisuje kao pravilo prelaza stanja kroz vreme.',
+      'Povratna sprega postoji onda kada izlaz ili stanje sistema utiču na buduće ulaze. Kada rast cene privlači nove kupce koji dalje podižu cenu, nastaje pozitivna, pojačavajuća sprega. Kada precenjenost podstiče prodaju i vraća cenu ka ravnoteži, deluje negativna, stabilizujuća sprega. Međutim, kada između odluke i njenog efekta postoji vremensko kašnjenje, i stabilizujuća sprega može da izazove oscilacije ako donosilac odluke ne uzima u obzir ono što je već pokrenuto.',
+      'Vremenski uređeni podaci imaju svojstvo koje obični tabelarni podaci nemaju, jer njihov redosled nosi informaciju i svaki podatak postaje dostupan tek od određenog trenutka. Svaka analiza u ovom kursu zato mora da odgovori na pitanje šta je bilo poznato u trenutku donošenja odluke. Korišćenje podataka koji tada još nisu bili dostupni predstavlja curenje informacija (engl. look-ahead bias) i daje rezultat koji se u stvarnom vremenu ne bi mogao ostvariti.',
+      'Problem odlučivanja može biti jednokriterijumski, kada se alternativa bira na osnovu jedne vrednosti poput troška, ili višekriterijumski, kada istovremeno vrednujemo prinos, rizik, likvidnost i cenu. Višekriterijumski problem rešavamo agregacijom, kojom se više atributa sažima u jednu uporedivu ocenu.'
     ],
-    table: {headers: ['Faza kursa', 'Pitanje', 'Gde u kursu'], rows: [
-      ['Podaci', 'Kako izgledaju podaci i šta je u njima pouzdano?', 'Podaci i statistika'],
-      ['Sistem', 'Kako nastaje cena i šta znače nalozi, spred i leveridž?', 'Tržišta i analiza, početak'],
-      ['Signal', 'Šta grafikon, izveštaji i sentiment govore o budućnosti?', 'Tržišta i analiza'],
-      ['Odluka', 'Kako pravilo merimo, optimizujemo i dokumentujemo?', 'Strategije, testiranje i dokumentacija']
-    ]},
+    formulas: [
+      ['Prelaz stanja', 'Sₜ₊₁ = f(Sₜ, Uₜ)', 'stanje u narednom trenutku zavisi od tekućeg stanja i ulaza'],
+      ['Izlaz sistema', 'Yₜ = g(Sₜ)', 'izlaz je veličina koju merimo, na primer prinos ili profit'],
+      ['Informacioni skup', 'Odlukaₜ = h(Iₜ),  Iₜ = {podaci poznati do t}', 'odluka sme da koristi samo prošlost i sadašnjost'],
+      ['Korekcija sa kašnjenjem', 'Uₜ = max(0, D + r · (S* − S_ef))', 'S_ef je tekuće stanje ili zbir stanja i naloga u dolasku']
+    ],
+    table: {
+      headers: ['Faza kursa', 'Ključno pitanje', 'Gde u kursu'],
+      rows: [
+        ['Podaci', 'Kako izgledaju podaci i šta je u njima pouzdano?', 'Podaci i statistika'],
+        ['Sistem', 'Kako nastaje cena i šta znače nalozi, spred i leveridž?', 'Tržišta i analiza, početak'],
+        ['Signal', 'Šta grafikon, izveštaji i sentiment govore o budućnosti?', 'Tržišta i analiza'],
+        ['Odluka', 'Kako pravilo merimo, optimizujemo i dokumentujemo?', 'Strategije, testiranje i dokumentacija']
+      ]
+    },
     exampleIntro: ['Posmatrajmo primer povratne sprege na tržištu kroz četiri uzastopna koraka.'],
     guided: [
-      'Kompanija objavi bolji rezultat od očekivanog (spoljni ulaz).',
-      'Cena raste već na otvaranju, jer deo učesnika kupuje zbog same informacije, a deo zbog rasta cene, što predstavlja pozitivnu povratnu spregu.',
-      'Analitičari zatim računaju da je P/E sada iznad proseka sektora, pa vlasnici počinju da realizuju dobit, što predstavlja negativnu, stabilizujuću spregu.',
-      'Cena se na kraju stabilizuje na novom nivou, što znači da je sistem prešao u novo stanje. Analitičar koji je kupio na zatvaranju prvog dana koristio je samo informacije dostupne tog dana, dok onaj ko „testira“ kupovinu na otvaranju na osnovu zatvaranja istog dana zapravo koristi budućnost.'
+      ['Spoljni ulaz pokreće promenu.', 'Kompanija objavi bolji finansijski rezultat od očekivanog, što predstavlja novu informaciju u trenutku t.'],
+      ['Pozitivna sprega ubrzava rast.', 'Cena raste već na otvaranju, jer deo učesnika kupuje zbog same informacije, a deo zbog rasta cene koji privlači dodatnu tražnju.'],
+      ['Negativna sprega vraća ravnotežu.', 'Analitičari procenjuju da je odnos P/E sada iznad proseka sektora, pa vlasnici počinju da realizuju dobit i prodaja usporava rast.'],
+      ['Sistem prelazi u novo stanje bez curenja budućnosti.', 'Cena se stabilizuje na novom nivou. Analitičar koji kupi na zatvaranju prvog dana koristi samo podatke dostupne tog dana, dok onaj ko „testira“ kupovinu na otvaranju pomoću zatvaranja istog dana zapravo koristi budućnost.']
     ],
-    experiment: ['Sledeća celina sadrži simulaciju agregacije. Ovde zapišite jednu odluku koju biste želeli da automatizujete i navedite stanje, ulaz, izlaz i jednu povratnu spregu u tom sistemu.'],
-    practice: ['U praksi se dinamika sistema prepoznaje po tome što isti signal ne daje isti rezultat u različitim tržišnim režimima, jer u trendu deluje pojačavajuća sprega, dok u bočnom kretanju preovlađuje stabilizujuća. Zbog toga u kasnijim lekcijama svaki signal proveravamo u više scenarija i perioda.'],
-    pitfalls: [
-      'Mešanje trenutka kada je podatak nastao i trenutka kada je postao dostupan, kao kod kvartalnog izveštaja koji se objavljuje mesec dana kasnije.',
-      'Zaključivanje o uzročnoj vezi samo na osnovu istovremenog kretanja dve veličine.',
-      'Ocenjivanje odluke isključivo po njenom ishodu, jer i dobra odluka može dati loš ishod i obrnuto, pa se uvek ocenjuje postupak na velikom broju slučajeva.'
+    experiment: [
+      'U simulaciji sistema sa kašnjenjem ostavite režim „Samo trenutno stanje“, jačinu korekcije 0,5 i ciljni nivo 400, pa povećajte kašnjenje isporuke sa 2 na 3 nedelje i zapišite najniži nivo zaliha i najveći pad ispod cilja. Zatim, pri istom kašnjenju od 3 nedelje, promenite režim na „Stanje plus roba u dolasku“ i uporedite pad ispod cilja i završno stanje u 16. nedelji.'
     ],
-    task: 'Za izabranu akciju ili valutni par napišite: (1) koje stanje pratite, (2) koja dva ulaza menjaju to stanje, (3) jednu pojačavajuću i jednu stabilizujuću povratnu spregu, (4) koji podatak u trenutku odluke još ne biste imali.'
+    practice: [
+      'U praksi se dinamika sistema prepoznaje po tome što isti signal ne daje isti ishod u različitim tržišnim režimima, jer u snažnom trendu deluje pojačavajuća sprega, dok u bočnom kretanju preovlađuje stabilizujuća. Pored toga, mešanje trenutka kada je podatak nastao i trenutka kada je objavljen, kao kod kvartalnog izveštaja dostupnog tek nedeljama kasnije, vodi ka lažnim rezultatima u testiranju. Primer ispod pokazuje kako isto kašnjenje u upravljanju zalihama pretvara stabilizujuću spregu u oscilacije.'
+    ]
   },
   'p1-agregacija': {
     context: [
-      'Kako „fer” sabrati BDP od 100.000.000 USD i stopu nezaposlenosti od 0,22? Ili, u investicionom jeziku, prinos od 18%, volatilnost od 32% i dnevni obim od 40 miliona? Atributi imaju različite jedinice, opsege i smer (veći prinos je bolji, veća volatilnost je gora). Bez pripreme, atribut sa najvećim brojevima bi „progutao” ostale.',
-      'Postupak ima tri koraka. Najpre treba upoznati atribute, odnosno njihovo značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti. Zatim ih treba pretprocesirati, što obuhvata analizu korelacija i normalizaciju, a ponekad i standardizaciju. Na kraju se bira metoda i funkcija agregacije.'
+      'Kako uporedivo sabrati bruto domaći proizvod od 100.000.000 USD i stopu nezaposlenosti od 0,22, ili u investicionom kontekstu prinos od 18%, volatilnost od 32% i dnevni obim od 40 miliona? Atributi imaju različite jedinice, opsege i smer poželjnosti, jer je veći prinos bolji, a veća volatilnost gora. Bez normalizacije bi atribut sa najvećim brojevima potisnuo sve ostale.',
+      'Postupak višekriterijumskog odlučivanja ima tri koraka. Najpre treba upoznati atribute, njihovo značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti. Zatim ih treba pretprocesirati kroz analizu korelacija i normalizaciju, a tek na kraju izabrati operator agregacije koji odgovara logici odluke.'
     ],
     theory: [
-      'Normalizacija svodi atribute na zajednički interval, najčešće [0, 1], pri čemu za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, koristimo 1 − x′, kako bi veća normalizovana vrednost uvek značila bolju ocenu. Deljenje maksimumom preslikava vrednosti u [0, 1] kada su nenegativne i maksimum je veći od nule, dok se opseg od 0,1 do 0,9 koristi kada operator, na primer proizvod, ne sme da dobije čistu nulu ili jedinicu.',
-      'Operator agregacije A preslikava n vrednosti iz [0, 1] u jednu vrednost iz [0, 1] i mora da zadovolji ograničenost (A(0,…,0) = 0, A(1,…,1) = 1) i monotonost (ako nijedan ulaz ne opadne, ocena ne opada).',
-      'Postoji više familija operatora agregacije. To su srednje vrednosti (aritmetička, geometrijska i harmonijska), minimum i maksimum, koji modeluju neophodan, odnosno dovoljan uslov, zatim težinska suma, koja je opštija od srednjih vrednosti, i OWA operatori, kod kojih se težine dodeljuju poziciji u sortiranom nizu, a ne kriterijumu. Iz fazi logike potiču t-norme i t-konorme (proizvod, Lukašijevičeva, parametarske Hamaherova i Jagerova) i fazi integrali (Šokeov i Sugenov). Težinska suma sabira doprinose kriterijuma nezavisno. T-norma modeluje zajedničko ispunjavanje uslova, dok se Šokeov integral može koristiti kada se kriterijumi dopunjuju ili prenose sličnu informaciju. Negacija je zaseban operator fazi logike.'
+      'Normalizacija svodi atribute na zajednički bezdimenzioni interval, najčešće [0, 1]. Za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, primenjujemo preslikavanje 1 − x′ kako bi veća normalizovana vrednost uvek označavala povoljniju ocenu. Deljenje maksimumom preslikava nenegativne vrednosti u [0, 1] kada je maksimum pozitivan, dok se opseg [0,1; 0,9] koristi kada multiplikativni operator, poput proizvoda ili geometrijske sredine, ne sme da dobije čistu nulu.',
+      'Operator agregacije A preslikava n vrednosti iz [0, 1] u jednu ocenu iz [0, 1] i mora da zadovolji ograničenost, A(0,…,0) = 0 i A(1,…,1) = 1, kao i monotonost, što znači da ocena ne opada ako nijedan ulaz nije opao. Za iste težine i normalizovane vrednosti uvek važi nejednakost min(x) ≤ G(x) ≤ A(x) ≤ max(x).',
+      'Izbor operatora nije čisto tehničko pitanje, već izraz stava donosioca odluke prema kompenzaciji. Težinska suma je potpuno kompenzatorna, jer visok prinos može da nadoknadi visok rizik u odnosu koji određuju težine. Minimum je nekompenzatorni operator koji modeluje neophodan uslov, dok maksimum modeluje dovoljan uslov. Težinska geometrijska sredina nalazi se između njih, jer snažno kažnjava slabe ocene, a ipak dopušta delimičnu kompenzaciju.',
+      'Kod OWA operatora (engl. Ordered Weighted Averaging) težine se ne dodeljuju pojedinačnom kriterijumu, već poziciji u opadajuće sortiranom nizu vrednosti, pa stepen optimizma (orness) neprekidno pomera operator od minimuma ka maksimumu. Iz fazi logike potiču t-norme i t-konorme, poput proizvoda i Lukašijevičeve norme, kao i fazi integrali, poput Šokeovog integrala koji obuhvata međusobno dopunjavanje ili preklapanje kriterijuma.'
     ],
     formulas: [
       ['Min-maks normalizacija', 'x′ = (x − min X) / (max X − min X)', 'za kriterijum troška koristi se 1 − x′'],
-      ['Min-maks na [0,1; 0,9]', 'x′ = 0,8 · (x − min X) / (max X − min X) + 0,1'],
-      ['Normalizacija maksimumom', 'x′ = x / max X', 'za nenegativne vrednosti uz pozitivan maksimum'],
-      ['Težinska suma', 'A(x) = Σ wᵢ xᵢ, wᵢ ≥ 0 i Σ wᵢ = 1'],
-      ['OWA', 'A(x) = Σ wⱼ x₍ⱼ₎, x₍₁₎ ≥ x₍₂₎ ≥ …', 'orness = Σ wⱼ (n − j)/(n − 1)'],
-      ['t-norma proizvod', 'T(x, y) = x · y']
+      ['Min-maks na [0,1; 0,9]', 'x′ = 0,8 · (x − min X) / (max X − min X) + 0,1', 'izbegava čistu nulu kod multiplikativnih operatora'],
+      ['Normalizacija maksimumom', 'x′ = x / max X', 'za kriterijum koristi uz nenegativne vrednosti; za trošak min X / x'],
+      ['Težinska suma', 'A(x) = Σ wᵢ xᵢ,  wᵢ ≥ 0  ∧  Σ wᵢ = 1', 'potpuno kompenzatorni operator'],
+      ['Težinska geometrijska sredina', 'G(x) = Π xᵢ^wᵢ,  Σ wᵢ = 1', 'ako je bilo koji xᵢ = 0, ocena je 0'],
+      ['OWA operator', 'A(x) = Σ wⱼ x₍ⱼ₎,  x₍₁₎ ≥ x₍₂₎ ≥ …', 'orness = Σ wⱼ (n − j) / (n − 1)'],
+      ['t-norma proizvod', 'T(x) = Π xᵢ', 'nekompenzatorno zajedničko ispunjavanje uslova']
     ],
-    exampleIntro: ['Normalizujmo prinos akcija A, B, C i D koji iznosi 18%, 11%, 7% i 24%.'],
+    exampleIntro: ['Normalizujmo prinos i volatilnost akcija A, B, C i D i izračunajmo njihov delimični doprinos težinskoj sumi.'],
     guided: [
-      'Najmanji prinos je 7%, najveći 24%, pa raspon iznosi 17 procentnih poena.',
-      'Normalizovane vrednosti iznose A = (18 − 7)/17 = 0,647, B = 4/17 = 0,235, C = 0 i D = 1.',
-      'Volatilnost za iste akcije iznosi 32%, 18%, 12% i 45% i predstavlja kriterijum troška, pa normalizacijom dobijamo A = 1 − (32 − 12)/33 = 0,394, B = 1 − (18 − 12)/33 = 0,818, C = 1 i D = 0.',
-      'Sa težinama 0,4 za prinos i 0,3 za volatilnost, težinska suma već daje A = 0,4·0,647 + 0,3·0,394 ≈ 0,38 pre uključivanja preostalih kriterijuma, pri čemu je dobijena ocena bez jedinica i neposredno uporediva.'
+      ['Odredite raspon prinosa.', 'Prinosi akcija A, B, C i D iznose 18%, 11%, 7% i 24%, pa je minimum 7%, maksimum 24%, a raspon 17 procentnih poena.'],
+      ['Normalizujte kriterijum koristi.', 'Primenom min-maks formule dobijamo A = (18 − 7)/17 = 0,647, B = 4/17 = 0,235, C = 0 i D = 1.'],
+      ['Obrnite smer za kriterijum troška.', 'Volatilnost iznosi 32%, 18%, 12% i 45% (raspon 33), pa kao kriterijum troška daje A = 1 − (32 − 12)/33 = 0,394, B = 0,818, C = 1 i D = 0.'],
+      ['Spojite bezdimenzione ocene težinama.', 'Sa težinama 0,4 za prinos i 0,3 za volatilnost, delimična težinska suma za akciju A iznosi 0,4 · 0,647 + 0,3 · 0,394 ≈ 0,377, a kada dodamo preostala dva kriterijuma dobijamo konačan, neposredno uporediv rang.']
     ],
-    experiment: ['Menjajte težine i operator agregacije i posmatrajte kada se poredak alternativa menja. Minimum kažnjava najslabiju tačku, maksimum nagrađuje najjaču, dok se OWA sa niskim stepenom orness-a ponaša pesimistično.'],
+    experiment: [
+      'U simulaciji agregacije najpre pročitajte pobednika sa početnim težinama (4, 3, 2, 1) pod težinskom sumom i normalizacijom Min-maks [0, 1]. Zatim postavite težine na 7 za prinos i po 1 za volatilnost, P/E i obim, pa zapišite ko tada pobeđuje i sa kojom ocenom. Ne menjajući težine, promenite operator u „Minimum (neophodan uslov)“ i zabeležite novu ocenu akcije D i novog pobednika. Na kraju izaberite operator „t-norma proizvod“ i uporedite ocene akcija C i D pri normalizaciji [0, 1] i pri normalizaciji [0,1; 0,9].'
+    ],
     practice: [
-      'U investicionom kontekstu agregacija se koristi za rangiranje akcija pomoću faktorskih skorova, za kreditni skoring i za kombinovanje više tehničkih signala u jednu ocenu. Izbor operatora predstavlja suštinsku modelsku odluku o tome da li loša likvidnost sme da se nadoknadi visokim prinosom.',
-      'Visoko korelisani atributi, kao što su dva pokazatelja istog rizika, dvostruko ulaze u ocenu i time nesrazmerno utiču na rezultat, pa ih je pre agregacije potrebno izbaciti, spojiti u jedan ili im smanjiti težine.'
-    ],
-    pitfalls: [
-      'Agregacija bez normalizacije, pri kojoj atribut sa najvećim brojevima dominira.',
-      'Zaboravljen smer kriterijuma (trošak tretiran kao korist).',
-      'Min-maks parametri izračunati na celom uzorku pa primenjeni na nove podatke bez provere opsega.',
-      'Težine birane posle gledanja rezultata, tako da „pobedi” željena alternativa.'
-    ],
-    task: 'Podesite težine tako da pobedi akcija B, zatim promenite operator u minimum. Objasnite zašto se poredak promenio i koji operator biste branili pred investicionim odborom.'
+      'U investicionom kontekstu agregacija se koristi za rangiranje akcija pomoću faktorskih skorova, za kreditni skoring i za spajanje više tehničkih signala u jednu ocenu. Kada različiti operatori daju isti poredak, odluka je robusna; kada menjaju poredak, odluka neposredno zavisi od stava prema kompenzaciji i to mora biti obrazloženo. Visoko korelisani atributi, poput dva pokazatelja istog rizika, dvostruko ulaze u ocenu i treba ih spojiti ili im smanjiti težine, dok se parametri normalizacije uvek uče na trening skupu, a ne na celoj seriji.'
+    ]
   }
 });
-/* Simulacije ove lekcije */
+
+/* ===== Simulacije ===== */
+
+/* P1 · Dinamika sistema sa povratnom spregom i kašnjenjem */
+stepWidgets.sistem = {
+  render: key => pgShell(key, 'Povratna sprega i kašnjenje isporuke', 'stanje sistema, ulaz i oscilacije', [
+    ['select', 'rezim', 'Pravilo odlučivanja', [['naivno', 'Samo trenutno stanje (bez robe u dolasku)'], ['pipeline', 'Stanje plus roba u dolasku']], 'naivno'],
+    ['range', 'kasnjenje', 'Kašnjenje isporuke (nedelje)', 1, 4, 1, 2, 'raw'],
+    ['range', 'reakcija', 'Jačina korekcije (udeo manjka)', 0.2, 1.0, 0.1, 0.5, 'raw'],
+    ['range', 'cilj', 'Ciljni nivo zaliha (kom.)', 300, 500, 50, 400, 'raw']
+  ], `<canvas class="ta-canvas" data-canvas aria-label="Kretanje zaliha i porudžbina kroz 16 nedelja"></canvas><div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const D = 100, N = 16, d = Math.round(s.kasnjenje);
+    const pipe = Array(d).fill(D);
+    let S = 500;
+    const zalihe = [S], porudzbine = [D];
+    for (let t = 1; t <= N; t++) {
+      const stiglo = pipe.shift();
+      S = Math.max(0, S + stiglo - D);
+      const naPutu = pgSum(pipe);
+      const manjak = s.rezim === 'pipeline'
+        ? (s.cilj + (d - 1) * D) - (S + naPutu)
+        : (s.cilj - S);
+      const ord = Math.max(0, D + s.reakcija * manjak);
+      pipe.push(ord);
+      zalihe.push(Math.round(S));
+      porudzbine.push(Math.round(ord));
+    }
+    const minS = Math.min(...zalihe), maxS = Math.max(...zalihe);
+    const padIspod = Math.max(0, s.cilj - minS);
+    const zavrsno = zalihe[zalihe.length - 1];
+    const maxOrd = Math.max(...porudzbine), minOrd = Math.min(...porudzbine);
+    const canvas = root.querySelector('[data-canvas]');
+    pgChart(canvas, {
+      height: 250, n: N + 1, xTick: i => i % 2 === 0 ? 'N' + i : '',
+      panels: [
+        {
+          min: Math.min(200, Math.floor((minS - 30) / 50) * 50),
+          max: Math.max(550, Math.ceil((maxS + 30) / 50) * 50),
+          label: 'Zalihe, stanje sistema (kom.)',
+          hlines: [{y: s.cilj, label: 'cilj ' + s.cilj, color: pgPalette.axis}],
+          lines: [{name: 'Zalihe', values: zalihe, color: s.rezim === 'pipeline' ? pgPalette.up : pgPalette.down, width: 2.2}]
+        },
+        {
+          min: 0,
+          max: Math.max(200, Math.ceil((maxOrd + 20) / 50) * 50),
+          label: 'Porudžbine, ulaz sistema (kom./ned.)',
+          hlines: [{y: D, label: 'prodaja ' + D, color: pgPalette.axis}],
+          bars: {name: 'Porudžbina', values: porudzbine, color: () => pgPalette.a}
+        }
+      ]
+    });
+    const opaska = s.rezim === 'pipeline'
+      ? `Kada odluka uračuna robu koja je već na putu, pad ispod cilja iznosi ${num(padIspod)} komada, a sistem u 16. nedelji završava na ${num(zavrsno)} komada bez preteranog naručivanja.`
+      : (padIspod > 0
+        ? `Pošto se ignoriše roba u dolasku, odluka naručuje višestruko za isti manjak. Zalihe padaju na ${num(minS)} komada, što je ${num(padIspod)} komada ispod cilja, dok se porudžbine kreću između ${num(minOrd)} i ${num(maxOrd)} komada.`
+        : `Pri malom kašnjenju i blagoj korekciji sistem još ne probija cilj, ali povećanje kašnjenja ili jačine korekcije brzo pokreće oscilacije.`);
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Najniže zalihe', num(minS) + ' kom.'],
+      ['Najveći pad ispod cilja', num(padIspod) + ' kom.'],
+      ['Raspon zaliha', num(maxS - minS) + ' kom.'],
+      ['Stanje u 16. nedelji', num(zavrsno) + ' kom.']
+    ]) + `<p class="ta-feedback">${opaska}</p>`;
+  })
+};
+
 /* P1 · Višekriterijumsko odlučivanje i agregacija */
 const pgAlternatives = [
   {name:'Akcija A', v:[18, 32, 24, 40]},
@@ -88,7 +157,7 @@ stepWidgets.agregacija = {
     ['range', 'w1', 'Težina · prinos', 0, 10, 1, 4, 'raw'], ['range', 'w2', 'Težina · volatilnost', 0, 10, 1, 3, 'raw'],
     ['range', 'w3', 'Težina · P/E', 0, 10, 1, 2, 'raw'], ['range', 'w4', 'Težina · obim', 0, 10, 1, 1, 'raw'],
     ['select', 'norm', 'Normalizacija', [['mm', 'Min-maks [0, 1]'], ['mm19', 'Min-maks [0,1; 0,9]'], ['max', 'Deljenje maksimumom']], 'mm'],
-    ['select', 'op', 'Operator agregacije', [['ws', 'Težinska suma'], ['geo', 'Težinska geometrijska sredina'], ['min', 'Minimum (neophodan uslov)'], ['max', 'Maksimum (dovoljan uslov)'], ['owa', 'OWA operator'], ['prod', 't-norma: proizvod']], 'ws'],
+    ['select', 'op', 'Operator agregacije', [['ws', 'Težinska suma'], ['geo', 'Težinska geometrijska sredina'], ['min', 'Minimum (neophodan uslov)'], ['max', 'Maksimum (dovoljan uslov)'], ['owa', 'OWA operator'], ['prod', 't-norma proizvod']], 'ws'],
     ['range', 'orness', 'OWA · optimizam (orness)', 0.05, 0.95, 0.05, 0.5, 'raw']
   ], `<div class="table-wrap" data-table></div><canvas class="ta-canvas" data-canvas aria-label="Rang alternativa"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
@@ -105,21 +174,24 @@ stepWidgets.agregacija = {
       }
       return t;
     }));
-    const wRaw = [s.w1, s.w2, s.w3, s.w4], wSum = pgSum(wRaw) || 1, w = wRaw.map(x => x / wSum);
+    const wRaw = [s.w1, s.w2, s.w3, s.w4], wSum = pgSum(wRaw);
+    const w = wSum > 0 ? wRaw.map(x => x / wSum) : [0.25, 0.25, 0.25, 0.25];
     const owaW = (() => {
       const a = 1 / s.orness - 1, n = 4, Q = r => r ** a;
       return Array.from({length: n}, (_, i) => Q((i + 1) / n) - Q(i / n));
     })();
     const score = norm.map(r => {
+      const aktivni = r.filter((_, j) => w[j] > 0);
+      const skup = aktivni.length ? aktivni : r;
       if (s.op === 'ws') return pgSum(r.map((x, j) => w[j] * x));
       if (s.op === 'geo') return Math.exp(pgSum(r.map((x, j) => w[j] * Math.log(Math.max(x, 1e-6)))));
-      if (s.op === 'min') return Math.min(...r.filter((_, j) => w[j] > 0));
-      if (s.op === 'max') return Math.max(...r.filter((_, j) => w[j] > 0));
-      if (s.op === 'prod') return r.filter((_, j) => w[j] > 0).reduce((a, b) => a * b, 1);
+      if (s.op === 'min') return Math.min(...skup);
+      if (s.op === 'max') return Math.max(...skup);
+      if (s.op === 'prod') return skup.reduce((a, b) => a * b, 1);
       const sorted = [...r].sort((a, b) => b - a);
       return pgSum(sorted.map((x, i) => owaW[i] * x));
     });
-    root.querySelector('[data-table]').innerHTML = `<table><thead><tr><th>Alternativa</th>${pgCriteria.map(c => `<th>${esc(c.name)} ${c.benefit ? '↑' : '↓'}</th>`).join('')}<th>Ocena</th></tr></thead><tbody>${
+    root.querySelector('[data-table]').innerHTML = `<table><thead><tr><th scope="col">Alternativa</th>${pgCriteria.map(c => `<th scope="col">${esc(c.name)} ${c.benefit ? '↑' : '↓'}</th>`).join('')}<th scope="col">Ocena</th></tr></thead><tbody>${
       pgAlternatives.map((a, i) => `<tr><th scope="row">${a.name}</th>${a.v.map((x, j) => `<td>${num(x)} → <strong>${pgFix(norm[i][j], 2)}</strong></td>`).join('')}<td><strong>${pgFix(score[i], 3)}</strong></td></tr>`).join('')}</tbody></table>`;
     const canvas = root.querySelector('[data-canvas]');
     pgChart(canvas, {height: 190, n: 4, xTick: i => pgAlternatives[i].name,
@@ -130,65 +202,55 @@ stepWidgets.agregacija = {
       ['Normalizovane težine', w.map(x => pgFix(x, 2)).join(' · ')],
       ['OWA težine po rangu', owaW.map(x => pgFix(x, 2)).join(' · ')],
       ['Najbolja alternativa', best], ['Poredak', order]
-    ]) + `<p class="ta-feedback">${s.op === 'min' ? 'Minimum je nekompenzatoran operator, jer je alternativa dobra onoliko koliko je dobar njen najslabiji kriterijum. Visok prinos ne može da „plati” lošu likvidnost.' :
-      s.op === 'max' ? 'Maksimum modeluje dovoljan uslov, pa je za visoku ocenu dovoljan jedan odličan kriterijum. To je retko poželjno u investicionoj odluci jer ignoriše rizik.' :
-      s.op === 'owa' ? 'OWA težine se dodeljuju poziciji u sortiranom nizu, a ne kriterijumu. Nizak orness približava OWA minimumu (pesimista), visok maksimumu (optimista). Težine kriterijuma ovde se ne koriste.' :
-      s.op === 'prod' ? 'Proizvod pripada t-normama, pa svaki slab kriterijum množenjem obara ukupnu ocenu. Sa normalizacijom [0, 1] jedna nula poništava sve ostalo, zato se često koristi opseg [0,1; 0,9].' :
-      s.op === 'geo' ? 'Geometrijska sredina je delimično kompenzatorna, jer se slab kriterijum može nadoknaditi, ali po višoj ceni nego kod težinske sume.' :
+    ]) + `<p class="ta-feedback">${s.op === 'min' ? 'Minimum je nekompenzatoran operator, jer je alternativa dobra onoliko koliko je dobar njen najslabiji kriterijum. Visok prinos ne može da nadoknadi lošu volatilnost ili visok P/E.' :
+      s.op === 'max' ? 'Maksimum modeluje dovoljan uslov, pa je za visoku ocenu dovoljan jedan odličan kriterijum. To je retko poželjno u investicionoj odluci jer zanemaruje rizik.' :
+      s.op === 'owa' ? 'OWA težine se dodeljuju poziciji u sortiranom nizu, a ne pojedinačnom kriterijumu. Nizak orness približava OWA minimumu (pesimista), dok ga visok orness približava maksimumu (optimista).' :
+      s.op === 'prod' ? 'Proizvod pripada t-normama, pa svaki slab kriterijum množenjem obara ukupnu ocenu. Sa normalizacijom [0, 1] jedna nula poništava sve ostalo, zbog čega se često koristi opseg [0,1; 0,9].' :
+      s.op === 'geo' ? 'Geometrijska sredina je delimično kompenzatorna, jer se slab kriterijum može nadoknaditi, ali po znatno višoj ceni nego kod težinske sume.' :
       'Težinska suma je potpuno kompenzatorna, jer se gubitak na jednom kriterijumu nadoknađuje dobitkom na drugom u odnosu koji određuju težine.'}</p>`;
   })
 };
+
+/* ===== Dopune, primeri i slučajevi iz prakse ===== */
 Object.assign(dopuna, {
   'p1-sistem': {
-    teorija: [
-      'Sistemski pristup polazi od toga da se ponašanje organizacije ne može razumeti posmatranjem pojedinačnih odluka, već samo posmatranjem veza između stanja, ulaza, izlaza i povratnih sprega kroz vreme. Stanje sistema u trenutku t + 1 zavisi od stanja u trenutku t i od ulaza koji su na sistem delovali u međuvremenu, pa se dinamika sistema može zapisati kao pravilo prelaza iz jednog stanja u drugo.',
-      'U finansijama je stanje, na primer, vrednost portfolija i otvorene pozicije, ulazi su nove informacije i odluke investitora, a izlaz je ostvareni prinos. Upravo zato su vremenski uređeni podaci osnova ovog kursa, jer svaka odluka mora biti doneta isključivo na osnovu stanja i informacija koji su postojali u trenutku odluke.'
-    ],
-    formule: [
-      ['Prelaz stanja', 'Sₜ₊₁ = f(Sₜ, Uₜ)', 'stanje u narednom trenutku zavisi od tekućeg stanja i ulaza'],
-      ['Izlaz sistema', 'Yₜ = g(Sₜ)', 'izlaz je ono što merimo, na primer prinos ili profit'],
-      ['Informacioni skup', 'Odlukaₜ = h(Iₜ), Iₜ = {podaci poznati do t}', 'odluka sme da koristi samo prošlost i sadašnjost']
-    ],
     primer: {
       naslov: 'Zalihe u trgovinskom lancu',
       uvod: 'Trgovinski lanac svake nedelje naručuje robu na osnovu stanja zaliha i očekivane prodaje.',
       koraci: [
-        'Stanje sistema je količina robe na zalihama na kraju nedelje, na primer 500 komada.',
-        'Ulazi su porudžbina od 300 komada i prodaja od 420 komada, pa je novo stanje 500 + 300 − 420 = 380 komada.',
+        'Stanje sistema čini količina robe na zalihama na kraju nedelje, na primer 500 komada.',
+        'Ulazi su isporučena porudžbina od 300 komada i prodaja od 420 komada, pa je novo stanje 500 + 300 − 420 = 380 komada.',
         'Povratna sprega postoji zato što niske zalihe navode menadžera da naruči više, a visoke da naruči manje, što je stabilizujuća sprega.',
-        'Ako se porudžbina isporučuje sa kašnjenjem od dve nedelje, menadžer koji reaguje samo na trenutno stanje može da naruči previše, pa zalihe počinju da osciluju, što je klasičan primer dinamike sistema sa kašnjenjem.'
+        'Ako se porudžbina isporučuje sa kašnjenjem od dve ili tri nedelje, menadžer koji reaguje samo na trenutno stanje naručuje više puta za isti manjak, pa zalihe počinju da osciluju.'
       ],
-      zakljucak: 'Isti obrazac važi i na tržištu, gde kašnjenje između informacije i reakcije stvara oscilacije cene, zbog čega je razumevanje vremenske strukture podataka preduslov za svaku analizu.'
-    }
-  },
-  'p1-agregacija': {
-    teorija: [
-      'Višekriterijumsko odlučivanje rešava problem izbora među alternativama koje se ocenjuju po više kriterijuma različite prirode. Pošto kriterijumi imaju različite jedinice i različit smer poželjnosti, pre spajanja ih je neophodno svesti na uporedivu skalu, a tek zatim izabrati operator agregacije koji odgovara logici odluke.',
-      'Izbor operatora nije tehničko pitanje, već pitanje stava donosioca odluke. Težinska suma dozvoljava kompenzaciju, pa dobar prinos može nadoknaditi visok rizik. Minimum je potpuno nekompenzatorni operator, jer je alternativa dobra samo onoliko koliko je dobar njen najslabiji kriterijum. Geometrijska sredina se nalazi između ova dva pristupa, jer kažnjava vrlo slabe ocene, ali i dalje dozvoljava delimičnu kompenzaciju.'
-    ],
-    formule: [
-      ['Težinska geometrijska sredina', 'G(x) = Π xᵢ^wᵢ, Σ wᵢ = 1', 'ako je bilo koji xᵢ = 0, ocena je 0'],
-      ['Odnos operatora', 'min(x) ≤ G(x) ≤ A(x) ≤ max(x)', 'važi za iste težine i normalizovane vrednosti']
-    ],
-    primer: {
-      naslov: 'Izbor između dve akcije',
-      uvod: 'Akcija A ima normalizovane ocene 0,9 za prinos i 0,2 za rizik, a akcija B ocene 0,6 i 0,6, uz jednake težine.',
-      koraci: [
-        'Težinska suma daje A = 0,5 · 0,9 + 0,5 · 0,2 = 0,55 i B = 0,5 · 0,6 + 0,5 · 0,6 = 0,60.',
-        'Minimum daje A = 0,2 i B = 0,6, pa je razlika u korist B znatno veća.',
-        'Geometrijska sredina daje A = √(0,9 · 0,2) ≈ 0,42 i B = 0,60.',
-        'Svi operatori biraju B, ali težinska suma pokazuje da je izbor tesan, dok minimum pokazuje da A ima ozbiljnu slabost.'
-      ],
-      zakljucak: 'Kada različiti operatori daju isti poredak, odluka je robusna. Kada daju različit poredak, odluka zavisi od stava prema kompenzaciji i to treba eksplicitno navesti.'
+      zakljucak: 'Isti obrazac važi i na finansijskim tržištima, gde kašnjenje između informacije, naloga i izvršenja stvara oscilacije cene, zbog čega je razumevanje vremenske strukture podataka preduslov za svaku analizu.'
     },
     citanje: [
-      'Agregirana ocena svake alternative zavisi od tri izbora, od načina normalizacije, od operatora agregacije i od težina, pa menjajte jedan po jedan kako biste videli koji izbor najviše utiče na rezultat.',
-      'Poredak alternativa po agregiranoj oceni je odluka koju bi izabrani operator doneo. Minimum nagrađuje alternativu bez slabosti, a maksimum alternativu sa bar jednom izuzetnom osobinom.',
-      'Promenite operator i pratite da li se menjaju samo ocene ili i njihov poredak. Promena poretka znači da odluka nije robusna. Kod OWA operatora pomerajte orness od 0 ka 1 i uočite postepen prelaz od minimuma ka maksimumu.',
-      'Pomerajte težine i potražite tačku u kojoj druga alternativa postaje najbolja. Koliko je ta tačka daleko od početnih težina govori koliko je odluka stabilna.'
+      'Gornji grafik prikazuje kretanje zaliha kroz 16 nedelja u odnosu na isprekidanu liniju ciljnog nivoa, dok donji grafik prikazuje nedeljne porudžbine u odnosu na stalnu prodaju od 100 komada.',
+      'Povećavajte kašnjenje isporuke u režimu koji gleda samo trenutno stanje i pratite kako raste pad ispod cilja i kako se pojačavaju oscilacije porudžbina.',
+      'Prebacite režim na „Stanje plus roba u dolasku“ uz isto kašnjenje i uočite kako sistem bez prebacivanja i oscilacija prilazi ciljnom nivou.'
+    ]
+  },
+  'p1-agregacija': {
+    primer: {
+      naslov: 'Izbor između dve akcije',
+      uvod: 'Akcija A ima normalizovane ocene 0,9 za prinos i 0,2 za rizik, dok akcija B ima ocene 0,6 i 0,6, uz jednake težine.',
+      koraci: [
+        'Težinska suma daje A = 0,5 · 0,9 + 0,5 · 0,2 = 0,55 i B = 0,5 · 0,6 + 0,5 · 0,6 = 0,60.',
+        'Minimum daje A = 0,20 i B = 0,60, pa je prednost akcije B znatno izraženija.',
+        'Geometrijska sredina daje A = √(0,9 · 0,2) ≈ 0,42 i B = 0,60.',
+        'Svi operatori biraju akciju B, ali težinska suma pokazuje tesnu razliku, dok minimum otkriva da akcija A ima ozbiljnu slabost na kriterijumu rizika.'
+      ],
+      zakljucak: 'Kada različiti operatori daju isti poredak, odluka je robusna. Kada daju različit poredak, izbor neposredno zavisi od stava prema kompenzaciji i to treba eksplicitno navesti.'
+    },
+    citanje: [
+      'Tabela iznad grafikona prikazuje izvornu vrednost svakog kriterijuma i njenu normalizovanu ocenu posle strelice, dok poslednja kolona i stubovi ispod prikazuju konačnu agregiranu ocenu.',
+      'Menjajte težine, normalizaciju i operator jedan po jedan da biste videli koji izbor zaista menja pobednika, a koji samo pomera visinu ocena.',
+      'Kod OWA operatora pomerajte optimizam (orness) od 0,05 ka 0,95 i pratite postepen prelaz od pesimističnog minimuma ka optimističnom maksimumu.'
     ]
   }
 });
+
 Object.assign(praksaSlucaj, {
   'p1-sistem': {
     naslov: 'Menadžer zaliha koji ne vidi kašnjenje',
@@ -202,7 +264,7 @@ Object.assign(praksaSlucaj, {
       nivoi: [{y: 400, tekst: 'ciljni nivo 400'}],
       opis: 'Ista potražnja i isti cilj, a razlika je samo u tome da li odluka uzima u obzir robu koja je već naručena.'
     },
-    greska: {naslov: 'Odluka na osnovu trenutnog stanja', tekst: 'Menadžer ne računa porudžbine koje su već na putu, pa naručuje dva puta za isti manjak. Zalihe zato osciluju između 260 i 640 komada.'},
+    greska: {naslov: 'Odluka na osnovu trenutnog stanja', tekst: 'Menadžer ne računa porudžbine koje su već na putu, pa naručuje više puta za isti manjak. Zalihe zato osciluju između 260 i 640 komada.'},
     ispravno: {naslov: 'Stanje plus roba u dolasku', tekst: 'Porudžbina se računa prema zalihama uvećanim za robu u dolasku, pa sistem brzo i bez preterivanja dolazi do cilja od 400 komada.'},
     pouka: 'Kašnjenje između odluke i efekta pretvara stabilizujuću povratnu spregu u izvor oscilacija, pa svaka odluka mora uzeti u obzir i ono što je već pokrenuto.'
   },
@@ -217,13 +279,14 @@ Object.assign(praksaSlucaj, {
         {oznaka: 'A · minimum', vrednost: 0.1, uloga: 'greska'},
         {oznaka: 'B · minimum', vrednost: 0.45, uloga: 'ispravno'}
       ],
-      opis: 'Težinska suma blago favorizuje akciju A, a minimum otkriva da A ima kritičnu slabost.'
+      opis: 'Težinska suma blago favorizuje akciju A, dok minimum otkriva da akcija A ima kritičnu slabost.'
     },
     greska: {naslov: 'Kompenzacija tamo gde ona nema smisla', tekst: 'Težinska suma dozvoljava da visok prinos nadoknadi gotovo nultu likvidnost, pa bira akciju koju možda nećete moći da prodate kada vam zatreba.'},
     ispravno: {naslov: 'Likvidnost kao neophodan uslov', tekst: 'Kriterijum bez koga ulaganje nema smisla tretira se kao uslov, operatorom minimuma ili pragom, a tek zatim se ostale osobine kombinuju kompenzatorno.'},
     pouka: 'Pre izbora operatora zapitajte se da li dobra ocena jednog kriterijuma zaista može da nadoknadi lošu ocenu drugog.'
   }
 });
+
 Object.assign(praksaTok, {
   'p1-sistem': [
     {i: 2, naslov: 'Prvi manjak', tekst: 'Zalihe padaju sa 500 na 380 komada. Menadžer koji gleda samo trenutno stanje naručuje 20 komada do cilja, ali sledeće nedelje ponovo vidi manjak, jer porudžbina još nije stigla, pa naručuje još jednom.'},

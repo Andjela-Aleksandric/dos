@@ -7,9 +7,9 @@ const stepSection = (sourceKey, title, steps, widget, questions = [], refs = [],
 
 /* ===== Uvodni čas ===== */
 const uvodSections = [
-  stepSection('p1-sistem', 'Organizacioni sistem, odluka i vremenski uređeni podaci', null, null, [
+  stepSection('p1-sistem', 'Organizacioni sistem, odluka i vremenski uređeni podaci', null, 'sistem', [
     q('Šta je curenje informacija (look-ahead bias)?', ['Gubitak podataka pri prenosu', 'Upotreba podatka koji u trenutku odluke još nije bio dostupan', 'Prevelik broj atributa', 'Greška zaokruživanja'], 1, 'Odluka sme da koristi samo informacije poznate u trenutku kada je donesena.'),
-    q('Rast cene privlači nove kupce koji dalje podižu cenu. Kakva je to sprega?', ['Negativna, stabilizujuća', 'Pozitivna, pojačavajuća', 'Nije povratna sprega', 'Spoljni ulaz'], 1, 'Izlaz (rast) pojačava sopstveni uzrok - to je pozitivna povratna sprega.')
+    q('Rast cene privlači nove kupce koji dalje podižu cenu. Kakva je to sprega?', ['Negativna, stabilizujuća', 'Pozitivna, pojačavajuća', 'Nije povratna sprega', 'Spoljni ulaz'], 1, 'Izlaz (rast) pojačava sopstveni uzrok, pa nastaje pozitivna povratna sprega.')
   ]),
   stepSection('p1-agregacija', 'Višekriterijumsko odlučivanje i agregacija atributa', null, 'agregacija', [
     q('Koji operator modeluje „neophodan uslov”, odnosno pravilo po kome je alternativa dobra koliko i njen najslabiji kriterijum?', ['Maksimum', 'Minimum', 'Aritmetička sredina', 'Težinska suma'], 1, 'Minimum je nekompenzatoran operator jer jedan slab kriterijum određuje celu ocenu.'),
