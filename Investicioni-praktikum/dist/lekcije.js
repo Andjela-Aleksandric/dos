@@ -21,7 +21,7 @@ function combinedLesson(id,title,intro,sections,project) {
 }
 
 const course = [
-  combinedLesson('uvod','Uvod: sistemi, odluke i agregacija',
+  combinedLesson('uvod','Uvod u sisteme, odluke i agregaciju',
     'Zašto organizaciju i tržište posmatramo kao sistem koji se menja kroz vreme i na koji način se od više kriterijuma dolazi do jedne, obrazložene odluke.',
     uvodSections, 'Izaberite jedan investicioni problem, definišite najmanje četiri kriterijuma, normalizujte ih i uporedite poredak alternativa koji daju težinska suma i operator minimuma, uz kratko objašnjenje razlike.'),
 

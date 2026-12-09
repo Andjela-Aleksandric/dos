@@ -126,7 +126,7 @@ const sveceSections = [
     q('Obrazac ima prosečan ishod od +4 pipsa, n = 16 i s = 20 pipsa. Da li je efekat pouzdan?', ['Da, jer je pozitivan', 'Ne, jer interval od ±2 standardne greške, oko ±10 pipsa, obuhvata nulu', 'Da, jer je n veće od 10', 'Ne može se reći'], 1, 'Standardna greška je 20 / 4 = 5, pa interval 4 ± 10 obuhvata nulu.'),
     q('Šta je osnova u proveri obrasca?', ['Najbolji pronađeni slučaj', 'Prosečan ishod posle svih barova', 'Ishod posle doji sveće', 'Spred'], 1, 'Ishod posle obrasca poredimo sa ishodom posle bilo kog bara.')
   ]),
-  stepSection('p7-vise-sveca', 'Zvezde, tri vojnika i tri vrane, prozori i metode od tri sveće', null, [], [])
+  stepSection('p7-vise-sveca', 'Zvezde, tri vojnika i tri vrane, prozori i metode od tri sveće', null, ['zvezdaSvece', 'metodeSvece'], [])
 ];
 
 /* ===== Oscilatori i presek proseka ===== */

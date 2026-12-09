@@ -931,4 +931,109 @@ Object.assign(koraci, {
   }
 });
 
+/* ===== Zvezde i metode od tri sveće ===== */
+(function () {
+  const mir = (r, c) => r && [2 * c - r[0], 2 * c - r[2], 2 * c - r[1], 2 * c - r[3]];
+  const zaokruzi = r => r.map(v => Math.round(v * 100) / 100);
+  stepWidgets.zvezdaSvece = {
+    render: key => pgShell(key, 'Morning star i evening star, koliko je obrazac ispunjen', 'zvezda, praznina, dubina i odnos nagrade i rizika', [
+      ['select', 'smer', 'Obrazac', [['gore', 'Morning star posle pada'], ['dole', 'Evening star posle rasta']], 'gore'],
+      ['range', 'zvezda', 'Telo zvezde u odnosu na telo prve sveće', 3, 80, 1, 12, 'p0'],
+      ['range', 'razmak', 'Praznina između tela prve i druge sveće', -30, 40, 1, 15, 'p0'],
+      ['range', 'dubina', 'Koliko treća sveća ulazi u telo prve', 0, 110, 1, 75, 'p0']
+    ], `<canvas class="ta-canvas" data-c aria-label="Tri sveće obrasca zvezde sa ulazom, stopom i prvim otporom ili podrškom"></canvas>
+       ${pgLegend([['Ulaz na zatvaranju treće sveće', pgPalette.a], ['Stop ispod ili iznad obrasca', pgPalette.down], ['Početak prve sveće', pgPalette.b]])}
+       <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+    bind: key => pgWire(key, (root, s) => {
+      const t1 = 7, gore = s.smer === 'gore';
+      // morning star se računa na rastućem prikazu pada, a evening star je njegovo ogledalo oko sredine prve sveće
+      const c1 = 98, o1 = 105, telo = s.zvezda / 100 * t1, razmak = s.razmak / 100 * t1;
+      const zTop = c1 - razmak, zBot = zTop - telo;
+      const r1 = [o1, o1 + 1, c1 - 1, c1];
+      const r2 = [zTop, zTop + 0.6, zBot - 0.6, zBot];
+      const c3 = c1 + s.dubina / 100 * t1;
+      const r3 = [zBot + 0.2, Math.max(c3, zBot) + 0.5, Math.min(zBot, c3) - 0.4, c3];
+      const pre = [[115, 116, 111.5, 112], [112, 113, 108.5, 109], [109, 110, 104.5, 105.4]];
+      let sv = [...pre, r1, r2, r3];
+      const sredina = (o1 + c1) / 2;
+      const ulaz = c3, nizak = Math.min(r1[2], r2[2], r3[2]), stop = nizak - 0.5, ref = o1;
+      let ulazP = ulaz, stopP = stop, refP = ref, sredinaP = sredina;
+      if (!gore) { const c = 101.5; sv = sv.map(r => zaokruzi(mir(r, c))); ulazP = 2 * c - ulaz; stopP = 2 * c - stop; refP = 2 * c - ref; sredinaP = 2 * c - sredina; }
+      else sv = sv.map(zaokruzi);
+      const rizik = Math.abs(ulazP - stopP), prostor = Math.abs(refP - ulazP);
+      const mala = telo <= 0.3 * t1, bezDodira = razmak > 0, duboko = s.dubina > 50;
+      const ispunjen = mala && duboko;
+      pgChart(root.querySelector('[data-c]'), {height: 320, n: sv.length, panels: [{candles: sv, fmt: v => pgFix(v, 0),
+        label: gore ? 'Pad, zvezda i bela sveća' : 'Rast, zvezda i crna sveća',
+        hlines: [{y: ulazP, color: pgPalette.a, label: 'ulaz ' + pgFix(ulazP, 1)}, {y: stopP, color: pgPalette.down, label: 'stop ' + pgFix(stopP, 1)}, {y: refP, color: pgPalette.b, label: 'početak prve sveće ' + pgFix(refP, 1)}],
+        markers: [{i: 4, y: gore ? sv[4][2] - 0.8 : sv[4][1] + 0.8, type: gore ? 'up' : 'down', color: pgPalette.d}]}]});
+      root.querySelector('[data-read]').innerHTML = pgReadout([
+        ['Telo zvezde je malo (do 30% prvog tela)', mala ? 'Da' : 'Ne', mala ? '' : 'neg'],
+        ['Treća sveća zatvara preko sredine prvog tela', duboko ? 'Da' : 'Ne', duboko ? '' : 'neg'],
+        ['Tela se ne dodiruju', bezDodira ? 'Da' : 'Ne'],
+        ['Rizik do stopa', pgFix(rizik, 1)],
+        ['Prostor do početka prve sveće', pgFix(prostor, 1)],
+        ['Odnos prostora i rizika', pgFix(prostor / rizik, 2)]
+      ]);
+      root.querySelector('[data-f]').textContent = !mala
+        ? 'Druga sveća nema malo telo, pa nije zvezda i ovo nije morning ni evening star.'
+        : !duboko
+          ? 'Treća sveća ne ulazi dovoljno duboko u telo prve, pa obrazac nije potvrđen i bolje je čekati.'
+          : prostor / rizik < 1
+            ? 'Obrazac je ispunjen, ali je do prve prepreke manje prostora nego rizika. Nison zato predlaže da se sačeka povratak ka podršci obrasca.'
+            : 'Obrazac je ispunjen i ostavlja više prostora nego rizika. Praznina među telima i dubina treće sveće samo povećavaju verovatnoću, ne garantuju ishod.';
+    })
+  };
+
+  stepWidgets.metodeSvece = {
+    render: key => pgShell(key, 'Rising three methods i falling three methods', 'pauza u trendu, broj malih sveća i poslednja sveća', [
+      ['select', 'smer', 'Obrazac', [['gore', 'Rising three methods'], ['dole', 'Falling three methods']], 'gore'],
+      ['range', 'broj', 'Broj malih sveća', 1, 6, 1, 3, 'raw'],
+      ['range', 'izlazak', 'Koliko jedna mala sveća izlazi iz raspona prve', 0, 4, 0.5, 0, 'd1'],
+      ['range', 'zatvaranje', 'Zatvaranje poslednje sveće u odnosu na zatvaranje prve', -4, 6, 0.5, 3, 'd1']
+    ], `<canvas class="ta-canvas" data-c aria-label="Duga sveća, grupa malih sveća unutar njenog raspona i poslednja sveća obrasca tri metode"></canvas>
+       ${pgLegend([['Zatvaranje prve sveće', pgPalette.b], ['Stop na dnu raspona prve sveće', pgPalette.down]])}
+       <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+    bind: key => pgWire(key, (root, s) => {
+      const gore = s.smer === 'gore';
+      const o1 = 100, c1 = 110, h1 = 111, l1 = 99;
+      const pre = [[90, 93, 89, 92], [92, 96, 91, 95], [95, 100.5, 94, 99.6]];
+      const male = [];
+      for (let k = 0; k < s.broj; k++) {
+        const vrh = 108.4 - k * 0.8, o = k % 2 === 0 ? vrh : vrh - 1.2, c = k % 2 === 0 ? vrh - 1.2 : vrh;
+        male.push([o, Math.max(o, c) + 0.5, Math.min(o, c) - 0.5, c]);
+      }
+      if (male.length && s.izlazak > 0) { const m = male[male.length - 1]; m[2] = l1 - s.izlazak; }
+      const posl = male.length ? male[male.length - 1][3] : c1 - 1.5;
+      const c5 = c1 + s.zatvaranje;
+      const r5 = [posl + 0.4, Math.max(c5, posl) + 0.5, posl - 0.2, c5];
+      let sv = [...pre, [o1, h1, l1, c1], ...male, r5];
+      let linije = [c1, h1, l1];
+      if (!gore) { const c = 104.5; sv = sv.map(r => zaokruzi(mir(r, c))); linije = linije.map(v => 2 * c - v); }
+      else sv = sv.map(zaokruzi);
+      const unutra = male.every(r => r[2] >= l1 && r[1] <= h1 + 0.6);
+      const brojOk = s.broj >= 2 && s.broj <= 5;
+      const zatvOk = s.zatvaranje > 0;
+      const ulaz = gore ? c5 : 2 * 104.5 - c5, stop = linije[2];
+      const rizik = Math.abs(ulaz - stop);
+      pgChart(root.querySelector('[data-c]'), {height: 320, n: sv.length, panels: [{candles: sv, fmt: v => pgFix(v, 0),
+        label: gore ? 'Rast, pauza i nastavak' : 'Pad, pauza i nastavak',
+        hlines: [{y: linije[0], color: pgPalette.b, label: 'zatvaranje prve ' + pgFix(linije[0], 1)}, {y: linije[2], color: pgPalette.down, label: 'stop ' + pgFix(linije[2], 1)}]}]});
+      root.querySelector('[data-read]').innerHTML = pgReadout([
+        ['Male sveće unutar raspona prve', unutra ? 'Da' : 'Ne', unutra ? '' : 'neg'],
+        ['Broj malih sveća od 2 do 5', brojOk ? 'Da' : 'Ne', brojOk ? '' : 'neg'],
+        [gore ? 'Poslednja zatvara iznad zatvaranja prve' : 'Poslednja zatvara ispod zatvaranja prve', zatvOk ? 'Da' : 'Ne', zatvOk ? '' : 'neg'],
+        ['Rizik do kraja raspona prve sveće', pgFix(rizik, 1)]
+      ]);
+      root.querySelector('[data-f]').textContent = !unutra
+        ? 'Jedna mala sveća izlazi iz raspona prve sveće. Tada se ne radi o pauzi unutar iste borbe, pa obrazac nije ispunjen.'
+        : !brojOk
+          ? 'Nison navodi da su dve do pet malih sveća prihvatljive, a idealno je tri. Sa ovim brojem obrazac nije ispunjen.'
+          : !zatvOk
+            ? 'Poslednja sveća ne probija zatvaranje prve, pa nastavak trenda nije potvrđen.'
+            : 'Obrazac je ispunjen. Uočite da je ulaz tek na kraju obrasca, pa je rizik do kraja raspona prve sveće velik. Isplati se samo ako je sledeći otpor dovoljno daleko.';
+    })
+  };
+})();
+
 spojiTok();

@@ -105,7 +105,7 @@ function pgForexSeries(seed, n, opts = {}) {
 }
 
 /* ---------- Grafikoni na platnu ---------- */
-const pgPalette = {grid:'#e4eaf0', axis:'#3d5566', up:'#0b9c7c', down:'#c0392b', a:'#0967a0', b:'#d9822b', c:'#8781bd', d:'#032943', soft:'rgba(9,103,160,.08)', gold:'#e0a23a'};
+const pgPalette = {grid:'#e4eaf0', axis:'#3d5566', up:'#2f86c4', down:'#c0392b', a:'#0967a0', b:'#d9822b', c:'#8781bd', d:'#032943', soft:'rgba(9,103,160,.08)', gold:'#e0a23a'};
 
 function pgSetup(canvas, height) {
   const w = canvas.clientWidth || canvas.parentElement?.clientWidth || 600;
