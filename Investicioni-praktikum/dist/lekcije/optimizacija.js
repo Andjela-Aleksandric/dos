@@ -11,8 +11,8 @@ Object.assign(koraci, {
       "Pad rezultata sa optimizacionog na test period meri se degradacijom, kao 1 − rezultat_test / rezultat_opt. Slabiji test može nastati zbog preprilagođavanja, ali i zbog promene tržišnog režima, pa degradaciju uvek čitate uz jednostavan reper na istom periodu."
     ],
     formulas: [
-      ['Uslov za BUY', 'SMA_n(0) < SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
-      ['Uslov za SELL', 'SMA_n(0) > SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
+      ['Uslov za BUY', 'SMAₙ(0) < SMAₙ(5)  ∧  |O₁ − C₁| / pip ≤ x'],
+      ['Uslov za SELL', 'SMAₙ(0) > SMAₙ(5)  ∧  |O₁ − C₁| / pip ≤ x'],
       ['Izlaz iz pozicije', 'P/L u pipsima ≥ TP  ∨  P/L u pipsima ≤ −SL'],
       ['Degradacija', '1 − rezultat_test / rezultat_opt']
     ],

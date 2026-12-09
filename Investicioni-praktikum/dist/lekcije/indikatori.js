@@ -3,15 +3,15 @@ Object.assign(koraci, {
   'p8-oscilatori': {
     theory: [
       "U automatskim strategijama često se koriste presek dva pokretna proseka za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.",
-      "Kod preseka pokretnih proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA_k > MA_d opisivalo stanje režima, a ne trenutak preseka.",
+      "Kod preseka pokretnih proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA₁ ≤ MA₂, a na tekućem MA₁ > MA₂, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA₁ > MA₂ opisivalo stanje režima, a ne trenutak preseka.",
       "Envelope postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.",
       "Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog."
     ],
     formulas: [
-      ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)', 'događaj preseka zahteva proveru dva uzastopna bara'],
+      ['Presek naviše', 'MA₁(1) ≤ MA₂(1)  ∧  MA₁(0) > MA₂(0)', 'događaj preseka zahteva proveru dva uzastopna bara'],
       ['Envelope trake', 'gornja = MA · (1 + p),  donja = MA · (1 − p)', 'fiksno procentualno odstupanje od proseka'],
-      ['Stochastic %K', '%K = 100 · (C − LL_n) / (HH_n − LL_n)', 'LL i HH su najniži minimum i najviši maksimum u n barova'],
-      ['Stochastic %D', '%D = SMA_m(%K)', 'kod usporenog oscilatora %K se prethodno izgladi sa 3']
+      ['Stochastic %K', '%K = 100 · (C − LLₙ) / (HHₙ − LLₙ)', 'LL i HH su najniži minimum i najviši maksimum u n barova'],
+      ['Stochastic %D', '%D = SMAₘ(%K)', 'kod usporenog oscilatora %K se prethodno izgladi sa 3']
     ],
     note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona i u silaznom trendu može trajati više barova. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
     guided: [

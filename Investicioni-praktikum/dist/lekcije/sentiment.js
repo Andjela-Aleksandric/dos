@@ -82,7 +82,7 @@ Object.assign(dopuna, {
       'U empirijskim studijama reakcija na vest meri se kao abnormalni prinos, odnosno razlika između ostvarenog prinosa i prinosa koji bi se očekivao bez vesti. Kumulativni abnormalni prinos oko datuma objave pokazuje koliko je informacije tržište ugradilo u cenu i da li je to učinilo odmah ili postepeno.'
     ],
     formule: [
-      ['Iznenađenje u zaradi', 'SUE = (EPS_objavljen − EPS_očekivan) / σ(prognoza)'],
+      ['Iznenađenje u zaradi', 'SUE = (EPS objavljeni − EPS očekivani) / σ(prognoza)'],
       ['Abnormalni prinos', 'ARₜ = Rₜ − E[Rₜ]', 'E[Rₜ] je, na primer, prinos tržišta'],
       ['Kumulativni abnormalni prinos', 'CAR = Σₜ ARₜ']
     ],
@@ -104,7 +104,7 @@ Object.assign(dopuna, {
     ],
     formule: [
       ['Odnos nagrade i rizika', 'R = (T − E) / (E − S)'],
-      ['Najviša ulazna cena', 'E_max = (T + R_min · S) / (1 + R_min)']
+      ['Najviša ulazna cena', 'Eₘₐₓ = (T + Rₘᵢₙ · S) / (1 + Rₘᵢₙ)']
     ],
     primer: {
       naslov: 'Granica ulaza',

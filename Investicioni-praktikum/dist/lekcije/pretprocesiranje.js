@@ -8,7 +8,7 @@ Object.assign(koraci, {
     ],
     formulas: [
       ['Forward fill', 'x̂ₜ = poslednja poznata vrednost do trenutka t', 'koristi samo prošlost, bez curenja'],
-      ['Linearna interpolacija', 'x̂ₜ = xₐ + (x_b − xₐ)(t − a) / (b − a)', 'zahteva buduću vrednost x_b'],
+      ['Linearna interpolacija', 'x̂ₜ = xᵢ + (xⱼ − xᵢ)(t − i) / (j − i)', 'zahteva buduću vrednost xⱼ'],
       ['RMSE popune', 'RMSE = √( (1/m) Σ (x̂ₜ − xₜ)² )', 'prosečna greška na popunjenim tačkama']
     ],
     exampleIntro: [
@@ -64,7 +64,7 @@ Object.assign(koraci, {
       "Standardizacija ne pretvara raspodelu u normalnu, već samo menja centar i razmeru. Isti princip učenja parametara isključivo na treningu važi i za izbor atributa, popunjavanje medijanom i svaku drugu pripremu podataka."
     ],
     formulas: [
-      ['Min-maks', 'x′ = (x − x_min) / (x_max − x_min)', 'x_min i x_max samo iz treninga'],
+      ['Min-maks', 'x′ = (x − xₘᵢₙ) / (xₘₐₓ − xₘᵢₙ)', 'xₘᵢₙ i xₘₐₓ samo iz treninga'],
       ['Standardizacija', 'z = (x − μ) / σ', 'μ i σ samo iz treninga'],
       ['Robusno skaliranje', 'x′ = (x − medijana) / IQR', 'otpornije na ekstremne vrednosti']
     ],

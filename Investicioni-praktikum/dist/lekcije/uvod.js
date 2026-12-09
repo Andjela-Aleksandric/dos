@@ -12,7 +12,7 @@ Object.assign(koraci, {
       ['Prelaz stanja', 'Sₜ₊₁ = f(Sₜ, Uₜ)', 'stanje u narednom trenutku zavisi od tekućeg stanja i ulaza'],
       ['Izlaz sistema', 'Yₜ = g(Sₜ)', 'izlaz je veličina koju merimo, na primer prinos ili profit'],
       ['Informacioni skup', 'Odlukaₜ = h(Iₜ),  Iₜ = {podaci poznati do t}', 'odluka sme da koristi samo prošlost i sadašnjost'],
-      ['Korekcija sa kašnjenjem', 'Uₜ = max(0, D + r · (S* − S_ef))', 'S_ef je tekuće stanje ili zbir stanja i naloga u dolasku']
+      ['Korekcija sa kašnjenjem', 'Uₜ = max(0, D + r · (S* − Sₑ))', 'Sₑ je tekuće stanje ili zbir stanja i naloga u dolasku']
     ],
     table: {
       headers: ['Faza kursa', 'Glavno pitanje', 'Gde u kursu'],

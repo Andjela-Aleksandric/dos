@@ -10,9 +10,9 @@ Object.assign(koraci, {
     ],
     formulas: [
       ['Spred', 'spred = Ask − Bid', 'u pipsima (Ask − Bid) / pip'],
-      ['Vrednost pipa (kotaciona USD)', 'V_pip = lot · 100.000 · pip', 'za 1 lot EUR/USD iznosi 10 USD'],
+      ['Vrednost pipa (kotaciona USD)', 'Vₚᵢₚ = lot · 100.000 · pip', 'za 1 lot EUR/USD iznosi 10 USD'],
       ['Potrebna margina', 'margina = nominalna vrednost / X', 'X je koeficijent leveridža'],
-      ['P/L BUY pozicije', 'P/L = (Bid_izlaz − Ask_ulaz) / pip · V_pip', 'odmah po otvaranju jednak je minus spredu'],
+      ['P/L BUY pozicije', 'P/L = (Bid izlaza − Ask ulaza) / pip · Vₚᵢₚ', 'odmah po otvaranju jednak je minus spredu'],
       ['Nivo margine', 'nivo = (kapital / iskorišćena margina) · 100%']
     ],
     exampleIntro: ['Kupujete 1 lot EUR/USD po kotaciji Bid 1,0850 i Ask 1,0852 (spred 2 pipsa) uz leveridž 1:30.'],
@@ -141,7 +141,7 @@ Object.assign(dopuna, {
       ['Buduća vrednost', 'FV = PV · (1 + r)ⁿ'],
       ['Sadašnja vrednost', 'PV = FV / (1 + r)ⁿ'],
       ['Neprekidno ukamaćivanje', 'FV = PV · e^(r·n)'],
-      ['Realna stopa (Fišer)', '1 + r_real = (1 + r_nom) / (1 + π)', 'π je stopa inflacije']
+      ['Realna stopa (Fišer)', '1 + rᵣₑₐₗ = (1 + rₙₒₘ) / (1 + π)', 'π je stopa inflacije']
     ],
     primer: {
       naslov: 'Ponuda sa isplatom za dve godine',
@@ -195,9 +195,9 @@ Object.assign(dopuna, {
       'Kada investitor ulaže u stranu hartiju, njegov ukupni prinos zavisi od dva izvora rizika, od promene cene hartije u stranoj valuti i od promene deviznog kursa. Ova dva prinosa se ne sabiraju jednostavno, već se množe, pa za veće promene unakrsni član postaje primetan.'
     ],
     formule: [
-      ['Prinos u domaćoj valuti', '1 + R_dom = (1 + R_str) · (1 + R_kurs)'],
-      ['Približno', 'R_dom ≈ R_str + R_kurs', 'za male promene'],
-      ['Unakrsni član', 'R_str · R_kurs']
+      ['Prinos u domaćoj valuti', '1 + R₁ = (1 + R₂) · (1 + Rₖ)', 'R₁ je prinos u domaćoj valuti, R₂ prinos hartije u stranoj valuti, Rₖ promena kursa'],
+      ['Približno', 'R₁ ≈ R₂ + Rₖ', 'za male promene'],
+      ['Unakrsni član', 'R₂ · Rₖ']
     ],
     primer: {
       naslov: 'Američka akcija u dinarima',
