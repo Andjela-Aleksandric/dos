@@ -74,7 +74,7 @@ function renderLessonFormula(section,key) {
 function renderMaterialHub() {
   return `<section class="material-section" id="materijali" tabindex="-1">
     <h2>Moduli kursa</h2>
-    <p class="lead pg-hub-lead">Kurs je organizovan u tri modula koji se nadovezuju jedan na drugi. Prvi modul uvodi podatke i statističke alate, drugi objašnjava kako tržišta funkcionišu i kako se analiziraju, a treći te alate povezuje u strategiju koja se testira, optimizuje i dokumentuje. Svaka lekcija podeljena je na delove, a svaki deo vodi kroz isti tok, od ideje i formula, preko rešenih primera i simulacije sa tumačenjem rezultata, do primene u praksi.</p>
+    
     <div class="topic-grid">${materialTopics.map(topic=>`
       <article class="topic-card" data-theme="${topic.id}">
         <div class="topic-entry">
