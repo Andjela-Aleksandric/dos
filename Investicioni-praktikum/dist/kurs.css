@@ -57,36 +57,36 @@
 .hero mark::after,.hero h1 mark::after{background:#7cc4eb!important}
 .site-footer{border-top-color:#7cc4eb}
 .site-footer a:is(:hover,:focus-visible){color:#9ad1ef}
-/* tri modula, tri boje sa sajta fakulteta (plava, ljubicasta, breskva) */
+/* Jedna paleta za sve module. Moduli se razlikuju po ikonici i nazivu. */
 [data-theme="osnove"],
 [data-topic="osnove"],
-body[data-modul="osnove"]{--mod:#0b5f99;--mod-soft:#e6f0f7;--mod-deep:#032943;--mod-banner:#032943;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+body[data-modul="osnove"],
 [data-theme="analiza"],
 [data-topic="analiza"],
-body[data-modul="analiza"]{--mod:#5c56a0;--mod-soft:#eeedf7;--mod-deep:#2f2a63;--mod-banner:#2f2a63;--mod-eyebrow:#cbc7f2;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+body[data-modul="analiza"],
 [data-theme="strategije"],
 [data-topic="strategije"],
-body[data-modul="strategije"]{--mod:#99500f;--mod-soft:#fdefe2;--mod-deep:#552a08;--mod-banner:#552a08;--mod-eyebrow:#ffbc7d;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+body[data-modul="strategije"]{--mod:#0b4f7c;--mod-soft:#eaf0f5;--mod-deep:#032943;--mod-banner:#032943;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]) [data-theme="osnove"],
 :root:not([data-theme="light"]) [data-topic="osnove"],
-:root:not([data-theme="light"]) body[data-modul="osnove"]{--mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;--mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root:not([data-theme="light"]) body[data-modul="osnove"],
 :root:not([data-theme="light"]) [data-theme="analiza"],
 :root:not([data-theme="light"]) [data-topic="analiza"],
-:root:not([data-theme="light"]) body[data-modul="analiza"]{--mod:#b3aee6;--mod-soft:#262340;--mod-deep:#231f45;--mod-banner:#231f45;--mod-eyebrow:#cbc7f2;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root:not([data-theme="light"]) body[data-modul="analiza"],
 :root:not([data-theme="light"]) [data-theme="strategije"],
 :root:not([data-theme="light"]) [data-topic="strategije"],
-:root:not([data-theme="light"]) body[data-modul="strategije"]{--mod:#ffbc7d;--mod-soft:#35261a;--mod-deep:#3a2311;--mod-banner:#3a2311;--mod-eyebrow:#ffbc7d;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root:not([data-theme="light"]) body[data-modul="strategije"]{--mod:#9ad1ef;--mod-soft:#1e2c3a;--mod-deep:#0b2236;--mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 }
 :root[data-theme="dark"] [data-theme="osnove"],
 :root[data-theme="dark"] [data-topic="osnove"],
-:root[data-theme="dark"] body[data-modul="osnove"]{--mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;--mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root[data-theme="dark"] body[data-modul="osnove"],
 :root[data-theme="dark"] [data-theme="analiza"],
 :root[data-theme="dark"] [data-topic="analiza"],
-:root[data-theme="dark"] body[data-modul="analiza"]{--mod:#b3aee6;--mod-soft:#262340;--mod-deep:#231f45;--mod-banner:#231f45;--mod-eyebrow:#cbc7f2;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root[data-theme="dark"] body[data-modul="analiza"],
 :root[data-theme="dark"] [data-theme="strategije"],
 :root[data-theme="dark"] [data-topic="strategije"],
-:root[data-theme="dark"] body[data-modul="strategije"]{--mod:#ffbc7d;--mod-soft:#35261a;--mod-deep:#3a2311;--mod-banner:#3a2311;--mod-eyebrow:#ffbc7d;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root[data-theme="dark"] body[data-modul="strategije"]{--mod:#9ad1ef;--mod-soft:#1e2c3a;--mod-deep:#0b2236;--mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 body[data-modul] .lesson-header{background:var(--mod-banner);color:var(--mod-title);box-shadow:none}
 body[data-modul] .lesson-header h2{color:var(--mod-title)}
 body[data-modul] .lesson-header .lesson-module,body[data-modul] .lesson-header .eyebrow{color:var(--mod-eyebrow)}
@@ -325,7 +325,17 @@ body[data-modul] .pg-stepper a[aria-current] .pg-route-name{color:var(--ink)}
 body[data-modul] .lesson-content{border-top:4px solid var(--mod)}
 .sidebar-modules details[data-topic]>summary{justify-content:flex-start;text-align:left}
 .sidebar-modules details[data-topic]>summary::after{margin-left:auto}
-.topic-card[data-theme="osnove"] .topic-action{background:#0b5f99!important}
-.topic-card[data-theme="analiza"] .topic-action{background:#5c56a0!important}
-.topic-card[data-theme="strategije"] .topic-action{background:#99500f!important}
+.topic-card[data-theme] .topic-action{background:#0b4f7c!important}
 .topic-card[data-theme] .pg-card-lessons li::before{background:var(--mod);color:var(--mod)}
+
+/* Okviri za napomene i oznake u istoj plavoj paleti. Crvena ostaje samo za greske i pad. */
+:root:root:root{
+  --k-fff8ec:var(--povrsina);--k-fbf2e8:var(--povrsina);--k-fffbea:var(--povrsina);--k-fff4c2:var(--povrsina);--k-f4e6e1:var(--povrsina);--k-efeefa:var(--povrsina);
+  --k-e0a23a:var(--zlatna);--k-a86a35:var(--zlatna);--k-e2bb68:var(--zlatna);--k-f3e3a0:var(--linija);--k-e8c94a:var(--linija-2);
+  --k-734016:var(--zlatna-tekst);--k-7a4b06:var(--zlatna-tekst);--k-5c4a00:var(--zlatna-tekst);--k-4b4590:var(--zlatna-tekst);--k-7a3b2e:var(--zlatna-tekst)
+}
+/* Bez zute trake, dugme modula uvek sa belim tekstom */
+:root:root:root{--k-d9b744:var(--zlatna)}
+.candle-sheet::before{display:none}
+.candle-sheet{transform:none;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.topic-card[data-theme] .topic-action{color:#ffffff!important}
