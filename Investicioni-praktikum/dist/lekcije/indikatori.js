@@ -2,10 +2,10 @@
 Object.assign(koraci, {
   'p8-oscilatori': {
     theory: [
-      "U automatskim strategijama često se koriste presek dva pokretna proseka za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.",
-      "Kod preseka pokretnih proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA₁ ≤ MA₂, a na tekućem MA₁ > MA₂, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA₁ > MA₂ opisivalo stanje režima, a ne trenutak preseka.",
-      "Envelope postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.",
-      "Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog."
+      "U automatskim strategijama često se koriste **presek dva pokretna proseka** za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.",
+      "Kod preseka pokretnih proseka **kraći MA brže reaguje** na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA₁ ≤ MA₂, a na tekućem MA₁ > MA₂, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA₁ > MA₂ opisivalo stanje režima, a ne trenutak preseka.",
+      "**Envelope** postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.",
+      "**Stohastički oscilator** ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog."
     ],
     formulas: [
       ['Presek naviše', 'MA₁(1) ≤ MA₂(1)  ∧  MA₁(0) > MA₂(0)', 'događaj preseka zahteva proveru dva uzastopna bara'],
@@ -24,7 +24,7 @@ Object.assign(koraci, {
       'Ostavite seriju sa semenom 3 i u prikazu Presek kraćeg i dužeg MA zapišite broj preseka naviše i naniže za MA(5) i MA(20), a zatim povećajte kraći MA na 10 i duži na 40 i uporedite ukupan broj preseka. Potom prebacite indikator na Stohastički oscilator %K / %D (periodi 14 i 3, seme 3) i zapišite broj barova iznad 80, broj barova ispod 20 i ukupan broj signala.'
     ],
     practice: [
-      'Oscilatori poput Stochastic-a i RSI-ja pouzdaniji su u bočnom tržištu, dok indikatori trenda poput preseka MA bolje rade u izraženom trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski BUY signal prihvata samo kada cena potvrđuje uzlazni dugoročni trend, na primer iznad MA(200).'
+      'Oscilatori poput Stochastic-a i RSI-ja **pouzdaniji su u bočnom tržištu**, dok indikatori trenda poput preseka MA bolje rade u izraženom trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski BUY signal prihvata samo kada cena potvrđuje uzlazni dugoročni trend, na primer iznad MA(200).'
     ]
   }
 });
@@ -343,7 +343,7 @@ Object.assign(appliedNotes, {
     'Pre nego što dodate novi indikator, postavite tri pitanja. Na koje pitanje odgovara, trend, zamah, volatilnost ili obim. Da li je to pitanje već pokriveno indikatorom koji koristite. Da li ste proverili osetljivost na period, na primer da rezultat ne propadne kada se 14 promeni na 13 ili 15. Pet indikatora iz iste porodice daju jedan odgovor pet puta.'
   ]);
   if (koraci['p8-oscilatori']) koraci['p8-oscilatori'].theory = [
-    'Presek je događaj, a ne stanje. Stanje glasi MA1 > MA2 i traje mnogo dana. Događaj glasi da je juče važilo MA1 ≤ MA2, a danas MA1 > MA2, i javlja se jednom. Primer sa SMA(2) i SMA(3). Ako je juče SMA(2) bio 12,0 a SMA(3) 12,3, a danas je 12,6 prema 12,4, presek naviše je upravo nastao.',
-    'Stochastic %K pokazuje gde je zatvaranje unutar raspona poslednjih n dana, %K = 100 · (C − najniže)/(najviše − najniže). Primer sa najvišim 1,1050, najnižim 1,0900 i zatvaranjem 1,1020 daje 100 · 0,0120/0,0150 = 80. Vrednost 80 znači da je zatvaranje blizu vrha raspona, a ne da je cena skupa. %D je običan prosek tri poslednje vrednosti %K. Standardni period je 14.'
+    '**Presek je događaj, a ne stanje**. Stanje glasi MA1 > MA2 i traje mnogo dana. Događaj glasi da je juče važilo MA1 ≤ MA2, a danas MA1 > MA2, i javlja se jednom. Primer sa SMA(2) i SMA(3). Ako je juče SMA(2) bio 12,0 a SMA(3) 12,3, a danas je 12,6 prema 12,4, presek naviše je upravo nastao.',
+    'Stochastic %K pokazuje gde je zatvaranje **unutar raspona poslednjih n dana**, %K = 100 · (C − najniže)/(najviše − najniže). Primer sa najvišim 1,1050, najnižim 1,0900 i zatvaranjem 1,1020 daje 100 · 0,0120/0,0150 = 80. Vrednost 80 znači da je zatvaranje blizu vrha raspona, a ne da je cena skupa. %D je običan prosek tri poslednje vrednosti %K. Standardni period je 14.'
   ].concat(koraci['p8-oscilatori'].theory || []);
 })();

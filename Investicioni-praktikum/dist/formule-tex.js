@@ -150,7 +150,7 @@ window.formuleTex = {
 "RVOLₜ = Vₜ / prosek V u prethodnih 20 perioda": "RVOL_t=\\dfrac{V_t}{\\text{prosek }V\\text{ u prethodnih 20 perioda}}",
 "Cₜ₋₁ < Oₜ₋₁, Cₜ > Oₜ, Oₜ ≤ Cₜ₋₁, Cₜ ≥ Oₜ₋₁": "C_{t-1}<O_{t-1},\\ C_t>O_t,\\ O_t\\le C_{t-1},\\ C_t\\ge O_{t-1}",
 "Cₜ₋₁ < Oₜ₋₁, (Oₜ₋₁ + Cₜ₋₁) / 2 < Cₜ < Oₜ₋₁": "C_{t-1}<O_{t-1},\\ \\dfrac{O_{t-1}+C_{t-1}}{2}<C_t<O_{t-1}",
-"max(Oₜ, Cₜ) < max(Oₜ₋₁, Cₜ₋₁) i min(Oₜ, Cₜ) > min(Oₜ₋₁, Cₜ₋₁)": "\\max(O_t,C_t)<\\max(O_{t-1},C_{t-1})\\ \\text{i}\\ \\min(O_t,C_t)>\\min(O_{t-1},C_{t-1})",
+"max(Oₜ, Cₜ) < max(Oₜ₋₁, Cₜ₋₁) i min(Oₜ, Cₜ) > min(Oₜ₋₁, Cₜ₋₁)": "\\begin{gathered}\\max(O_t,C_t)<\\max(O_{t-1},C_{t-1})\\\\ \\min(O_t,C_t)>\\min(O_{t-1},C_{t-1})\\end{gathered}",
 "Cₜ₊₁ > Hₜ": "C_{t+1}>H_t",
 "(otpor − ulaz) / (ulaz − stop)": "\\dfrac{\\text{otpor}-\\text{ulaz}}{\\text{ulaz}-\\text{stop}}",
 "|V₁ − V₂| / V₁ ≤ granica, na primer 2%": "\\dfrac{|V_1-V_2|}{V_1}\\le\\text{granica},\\ \\text{na primer }2\\%",

@@ -2,10 +2,10 @@
 Object.assign(koraci, {
   'p6-automat': {
     theory: [
-      "Algoritamsko (automatsko) trgovanje podrazumeva da se odluke o otvaranju i zatvaranju pozicija donose po unapred zapisanom pravilu, bez ručne intervencije.",
-      "Strategija se ponaša kao konačni automat koji se u svakom trenutku nalazi u jednom od stanja, bez pozicije (RAVNO), u kupovini (KUPOVINA) ili u prodaji (PRODAJA). Životni ciklus obuhvata inicijalizaciju početnog stanja, obradu svake nove cene ili bara i zatvaranje po isteku uslova.",
-      "Svako pravilo mora precizirati četiri dela, i to uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal ili vreme), veličinu pozicije i ograničenja poput najviše jedne otvorene pozicije ili maksimalnog spreda. Ulazni parametri poput TP, SL i praga d izdvajaju se kao spoljni parametri radi lakšeg testiranja.",
-      "Zapis u obliku automata primorava autora da unapred definiše sve rubne slučajeve, na primer šta se dešava ako novi signal stigne dok je pozicija već otvorena i kako se postupa kada su u istom baru dodirnuti i TP i SL."
+      "Algoritamsko (automatsko) trgovanje podrazumeva da se odluke o otvaranju i zatvaranju pozicija donose **po unapred** zapisanom pravilu, bez ručne intervencije.",
+      "Strategija se ponaša kao **konačni automat** koji se u svakom trenutku nalazi u jednom od stanja, bez pozicije (RAVNO), u kupovini (KUPOVINA) ili u prodaji (PRODAJA). Životni ciklus obuhvata inicijalizaciju početnog stanja, obradu svake nove cene ili bara i zatvaranje po isteku uslova.",
+      "Svako pravilo mora precizirati **četiri dela**, i to uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal ili vreme), veličinu pozicije i ograničenja poput najviše jedne otvorene pozicije ili maksimalnog spreda. Ulazni parametri poput TP, SL i praga d izdvajaju se kao spoljni parametri radi lakšeg testiranja.",
+      "Zapis u obliku automata primorava autora da unapred definiše **sve rubne slučajeve**, na primer šta se dešava ako novi signal stigne dok je pozicija već otvorena i kako se postupa kada su u istom baru dodirnuti i TP i SL."
     ],
     formulas: [
       ['Stanja automata', 'S ∈ {RAVNO, KUPOVINA, PRODAJA}'],
@@ -25,15 +25,15 @@ Object.assign(koraci, {
       'Ostavite pravilo Otvaranje bara iznad/ispod prethodnog za d pipsa (d = 6, TP = 20, SL = 20, spred 1), pa pomerite klizač Trenutni bar do kraja (179) i zapišite broj zatvorenih naloga, zbir u pipsima i profitni faktor. Zatim povećajte spred sa 1 na 2 pipsa na istom baru 179 i uporedite novi zbir u pipsima i profitni faktor.'
     ],
     practice: [
-      'Pre programiranja na bilo kojoj platformi pravilo se zapisuje kroz verbalni opis, logički model i dijagram toka. Ako dva člana tima iz istog opisa na istim podacima ne dobiju identičan spisak naloga, opis još nije dovoljno precizan.'
+      'Pre programiranja na bilo kojoj platformi pravilo se zapisuje kroz **verbalni opis, logički model i dijagra**m toka. Ako dva člana tima iz istog opisa na istim podacima ne dobiju identičan spisak naloga, opis još nije dovoljno precizan.'
     ]
   },
   'p6-testiranje': {
     theory: [
-      "Testiranje na istorijskim podacima (backtest) provodi strategiju kroz prošlost kao da se trgovalo u realnom vremenu. Ishod zavisi ne samo od pravila, već i od pretpostavki o izvršenju, odnosno cene ulaza, visine spreda i redosleda događaja unutar bara.",
-      "Istorijske cene preuzimaju se sa jasnim navođenjem instrumenta, vremenskog opsega, vremenske zone i periode bara (M15, H1, H4, D1). Kvalitet podataka, uključujući praznine i greške u kotacijama, neposredno utiče na verodostojnost testa.",
-      "Modeli izvršenja kreću se od cena otvaranja, preko kontrolnih tačaka nižeg vremenskog okvira, do tik podataka. Kada su u istom baru dodirnuti i TP i SL, a unutarbarna putanja nije poznata, konzervativna pretpostavka nalaže da je prvi dodirnut SL.",
-      "Najteža metodološka greška je curenje budućnosti, kada se signal izračunat na zatvaranju bara izvrši po ceni koja je postojala pre zatvaranja. Strategija ima realnu vrednost tek ako ostaje uspešna uz realan spred, konzervativan redosled izlaza i ulaz na otvaranju narednog bara."
+      "**Testiranje na istorijskim podacima** (backtest) provodi strategiju kroz prošlost kao da se trgovalo u realnom vremenu. Ishod zavisi ne samo od pravila, već i od pretpostavki o izvršenju, odnosno cene ulaza, visine spreda i redosleda događaja unutar bara.",
+      "Istorijske cene preuzimaju se sa jasnim navođenjem **instrumenta, vremenskog opsega**, vremenske zone i periode bara (M15, H1, H4, D1). Kvalitet podataka, uključujući praznine i greške u kotacijama, neposredno utiče na verodostojnost testa.",
+      "**Modeli izvršenja** kreću se od cena otvaranja, preko kontrolnih tačaka nižeg vremenskog okvira, do tik podataka. Kada su u istom baru dodirnuti i TP i SL, a unutarbarna putanja nije poznata, konzervativna pretpostavka nalaže da je prvi dodirnut SL.",
+      "Najteža metodološka greška je **curenje budućnosti**, kada se signal izračunat na zatvaranju bara izvrši po ceni koja je postojala pre zatvaranja. Strategija ima realnu vrednost tek ako ostaje uspešna uz realan spred, konzervativan redosled izlaza i ulaz na otvaranju narednog bara."
     ],
     formulas: [
       ['Ulaz bez curenja', 'signal na zatvaranju bara t → ulaz na otvaranju bara t + 1'],
@@ -51,7 +51,7 @@ Object.assign(koraci, {
       'U simulaciji pretpostavki izvršenja ostavite pravilo Otvaranje bara ± d pipsa (TP = 15, SL = 15, spred 1,2) i uporedite realni rezultat u pipsima sa referentnim optimističnim rezultatom. Zatim uključite samo Optimistično (u istom baru prvo TP), pa potom uključite i Greška (ulaz jedan bar pre signala) i zabeležite koja pretpostavka donosi veći prividni skok rezultata.'
     ],
     practice: [
-      'Kod pravila sa malim ciljem i stopom (nekoliko pipsa) spred i redosled događaja unutar bara čine veliki udeo svakog naloga, pa zahtevaju tik podatke. Pravila sa širim ciljevima na H4 ili D1 znatno su manje osetljiva na sitne razlike u izvršenju.'
+      'Kod pravila sa malim ciljem i stopom (nekoliko pipsa) spred i **redosled događaja unutar bara** čine veliki udeo svakog naloga, pa zahtevaju tik podatke. Pravila sa širim ciljevima na H4 ili D1 znatno su manje osetljiva na sitne razlike u izvršenju.'
     ]
   }
 });
@@ -223,14 +223,14 @@ Object.assign(koraci, {
       'Na crtežu su tri bara sa njihovim indeksima. Povećajte pomak otvaranja tekućeg bara i pratite kada je Open[0] od Open[1] veće bar za 10 poena, jer se baš to proverava u pravilu eksperta iz trećeg odeljka.'
     ],
     practice: [
-      'Petlja koja računa prosek na poslednjih n barova mora da stane n barova pre početka istorije, inače čita van niza. Jednakost cena zapisana kao == retko važi na stvarnim podacima, pa se u praksi koristi tolerancija.'
+      'Petlja koja računa prosek na poslednjih n barova mora da stane **n barova pre početka istorije**, inače čita van niza. Jednakost cena zapisana kao == retko važi na stvarnim podacima, pa se u praksi koristi tolerancija.'
     ]
   },
   'p6-mql4-indikatori': {
     theory: [
       "Indikator ima dve funkcije. **OnInit** se izvršava jednom pri pokretanju i povezuje nizove u koje se upisuju vrednosti za crtanje (bafere) sa grafičkim stilom, a **OnCalculate** se poziva pri svakoj novoj ceni i te nizove popunjava. Najjednostavniji indikator prolazi kroz barove petljom i za svaki bar upiše jednu vrednost, na primer visinu tela svake sveće u poenima.",
       "Prepoznavanje obrasca svodi se na uslov nad cenama bara. Doji sveća je ona kod koje su Open i Close jednaki, ali jednakost cena retko važi na stvarnim podacima, pa se uvodi **tolerancija x**, odnosno uslov |Open − Close| ≤ x · Point. Kada je uslov ispunjen, indikator postavlja strelicu na primer 15 poena iznad maksimuma sveće.",
-      "Kod složenijih obrazaca uslovi se proveravaju jedan za drugim, a sveća dobija prvu vrstu čiji je uslov ispunjen. Gravestone doji ima Close na minimumu, dragonfly doji na maksimumu, long-legged doji na sredini raspona, a four-price doji sve četiri cene jednake."
+      "Kod složenijih obrazaca uslovi se proveravaju **jedan za drugim**, a sveća dobija prvu vrstu čiji je uslov ispunjen. Gravestone doji ima Close na minimumu, dragonfly doji na maksimumu, long-legged doji na sredini raspona, a four-price doji sve četiri cene jednake."
     ],
     table: {
       headers: ['Vrsta', 'Uslov', 'Značenje'],
@@ -264,14 +264,14 @@ Object.assign(koraci, {
       'Dijagram prikazuje šta ekspert radi na jednom tiku. Preuzmite ekspert, pokrenite ga u Strategy Tester-u i uporedite broj naloga kada prag ulaza sa 10 poena povećate na 20, pa objasnite zašto je naloga manje.'
     ],
     practice: [
-      'Stop loss i take profit u ovom ekspertu nisu poslati brokeru, već ih proverava sam kod na svakom tiku, pa ne rade dok ekspert ne radi. Broj naloga se čuva u promenljivoj, pa ekspert ne zna za poziciju otvorenu u prethodnoj sesiji.'
+      'Stop loss i take profit u ovom ekspertu **nisu poslati brokeru**, već ih proverava sam kod na svakom tiku, pa ne rade dok ekspert ne radi. Broj naloga se čuva u promenljivoj, pa ekspert ne zna za poziciju otvorenu u prethodnoj sesiji.'
     ]
   },
   'p6-mql4-test': {
     theory: [
       "**Strategy Tester** je deo MetaTrader-a koji ekspert savetnik pušta kroz istorijske podatke. U njemu se bira ekspert, instrument, perioda bara (na primer M15 ili H4), model tikova (Every tick, Control points ili Open prices only) i datum početka i kraja. Istorijske podatke treba prvo preuzeti i proveriti u prozoru History Center, jer rupe u podacima menjaju rezultat.",
       "Kod **optimizacije** za svaki spoljni parametar (input) zadaju se Start, Step i Stop. Tester isproba sve kombinacije i za svaku prikaže profit, profit faktor, najveći pad u procentima i broj naloga. Za veliki broj kombinacija može se uključiti genetski algoritam, koji ne ispituje sve kombinacije, pa je brži, ali ne garantuje da je isprobana najbolja.",
-      "Rezultate ne treba birati po najvećem profitu, jer je to najčešće slučajno pogođena kombinacija. Bolje je izabrati vrednosti iz sredine oblasti u kojoj su i susedne kombinacije dobre, a zatim ih bez izmene proveriti na kasnijem periodu koji nije korišćen u optimizaciji. Kombinacije sa malo naloga ne biraju se kao pouzdane."
+      "Rezultate **ne treba birati po najvećem profitu**, jer je to najčešće slučajno pogođena kombinacija. Bolje je izabrati vrednosti iz sredine oblasti u kojoj su i susedne kombinacije dobre, a zatim ih bez izmene proveriti na kasnijem periodu koji nije korišćen u optimizaciji. Kombinacije sa malo naloga ne biraju se kao pouzdane."
     ],
     table: {
       headers: ['Parametar', 'Start', 'Step', 'Stop', 'Broj vrednosti'],
@@ -286,7 +286,7 @@ Object.assign(koraci, {
       ['Broj kombinacija', 'N = ∏ ((Stop − Start) / Step + 1)', 'proizvod broja vrednosti svih parametara']
     ],
     practice: [
-      'Spred i model tikova menjaju rezultat, pa ih zabeležite uz rezultat. Optimizacija i test ne smeju da dele period, a broj isprobanih kombinacija mora da stoji u izveštaju, kako je opisano u lekciji o dokumentaciji.'
+      'Spred i model tikova menjaju rezultat, pa ih zabeležite uz rezultat. Optimizacija i test **ne smeju da dele** period, a broj isprobanih kombinacija mora da stoji u izveštaju, kako je opisano u lekciji o dokumentaciji.'
     ]
   }
 });

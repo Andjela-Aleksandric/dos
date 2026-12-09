@@ -2,12 +2,12 @@
 Object.assign(koraci, {
   'p13-dokumentacija': {
     theory: [
-      "Strategija koja nije dokumentovana ne može se proveriti, ponoviti niti unaprediti.",
-      "Prvo poglavlje, teorijske osnove, definiše sve korišćene koncepte, kao što su indikatori, obrasci sveća, statističke veličine i operatori agregacije, uz formule i izvore. Drugo poglavlje opisuje model kroz verbalni opis ulaza, izlaza, broja otvorenih pozicija i veličine lota, zatim kroz matematički ili logički model ili pseudokod, i na kraju kroz algoritam ili dijagram toka.",
-      "Treće poglavlje, optimizacija, navodi sve optimizovane parametre sa intervalima i korakom, podatke o instrumentima, vremenskom opsegu, periodi bara i spredu, kao i rezultate pretrage. Rezultati obuhvataju dvodimenzionalne mape zavisnosti dva parametra, tabele pet najboljih kombinacija po profitu, profitnom faktoru i najvećem padu u procentima, broj transakcija uz svaku kombinaciju i obrazloženje izbora sa platoa.",
-      "Četvrto poglavlje, testiranje, opisuje izdvojeni period koji nastupa tek posle kraja optimizacije i obuhvata najmanje 500 perioda na više instrumenata, a za valute na najmanje dva od parova EUR/USD, USD/JPY, USD/GBP i USD/AUD (u MetaTrader-u se isti parovi kotiraju kao GBP/USD i AUD/USD). Akcije i mešovite kombinacije instrumenata traže odobrenje asistenta. Prikazuju se grafik ulazaka i izlazaka, kriva stanja računa, zbirni izveštaj platforme i kritički komentar koji uključuje ograničenja i neuspehe.",
-      "Peto poglavlje sadrži kod strategije kao prilog. Ocenjuje se doslednost logike sa modelom i dijagramom toka, a šesto poglavlje navodi svu citiranu literaturu. Da bi drugi istraživač dobio iste brojeve, izveštaj beleži izvor i verziju podataka, kontrolni zbir fajla, seme generatora slučajnih brojeva i ukupan broj isprobanih varijanti.",
-      "Kada je ispitano K varijanti strategije, prag značajnosti za pojedinačnu varijantu spušta se po Bonferonijevoj korekciji na α / K. Izveštaj koji prikaže samo pobedničku varijantu bez broja pokušaja ne dopušta čitaocu da proceni udeo slučajnosti."
+      "Strategija koja nije dokumentovana **ne može se proveriti**, ponoviti niti unaprediti.",
+      "Prvo poglavlje, **teorijske osnove**, definiše sve korišćene koncepte, kao što su indikatori, obrasci sveća, statističke veličine i operatori agregacije, uz formule i izvore. Drugo poglavlje opisuje model kroz verbalni opis ulaza, izlaza, broja otvorenih pozicija i veličine lota, zatim kroz matematički ili logički model ili pseudokod, i na kraju kroz algoritam ili dijagram toka.",
+      "Treće poglavlje, **optimizacija**, navodi sve optimizovane parametre sa intervalima i korakom, podatke o instrumentima, vremenskom opsegu, periodi bara i spredu, kao i rezultate pretrage. Rezultati obuhvataju dvodimenzionalne mape zavisnosti dva parametra, tabele pet najboljih kombinacija po profitu, profitnom faktoru i najvećem padu u procentima, broj transakcija uz svaku kombinaciju i obrazloženje izbora sa platoa.",
+      "Četvrto poglavlje, **testiranje**, opisuje izdvojeni period koji nastupa tek posle kraja optimizacije i obuhvata najmanje 500 perioda na više instrumenata, a za valute na najmanje dva od parova EUR/USD, USD/JPY, USD/GBP i USD/AUD (u MetaTrader-u se isti parovi kotiraju kao GBP/USD i AUD/USD). Akcije i mešovite kombinacije instrumenata traže odobrenje asistenta. Prikazuju se grafik ulazaka i izlazaka, kriva stanja računa, zbirni izveštaj platforme i kritički komentar koji uključuje ograničenja i neuspehe.",
+      "Peto poglavlje sadrži **kod strategije kao prilog**. Ocenjuje se doslednost logike sa modelom i dijagramom toka, a šesto poglavlje navodi svu citiranu literaturu. Da bi drugi istraživač dobio iste brojeve, izveštaj beleži izvor i verziju podataka, kontrolni zbir fajla, seme generatora slučajnih brojeva i ukupan broj isprobanih varijanti.",
+      "Kada je ispitano K varijanti strategije, **prag značajnosti** za pojedinačnu varijantu spušta se po Bonferonijevoj korekciji na α / K. Izveštaj koji prikaže samo pobedničku varijantu bez broja pokušaja ne dopušta čitaocu da proceni udeo slučajnosti."
     ],
     formulas: [
       ['Nezavisnost testa', 't_početak(test) > t_kraj(optimizacija)', 'bez preklapanja perioda'],
@@ -36,7 +36,7 @@ Object.assign(koraci, {
       'U proveri dokumentacije izaberite primer Preklapanje optimizacije i testa i zapišite koliko od 6 uslova prolazi i koja dva uslova padaju. Zatim pomerite početak testa na godinu posle kraja optimizacije i povećajte dužinu testa na najmanje 500 barova, pa proverite kada ocena spremnosti prelazi na 6 od 6. Na kraju povećajte broj isprobanih kombinacija sa 1 na 100 i zapišite kako se menja Bonferonijev prag.'
     ],
     practice: [
-      'U investicionim fondovima i bankama dokumentacija strategije prolazi nezavisnu proveru tima za upravljanje rizikom. Ako tim ne može da ponovi iste brojeve iz opisa, podataka i koda, strategija se odbacuje bez obzira na prikazani profit.'
+      'U investicionim fondovima i bankama dokumentacija strategije prolazi **nezavisnu proveru** tima za upravljanje rizikom. Ako tim ne može da ponovi iste brojeve iz opisa, podataka i koda, strategija se odbacuje bez obzira na prikazani profit.'
     ]
   }
 });

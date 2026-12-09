@@ -2,10 +2,10 @@
 Object.assign(koraci, {
   'p10-sentiment': {
     theory: [
-      "Sentiment je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od fundamentalne vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.",
-      "Podaci o sentimentu prikupljaju se iz anketa investitora (udeo optimista i pesimista), tržišnih pokazatelja (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podataka o pozicioniranju na terminskim tržištima i obrade teksta iz vesti i društvenih mreža.",
-      "Kontrarijanski princip polazi od toga da su ekstremni nivoi sentimenta znak da je većina učesnika već delovala, pa se euforija tumači kao rizik pada, a strah kao moguća prilika za kupovinu. U srednjoj zoni sentiment ne nosi korisnu informaciju, a pošto ekstremi mogu trajati mesecima, koristi se kao filter režima i upozorenje na rizik, a ne kao precizan okidač za ulaz.",
-      "Da bismo pokazatelje u različitim jedinicama objedinili u složeni indeks, standardizujemo ih prema prethodnoj istoriji (z-skor) i usklađujemo smer tako da viša vrednost svuda označava veći optimizam (znak se okreće kod put/call odnosa i volatilnosti). Time primenjujemo istu logiku normalizacije i agregacije kao u uvodnoj lekciji."
+      "**Sentiment** je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od fundamentalne vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.",
+      "Podaci o sentimentu prikupljaju se iz **anketa investitora** (udeo optimista i pesimista), tržišnih pokazatelja (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podataka o pozicioniranju na terminskim tržištima i obrade teksta iz vesti i društvenih mreža.",
+      "**Kontrarijanski princip** polazi od toga da su ekstremni nivoi sentimenta znak da je većina učesnika već delovala, pa se euforija tumači kao rizik pada, a strah kao moguća prilika za kupovinu. U srednjoj zoni sentiment ne nosi korisnu informaciju, a pošto ekstremi mogu trajati mesecima, koristi se kao filter režima i upozorenje na rizik, a ne kao precizan okidač za ulaz.",
+      "Da bismo pokazatelje u različitim jedinicama objedinili u **složeni indeks**, standardizujemo ih prema prethodnoj istoriji (z-skor) i usklađujemo smer tako da viša vrednost svuda označava veći optimizam (znak se okreće kod put/call odnosa i volatilnosti). Time primenjujemo istu logiku normalizacije i agregacije kao u uvodnoj lekciji."
     ],
     formulas: [
       ['Bull-bear razlika', 'S = %optimista − %pesimista'],
@@ -24,7 +24,7 @@ Object.assign(koraci, {
       'U simulaciji sentimenta najpre zapišite složeni skor i tumačenje pri početnim vrednostima (optimisti 52%, pesimisti 22%, put/call 0,62, volatilnost 13). Zatim pomerite put/call na 0,95 i volatilnost na 19 (neutralne nivoe), ostavljajući optimiste na 52% i pesimiste na 22%, i proverite novo tumačenje. Na kraju postavite optimiste na 20%, pesimiste na 55%, put/call na 1,30 i volatilnost na 35, pa zabeležite novi složeni skor i tumačenje.'
     ],
     practice: [
-      'Analiza sentimenta neposredno se povezuje sa bihevioralnim finansijama (FOMO, pristrasnost potvrđivanja i averzija prema gubitku), jer je masovno raspoloženje zbir pojedinačnih pristrasnosti. U strategijama sentiment služi kao filter režima koji se uvek standardizuje na prošlim podacima i testira istim postupkom kao tehnički signali.'
+      'Analiza sentimenta neposredno se povezuje sa **bihevioralnim finansijama** (FOMO, pristrasnost potvrđivanja i averzija prema gubitku), jer je masovno raspoloženje zbir pojedinačnih pristrasnosti. U strategijama sentiment služi kao filter režima koji se uvek standardizuje na prošlim podacima i testira istim postupkom kao tehnički signali.'
     ]
   }
 });

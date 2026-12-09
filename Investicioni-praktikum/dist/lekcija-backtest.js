@@ -277,7 +277,7 @@
         ['    promena = cene.diff()', 'Dnevna promena cene, prvi dan je NaN.'],
         ['    rast = promena.clip(lower=0)', 'clip(lower=0) pretvara padove u nule, pa ostaju samo rastovi.'],
         ['    pad = -promena.clip(upper=0)', 'clip(upper=0) zadržava padove, a minus ih pretvara u pozitivne brojeve.'],
-        ['    prosecni_rast = rast.ewm(alpha=1 / n, adjust=False).mean()', 'Vajlderovo izglađivanje sa α = 1/n, sporije od EMA istog prozora.'],
+        ['    prosecni_rast = rast.ewm(alpha=1 / n, adjust=False).mean()', 'Eksponencijalno izglađivanje sa α = 1/n, sporije od EMA istog prozora.'],
         ['    prosecni_pad = pad.ewm(alpha=1 / n, adjust=False).mean()', ''],
         ['    return ____  # TODO(ti): RSI iz odnosa prosečnog rasta i prosečnog pada', 'RSI je između 0 i 100. Kada nema padova, deljenje daje beskonačno, pa je RSI 100.'],
         ['', ''],
@@ -569,7 +569,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <h4>Četiri pravila</h4>
       <ul>
         <li><strong>MACD &gt; signal.</strong> ${tex(R`m_t = \mathrm{EMA}_{12}(c)_t - \mathrm{EMA}_{26}(c)_t`)}, signalna linija je ${tex(R`\mathrm{EMA}_9(m)_t`)}, a pozicija je 1 dok je ${tex('m_t')} iznad signala. EMA se računa rekurzivno, ${tex(R`e_t = \alpha c_t + (1-\alpha) e_{t-1}`)} uz ${tex(R`\alpha = 2/(n+1)`)}, što je <code>ewm(span=n, adjust=False)</code>.</li>
-        <li><strong>RSI(14) 30/50.</strong> ${tex(R`\mathrm{RSI}_t = 100 - \dfrac{100}{1 + G_t / L_t}`)}, gde su ${tex('G_t')} i ${tex('L_t')} Vajlderovi proseci rastova i padova sa ${tex(R`\alpha = 1/n`)}. Ulaz je ispod 30, izlaz iznad 50.</li>
+        <li><strong>RSI(14) 30/50.</strong> ${tex(R`\mathrm{RSI}_t = 100 - \dfrac{100}{1 + G_t / L_t}`)}, gde su ${tex('G_t')} i ${tex('L_t')} izglađeni proseci rastova i padova sa ${tex(R`\alpha = 1/n`)}. Ulaz je ispod 30, izlaz iznad 50.</li>
         <li><strong>RSI(2) bez filtera.</strong> Ulaz kada je RSI(2) ispod 10, izlaz kada zatvaranje pređe SMA(5). Ovo je pravilo Larija Konorsa (Larry Connors) sa RSI(2). Indikator ConnorsRSI je nešto drugo, jer kombinuje tri komponente.</li>
         <li><strong>RSI(2) uz SMA(200).</strong> Isto pravilo, ali ulaz važi samo dok je zatvaranje iznad SMA(200).</li>
       </ul>

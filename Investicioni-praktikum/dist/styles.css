@@ -957,3 +957,6 @@ html{scroll-padding-top:92px}
 .pg-formulas{grid-template-columns:minmax(0,1fr)}
 .pg-formula>*{min-width:0}
 @media(max-width:700px){.pg-formula{grid-template-columns:minmax(0,1fr)}}
+/* naziv formule iznad nje, da formula dobije punu širinu */
+.pg-formula{grid-template-columns:minmax(0,1fr)}
+.pg-formula small{grid-column:1}
