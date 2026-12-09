@@ -962,3 +962,12 @@ html{scroll-padding-top:92px}
 .pg-formula small{grid-column:1}
 
 .stepen{white-space:nowrap}.stepen i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.08em}.stepen sup{font-size:.74em;line-height:0;margin-left:.06em}
+/* Sve formule su podvučene svetlim markerom, i one koje slaže KaTeX */
+:root{--marker-formule:rgba(255,222,89,.36);--marker-formule-kraj:rgba(255,222,89,.20)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--marker-formule:rgba(255,214,60,.17);--marker-formule-kraj:rgba(255,214,60,.10)}}
+:root[data-theme="dark"]{--marker-formule:rgba(255,214,60,.17);--marker-formule-kraj:rgba(255,214,60,.10)}
+.pg-formula mark,.paper-expression mark,.paper-line mark,.formula,.tex-blok .katex-display>.katex>.katex-html{
+  background:linear-gradient(101deg,var(--marker-formule-kraj) 0%,var(--marker-formule) 6%,var(--marker-formule) 93%,var(--marker-formule-kraj) 100%);
+  border-radius:.35em .6em .35em .5em / .25em .4em .35em .5em;
+}
+.tex-blok .katex-display>.katex>.katex-html{display:inline-block;padding:.12em .5em}
