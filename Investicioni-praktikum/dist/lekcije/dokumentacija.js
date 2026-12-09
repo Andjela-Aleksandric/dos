@@ -33,7 +33,7 @@ Object.assign(koraci, {
       ['Zabeležite konkretna unapređenja.', 'U diskusiji se navode ograničenja, poput oslanjanja na jedan režim volatilnosti, i konkretni predlozi za narednu iteraciju.']
     ],
     experiment: [
-      'U proveri dokumentacije izaberite primer „Preklapanje optimizacije i testa“ i zapišite koliko od 6 uslova prolazi i koja dva uslova padaju. Zatim pomerite početak testa na godinu posle kraja optimizacije i povećajte dužinu testa na najmanje 500 barova, pa proverite kada ocena spremnosti prelazi na 6 od 6. Na kraju povećajte broj isprobanih kombinacija sa 1 na 100 i zapišite kako se menja Bonferonijev prag.'
+      'U proveri dokumentacije izaberite primer Preklapanje optimizacije i testa i zapišite koliko od 6 uslova prolazi i koja dva uslova padaju. Zatim pomerite početak testa na godinu posle kraja optimizacije i povećajte dužinu testa na najmanje 500 barova, pa proverite kada ocena spremnosti prelazi na 6 od 6. Na kraju povećajte broj isprobanih kombinacija sa 1 na 100 i zapišite kako se menja Bonferonijev prag.'
     ],
     practice: [
       'U investicionim fondovima i bankama dokumentacija strategije prolazi nezavisnu proveru tima za upravljanje rizikom. Ako tim ne može da ponovi iste brojeve iz opisa, podataka i koda, strategija se odbacuje bez obzira na prikazani profit.'
@@ -129,7 +129,7 @@ stepWidgets.dokumentacija = {
 
       const parovi = ['EUR/USD', 'USD/JPY', 'USD/GBP', 'USD/AUD'].slice(0, s.inst).join(', ');
       const ime = (pgDocPresets[s.primer] || pgDocPresets.potpun).ime;
-      r.querySelector('[data-template]').textContent = `Dokumentacija strategije „${ime}“
+      r.querySelector('[data-template]').textContent = `Dokumentacija strategije ${ime}
 Početni kapital 100.000 USD
 
 1. Teorijske osnove
@@ -167,7 +167,7 @@ Object.assign(dopuna, {
       koraci: [
         'U uvodu zapišite istraživačko pitanje, hipotezu i merilo po kome ćete zaključiti da li pravilo ima prednost.',
         'U delu o podacima navedite instrumente, tačne datume, vremensku zonu, izvor i postupak pretprocesiranja.',
-        'Pravilo zapišite bez dvosmislenosti, pa umesto „otvori poziciju posle ponovnog testa“ napišite „ulaz na otvaranju narednog bara ako cena u roku od tri bara ponovo dotakne zonu i zatvori iznad nje“.',
+        'Pravilo zapišite bez dvosmislenosti, pa umesto otvori poziciju posle ponovnog testa napišite ulaz na otvaranju narednog bara ako cena u roku od tri bara ponovo dotakne zonu i zatvori iznad nje.',
         'U rezultatima prikažite merila za optimizaciju i test odvojeno, zajedno sa krivom kapitala, brojem naloga i analizom osetljivosti.',
         'U diskusiji otvoreno navedite ograničenja, rizike i konkretne korake za unapređenje.'
       ],
@@ -176,50 +176,9 @@ Object.assign(dopuna, {
     citanje: [
       'Šest kartica iznad šablona prate ključne uslove, od odvojenosti perioda i dužine testa do Bonferonijevog praga za broj isprobanih kombinacija.',
       'Kada promenite bilo koji klizač ili opciju, šablon ispod se odmah ažurira i označava stavke koje još treba dopuniti.',
-      'Klikom na „Kopirajte šablon“ dobijate gotovu osnovu za sopstveni dokument.'
+      'Klikom na Kopirajte šablon dobijate gotovu osnovu za sopstveni dokument.'
     ]
   }
 });
 
 /* ===== Slučajevi iz prakse ===== */
-Object.assign(praksaSlucaj, {
-  'p13-dokumentacija': {
-    naslov: 'Test koji se preklapa sa optimizacijom',
-    situacija: 'U izveštaju o testu optimizacija obuhvata period od 2019. do 2021, a test od 2021. do 2022, pa je 2021. godina uključena u oba perioda.',
-    vizual: {
-      tip: 'stubovi', jedinica: '% prinosa na testu',
-      stavke: [
-        {oznaka: 'Test sa preklapanjem 2021-2022', vrednost: 18, uloga: 'greska'},
-        {oznaka: 'Odvojen test 2022', vrednost: 4, uloga: 'ispravno'}
-      ],
-      opis: 'Preklapanje perioda prenosi deo prilagođavanja iz optimizacije u rezultat testa.'
-    },
-    greska: {naslov: 'Nejasno razdvojeni periodi', tekst: 'Deo testa je već korišćen za izbor parametara, pa prikazani prinos od 18% više nije nezavisna provera.'},
-    ispravno: {naslov: 'Jasno zapisani i odvojeni periodi', tekst: 'U dokumentaciji se navode tačni datumi oba perioda, test počinje tek posle kraja optimizacije, a parametri ostaju zamrznuti.'},
-    pouka: 'Dokumentacija mora omogućiti čitaocu da proveri da li je test zaista bio nezavisan.'
-  }
-});
-Object.assign(praksaSlucaj2, {
-  'p13-dokumentacija': {
-    naslov: 'Izveštaj bez broja naloga i spreda',
-    situacija: 'Student prijavljuje profitni faktor 2,8 iz testa bez spreda na samo 12 naloga, dok realan test sa spredom na 80 naloga daje 1,1.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'profitni faktor',
-      stavke: [
-        {oznaka: '12 naloga bez spreda', vrednost: 2.8, uloga: 'greska'},
-        {oznaka: '80 naloga sa spredom', vrednost: 1.1, uloga: 'ispravno'}
-      ],
-      opis: 'Bez broja naloga i uračunatog spreda zbirno merilo deluje znatno ubedljivije nego što jeste.'
-    },
-    greska: {naslov: 'Izostavljanje uslova izvršenja', tekst: 'Čitalac ne vidi ni veličinu uzorka ni trošak spreda, pa profitni faktor od 2,8 tumači kao stabilnu prednost.'},
-    ispravno: {naslov: 'Potpun prikaz uzorka i troškova', tekst: 'Uz svako merilo stoje broj naloga, period testa, spred i model izvršenja, pa se odmah vidi stvarna snaga dokaza.'},
-    pouka: 'Zbirni pokazatelj bez broja naloga i troškova nema upotrebnu vrednost.'
-  }
-});
-Object.assign(praksaTok, {
-  'p13-dokumentacija': [
-    {i: 1, naslov: 'Preklapanje', tekst: 'Test koji delimično koristi podatke iz optimizacije pokazuje prinos od 18%.'},
-    {i: 2, naslov: 'Odvojen test', tekst: 'Test samo na 2022. godini pokazuje 4%, pa u izveštaju uvek navedite tačne datume oba perioda.'}
-  ]
-});
-spojiTok();

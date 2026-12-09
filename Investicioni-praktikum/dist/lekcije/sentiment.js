@@ -55,7 +55,7 @@ stepWidgets.sentiment = {
       ['z · bull − bear', pgFix(z[0], 2)], ['z · put/call, obrnut znak', pgFix(z[1], 2)], ['z · volatilnost, obrnut znak', pgFix(z[2], 2)],
       ['Složeni skor', pgFix(comp, 2), comp > 1 ? 'neg' : comp < -1 ? 'pos' : ''],
       ['Tumačenje', comp > 1 ? 'Euforija, kontrarijanski oprez' : comp < -1 ? 'Strah, kontrarijanska prilika' : 'Neutralno']
-    ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski, jer kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje „gorivo“ tržišta, a ne tačan trenutak preokreta.</p>`;
+    ]) + `<p class="ta-feedback">Pokazatelji su standardizovani prema ilustrativnim dugoročnim prosecima, a ne prema zvaničnim vrednostima, pa ih je moguće sabrati u jedan indeks. Sentiment se na ekstremima tumači kontrarijanski, jer kada su gotovo svi učesnici optimisti, preostalo je malo potencijalnih kupaca. U srednjoj zoni pokazatelj ne nosi korisnu informaciju, a ekstremi mogu potrajati, pa sentiment opisuje gorivo tržišta, a ne tačan trenutak preokreta.</p>`;
   })
 };
 Object.assign(dopuna, {
@@ -99,7 +99,7 @@ Object.assign(dopuna, {
   },
   '3-3/c1': {
     teorija: [
-      'Strah od propuštanja prilike (FOMO) navodi investitora da kupi posle naglog rasta, jer ga gubitak potencijalne zarade boli više nego što racionalna procena opravdava. Problem nije sam rast cene, već to što viša ulazna cena pri istom cilju i istom zaštitnom nivou menja odnos nagrade i rizika, često do tačke kada ulaganje više nema smisla.',
+      'Strah od propuštanja prilike (eng. Fear Of Missing Out, FOMO) navodi investitora da kupi posle naglog rasta, jer ga gubitak potencijalne zarade boli više nego što racionalna procena opravdava. Problem nije sam rast cene, već to što viša ulazna cena pri istom cilju i istom zaštitnom nivou menja odnos nagrade i rizika, često do tačke kada ulaganje više nema smisla.',
       'Najbolja zaštita je pravilo zapisano pre nego što se cena pokrene, odnosno najviša prihvatljiva ulazna cena za zadati cilj, stop i minimalni odnos nagrade i rizika. Ako je cena iznad te granice, odluka je unapred doneta, a nova kupovina zahteva novu analizu sa novim argumentima, a ne samo činjenicu da je cena porasla.'
     ],
     formule: [
@@ -145,129 +145,6 @@ Object.assign(dopuna, {
     }
   }
 });
-Object.assign(praksaSlucaj, {
-  'p10-sentiment': {
-    naslov: 'Kupovina u trenutku opšte euforije',
-    situacija: 'Ankete pokazuju rekordan broj optimista, volatilnost je niska, a investitor kupuje jer „svi očekuju rast“.',
-    vizual: {
-      tip: 'linije', jedinica: 'složeni z', xIme: 'Mesec', x: ['1', '', '3', '', '5', '', '7', '', '9', '', '11', ''],
-      serije: [{ime: 'Složeni indeks sentimenta', uloga: 'osnova', vrednosti: [0.2, 0.6, 1.1, 1.6, 1.9, 1.7, 0.9, -0.2, -1.1, -1.7, -1.2, -0.4]}],
-      nivoi: [{y: 1.5, tekst: 'euforija', uloga: 'greska'}, {y: -1.5, tekst: 'strah', uloga: 'ispravno'}],
-      oznake: [{i: 4, serija: 0, tekst: 'kupovina u euforiji', uloga: 'greska'}, {i: 9, serija: 0, tekst: 'razmatranje kupovine', uloga: 'ispravno'}],
-      opis: 'Ekstremi sentimenta često prethode promeni smera, jer je većina već delovala.'
-    },
-    greska: {naslov: 'Praćenje većine na ekstremu', tekst: 'Kada su gotovo svi optimisti, malo je preostalih kupaca, pa je rizik razočaranja najveći.'},
-    ispravno: {naslov: 'Sentiment kao upozorenje', tekst: 'Euforija je razlog za oprez i manju poziciju, a strah razlog da se kupovina ozbiljno razmotri, uz potvrdu cene.'},
-    pouka: 'Sentiment najviše govori na ekstremima, i to obično suprotno od onoga što većina misli.'
-  },
-  'sentiment': {
-    naslov: 'Dobra vest i pad cene',
-    situacija: 'Kompanija objavi rast dobiti od 12%, pa investitor kupuje, a akcija sledećeg dana padne 4%.',
-    vizual: {
-      tip: 'stubovi', jedinica: '%',
-      stavke: [
-        {oznaka: 'Objavljeni rast dobiti', vrednost: 12, uloga: 'greska'},
-        {oznaka: 'Očekivanje tržišta', vrednost: 18, uloga: 'ispravno'},
-        {oznaka: 'Abnormalni prinos', vrednost: -5, uloga: 'osnova'}
-      ],
-      opis: 'Tržište je očekivalo više, pa je „dobra“ vest zapravo bila razočaranje.'
-    },
-    greska: {naslov: 'Ton naslova umesto iznenađenja', tekst: 'Pozitivan naslov tumači se kao signal za kupovinu, bez poređenja sa očekivanjima koja su već u ceni.'},
-    ispravno: {naslov: 'Objavljeno naspram očekivanog', tekst: 'Meri se razlika između objavljenog i očekivanog rezultata, a reakcija cene poredi se sa tržištem kroz abnormalni prinos.'},
-    pouka: 'Cena reaguje na iznenađenje, a ne na vest.'
-  },
-  '3-3/c1': {
-    naslov: 'Ulaz posle skoka od 12%',
-    situacija: 'Planirali ste kupovinu po 50, sa ciljem 60 i stopom 46. Cena je za dva dana skočila na 56, pa kupujete iz straha da ne propustite rast.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'odnos nagrade i rizika',
-      stavke: [
-        {oznaka: 'Ulaz po 50 (plan)', vrednost: 2.5, uloga: 'ispravno'},
-        {oznaka: 'Granica ulaza 50,67', vrednost: 2, uloga: 'osnova'},
-        {oznaka: 'Ulaz po 56 (FOMO)', vrednost: 0.4, uloga: 'greska'}
-      ],
-      opis: 'Uz isti cilj i stop, kasniji ulaz rizikuje 10 da bi zaradio 4.'
-    },
-    greska: {naslov: 'Promena plana zbog rasta cene', tekst: 'Viša cena se prihvata bez nove analize, pa odnos nagrade i rizika pada sa 2,5 na 0,4.'},
-    ispravno: {naslov: 'Unapred zapisana granica', tekst: 'Najviša ulazna cena izračuna se pre početka, pa se iznad 50,67 kupuje samo uz novi argument i novi cilj.'},
-    pouka: 'Propuštena prilika ne košta ništa, a loš ulaz košta.'
-  },
-  '3-3/c3': {
-    naslov: 'Rano uzimanje dobitka, kasno priznanje gubitka',
-    situacija: 'Dnevnik trgovanja pokazuje da su dobitne pozicije zatvarane pre cilja, a gubitne držane duže od planiranog stopa.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'USD',
-      stavke: [
-        {oznaka: 'Prosečan dobitak · plan', vrednost: 75, uloga: 'ispravno'},
-        {oznaka: 'Prosečan dobitak · ostvareno', vrednost: 40, uloga: 'greska'},
-        {oznaka: 'Prosečan gubitak · plan', vrednost: 30, uloga: 'ispravno'},
-        {oznaka: 'Prosečan gubitak · ostvareno', vrednost: 55, uloga: 'greska'}
-      ],
-      opis: 'Efekat dispozicije menja odnos dobitka i gubitka i pretvara pozitivnu strategiju u negativnu.'
-    },
-    greska: {naslov: 'Odluke vođene osećajem gubitka', tekst: 'Zatvaranje dobitka donosi olakšanje, a priznavanje gubitka bol, pa se izvršenje sistematski udaljava od plana.'},
-    ispravno: {naslov: 'Dnevnik i unapred postavljeni nalozi', tekst: 'Cilj i stop se postavljaju kao nalozi pri ulazu, a dnevnik meri razliku između planiranog i ostvarenog izlaza.'},
-    pouka: 'Strategija vredi onoliko koliko je disciplinovano izvršenje.'
-  }
-});
-Object.assign(praksaSlucaj2, {
-  'p10-sentiment': {
-    naslov: 'Panika koja je bila prilika',
-    situacija: 'Posle naglog pada indeksa mediji pišu o krizi, a indeks straha je na najvišem nivou u poslednjih pet godina.',
-    vizual: {
-      tip: 'linije', jedinica: 'indeks', xIme: 'Nedelja', x: ['1', '', '3', '', '5', '', '7', '', '9', ''],
-      serije: [
-        {ime: 'Berzanski indeks', uloga: 'osnova', vrednosti: [100, 97, 91, 84, 80, 83, 88, 92, 95, 98]},
-        {ime: 'Indeks straha', uloga: 'greska', vrednosti: [18, 24, 35, 48, 52, 40, 30, 25, 21, 19]}
-      ],
-      oznake: [{i: 4, serija: 1, tekst: 'vrh straha', uloga: 'ispravno'}],
-      opis: 'Vrh straha poklapa se sa dnom tržišta gotovo u istoj nedelji.'
-    },
-    greska: {naslov: 'Prodaja zajedno sa svima', tekst: 'Investitor prodaje u petoj nedelji, na dnu, jer vesti deluju sve gore.'},
-    ispravno: {naslov: 'Plan za ekstremni strah', tekst: 'Unapred određen deo gotovine se ulaže u delovima kada indeks straha pređe 45 i počne da opada.'},
-    tok: [
-      {i: 4, naslov: 'Strah raste', tekst: 'Berzanski indeks pada 16%, a indeks straha raste na 48.'},
-      {i: 5, naslov: 'Vrh', tekst: 'Indeks straha dostiže 52, a berzanski indeks 80, pa prodaja u ovom trenutku zaključava gubitak.'},
-      {i: 6, naslov: 'Prvi znak', tekst: 'Strah pada na 40, pa je ovo trenutak za prvi deo kupovine.'},
-      {i: 10, naslov: 'Oporavak', tekst: 'Berzanski indeks se vraća na 98, što pokazuje da se u krizi zaista sprovodi samo plan napravljen pre nje.'}
-    ]
-  }
-});
-Object.assign(praksaTok, {
-  'p10-sentiment': [
-    {i: 5, naslov: 'Euforija', tekst: 'Složeni indeks raspoloženja dostiže 1,9 i prelazi prag od 1,5, pa kupovina u ovom trenutku znači kupovinu kada je većina učesnika već kupila.'},
-    {i: 8, naslov: 'Preokret raspoloženja', tekst: 'Indeks pada ispod nule, a zajedno sa njim padaju i cene.'},
-    {i: 10, naslov: 'Strah', tekst: 'Indeks je na −1,7, pa je ovo trenutak da kupovinu ozbiljno razmotrite, uz potvrdu u kretanju cene.'}
-  ],
-  'sentiment': [
-    {i: 1, naslov: 'Objava', tekst: 'Kompanija objavljuje rast dobiti od 12%, što zvuči kao dobra vest.'},
-    {i: 2, naslov: 'Očekivanje', tekst: 'Tržište je očekivalo rast od 18%, pa objava predstavlja razočaranje od šest procentnih poena.'},
-    {i: 3, naslov: 'Reakcija', tekst: 'Abnormalni prinos akcije iznosi −5%, pa pre reakcije na vest uvek proverite konsenzus analitičara.'}
-  ],
-  '3-3/c1': [
-    {i: 1, naslov: 'Plan', tekst: 'Pri ulazu na 50, cilju na 60 i stopu na 46 planirani rizik iznosi 4 za potencijalni dobitak od 10.'},
-    {i: 2, naslov: 'Granica', tekst: 'Da bi odnos dobitka i rizika ostao najmanje 2, ulazna cena ne sme biti viša od 50,67.'},
-    {i: 3, naslov: 'FOMO ulaz', tekst: 'Pri ulazu na 56 rizik iznosi 10, a mogući dobitak samo 4, pa ulaz treba propustiti ako nemate novi argument za viši cilj.'}
-  ],
-  '3-3/c3': [
-    {i: 2, naslov: 'Dobici', tekst: 'Planirani prosečni dobitak je 75, a ostvaren je samo 40, jer se dobitne pozicije zatvaraju prerano.'},
-    {i: 4, naslov: 'Gubici', tekst: 'Planirani prosečni gubitak je 30, a ostvaren je 55, jer se gubitne pozicije drže predugo. Cilj i stop zato postavite kao naloge odmah pri ulazu.'}
-  ]
-});
-Object.assign(praksaPrimeri, {
-  'sentiment': [
-    'Analitičke kuće danas automatski obrađuju hiljade vesti dnevno i svakoj dodeljuju ocenu tona, a zatim prate kako se ocena odnosi prema očekivanjima i reakciji cene. Tržište reaguje na iznenađenje, a ne na samu vest, pa se dobra vest koja je bila očekivana često završava padom cene.',
-    'U studijama događaja koje se koriste u istraživanjima i u sudskim veštačenjima o šteti za investitore, upravo tržišno prilagođeni prinos služi za procenu koliko je neka objava zaista uticala na cenu.'
-  ],
-  '3-3/c1': [
-    'FOMO je posebno izražen u periodima naglog rasta pojedinačnih akcija ili kriptovaluta, kada društvene mreže i mediji pojačavaju utisak da svi drugi zarađuju. Profesionalni trgovci se od toga štite pisanim planom trgovine, u kome je unapred određena najviša prihvatljiva ulazna cena.',
-    'Ako cena pobegne iznad tog nivoa, disciplinovan trgovac propušta priliku i čeka novu postavku, svestan da je propuštena prilika jeftinija od ulaza sa lošim odnosom nagrade i rizika.'
-  ],
-  '3-3/c3': [
-    'Dnevnik odluka standardna je praksa u profesionalnim fondovima, gde se pre svake odluke beleže teza, očekivani raspon ishoda i uslov invalidacije, a periodični pregled dnevnika pokazuje da li su procene bile dobro kalibrisane. Na taj način se ishod jedne trgovine odvaja od kvaliteta procesa.',
-    'Pitanje „da li bih ovu akciju danas kupio po trenutnoj ceni?“ koriste mnogi upravljači portfolija upravo da bi neutralisali uticaj ulazne cene i averzije prema gubitku na odluku o prodaji.'
-  ]
-});
 Object.assign(appliedNotes, {
  'sentiment':[
   ['Od naslova do vremenski poravnate mase podataka',[
@@ -276,4 +153,3 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
-spojiTok();

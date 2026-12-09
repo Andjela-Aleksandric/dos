@@ -24,7 +24,7 @@ const pyLabs = {
     question:'Prag zadajemo unapred. Šta ostaje od ideje o oporavku kada promenimo prag ili uračunamo trošak?',
     theory:[
       'Najpre proveravamo samu hipotezu tako što izdvajamo dane u kojima je zatvaranje palo više od zadatog praga i računamo prosečan prinos naredne sesije. Signal i ishod u tabeli imaju odvojene kolone, jer ih ne saznajemo u isto vreme. Prosečan ishod uvek čitajte zajedno sa brojem signala, jer jedan ili dva slučaja lako mogu promeniti zaključak.',
-      'Zatim hipotezu pretvaramo u pravilo po kome signal izračunat na zatvaranju t otvara poziciju na otvaranju t + 1. U ovoj vežbi poziciju držimo do sledećeg otvaranja, a pri uzastopnim signalima ostajemo u poziciji, a trošak se naplaćuje pri svakom ulasku i izlasku. Na kraju perioda otvorenu poziciju vrednujemo bez prinudne prodaje, čime razdvajamo pitanje prosečnog ishoda signala od pitanja koliko bi vredela strategija zasnovana na njemu.'
+      'Zatim hipotezu pretvaramo u pravilo po kome signal izračunat na zatvaranju t otvara poziciju na otvaranju t + 1. Ovde poziciju držimo do sledećeg otvaranja, a pri uzastopnim signalima ostajemo u poziciji, a trošak se naplaćuje pri svakom ulasku i izlasku. Na kraju perioda otvorenu poziciju vrednujemo bez prinudne prodaje, čime razdvajamo pitanje prosečnog ishoda signala od pitanja koliko bi vredela strategija zasnovana na njemu.'
     ],
     steps:'Smanjite prag sa 2% na 1% i pre pokretanja procenite da li će broj signala porasti. Zatim izaberite scenario nastavka pada i objasnite zašto isti signal može dati suprotan ishod.',
     controls:[['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[3,'Bočni raspon']]],['threshold','Pad veći od',[0.5,1,1.5,2,3],1],['fee','Trošak po nalogu · bp',[0,5,10,25],10]],

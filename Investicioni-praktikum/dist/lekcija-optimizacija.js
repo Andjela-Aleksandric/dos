@@ -146,7 +146,7 @@
     },
     table: (p, r) => ({head: ['Prozor', ...K.map(kf)], rows: P.map((pp, i) => [String(pp), ...r.g[i].map(f2)])}),
     code: {
-      title: 'Pretraga po mreži u svesci',
+      title: 'Pretraga po mreži',
       lines: [
         ['def mreza(strategija, ime1, vrednosti1, ime2, vrednosti2, period=TRENING):', 'Ista funkcija radi za bilo koju strategiju sa dva parametra.'],
         ['    tabela = pd.DataFrame(index=list(vrednosti1), columns=list(vrednosti2), dtype=float)', 'Prazna tabela, redovi su vrednosti prvog, a kolone drugog parametra.'],
@@ -165,7 +165,7 @@
       ],
       todo: {line: 4, placeholder: '            tabela.loc[a, b] = ____  # TODO(ti): ocena strategije sa parametrima a i b na zadatom periodu',
         hint: 'Strategiju pozovite sa cenama c i parametrima prosleđenim po imenu, na primer **{ime1: a, ime2: b}, a dobijenu poziciju prosledite funkciji ocena.'},
-      resultLabel: 'Rezultat u svesci na SPY',
+      resultLabel: 'Rezultat na SPY',
       result: `najbolja kombinacija (prozor, k): (${D.najbolji[0]}, ${D.najbolji[1].toFixed(1)})   Sharpe na treningu: ${D.uporedi.najbolji.trening.toFixed(3)}
 plato (prozor, k): (${D.plato[0]}, ${D.plato[1].toFixed(1)})   Sharpe na treningu: ${D.uporedi.plato.trening.toFixed(3)}`
     }
@@ -204,7 +204,7 @@ plato (prozor, k): (${D.plato[0]}, ${D.plato[1].toFixed(1)})   Sharpe na trening
     },
     table: (p, r) => ({head: ['Prozor', 'Trening', 'Test', 'Ceo period'], rows: P.map((pp, i) => [String(pp), f2(r.tr[i]), f2(r.te[i]), f2(r.ce[i])])}),
     code: {
-      title: 'Izbor prozora u svesci, k = 2',
+      title: 'Izbor prozora, k = 2',
       lines: [
         ['prozori = range(10, 65, 5)', 'Jedanaest prozora, od 10 do 60 dana.'],
         ['po_prozoru = pd.DataFrame({p: {"trening": ocena(pozicija_bb(c, p), TRENING),', 'Za svaki prozor isti Šarpov racio na tri perioda.'],
@@ -217,7 +217,7 @@ plato (prozor, k): (${D.plato[0]}, ${D.plato[1].toFixed(1)})   Sharpe na trening
       ],
       todo: {line: 6, placeholder: 'posteno = ____  # TODO(ti): prozor sa najvećim Šarpovim raciom na treningu',
         hint: 'Pošten izbor gleda samo kolonu za trening. Metoda koja vraća indeks najveće vrednosti koristi se i u redu ispod.'},
-      resultLabel: 'Rezultat u svesci na SPY',
+      resultLabel: 'Rezultat na SPY',
       result: `pošten izbor (trening):   ${D.posteno}  Sharpe na testu: ${D.poProzoru.test[P.indexOf(D.posteno)].toFixed(3)}
 izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.indexOf(D.curenje)].toFixed(3)}`
     }
@@ -364,7 +364,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     },
     table: (p, r) => ({head: ['Generacija', 'Najbolja jedinka na treningu', 'Ista jedinka na testu'], rows: r.najbolji.map((v, i) => [String(i + 1), f2(v), f2(r.prosek[i])])}),
     code: {
-      title: 'Genetski algoritam u svesci',
+      title: 'Genetski algoritam',
       lines: [
         ['populacija = [nasumicna() for _ in range(20)]', 'Dvadeset nasumičnih kombinacija (brzi, spori, sig).'],
         ['najbolji_po_gen = []', ''],
@@ -381,7 +381,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
       ],
       todo: {line: 5, placeholder: '    elita = ____  # TODO(ti): selekcija, 10 najboljih jedinki',
         hint: 'Niz redosled sadrži indekse jedinki od najbolje ka najgoroj. Uzmite prvih deset indeksa i za svaki jedinku iz populacije.'},
-      resultLabel: 'Rezultat u svesci na SPY, seme 0',
+      resultLabel: 'Rezultat na SPY, seme 0',
       result: `najbolja jedinka: {'brzi': ${D.ga.jedinka.brzi}, 'spori': ${D.ga.jedinka.spori}, 'sig': ${D.ga.jedinka.sig}}   Sharpe na treningu: ${D.ga.trening.toFixed(3)}
 pokretanja strategije: 300  umesto 76531`
     }
@@ -394,7 +394,7 @@ pokretanja strategije: 300  umesto 76531`
   const fig5 = {
     id: 'op-wf', title: 'Walk-forward za Bollinger trake, 2019-2024', tag: 'izvedeni rezultati za SPY, trošak 0,1%', height: 300, strip: [0, 1, 3],
     params: [
-      {k: 'skup', label: 'Kandidati', type: 'seg', value: 'uzi', options: [['uzi', '33, kao u svesci'], ['siri', 'svih 77']]},
+      {k: 'skup', label: 'Kandidati', type: 'seg', value: 'uzi', options: [['uzi', '33'], ['siri', 'svih 77']]},
       {k: 'L', label: 'Godina za izbor', type: 'seg', value: 3, options: [[1, '1'], [2, '2'], [3, '3']]}
     ],
     compute(p) {
@@ -424,7 +424,7 @@ pokretanja strategije: 300  umesto 76531`
     table: (p, r) => ({head: ['Godina', 'Izbor (prozor/k)', 'Walk-forward', 'Uvek 20/2', 'Kupi i drži'],
       rows: YW.map(y => [y, r.w.izbori[y], pc(r.w.godine[y], 1), pc(r.kn.godine[y], 1), pc(r.bh.godine[y], 1)])}),
     code: {
-      title: 'Walk-forward u svesci',
+      title: 'Walk-forward',
       lines: [
         ['kombinacije = [(p, k) for p in range(10, 65, 5) for k in [1.5, 2.0, 2.5]]', 'Trideset tri kandidata.'],
         ['svi_prinosi = pd.DataFrame({f"{p}/{k}": prinos_spy(pozicija_bb(c, p, k)) for p, k in kombinacije})', 'Dnevni prinosi svih kandidata, jedna kolona po kandidatu.'],
@@ -441,7 +441,7 @@ pokretanja strategije: 300  umesto 76531`
       ],
       todo: {line: 7, placeholder: '    najbolja = ____  # TODO(ti): kombinacija sa najvećim Šarpovim raciom na tri prethodne godine',
         hint: 'Funkciju sharpe primenite na svaku kolonu tabele trening_god, pa izaberite kolonu sa najvećom vrednošću.'},
-      resultLabel: 'Rezultat u svesci na SPY, od 2019',
+      resultLabel: 'Rezultat na SPY, od 2019',
       result: `             walk-forward  uvek 20/2  kupi i drži
 godišnji prinos   ${D.wf['uzi-3'].metrike.god.toFixed(3).padStart(8)}  ${D.wfRef.knjiga.metrike.god.toFixed(3).padStart(9)}  ${D.wfRef.bh.metrike.god.toFixed(3).padStart(11)}
 Sharpe            ${D.wf['uzi-3'].metrike.sharpe.toFixed(3).padStart(8)}  ${D.wfRef.knjiga.metrike.sharpe.toFixed(3).padStart(9)}  ${D.wfRef.bh.metrike.sharpe.toFixed(3).padStart(11)}
@@ -487,7 +487,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <h3>Tumačenje i zamke</h3>
       <div class="lk-zamka"><p><strong>Test se gleda jednom.</strong> Ako posle pogleda na test promenite mrežu, merilo ili period, test je postao deo treninga. Svaki takav krug povećava broj pokušaja, a rezultat na testu postaje sve manje pošten.</p></div>
       <div class="lk-zamka"><p><strong>Šarpov racio umesto prinosa.</strong> Kada bi funkcija cilja bila samo prinos, optimizacija bi birala najrizičnija pravila. Šarpov racio meri prinos po jedinici rizika, ali i on ima standardnu grešku, pa razlike manje od nje ne razlikuju pravila.</p></div>
-      <div class="lk-zamka"><p><strong>Nedozvoljene kombinacije.</strong> Kod MACD brzi prosek mora biti kraći od sporog. U svesci takve kombinacije dobijaju NaN ili −9, a ne nulu, da ih izbor nikada ne bi proglasio najboljim.</p></div>
+      <div class="lk-zamka"><p><strong>Nedozvoljene kombinacije.</strong> Kod MACD brzi prosek mora biti kraći od sporog. Takve kombinacije dobijaju NaN ili −9, a ne nulu, da ih izbor nikada ne bi proglasio najboljim.</p></div>
 
       ${renderSveska(12)}
     </div>`;
@@ -507,7 +507,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <p>U prethodnom delu izbor je napravljen jednom, na jednoj podeli i na mreži od 77 polja. Ovde se pretraga širi na prostor koji je prevelik za punu mrežu, a zatim se izbor proverava na više načina, od kojih poslednji ponavlja podelu kroz vreme.</p>
 
       <h3>Genetski algoritam</h3>
-      <p>MACD ima tri parametra. Za brzi prosek od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima ${tex(R`29 \cdot 91 \cdot 29 = 76.531`)} kombinaciju. Genetski algoritam pretražuje taj prostor populacijom od ${tex('N')} jedinki. U svakoj generaciji računa fitnes ${tex(R`\hat S(\theta_i; T_{\text{trening}})`)}, zadržava bolju polovinu, a drugu polovinu popunjava decom. Dete svaki parametar uzima od jednog od dva roditelja sa verovatnoćom 1/2 i zatim ga sa verovatnoćom ${tex(R`p_m`)} zamenjuje nasumičnom vrednošću. Posle ${tex('G')} generacija broj pokretanja je najviše ${tex(R`N \cdot G`)}, u svesci ${tex(R`20 \cdot 15 = 300`)}.</p>
+      <p>MACD ima tri parametra. Za brzi prosek od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima ${tex(R`29 \cdot 91 \cdot 29 = 76.531`)} kombinaciju. Genetski algoritam pretražuje taj prostor populacijom od ${tex('N')} jedinki. U svakoj generaciji računa fitnes ${tex(R`\hat S(\theta_i; T_{\text{trening}})`)}, zadržava bolju polovinu, a drugu polovinu popunjava decom. Dete svaki parametar uzima od jednog od dva roditelja sa verovatnoćom 1/2 i zatim ga sa verovatnoćom ${tex(R`p_m`)} zamenjuje nasumičnom vrednošću. Posle ${tex('G')} generacija broj pokretanja je najviše ${tex(R`N \cdot G`)}, na primer ${tex(R`20 \cdot 15 = 300`)}.</p>
       <p>Bajesova optimizacija, na primer biblioteka Optuna, pamti sve dosadašnje pokušaje i sledeći postavlja tamo gde očekuje dobar rezultat ili gde još malo zna. Svi postupci pretrage rade samo na treningu i zato svi nose istu pristrasnost izbora, koja raste sa brojem isprobanih kombinacija.</p>
       ${figure(fig4)}
       <p>Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi 19/60/16, 26/36/30 i 24/89/24, sa Šarpovim raciom na treningu od 0,80 u sva tri slučaja. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.</p>

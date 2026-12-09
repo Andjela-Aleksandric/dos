@@ -199,29 +199,23 @@ function bindChapter(item,key) {
 }
 
 function renderClassicSteps(item,key) {
-  const text=[...item.text,...(item.addedTheory||[])].map(p=>`<p>${esc(p)}</p>`).join('');
+  const text=[...item.text,...(item.addedTheory||[])].map(p=>`<p>${akcent(p)}</p>`).join('');
   const blocks=[];
   if (item.pythonTerm) {
     blocks.push(['Ideja', text+renderAcademicNotes(item.sourceKey)]);
     const extra=dopunaTeorija(item.sourceKey);
     if (extra) blocks.push(['Pojmovi i formule', extra]);
-    const worked=dopunaPrimer(item.sourceKey);
-    if (worked) blocks.push(['Primer korak po korak', worked]);
     blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)+dopunaCitanje(item.sourceKey)]);
-    const example=renderSlucaj(item.sourceKey);
-    if (example) blocks.push(['Primeri', example]);
   } else {
     blocks.push(['Ideja', text]);
     const lessonFormula=renderLessonFormula(item.sourceKey,key);
     const duplicateLine=dopunaDeo(item.sourceKey).formule?.length&&lessonFormula.startsWith('<p class="paper-line">');
     const theory=dopunaTeorija(item.sourceKey)+renderAcademicNotes(item.sourceKey)+(duplicateLine?'':lessonFormula);
     if (theory.trim()) blocks.push(['Pojmovi i formule', theory]);
-    blocks.push(['Primer korak po korak', `<p class="practical">${esc(item.example)}</p>${item.table?renderTable(item.table,item.title):''}${dopunaPrimer(item.sourceKey)}`]);
+    if (item.example || item.table) blocks.push(['Brojčani primer', `${item.example?`<p class="practical">${fmt(item.example)}</p>`:''}${item.table?renderTable(item.table,item.title):''}`]);
     const lab=[renderChart(item.chart,key),renderLab(item.lab,key),item.marketLab?renderMarketLab():'',item.bookLab?renderBookLab(key):'',
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
     if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
-    const praksa=(typeof praksaPrimeri!=='undefined'&&praksaPrimeri[item.sourceKey])||[];
-    blocks.push(['Primeri', `${praksa.length?`<div class="pg-practice">${praksa.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}${renderSlucaj(item.sourceKey)}`]);
   }
   return pgStepList(blocks,key);
 }

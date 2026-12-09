@@ -2,7 +2,7 @@
 Object.assign(dopuna, {
   '1-1/c2': {
     teorija: [
-      'Neto dobit se računa po načelu nastanka poslovnog događaja, pa prihod ulazi u bilans uspeha kada je roba isporučena, bez obzira na to da li je kupac platio. Operativni novčani tok (CFO) pokazuje koliko je gotovine zaista ušlo iz poslovanja, pa se do njega dolazi tako što se neto dobit koriguje za nenovčane stavke, kao što je amortizacija, i za promene radnog kapitala.',
+      'Neto dobit se računa po načelu nastanka poslovnog događaja, pa prihod ulazi u bilans uspeha kada je roba isporučena, bez obzira na to da li je kupac platio. Operativni novčani tok (eng. Cash Flow from Operations, CFO) pokazuje koliko je gotovine zaista ušlo iz poslovanja, pa se do njega dolazi tako što se neto dobit koriguje za nenovčane stavke, kao što je amortizacija, i za promene radnog kapitala.',
       'Rast potraživanja i zaliha vezuje gotovinu, pa smanjuje CFO, dok rast obaveza prema dobavljačima privremeno oslobađa gotovinu. Kada kompanija dugo prijavljuje rastuću dobit, a CFO zaostaje, to je znak da se dobit ne pretvara u novac, što je jedno od najvažnijih upozorenja u analizi finansijskih izveštaja.'
     ],
     formule: [
@@ -58,7 +58,7 @@ Object.assign(dopuna, {
   },
   '1-1/c4': {
     teorija: [
-      'Rast gotovine u bilansu stanja ne znači sam po sebi da je poslovanje uspešno, jer gotovina može da raste i zbog novog kredita ili emisije akcija. Zato se izveštaj o novčanim tokovima čita po delovima, a pitanje „ko je finansirao rast“ svodi se na poređenje operativnog i slobodnog novčanog toka sa finansijskim tokovima.',
+      'Rast gotovine u bilansu stanja ne znači sam po sebi da je poslovanje uspešno, jer gotovina može da raste i zbog novog kredita ili emisije akcija. Zato se izveštaj o novčanim tokovima čita po delovima, a pitanje ko je finansirao rast svodi se na poređenje operativnog i slobodnog novčanog toka sa finansijskim tokovima.',
       'Kada kompanija ima negativan FCF, a gotovina ipak raste, razliku je morao da pokrije neko spolja, banka ili akcionari. Takav model je održiv samo dok su ulaganja isplativa i dok je finansiranje dostupno, pa analitičar proverava da li rast prihoda prati rast CFO-a i kako se kreće neto dug.'
     ],
     formule: [
@@ -101,13 +101,13 @@ Object.assign(dopuna, {
     citanje: [
       'Forward P/E pokazuje koliko godina prognozirane zarade plaćate kroz cenu akcije.',
       'Povećajte cenu i uočite da oba pokazatelja rastu linearno, a povećajte prognozirani EPS i uočite da oba opadaju.',
-      'Promenite samo stopu rasta i pratite PEG. Isti Forward P/E može biti „jeftin“ ili „skup“ u zavisnosti od pretpostavljenog rasta.'
+      'Promenite samo stopu rasta i pratite PEG. Isti Forward P/E može biti jeftin ili skup u zavisnosti od pretpostavljenog rasta.'
     ]
   },
   '1-2/c3': {
     teorija: [
       'ROE meri koliko neto dobiti kompanija ostvaruje na kapital akcionara, ali se može veštački povećati zaduživanjem, jer manji kapital uz istu dobit daje viši ROE. Zato se uz ROE prati i ROIC, koji meri prinos na ukupan uloženi kapital, sopstveni i pozajmljeni, nezavisno od načina finansiranja.',
-      'Kompanija stvara vrednost samo kada je ROIC veći od prosečne cene kapitala (WACC), odnosno kada zarađuje više nego što koštaju izvori finansiranja. Rast kompanije sa ROIC-om ispod WACC-a uništava vrednost, jer svaki novi uloženi dinar donosi manje nego što košta.'
+      'Kompanija stvara vrednost samo kada je ROIC veći od prosečne cene kapitala (eng. Weighted Average Cost of Capital, WACC), odnosno kada zarađuje više nego što koštaju izvori finansiranja. Rast kompanije sa ROIC-om ispod WACC-a uništava vrednost, jer svaki novi uloženi dinar donosi manje nego što košta.'
     ],
     formule: [
       ['ROE', 'ROE = neto dobit / prosečan kapital'],
@@ -168,7 +168,7 @@ Object.assign(dopuna, {
     ],
     primer: {
       naslov: 'Koliki pad je već u ceni',
-      uvod: 'Akcija vredi 50, očekivani slobodni novčani tok vlasnicima kapitala (FCFE) po akciji naredne godine iznosi 6, a zahtevani prinos na akciju 10%.',
+      uvod: 'Akcija vredi 50, očekivani slobodni novčani tok vlasnicima kapitala (eng. Free Cash Flow to Equity, FCFE) po akciji naredne godine iznosi 6, a zahtevani prinos na akciju 10%.',
       koraci: [
         'P/FCF iznosi oko 8,3, što izgleda vrlo jeftino.',
         'Implicirani rast je g = 10% − 6/50 = −2%, što je trajni pad FCFE-a od 2% godišnje koji opravdava cenu od 50 uz pretpostavke modela.',
@@ -179,226 +179,10 @@ Object.assign(dopuna, {
     }
   }
 });
-Object.assign(praksaSlucaj, {
-  '1-1/c2': {
-    naslov: 'Rekordna dobit, sve manje gotovine',
-    situacija: 'Kompanija četiri godine zaredom prijavljuje rast neto dobiti, a investitor kupuje akcije oslanjajući se samo na bilans uspeha.',
-    vizual: {
-      tip: 'linije', jedinica: 'mil. €', x: ['2021', '2022', '2023', '2024'],
-      serije: [
-        {ime: 'Neto dobit', uloga: 'greska', vrednosti: [40, 46, 53, 61]},
-        {ime: 'Operativni novčani tok (CFO)', uloga: 'ispravno', vrednosti: [42, 38, 30, 18]}
-      ],
-      opis: 'Razlika između dobiti i CFO-a raste, jer se prodaja sve sporije naplaćuje.'
-    },
-    greska: {naslov: 'Oslanjanje samo na dobit', tekst: 'Rast dobiti tumači se kao jačanje poslovanja, iako se sve veći deo prihoda zadržava u potraživanjima i zalihama.'},
-    ispravno: {naslov: 'Poređenje dobiti i CFO-a', tekst: 'Prati se odnos CFO / neto dobit kroz više godina. Pad ispod 1 koji traje više godina razlog je za detaljnu analizu radnog kapitala.'},
-    pouka: 'Dobit koja se ne pretvara u gotovinu ne može dugoročno da finansira ni rast ni dividende.'
-  },
-  '1-1/c3': {
-    naslov: 'Visok FCF zbog smanjenih ulaganja',
-    situacija: 'Kompanija prijavljuje FCF od 120 miliona i FCF prinos od 6%, ali ulaže svega 60 miliona, odnosno dve trećine amortizacije od 90 miliona.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'mil. €',
-      stavke: [
-        {oznaka: 'Prijavljeni FCF', vrednost: 120, uloga: 'greska'},
-        {oznaka: 'Održivi FCF (CapEx = amortizacija)', vrednost: 90, uloga: 'ispravno'}
-      ],
-      opis: 'Kada se CapEx podigne na nivo amortizacije, slobodni tok je za četvrtinu manji.'
-    },
-    greska: {naslov: 'FCF bez provere ulaganja', tekst: 'Visok FCF tumači se kao snaga, iako potiče od odlaganja ulaganja koja će kasnije morati da se nadoknade.'},
-    ispravno: {naslov: 'Normalizovani FCF', tekst: 'CapEx se poredi sa amortizacijom kroz više godina, a za vrednovanje se koristi održivi FCF.'},
-    pouka: 'Slobodni novčani tok je pouzdan pokazatelj samo ako je CapEx dovoljan da se sačuva postojeća imovina.'
-  },
-  '1-1/c4': {
-    naslov: 'Gotovina koja je pozajmljena',
-    situacija: 'Menadžment ističe da je gotovina porasla sa 40 na 55 miliona, a u istoj godini kompanija je uzela kredit od 50 miliona.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'mil. €',
-      stavke: [
-        {oznaka: 'Početna gotovina', vrednost: 40, uloga: 'osnova'},
-        {oznaka: 'Završna gotovina prijavljena', vrednost: 55, uloga: 'greska'},
-        {oznaka: 'Završna gotovina bez kredita', vrednost: 5, uloga: 'ispravno'}
-      ],
-      opis: 'Bez novog kredita gotovina bi pala na 5 miliona, jer je FCF bio negativan.'
-    },
-    greska: {naslov: 'Rast gotovine kao dokaz uspeha', tekst: 'Posmatra se samo stanje gotovine, bez pitanja odakle je novac došao.'},
-    ispravno: {naslov: 'Obračun po izvorima', tekst: 'Promena gotovine se razlaže na FCF, zaduživanje, emisije i dividende, pa se vidi da je rast finansiran kreditom.'},
-    pouka: 'Uvek pitajte ko je finansirao rast gotovine, poslovanje ili poverioci.'
-  },
-  '1-2/c1': {
-    naslov: 'Jeftina akcija po P/E, skupa po rastu',
-    situacija: 'Akcija B ima Forward P/E 15, a akcija A 20, pa investitor bira B kao jeftiniju, ne gledajući očekivani rast zarade.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'PEG',
-      stavke: [
-        {oznaka: 'Akcija B · P/E 15, rast 5%', vrednost: 3, uloga: 'greska'},
-        {oznaka: 'Akcija A · P/E 20, rast 20%', vrednost: 1, uloga: 'ispravno'}
-      ],
-      opis: 'Kada se P/E podeli stopom rasta, akcija A je povoljnija.'
-    },
-    greska: {naslov: 'Racio bez pretpostavki', tekst: 'Niži P/E smatra se automatski boljim, iako odražava i znatno sporiji rast zarade.'},
-    ispravno: {naslov: 'Racio uz rast i rizik', tekst: 'P/E se tumači zajedno sa očekivanim rastom, kvalitetom zarade i rizikom, a pretpostavka o rastu se proverava.'},
-    pouka: 'Racio vrednovanja je sažetak očekivanja tržišta, pa ga čitajte zajedno sa tim očekivanjima.'
-  },
-  '1-2/c3': {
-    naslov: 'Visok ROE iz zaduživanja',
-    situacija: 'Kompanija ima ROE od 30%, pa izgleda kao odlična investicija, ali je veći deo imovine finansiran dugom.',
-    vizual: {
-      tip: 'stubovi', jedinica: '%',
-      stavke: [
-        {oznaka: 'ROE', vrednost: 30, uloga: 'greska'},
-        {oznaka: 'ROIC', vrednost: 7, uloga: 'ispravno'},
-        {oznaka: 'WACC', vrednost: 9, uloga: 'osnova'}
-      ],
-      opis: 'Prinos na ukupan uloženi kapital je ispod cene kapitala, iako je ROE visok.'
-    },
-    greska: {naslov: 'ROE bez strukture finansiranja', tekst: 'Visok ROE posledica je malog kapitala i velike poluge, a ne profitabilnog poslovanja.'},
-    ispravno: {naslov: 'ROIC naspram WACC-a', tekst: 'Proverava se da li prinos na sav uloženi kapital prelazi njegovu cenu. Ovde je ROIC 7%, a WACC 9%, pa kompanija uništava vrednost.'},
-    pouka: 'Poluga može da napumpa ROE, ali ne može da stvori vrednost koju poslovanje ne zarađuje.'
-  },
-  '1-4/c1': {
-    naslov: 'Prihodi rastu, naplata stoji',
-    situacija: 'Prihodi kompanije rastu oko 10% godišnje, a analitičar ne proverava koliko se od toga zaista naplaćuje.',
-    vizual: {
-      tip: 'linije', jedinica: 'indeks', x: ['2021', '2022', '2023', '2024'],
-      serije: [
-        {ime: 'Prihodi', uloga: 'greska', vrednosti: [100, 108, 118, 130]},
-        {ime: 'Naplata od kupaca', uloga: 'ispravno', vrednosti: [100, 104, 103, 99]}
-      ],
-      opis: 'Razlika između prihoda i naplate gomila se u potraživanjima, a prosečno vreme naplate raste sa 55 na 83 dana.'
-    },
-    greska: {naslov: 'Rast prihoda bez provere naplate', tekst: 'Rast prihoda prihvata se kao dokaz tražnje, iako može poticati od dužih rokova plaćanja ili prodaje slabijim kupcima.'},
-    ispravno: {naslov: 'DSO i indeks potraživanja', tekst: 'Kroz više godina prate se DSO, odnos potraživanja i prihoda i kašnjenja u naplati, uz poređenje sa konkurentima.'},
-    pouka: 'Prihod postaje vredan tek kada se naplati.'
-  },
-  '3-1/c2': {
-    naslov: 'Kupovina na svakom padu „jeftine“ akcije',
-    situacija: 'Akcija ima nizak P/FCF, pa je investitor dokupljuje na svakom padu, uveren da je tržište potcenjuje.',
-    vizual: {
-      tip: 'linije', jedinica: 'indeks', xIme: 'Kvartal', x: ['1', '2', '3', '4', '5', '6'],
-      serije: [
-        {ime: 'Cena akcije', uloga: 'greska', vrednosti: [100, 92, 82, 74, 66, 60]},
-        {ime: 'Slobodni novčani tok', uloga: 'ispravno', vrednosti: [100, 88, 77, 67, 59, 52]}
-      ],
-      opis: 'Cena pada, ali slobodni tok pada još brže, pa akcija postaje skuplja, a ne jeftinija.'
-    },
-    greska: {naslov: 'Nizak racio kao dokaz potcenjenosti', tekst: 'Pad cene se tumači kao prilika, iako tržište ispravno predviđa trajni pad zarade.'},
-    ispravno: {naslov: 'Implicirani rast i održivost', tekst: 'Izračuna se koju stopu rasta implicira cena i proveri da li su marže, prihodi i konkurentska pozicija stabilni.'},
-    pouka: 'Akcija nije jeftina zato što je pala, već samo ako je cena niža od vrednosti budućih novčanih tokova.'
-  }
-});
-Object.assign(praksaSlucaj2, {
-  '1-1/c2': {
-    naslov: 'Kada je novčani tok bolji od dobiti',
-    situacija: 'Kompanija prijavljuje pad dobiti zbog velike amortizacije nove fabrike. Tržište reaguje padom cene.',
-    vizual: {
-      tip: 'linije', jedinica: 'mil. din.', xIme: 'Godina', x: ['1', '2', '3', '4'],
-      serije: [
-        {ime: 'Neto dobit', uloga: 'greska', vrednosti: [40, 34, 31, 36]},
-        {ime: 'Novčani tok iz poslovanja', uloga: 'ispravno', vrednosti: [48, 55, 62, 68]}
-      ],
-      opis: 'Dobit pada zbog troška koji nije odliv gotovine, a novac iz poslovanja stalno raste.'
-    },
-    greska: {naslov: 'Prodaja na naslovu', tekst: 'Investitor prodaje akciju zbog pada dobiti, ne gledajući da je pad posledica računovodstvenog troška.'},
-    ispravno: {naslov: 'Čitanje sva tri izveštaja', tekst: 'Razlika između CFO i dobiti potiče od amortizacije. Fabrika radi i donosi novac, pa je pad cene prilika, a ne upozorenje.'},
-    tok: [
-      {i: 2, naslov: 'Pad dobiti', tekst: 'Dobit pada na 34, a novčani tok iz poslovanja raste na 55, a razlika potiče od amortizacije nove investicije.'},
-      {i: 3, naslov: 'Rast gotovine', tekst: 'Novčani tok je dvostruko veći od dobiti, pa proverite da li razlika potiče od nenovčanih troškova, kao u ovom slučaju, ili od jednokratnih priliva.'},
-      {i: 4, naslov: 'Oporavak', tekst: 'Dobit raste na 36 i tržište menja procenu kompanije.'}
-    ]
-  },
-  '1-2/c1': {
-    naslov: 'Niski P/E ciklične kompanije',
-    situacija: 'Čeličana ima P/E od 5 na vrhuncu ciklusa, jer je dobit izuzetno visoka. Investitor je smatra najjeftinijom akcijom u sektoru.',
-    vizual: {
-      tip: 'linije', jedinica: 'vrednost', xIme: 'Godina', x: ['1', '2', '3', '4', '5', '6'],
-      serije: [
-        {ime: 'P/E', uloga: 'greska', vrednosti: [12, 8, 5, 9, 28, 14]},
-        {ime: 'Cena (indeks)', uloga: 'osnova', vrednosti: [60, 85, 100, 72, 48, 55]}
-      ],
-      oznake: [{i: 2, serija: 0, tekst: 'najniži P/E', uloga: 'greska'}],
-      opis: 'Kod cikličnih kompanija najniži P/E se javlja na vrhu ciklusa, kada je dobit privremeno najveća.'
-    },
-    greska: {naslov: 'P/E na vrhuncu dobiti', tekst: 'Kupovina na P/E od 5 je kupovina po najvišoj ceni ciklusa. Kada dobit padne, cena pada više od 50%.'},
-    ispravno: {naslov: 'Normalizovana dobit', tekst: 'Za ciklične kompanije koristite prosečnu dobit kroz ceo ciklus ili cenu u odnosu na knjigovodstvenu vrednost.'},
-    tok: [
-      {i: 2, naslov: 'Rast ciklusa', tekst: 'Dobit raste brže od cene akcije, pa P/E opada.'},
-      {i: 3, naslov: 'Vrh', tekst: 'P/E od 5 izgleda povoljno, iako je cena na svom maksimumu.'},
-      {i: 5, naslov: 'Dno ciklusa', tekst: 'Dobit je gotovo nestala, pa P/E raste na 28 i akcija izgleda skupo upravo kada je najjeftinija.'},
-      {i: 6, naslov: 'Pravilo', tekst: 'Kod cikličnih kompanija tumačite P/E obrnuto i uvek proverite u kom delu ciklusa je sektor.'}
-    ]
-  }
-});
-Object.assign(praksaTok, {
-  '1-1/c2': [
-    {i: 2, naslov: 'Prva razlika', tekst: 'Neto dobit raste na 46, dok novčani tok iz poslovanja pada na 38.'},
-    {i: 3, naslov: 'Razlika raste', tekst: 'Dobit dostiže 53, a novčani tok pada na 30, jer potraživanja i zalihe rastu brže od prodaje.'},
-    {i: 4, naslov: 'Upozorenje', tekst: 'Odnos novčanog toka i dobiti pada na 0,3, pa pre bilo kakve kupovine proverite DSO, zalihe i eventualne promene u priznavanju prihoda.'}
-  ],
-  '1-1/c3': [
-    {i: 1, naslov: 'Prijavljeni FCF', tekst: 'Novčani tok iz poslovanja od 180 miliona umanjen za kapitalne izdatke od 60 miliona daje slobodni novčani tok od 120 miliona.'},
-    {i: 2, naslov: 'Održivi FCF', tekst: 'Ako se kapitalni izdaci izjednače sa amortizacijom od 90 miliona, koliko je potrebno za održavanje imovine, FCF iznosi 90 miliona, a FCF prinos 4,5% umesto 6%.'}
-  ],
-  '1-1/c4': [
-    {i: 1, naslov: 'Početak godine', tekst: 'Kompanija ima 40 miliona gotovine.'},
-    {i: 2, naslov: 'Kraj godine', tekst: 'Gotovina je porasla na 55 miliona, što menadžment predstavlja kao uspeh.'},
-    {i: 3, naslov: 'Bez kredita', tekst: 'Slobodni novčani tok je bio negativan i iznosio −25 miliona, a dividenda 10 miliona, pa bi bez kredita gotovina pala na 5 miliona. Rast gotovine je zapravo finansiran kreditom od 50 miliona.'}
-  ],
-  '1-2/c1': [
-    {i: 1, naslov: 'Akcija B', tekst: 'P/E od 15 uz očekivani rast dobiti od 5% daje PEG od 3.'},
-    {i: 2, naslov: 'Akcija A', tekst: 'P/E od 20 uz rast od 20% daje PEG od 1, pa je akcija A povoljnija ako verujete u prognozu rasta. Pre odluke ipak proverite koliko je taj rast održiv.'}
-  ],
-  '1-2/c3': [
-    {i: 1, naslov: 'ROE', tekst: 'Prinos na kapital od 30% izgleda odlično, ali je posledica male osnovice sopstvenog kapitala i velikog zaduženja.'},
-    {i: 2, naslov: 'ROIC', tekst: 'Prinos na ukupan uloženi kapital iznosi samo 7%.'},
-    {i: 3, naslov: 'WACC', tekst: 'Prosečna cena kapitala iznosi 9%, pa svaki uloženi dinar donosi dva procentna poena manje nego što košta i kompanija uništava vrednost.'}
-  ],
-  '1-4/c1': [
-    {i: 2, naslov: 'Prva godina', tekst: 'Prihodi rastu 8%, a naplata samo 4%.'},
-    {i: 3, naslov: 'Razilaženje', tekst: 'U odnosu na početni period prihodi su veći za 18%, a naplata za samo 3%.'},
-    {i: 4, naslov: 'Upozorenje', tekst: 'Prihodi su veći za 30%, a naplata je manja za 1%, dok je DSO porastao sa 55 na 83 dana. Proverite ko su novi kupci i pod kojim rokovima plaćanja posluju.'}
-  ],
-  '3-1/c2': [
-    {i: 2, naslov: 'Prvi pad', tekst: 'Cena pada 8%, a slobodni novčani tok 12%, pa je akcija u odnosu na FCF zapravo poskupela.'},
-    {i: 4, naslov: 'Dokupljivanje', tekst: 'Investitor dokupljuje na 74, iako je FCF već pao na 67.'},
-    {i: 6, naslov: 'Kraj', tekst: 'Cena je na 60, a FCF na 52. Pre dokupljivanja zato proverite da li se pogoršava sama zarada kompanije, a ne samo cena akcije.'}
-  ]
-});
-Object.assign(praksaPrimeri, {
-  '1-1/c2': [
-    'Kreditni analitičari u bankama gotovo uvek počinju od izveštaja o novčanim tokovima, a ne od bilansa uspeha, jer se kredit otplaćuje iz gotovine, a ne iz dobiti. Firma koja godinama prikazuje dobit, a ima negativan operativni novčani tok, ulazi u posebnu kategoriju rizika.',
-    'Investitori na isti način proveravaju kvalitet zarade, pa ako je odnos operativnog novčanog toka i neto dobiti dugoročno blizu 1 ili veći, dobit se smatra kvalitetnom, a ako je stalno znatno manji, potrebno je ispitati potraživanja i zalihe.'
-  ],
-  '1-1/c3': [
-    'Slobodni novčani tok je osnova za isplatu dividendi i otkup akcija, pa analitičari prate odnos isplaćenih dividendi i FCF-a, jer kompanija koja isplaćuje više od slobodnog novčanog toka finansira dividende zaduživanjem ili smanjenjem gotovine, što dugoročno nije održivo.',
-    'U vrednovanju putem diskontovanih novčanih tokova (DCF) upravo se projektovani FCF diskontuje na sadašnju vrednost, pa svaka greška u proceni održivog FCF-a direktno utiče na procenu vrednosti kompanije.'
-  ],
-  '1-1/c4': [
-    'Studije slučaja poput ove deo su svakodnevnog rada analitičara pri proceni kompanija pre izdavanja obveznica ili odobravanja kredita. Posebna pažnja posvećuje se situacijama u kojima rast gotovine potiče od novog duga, jer menadžment u saopštenjima često ističe rast gotovine bez objašnjenja njenog izvora.',
-    'Revizori i regulatori rast potraživanja brži od rasta prihoda tretiraju kao jedan od standardnih signala za dodatnu proveru priznavanja prihoda.'
-  ],
-  '1-2/c1': [
-    'P/E je najčešće citiran pokazatelj vrednovanja u finansijskoj štampi i izveštajima brokera, pa se indeksi i sektori redovno porede po prosečnom P/E. Iskusni analitičari, međutim, uvek proveravaju da li je P/E izračunat na prošloj ili očekivanoj zaradi, jer razlika u ciklusu može biti velika.',
-    'PEG je postao popularan kao alat za izbor akcija rasta. Investitori traže kompanije sa PEG ispod 1, smatrajući da tržište tada nedovoljno ceni rast, ali uz obaveznu proveru kvaliteta i održivosti tog rasta.'
-  ],
-  '1-2/c3': [
-    'Investitori poput Vorena Bafeta ističu da je dugoročno visok povrat na kapital uz nisku zaduženost jedan od najpouzdanijih znakova kvalitetne kompanije, a DuPont analiza u praksi služi upravo tome da se proveri da li visok ROE potiče iz marže i obrta ili iz poluge.',
-    'Konsultantske kuće i korporativni finansijski timovi koriste razliku između ROIC i WACC kao meru stvaranja vrednosti pri odlučivanju o novim investicijama i akvizicijama.'
-  ],
-  '1-4/c1': [
-    'Mnogi poznati računovodstveni skandali otkriveni su upravo analizom radnog kapitala, kada su potraživanja i zalihe rasli mnogo brže od prihoda, dok je operativni novčani tok zaostajao za dobiti. Analitičari koji su pratili DSO i obrt zaliha uočili su probleme pre zvaničnih objava.',
-    'U svakodnevnoj praksi kratkoročni investitori prate i promenu DSO iz kvartala u kvartal, jer nagli rast može najaviti slabiju naplatu ili agresivnije uslove prodaje.'
-  ],
-  '3-1/c2': [
-    'Zamke vrednosti česte su u industrijama koje prolaze kroz strukturne promene, kao što su tradicionalni mediji, maloprodaja koju potiskuje internet trgovina ili proizvođači tehnologije koja zastareva. Akcije takvih kompanija godinama mogu izgledati jeftino po P/E, dok zarada i dalje opada.',
-    'Investitori koji traže potcenjene kompanije zato uz nizak multiplikator uvek traže i katalizator, odnosno konkretan događaj ili promenu koja bi mogla da zatvori razliku između cene i vrednosti.'
-  ]
-});
 Object.assign(academicNotes, {
  '1-1/c2':[
   ['Ista prodaja kroz tri izveštaja','Prodaja na odloženo plaćanje istovremeno povećava prihod i potraživanja, dok kasnija naplata menja samo strukturu aktive i operativni novčani tok. U indirektnoj metodi rast potraživanja od 35 smanjuje CFO za 35 kada su ostale stavke nepromenjene. Pri poređenju različitih kompanija proverite i kako su klasifikovane kamate, zakupi i ostali novčani tokovi.'],
-  ['Od slobodnog toka do vrednosti','Razlika CFO − gotovinski CapEx koristan je prvi korak u proceni slobodnog novčanog toka. Pri vrednovanju se slobodni novčani tok firme (FCFF) diskontuje ponderisanim troškom kapitala (WACC), a slobodni novčani tok vlasnika (FCFE) troškom sopstvenog kapitala. Ključno je proveriti da trošak finansiranja nije obuhvaćen dva puta, jednom u novčanom toku, a drugi put u diskontnoj stopi.']
+  ['Od slobodnog toka do vrednosti','Razlika CFO − gotovinski CapEx koristan je prvi korak u proceni slobodnog novčanog toka. Pri vrednovanju se slobodni novčani tok firme (eng. Free Cash Flow to the Firm, FCFF) diskontuje ponderisanim troškom kapitala, a slobodni novčani tok vlasnika kapitala troškom sopstvenog kapitala. Ključno je proveriti da trošak finansiranja nije obuhvaćen dva puta, jednom u novčanom toku, a drugi put u diskontnoj stopi.']
  ],
  '1-2/c1':[
   ['Analiza osetljivosti umesto jedne cene','Umesto jedne procene vrednosti napravite matricu za EPS od 3, 4 i 5 i P/E od 12, 15 i 18, pa ćete dobiti raspon od 36 do 90. Zatim navedite podatak koji najviše menja procenu zarade i podatak koji bi promenio opravdani multiplikator. Kada se kompanije razlikuju po zaduženosti i CapEx-u, uporedite i pokazatelj EV/EBITDA uz novčane tokove.']
@@ -426,4 +210,3 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
-spojiTok();

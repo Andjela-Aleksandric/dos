@@ -3,6 +3,23 @@ function escapeHtml(value) {
   return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 }
 const esc = escapeHtml;
+/* Tekst sa isticanjem: **podebljano** postaje strong, a ostalo se i dalje bezbedno izbegava. */
+/* Formule: x_abc postaje pravi podindeks, osim u programskom kodu */
+function formulaHtml(value) {
+  const t = String(value);
+  if (/[A-Za-z]\.[a-z_]+\(|\[[^\]]*:[^\]]*\]/.test(t)) return esc(t);
+  return esc(t).replace(/([A-Za-zμσθα′*]+)_([A-Za-zčćšžđČĆŠŽĐ0-9]+(?:\/[A-Za-zčćšžđ]+)?(?:_[A-Za-zčćšžđ]+)*)/g,
+    (m, a, b) => a + '<sub>' + b.replace(/_/g, ' ') + '</sub>');
+}
+function fmt(value) { return esc(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+/* Ako autor nije ručno istakao pojam, ističe se pojam koji paragraf definiše na samom početku. */
+function akcent(value) {
+  const t = String(value);
+  if (t.includes('**')) return fmt(t);
+  const m = t.match(/^([A-ZČĆŽŠĐ][^.,;:()]{2,58}?)( (?:je|su|označava|označavaju|meri|predstavlja|predstavljaju|se naziva|pokazuje|opisuje|čini|čine|znači|računa se|nastaje|postoji|ima|imaju)\b)/);
+  if (m && m[1].split(' ').length <= 6) return '<strong>' + esc(m[1]) + '</strong>' + esc(t.slice(m[1].length));
+  return esc(t);
+}
 
 // podaci (stubovi), tržišta (sveće), strategije (meta)
 const modIkona = id => `<svg class="mod-ikona" viewBox="0 0 24 24" aria-hidden="true">${{

@@ -464,7 +464,7 @@ function renderFormulaRows(formulas = []) {
   const rows = formulas.map(([name, expression, note]) => `
     <div class="pg-formula">
       <span>${esc(name)}</span>
-      <div class="pg-formula-expression"><mark>${esc(expression)}</mark></div>
+      <div class="pg-formula-expression"><mark>${formulaHtml(expression)}</mark></div>
       ${note ? `<small>${esc(note)}</small>` : ''}
     </div>`).join('');
   return `<div class="pg-formulas">${rows}</div>`;
@@ -472,30 +472,30 @@ function renderFormulaRows(formulas = []) {
 
 function dopunaTeorija(k) {
   const d = dopunaDeo(k);
-  const paras = (d.teorija || []).map(p => `<p>${esc(p)}</p>`).join('');
+  const paras = (d.teorija || []).map(p => `<p>${akcent(p)}</p>`).join('');
   return paras + renderFormulaRows(d.formule);
 }
-function dopunaPrimer(k) {
-  const pr = dopunaDeo(k).primer;
-  if (!pr) return '';
-  return `<div class="pg-extra-example"><h4>${esc(pr.naslov || 'Još jedan primer')}</h4>${pr.uvod ? `<p>${esc(pr.uvod)}</p>` : ''}<ol>${pr.koraci.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${pr.zakljucak ? `<p>${esc(pr.zakljucak)}</p>` : ''}</div>`;
-}
+/* Dodatni primeri su uklonjeni, jer su ponavljali ono što teorija i simulacija već pokazuju. */
+function dopunaPrimer() { return ''; }
 function dopunaCitanje(k) {
   const c = dopunaDeo(k).citanje;
   if (!c?.length) return '';
   return `<div class="pg-reading"><h4>Kako da čitate rezultat</h4><ul>${c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
+/* Postupak po koracima ima smisla samo tamo gde se pravilo ili strategija zaista gradi korak po korak. */
+const postupakKljucevi = new Set(['termin-4', '2-5/c3', 'termin-11', 'termin-12', 'p12-trenddoji', 'p12-s1', 'p12-s2', 'p12-s3', 'p12-s4']);
 function renderSteps(item, key) {
   const st = item.steps;
-  const paras = xs => (xs || []).map(p => `<p>${esc(p)}</p>`).join('');
+  const paras = xs => (xs || []).map(p => `<p>${akcent(p)}</p>`).join('');
   const formulas = renderFormulaRows(st.formulas);
-  const guided = st.guided ? `<ol class="pg-guided">${st.guided.map(g => Array.isArray(g) ? `<li><strong>${esc(g[0])}</strong> ${esc(g[1])}</li>` : `<li>${esc(g)}</li>`).join('')}</ol>` : '';
+  const postupak = postupakKljucevi.has(item.sourceKey);
+  const guided = postupak && st.guided ? `<ol class="pg-guided">${st.guided.map(g => Array.isArray(g) ? `<li><strong>${esc(g[0])}</strong> ${fmt(g[1])}</li>` : `<li>${fmt(g)}</li>`).join('')}</ol>` : '';
   const widget = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].render(key.replace('/', '-') + '-' + j) : '').join('');
+  /* Dodatni tekst iz prakse ulazi u objašnjenje, a samo kod strategija ostaje kao zaseban deo sa rezultatima. */
+  const praksa = !postupak ? paras(st.practice) : '';
   return pgStepList([
-    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${esc(st.note)}</p>` : '')],
-    ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
-    ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
-    ['Primeri', paras(st.practice) + renderSlucaj(item.sourceKey)],
+    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
+    ['Primena i ilustracija', (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + dopunaCitanje(item.sourceKey) + (postupak ? paras(st.practice) : '')],
     ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);
 }

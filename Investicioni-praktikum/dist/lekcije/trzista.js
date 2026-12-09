@@ -2,7 +2,7 @@
 Object.assign(koraci, {
   'p5-forex': {
     theory: [
-      "Finansijska tržišta su organizovana mesta na kojima se susreću ponuda i tražnja za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.",
+      "Finansijska tržišta su organizovana mesta na kojima se susreću ponuda i tražnja za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (eng. Foreign Exchange, FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.",
       "FOREX je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji, od otvaranja azijsko-pacifičkih tržišta do zatvaranja njujorške sesije u petak.",
       "Valutni par izražava cenu bazne valute u kotiranoj, pa EUR/USD = 1,0850 znači da jedan evro košta 1,0850 dolara. Kupovina para (BUY) znači kupovinu bazne i istovremenu prodaju kotirane valute, dok prodaja (SELL) deluje obrnuto. Broker kotira dve cene. Bid je cena po kojoj prodajete, a Ask cena po kojoj kupujete, uz Ask > Bid. Njihova razlika čini spred, koji predstavlja neposredni trošak otvaranja pozicije.",
       "Dobit ili gubitak realizuje se tek zatvaranjem pozicije, dok je tokom trajanja pozicije samo nerealizovana. Pip je osnovna jedinica promene kursa i za većinu parova iznosi četvrtu decimalu (0,0001), dok za parove sa japanskim jenom iznosi drugu decimalu (0,01). Standardni lot obuhvata 100.000 jedinica bazne valute (mini 10.000, mikro 1.000).",
@@ -33,7 +33,7 @@ Object.assign(koraci, {
     theory: [
       'Nalog definiše instrument, količinu (lot), smer (BUY ili SELL), tip izvršenja i zaštitne nivoe. Tržišni nalog izvršava se odmah po tekućoj ceni, dok se čekajući nalozi aktiviraju tek kada cena dostigne zadati nivo. Limit nalozi (Buy Limit, Sell Limit) postavljaju se na povoljniji nivo od trenutne cene, a stop nalozi (Buy Stop, Sell Stop) na nepovoljniji nivo radi hvatanja proboja ili ograničenja gubitka.',
       'Pri izvršenju važno je na kojoj strani spreda se nalog proverava. Nalozi za kupovinu porede se sa Ask cenom (Bid + spred), a nalozi za prodaju sa Bid cenom, pa grafikon koji crta samo Bid cene može stvoriti utisak da nivo nije dostignut iako je Ask već aktivirao nalog.',
-      'Stop loss (SL) ograničava gubitak, a take profit (TP) zatvara poziciju sa dobitkom. Pri naglom kretanju ili jazu cene preko vikenda stop nalog se izvršava po prvoj dostupnoj ceni, a razlika između zadatog nivoa i cene izvršenja predstavlja proklizavanje (slippage).'
+      'Nalog za ograničenje gubitka (eng. Stop Loss, SL) ograničava gubitak, a nalog za ciljani profit (eng. Take Profit, TP) zatvara poziciju sa dobitkom. Pri naglom kretanju ili jazu cene preko vikenda stop nalog se izvršava po prvoj dostupnoj ceni, a razlika između zadatog nivoa i cene izvršenja predstavlja proklizavanje.'
     ],
     formulas: [
       ['Ask cena', 'Ask = Bid + spred · pip'],
@@ -103,7 +103,7 @@ stepWidgets.nalozi = {
     ['select', 'type', 'Tip naloga', [['bl', 'Buy Limit'], ['bs', 'Buy Stop'], ['sl', 'Sell Limit'], ['ss', 'Sell Stop']], 'bs'],
     ['range', 'level', 'Nivo naloga, pips od početne Bid cene', -60, 60, 2, 20, 'raw'],
     ['range', 'spread', 'Spred, pips', 0.5, 5, 0.5, 2, 'raw'],
-    ['check', 'gap', 'Ubacite jaz (gap) od 25 pipsa naniže na baru 30', false]
+    ['check', 'gap', 'Ubacite jaz od 25 pipsa naniže na baru 30', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Putanja cene i nivo naloga"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const rows = pgForexSeries(17, 60, {vol: 0.0007}), pip = 0.0001, base = rows[0][0];
@@ -128,7 +128,7 @@ stepWidgets.nalozi = {
       ['Ispravan položaj nivoa?', valid ? 'Da' : 'Ne, izvršio bi se odmah kao tržišni', valid ? 'pos' : 'neg'],
       ['Aktiviran na baru', at !== null ? String(at + 1) : 'nije aktiviran'], ['Cena izvršenja', fill !== null ? pgFix(fill, 5) : '-'],
       ['Proklizavanje', fill !== null ? pgFix(slip, 1) + ' pips' : '-', slip > 0.05 ? 'neg' : '']
-    ]) + `<p class="ta-feedback">Nalozi za kupovinu porede se sa Ask cenom (Bid + spred), a nalozi za prodaju sa Bid cenom. Ako bar otvori „preko“ zadatog nivoa, odnosno sa jazom, nalog se izvršava po ceni otvaranja, a ne po zadatom nivou, a razlika između te dve cene naziva se proklizavanje.</p>`;
+    ]) + `<p class="ta-feedback">Nalozi za kupovinu porede se sa Ask cenom (Bid + spred), a nalozi za prodaju sa Bid cenom. Ako bar otvori preko zadatog nivoa, odnosno sa jazom, nalog se izvršava po ceni otvaranja, a ne po zadatom nivou, a razlika između te dve cene naziva se proklizavanje.</p>`;
   })
 };
 Object.assign(dopuna, {
@@ -162,8 +162,8 @@ Object.assign(dopuna, {
   },
   'trzista-nalozi': {
     teorija: [
-      'Knjiga naloga je spisak svih aktivnih limitiranih naloga za kupovinu i prodaju, uređen po ceni. Najviša cena po kojoj neko želi da kupi naziva se najbolja ponuda za kupovinu (bid), a najniža cena po kojoj neko želi da proda najbolja ponuda za prodaju (ask), dok razlika između njih čini spred, koji predstavlja trošak trenutnog izvršenja.',
-      'Tržišni nalog se izvršava odmah, tako što „troši“ likvidnost iz knjige, počevši od najbolje cene. Ako je nalog veći od količine na najboljem nivou, izvršava se i na narednim, lošijim nivoima, pa prosečna cena izvršenja zavisi od dubine knjige. Ova pojava naziva se uticaj na cenu i posebno je izražena kod manje likvidnih hartija, kakve su mnoge akcije na Beogradskoj berzi.'
+      'Knjiga naloga je spisak svih aktivnih limitiranih naloga za kupovinu i prodaju, uređen po ceni. Najviša cena po kojoj neko želi da kupi naziva se najbolja ponuda za kupovinu (eng. bid), a najniža cena po kojoj neko želi da proda najbolja ponuda za prodaju (eng. ask), dok razlika između njih čini spred, koji predstavlja trošak trenutnog izvršenja.',
+      'Tržišni nalog se izvršava odmah, tako što troši likvidnost iz knjige, počevši od najbolje cene. Ako je nalog veći od količine na najboljem nivou, izvršava se i na narednim, lošijim nivoima, pa prosečna cena izvršenja zavisi od dubine knjige. Ova pojava naziva se uticaj na cenu i posebno je izražena kod manje likvidnih hartija, kakve su mnoge akcije na Beogradskoj berzi.'
     ],
     formule: [
       ['Spred', 'spred = Ask − Bid'],
@@ -219,7 +219,7 @@ Object.assign(dopuna, {
   'trzista-monetarno': {
     teorija: [
       'Referentna stopa utiče na uslove finansiranja, ali se promena na kredite i depozite prenosi različitom brzinom. Ako tržište poveća zahtevani prinos, uz iste novčane tokove cena obveznice pada. Reakcija akcija zavisi i od očekivane dobiti i od toga da li je odluka već bila ugrađena u cenu.',
-      'Veza između kamatne stope i cene obveznice je obrnuta i nelinearna. Osetljivost cene na promenu stope meri se trajanjem (duration), koje se može tumačiti kao prosečno vreme do prijema novčanih tokova, ponderisano njihovom sadašnjom vrednošću. Što je trajanje duže, to je cena osetljivija na promenu kamatnih stopa.'
+      'Veza između kamatne stope i cene obveznice je obrnuta i nelinearna. Osetljivost cene na promenu stope meri se trajanjem, koje se može tumačiti kao prosečno vreme do prijema novčanih tokova, ponderisano njihovom sadašnjom vrednošću. Što je trajanje duže, to je cena osetljivija na promenu kamatnih stopa.'
     ],
     formule: [
       ['Cena obveznice', 'P = Σₜ Cₜ / (1 + y)ᵗ + N / (1 + y)ⁿ'],
@@ -278,174 +278,15 @@ Object.assign(dopuna, {
     },
     citanje: [
       'Horizontalna linija prikazuje nivo naloga, a sveće prikazuju Bid cene, dok tačka označava bar na kome je nalog aktiviran.',
-      'Polje „Ispravan položaj nivoa“ proverava da li je nalog postavljen na pravu stranu cene kako se ne bi izvršio odmah kao tržišni.',
+      'Polje Ispravan položaj nivoa proverava da li je nalog postavljen na pravu stranu cene kako se ne bi izvršio odmah kao tržišni.',
       'Uključite jaz i pratite polje proklizavanja da biste videli kako stop nalog u jazu dobija cenu otvaranja umesto zadatog nivoa.'
     ]
   }
 });
-Object.assign(praksaSlucaj, {
-  'trzista-vreme': {
-    naslov: 'Ponuda koja samo izgleda veća',
-    situacija: 'Kupac nudi 100.000 dinara danas ili 120.000 dinara za tri godine, a vi biste novac mogli da uložite uz prinos od 10% godišnje.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'din',
-      stavke: [
-        {oznaka: 'Ponuda A danas', vrednost: 100000, uloga: 'osnova'},
-        {oznaka: 'Ponuda B nominalno', vrednost: 120000, uloga: 'greska'},
-        {oznaka: 'Ponuda B danas (PV)', vrednost: 90158, uloga: 'ispravno'}
-      ],
-      opis: 'Sadašnja vrednost buduće isplate iznosi 120.000 / 1,1³ ≈ 90.158 dinara.'
-    },
-    greska: {naslov: 'Poređenje nominalnih iznosa', tekst: 'Iznosi koji dospevaju u različitim trenucima porede se direktno, pa veći broj deluje kao bolja ponuda.'},
-    ispravno: {naslov: 'Svođenje na isti trenutak', tekst: 'Buduća isplata se diskontuje zahtevanim prinosom, pa se vidi da je današnjih 100.000 vrednije za skoro 10.000 dinara.'},
-    pouka: 'Novac iz različitih trenutaka poredite tek kada ga svedete na isti trenutak.'
-  },
-  'trzista-nalozi': {
-    naslov: 'Veliki tržišni nalog u plitkoj knjizi',
-    situacija: 'Želite da kupite 500 akcija manje likvidne kompanije. Na najboljoj ceni od 1.000 dinara nudi se samo 200 akcija.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'din proklizavanja',
-      stavke: [
-        {oznaka: 'Jedan tržišni nalog za 500', vrednost: 2500, uloga: 'greska'},
-        {oznaka: 'Limitirani nalozi u delovima', vrednost: 500, uloga: 'ispravno'}
-      ],
-      opis: 'Ukupan trošak u odnosu na kupovinu po najboljoj ceni.'
-    },
-    greska: {naslov: 'Pretpostavka da je cena ona sa ekrana', tekst: 'Tržišni nalog troši tri nivoa knjige i kupuje po prosečnoj ceni od 1.005 dinara, pa je trošak 2.500 dinara veći od očekivanog.'},
-    ispravno: {naslov: 'Provera dubine i deljenje naloga', tekst: 'Pre slanja se proveri koliko akcija ima na svakom nivou, a veća kupovina se izvršava limitiranim nalozima u nekoliko delova.'},
-    pouka: 'Cena na ekranu važi samo za količinu koja je na tom nivou ponuđena.'
-  },
-  'trzista-ucesnici': {
-    naslov: 'Dobra akcija, loš kurs',
-    situacija: 'Kupili ste američku akciju koja je za godinu dana porasla 12%, ali je dolar u istom periodu oslabio prema dinaru za 8%.',
-    vizual: {
-      tip: 'stubovi', jedinica: '%',
-      stavke: [
-        {oznaka: 'Prinos u dolarima', vrednost: 12, uloga: 'greska'},
-        {oznaka: 'Promena kursa', vrednost: -8, uloga: 'osnova'},
-        {oznaka: 'Prinos u dinarima', vrednost: 3.04, uloga: 'ispravno'}
-      ],
-      opis: 'Ukupni prinos domaćeg ulagača je (1,12 · 0,92) − 1 ≈ 3,04%.'
-    },
-    greska: {naslov: 'Prinos u valuti hartije', tekst: 'Rezultat se ocenjuje samo prema promeni cene na stranoj berzi, kao da kurs ne postoji.'},
-    ispravno: {naslov: 'Prinos u valuti u kojoj trošite', tekst: 'Prinos se preračunava u domaću valutu množenjem faktora rasta cene i kursa, a devizni rizik se po potrebi štiti.'},
-    pouka: 'Strano ulaganje nosi dva rizika, rizik hartije i rizik kursa, i oba utiču na vaš stvarni rezultat.'
-  },
-  'trzista-monetarno': {
-    naslov: 'Duga obveznica pred rast kamata',
-    situacija: 'Investitor bira između dvogodišnje i desetogodišnje obveznice, a centralna banka najavljuje povećanje referentne stope.',
-    vizual: {
-      tip: 'stubovi', jedinica: '% promene cene pri +1 p.p.',
-      stavke: [
-        {oznaka: 'Obveznica 10 godina (D* ≈ 8)', vrednost: -8, uloga: 'greska'},
-        {oznaka: 'Obveznica 2 godine (D* ≈ 1,9)', vrednost: -1.9, uloga: 'ispravno'}
-      ],
-      opis: 'Približna promena cene je −D* · Δy, pa duža obveznica gubi znatno više.'
-    },
-    greska: {naslov: 'Izbor samo po višem kuponu', tekst: 'Duža obveznica ima nešto viši kupon, ali je zbog dugog trajanja mnogo osetljivija na rast kamatnih stopa.'},
-    ispravno: {naslov: 'Izbor uz proveru trajanja', tekst: 'Uz prinos se računa modifikovano trajanje i procenjuje gubitak pri očekivanoj promeni stopa.'},
-    pouka: 'Trajanje pretvara očekivanje o kamatama u procenu gubitka ili dobitka cene.'
-  },
-  'p5-forex': {
-    naslov: 'Pozicija otvorena „do kraja margine“',
-    situacija: 'Na računu od 5.000 USD, uz leveridž 1:200 koji nude pojedini brokeri van EU, trgovac otvara 5 lotova EUR/USD, jer potrebna margina od oko 2.700 USD staje u račun.',
-    vizual: {
-      tip: 'stubovi', jedinica: 'USD gubitka pri padu od 100 pipsa',
-      stavke: [
-        {oznaka: '5 lotova', vrednost: -5000, uloga: 'greska'},
-        {oznaka: '0,5 lota', vrednost: -500, uloga: 'ispravno'}
-      ],
-      opis: 'Pri 5 lotova jedan pips vredi 50 USD, pa bi pad od 100 pipsa odneo ceo račun, a broker poziciju prinudno zatvara i ranije, kada nivo margine padne ispod praga.'
-    },
-    greska: {naslov: 'Veličina prema raspoloživoj margini', tekst: 'Leveridž se tumači kao preporuka, pa pomeranje kursa manje od 1% briše veći deo računa i dovodi do prinudnog zatvaranja pozicije.'},
-    ispravno: {naslov: 'Veličina prema riziku', tekst: 'Najpre se odredi koliki gubitak je prihvatljiv, na primer 2% računa, i rastojanje do stopa, pa se iz toga izračuna broj lotova.'},
-    pouka: 'Leveridž određuje koliko kapitala je vezano, a veličina pozicije određuje koliki je rizik.'
-  },
-  'p5-nalozi': {
-    naslov: 'Stop gubitka preko vikenda',
-    situacija: 'Imate kupljenu poziciju sa Sell Stop nalogom na 1,0800. Tržište se u petak zatvara na 1,0830, a u ponedeljak otvara na 1,0770.',
-    vizual: {
-      tip: 'linije', jedinica: 'EUR/USD', x: ['', 'čet', 'pet', 'pon', 'pon', ''],
-      serije: [{ime: 'Bid cena', uloga: 'osnova', vrednosti: [1.085, 1.084, 1.083, 1.077, 1.0765, 1.078]}],
-      nivoi: [{y: 1.08, tekst: 'Sell Stop 1,0800', uloga: 'greska'}],
-      oznake: [{i: 3, serija: 0, tekst: 'izvršenje 1,0770', uloga: 'ispravno'}],
-      opis: 'Cena preskače nivo naloga, pa se nalog izvršava po prvoj dostupnoj ceni.'
-    },
-    greska: {naslov: 'Stop kao garancija', tekst: 'Planirani gubitak od 30 pipsa smatra se najvećim mogućim, pa je pozicija prevelika za stvarni rizik.'},
-    ispravno: {naslov: 'Plan i za jaz', tekst: 'Veličina pozicije se proverava i za scenario jaza, na primer dvostrukog rastojanja do stopa, a pred važne događaje pozicija se smanjuje.'},
-    pouka: 'Stop nalog ograničava gubitak u normalnim uslovima, a jaz cene može ga udvostručiti.'
-  }
-});
-Object.assign(praksaSlucaj2, {
-  'p5-nalozi': {
-    naslov: 'Limitirani nalog koji nikad nije izvršen',
-    situacija: 'Trgovac želi da kupi akciju posle dobrih rezultata, ali postavlja limit 2% ispod trenutne cene, nadajući se boljoj ceni.',
-    vizual: {
-      tip: 'linije', jedinica: 'din.', xIme: 'Dan', x: ['1', '2', '3', '4', '5', '6', '7', '8'],
-      serije: [{ime: 'Cena akcije', uloga: 'osnova', vrednosti: [500, 503, 498.5, 507, 512, 519, 524, 530]}],
-      nivoi: [{y: 490, tekst: 'limit kupovine 490', uloga: 'greska'}, {y: 500, tekst: 'cena pri odluci', uloga: 'ispravno'}],
-      opis: 'Cena se ni jednom ne spušta do limita, pa nalog ostaje neizvršen dok akcija raste 6%.'
-    },
-    greska: {naslov: 'Limit daleko od tržišta', tekst: 'Ušteda od 2% na ceni je bila važnija od samog ulaza. Trgovac na kraju kupuje po 530, 8% iznad limita.'},
-    ispravno: {naslov: 'Limit prema razlogu ulaza', tekst: 'Kada je razlog ulaza nova informacija, limit se postavlja tik iznad trenutne ponude ili se koristi tržišni nalog za deo pozicije.'},
-    tok: [
-      {i: 1, naslov: 'Odluka', tekst: 'U trenutku odluke cena je 500, a limitirani nalog za kupovinu postavljen je na 490.'},
-      {i: 3, naslov: 'Najbliže limitu', tekst: 'Najniža dnevna cena iznosi 498,5, što je i dalje 8,5 dinara iznad limita, pa nalog ostaje neizvršen.'},
-      {i: 8, naslov: 'Propuštena prilika', tekst: 'Cena je porasla na 530, pa pre slanja limitiranog naloga uvek procenite koliko bi vas koštalo da nalog uopšte ne bude izvršen.'}
-    ]
-  }
-});
-Object.assign(praksaTok, {
-  'trzista-vreme': [
-    {i: 1, naslov: 'Ponuda A', tekst: 'Danas dobijate 100.000 dinara i možete ih odmah uložiti.'},
-    {i: 2, naslov: 'Ponuda B na papiru', tekst: 'Za tri godine dobijate 120.000 dinara, što na prvi pogled izgleda kao 20% više.'},
-    {i: 3, naslov: 'Ponuda B danas', tekst: 'Uz diskontnu stopu od 10% godišnje, sadašnja vrednost ponude B iznosi 120.000 / 1,331 ≈ 90.158 dinara. Ponuda A je bolja sve dok je vaš alternativni prinos veći od približno 6,3% godišnje.'}
-  ],
-  'trzista-nalozi': [
-    {i: 1, naslov: 'Jedan tržišni nalog', tekst: 'Tržišni nalog kupuje 200 akcija po 1.000, 200 po 1.005 i 100 po 1.015 dinara, pa je prosečna cena 1.005 dinara, a ukupan trošak 2.500 dinara veći od očekivanog.'},
-    {i: 2, naslov: 'Limitirani nalozi u delovima', tekst: 'Kada se kupovina podeli na nekoliko limitiranih naloga i sačeka da se knjiga naloga popuni, dodatni trošak pada na oko 500 dinara, ali raste rizik da deo naloga ostane neizvršen.'}
-  ],
-  'trzista-ucesnici': [
-    {i: 1, naslov: 'Prinos na stranoj berzi', tekst: 'Akcija je u dolarima porasla 12%.'},
-    {i: 2, naslov: 'Kurs', tekst: 'Dolar je u istom periodu oslabio 8% prema dinaru, pa svaki dolar pri konverziji vredi manje dinara.'},
-    {i: 3, naslov: 'Vaš stvarni prinos', tekst: 'Prinos u dinarima iznosi 1,12 · 0,92 − 1 ≈ 3,04%. Kod stranih ulaganja zato pratite i kretanje kursa i razmotrite zaštitu, na primer terminskim ugovorom.'}
-  ],
-  'trzista-monetarno': [
-    {i: 1, naslov: 'Duga obveznica', tekst: 'Modifikovano trajanje od oko 8 znači da rast kamatne stope od jednog procentnog poena snižava cenu obveznice za približno 8%.'},
-    {i: 2, naslov: 'Kratka obveznica', tekst: 'Uz trajanje od 1,9 isti rast stope donosi gubitak od približno 1,9%. Kada se očekuje rast kamata, skraćivanje trajanja je zato osnovna zaštita portfolija obveznica.'}
-  ],
-  'p5-forex': [
-    {i: 1, naslov: 'Pozicija od 5 lotova', tekst: 'Jedan pip na pet standardnih lotova EUR/USD vredi 50 USD, pa bi pad od 100 pipsa, što je manje od 1% kursa, odneo 5.000 USD, odnosno ceo račun, a broker bi poziciju prinudno zatvorio i pre toga.'},
-    {i: 2, naslov: 'Pozicija od 0,5 lota', tekst: 'Jedan pip tada vredi 5 USD, pa isti pad košta 500 USD, odnosno 10% računa. Veličinu pozicije zato računajte kao količnik dozvoljenog gubitka i proizvoda broja pipsa do stopa i vrednosti pipsa po lotu.'}
-  ],
-  'p5-nalozi': [
-    {i: 3, naslov: 'Zatvaranje u petak', tekst: 'Kurs se zatvara na 1,0830, a stop je postavljen na 1,0800, pa planirani gubitak iznosi 30 pipsa.'},
-    {i: 4, naslov: 'Otvaranje u ponedeljak', tekst: 'Tržište otvara na 1,0770, ispod nivoa stopa, pa stop nalog postaje tržišni i izvršava se po 1,0770, a gubitak iznosi 60 pipsa umesto planiranih 30.'},
-    {i: 6, naslov: 'Šta da primenite', tekst: 'Pred vikend ili važnu objavu proverite koliki bi bio gubitak pri jazu dva do tri puta većem od rastojanja do stopa i po potrebi smanjite poziciju.'}
-  ]
-});
-Object.assign(praksaPrimeri, {
-  'trzista-vreme': [
-    'Banke, lizing kuće i investicioni fondovi svakodnevno koriste diskontovanje, pa kada banka odobrava stambeni kredit, rata se računa formulom anuiteta, a kada fond procenjuje obveznicu, cena se dobija kao zbir diskontovanih kupona i glavnice. Isti postupak primenjuje i preduzeće koje bira između dva projekta, jer upoređuje njihove neto sadašnje vrednosti pri istoj stopi.',
-    'U ličnim finansijama ovo znanje koristite kada poredite ponude štednje sa različitim načinom pripisivanja kamate ili kada procenjujete da li je isplativije platiti robu odmah uz popust ili na rate bez kamate, a u oba slučaja odgovor daje sadašnja vrednost.'
-  ],
-  'trzista-nalozi': [
-    'Portfolio menadžeri koji kupuju velike pakete akcija retko šalju jedan tržišni nalog, jer bi on „pojeo“ više nivoa knjige naloga i podigao prosečnu cenu. Umesto toga nalog dele na manje delove ili koriste limit naloge i algoritme poput VWAP-a, koji izvršenje raspoređuju tokom dana.',
-    'Na Beogradskoj berzi, gde je likvidnost mnogih akcija niska, ovaj problem je još izraženiji, pa pre kupovine treba pogledati dubinu knjige naloga i proceniti koliko bi vaš nalog pomerio cenu, jer razlika između poslednje cene i stvarne cene izvršenja može biti veća od očekivanog prinosa.'
-  ],
-  'trzista-ucesnici': [
-    'Domaći investitor koji kupuje akcije preko brokera prolazi kroz ceo lanac opisan u ovom delu. Broker prosleđuje nalog berzi, nalog se uparuje u knjizi naloga, a Centralni registar promenu vlasništva evidentira pri saldiranju, dva radna dana posle zaključenja posla (T+2). Zbog minimalnih naknada mali nalozi su relativno skupi, pa se u praksi isplati ređe trgovati većim iznosima.',
-    'Kompanije koje izvoze ili uvoze robu svakodnevno su izložene deviznom riziku. Izvoznik koji za tri meseca očekuje uplatu u evrima može forward ugovorom unapred fiksirati kurs i tako zaštititi maržu, čak i ako se kurs u međuvremenu promeni na njegovu štetu.'
-  ],
-  'trzista-monetarno': [
-    'Na dan objave odluke o referentnoj kamatnoj stopi analitičari u bankama prate samu odluku, saopštenje o budućoj politici i reakciju kursa i prinosa na državne obveznice u prvim minutima. Ako je odluka bila očekivana, tržište često reaguje tek na ton saopštenja, a ne na samu promenu stope.',
-    'Za investitora u akcije ovo ima neposrednu posledicu, jer rast očekivanih kamatnih stopa najviše pogađa kompanije čija je vrednost vezana za udaljene novčane tokove, kao što su tehnološke kompanije u fazi rasta, dok banke ponekad imaju koristi od viših stopa.'
-  ]
-});
 Object.assign(appliedNotes, {
  'trzista-vreme':[
   ['Od kamate do odluke o projektu',[
-   'Nacrtajte vremensku liniju i trenutak „danas“ označite sa t = 0. Neto sadašnja vrednost (NPV) jednaka je sadašnjoj vrednosti svih budućih priliva i odliva umanjenoj za početno ulaganje. Ako danas uložite 100, a na kraju svake od naredne dve godine dobijete po 60, pri stopi od 8% NPV iznosi oko 7,00. Pozitivna NPV znači da projekat, pod datim pretpostavkama, stvara više vrednosti od alternative koju predstavlja diskontna stopa.',
+   'Nacrtajte vremensku liniju i trenutak danas označite sa t = 0. Neto sadašnja vrednost (eng. Net Present Value, NPV) jednaka je sadašnjoj vrednosti svih budućih priliva i odliva umanjenoj za početno ulaganje. Ako danas uložite 100, a na kraju svake od naredne dve godine dobijete po 60, pri stopi od 8% NPV iznosi oko 7,00. Pozitivna NPV znači da projekat, pod datim pretpostavkama, stvara više vrednosti od alternative koju predstavlja diskontna stopa.',
    'Za kredit sa jednakim ratama koje dospevaju na kraju perioda važi A = PV × r / (1 − (1 + r)⁻ⁿ). Za kredit od 15.000 evra na pet godina, uz nominalnu kamatnu stopu od 6% i mesečne rate, r iznosi 0,005, n iznosi 60, a rata oko 289,99 evra bez naknada. Kod redovne štednje, nasuprot tome, posmatrate buduću vrednost niza uplata, pa ako na kraju svakog meseca tokom 40 godina uplaćujete po 200 uz nominalnih 7% sa mesečnim kamatenjem, ukupno ćete uplatiti 96.000, dok će buduća vrednost iznositi oko 525.000. Razliku čini upravo složena kamata.',
    'Vreme udvostručenja ulaganja pri složenoj kamati računa se kao ln(2) / ln(1 + r), dok pravilo 72 daje brzu približnu procenu, po kojoj se pri godišnjoj stopi od 8% novac udvostručuje za oko devet godina. Ovaj račun možete odmah uporediti sa diskontovanjem i sa realnom vrednošću novca, koja se obrađuje u celini o inflaciji.'
   ]]
@@ -458,7 +299,7 @@ Object.assign(appliedNotes, {
  ],
  'trzista-ucesnici':[
   ['Indeks kao merilo i valutna zaštita',[
-   'Pri izboru referentnog indeksa prvo odredite tržište, valutu i vrstu prinosa koju poredite. Ako akcija poraste 4%, a domaći indeks 6% u istom periodu, akcija je za indeksom zaostala 2 procentna poena. Tržišna kapitalizacija jednaka je ceni pomnoženoj brojem akcija, ali indeks može veću težinu davati slobodno raspoloživim akcijama (free float) i ograničavati udeo pojedinačne kompanije.',
+   'Pri izboru referentnog indeksa prvo odredite tržište, valutu i vrstu prinosa koju poredite. Ako akcija poraste 4%, a domaći indeks 6% u istom periodu, akcija je za indeksom zaostala 2 procentna poena. Tržišna kapitalizacija jednaka je ceni pomnoženoj brojem akcija, ali indeks može veću težinu davati slobodno raspoloživim akcijama (eng. free float) i ograničavati udeo pojedinačne kompanije.',
    'Za uvoznika kome za tri meseca dospeva faktura od 50.000 evra, rast kursa EUR/RSD direktno povećava trošak u dinarima. Ako unapred ugovori kurs od 118, njegova obaveza iznosi tačno 5.900.000 dinara bez obzira na buduće kretanje kursa, što ilustruje osnovnu namenu forward ugovora. Mali investitor koji trguje uz finansijsku polugu nalazi se u drugačijoj situaciji, jer se svaka promena osnovice odnosi na poziciju veću od uplaćenog iznosa, pa u račun mora uključiti troškove finansiranja, vrednost kolaterala i uslov prinudnog zatvaranja pozicije.'
   ]]
  ],
@@ -469,4 +310,3 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
-spojiTok();

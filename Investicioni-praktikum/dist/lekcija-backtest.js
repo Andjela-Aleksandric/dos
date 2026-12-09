@@ -375,7 +375,7 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
         ['razlika = prinos(poz)["SPY"] - r["SPY"]', 'Za svaki dan, prinos strategije posle troškova minus prinos SPY.'],
         ['stats.ttest_1samp(razlika, 0)', 'H0 kaže da je očekivana dnevna razlika nula. Test koristi t = d̄ / (s_d / √n) sa n − 1 stepeni slobode.'],
         ['', ''],
-        ['TRENING = slice("2016", "2021")', 'Isti period za trening kao u vežbi sa optimizacijom.'],
+        ['TRENING = slice("2016", "2021")', 'Isti period za trening kao u sledećem odeljku sa optimizacijom.'],
         ['TEST = slice("2022", None)', 'Test počinje januarom 2022. i traje do kraja podataka.'],
         ['stats.ttest_1samp(razlika.loc[TEST], 0).pvalue', 'Ista provera samo na test periodu.']
       ],
@@ -564,9 +564,9 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <p>U pandas-u se ovo dobija bez petlje. Izraz <code>ulaz.astype(float).where(ulaz | izlaz)</code> upisuje 1 na dan ulaza, 0 na dan izlaza i NaN u sve ostale dane, metoda <code>ffill()</code> prenosi poslednje poznato stanje unapred, a <code>fillna(0)</code> popunjava dane pre prvog signala. Kada su istog dana ispunjena oba uslova, prednost ima ulaz, jer <code>where</code> zadržava vrednost iz niza ulaz.</p>
       <p>Dnevni prinos ${tex('r_t')} zarađuje pozicija sa prethodnog zatvaranja, ${tex(R`p_t = s_{t-1}`)}, što u kodu radi <code>shift(1)</code>. Prinos strategije posle troškova je</p>
       ${tex(R`r^{s}_t = p_t\, r_t - c\,\lvert p_t - p_{t-1} \rvert`, true)}
-      <p>gde je ${tex('c')} trošak po promeni pozicije, u vežbi 0,1%. Ova postavka podrazumeva da nalog izvršavate po ceni zatvaranja dana na kome je signal izračunat, što je u praksi približno moguće nalogom pred zatvaranje berze (market on close). Strožija varijanta izvršava nalog po otvaranju narednog dana.</p>
+      <p>gde je ${tex('c')} trošak po promeni pozicije, ovde 0,1%. Ova postavka podrazumeva da nalog izvršavate po ceni zatvaranja dana na kome je signal izračunat, što je u praksi približno moguće nalogom pred zatvaranje berze (market on close). Strožija varijanta izvršava nalog po otvaranju narednog dana.</p>
 
-      <h4>Četiri pravila iz vežbe</h4>
+      <h4>Četiri pravila</h4>
       <ul>
         <li><strong>MACD &gt; signal.</strong> ${tex(R`m_t = \mathrm{EMA}_{12}(c)_t - \mathrm{EMA}_{26}(c)_t`)}, signalna linija je ${tex(R`\mathrm{EMA}_9(m)_t`)}, a pozicija je 1 dok je ${tex('m_t')} iznad signala. EMA se računa rekurzivno, ${tex(R`e_t = \alpha c_t + (1-\alpha) e_{t-1}`)} uz ${tex(R`\alpha = 2/(n+1)`)}, što je <code>ewm(span=n, adjust=False)</code>.</li>
         <li><strong>RSI(14) 30/50.</strong> ${tex(R`\mathrm{RSI}_t = 100 - \dfrac{100}{1 + G_t / L_t}`)}, gde su ${tex('G_t')} i ${tex('L_t')} Vajlderovi proseci rastova i padova sa ${tex(R`\alpha = 1/n`)}. Ulaz je ispod 30, izlaz iznad 50.</li>
@@ -593,7 +593,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <h3>Tumačenje i zamke</h3>
       <div class="lk-zamka"><p><strong>Podatak iz budućnosti.</strong> Bez <code>shift(1)</code> MACD &gt; signal na SPY daje ${pc(bs.macd[0], 1)} godišnje i Šarpov racio ${fx(bs.macd[1], 2)}, a RSI(2) bez filtera ${pc(bs.rsi2[0], 1)}. Oba broja su neostvariva i suprotnog su znaka, pa vas ova greška može zavarati i optimizmom i pesimizmom.</p></div>
       <div class="lk-zamka"><p><strong>Troškovi su linearni u broju promena.</strong> Gubitak godišnjeg prinosa približno je jednak proizvodu broja promena pozicije godišnje i troška po promeni. Pravilo sa 20 promena godišnje gubi oko 2 procentna poena za svakih 0,1% troška.</p></div>
-      <div class="lk-zamka"><p><strong>Sintetička serija nije SPY.</strong> Ona ima iste prve momente i debele repove, ali ne i iste tržišne događaje. Služi da vidite mehanizam pravila, a brojeve za SPY čitate u sledećem delu, iz izvedenih rezultata vežbe.</p></div>
+      <div class="lk-zamka"><p><strong>Sintetička serija nije SPY.</strong> Ona ima iste prve momente i debele repove, ali ne i iste tržišne događaje. Služi da vidite mehanizam pravila, a brojeve za SPY čitate u sledećem delu, iz izvedenih rezultata.</p></div>
 
     </div>`;
   }
@@ -606,7 +606,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <h3>Pokazatelji</h3>
       <p>Neka je ${tex(R`V_t = \prod_{\tau \le t} (1 + r^{s}_\tau)`)} vrednost jedne uložene jedinice i ${tex('n')} broj dana. Notebook koristi 252 dana trgovanja u godini.</p>
       ${tex(R`\text{godišnji prinos} = V_n^{252/n} - 1 \qquad \sigma_{\text{god}} = s\,\sqrt{252} \qquad \text{Sharpe} = \frac{\bar r^{s}}{s}\,\sqrt{252}`, true)}
-      <p>Šarpov racio (Sharpe ratio) u vežbi računamo uz bezrizičnu stopu nula, pa je to prosečan prinos po jedinici volatilnosti. Najveći pad (maximum drawdown) meri najdublji pad vrednosti ispod prethodnog vrha.</p>
+      <p>Šarpov racio (Sharpe ratio) računamo uz bezrizičnu stopu nula, pa je to prosečan prinos po jedinici volatilnosti. Najveći pad (maximum drawdown) meri najdublji pad vrednosti ispod prethodnog vrha.</p>
       ${tex(R`\mathrm{MDD} = \min_t \left( \frac{V_t}{\max_{\tau \le t} V_\tau} - 1 \right)`, true)}
       <p>Za pojedinačne naloge, odnosno za nizove uzastopnih dana u poziciji, računamo uspešnost kao udeo dobitnih naloga i profitni faktor (profit factor) kao odnos zbira dobitaka i apsolutnog zbira gubitaka. Broj promena pozicije godišnje je ${tex(R`\sum_t \lvert p_t - p_{t-1} \rvert / (n/252)`)}, a udeo dana u tržištu je prosek pozicije.</p>
       ${tex(R`\mathrm{PF} = \frac{\sum_{k:\,R_k>0} R_k}{\left\lvert \sum_{k:\,R_k \le 0} R_k \right\rvert}`, true)}
