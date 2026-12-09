@@ -436,7 +436,9 @@ Object.assign(koraci, {
     ],
     practice: [
       "Zamke. Kratak brzi prosek (5) seče se često, pa trošak raste. Pokretni prosek sme da se računa nad celim nizom pre podele na trening i test, jer u svakom danu koristi samo prošlost, ali parametri ne smeju da se biraju gledajući test.",
-      "Proširenja za seminar. Eksponencijalni prosek (EMA) umesto prostog. Traka neosetljivosti, ulaz tek kada je brzi 1% iznad sporog. Drugi instrument. Poređenje sa pravilom „cena iznad SMA(200)”."
+      "Proširenja za seminar. Eksponencijalni prosek (EMA) umesto prostog. Traka neosetljivosti, ulaz tek kada je brzi 1% iznad sporog. Drugi instrument. Poređenje sa pravilom „cena iznad SMA(200)”.",
+      "Šta pokazuju stvarni podaci. Strategija ima 11 trgovina i 6 je dobitnih. Dve najduže, od novembra 2016. do aprila 2018. (+23,7%) i od juna 2020. do februara 2022. (+50,0%), donose većinu rezultata. U godinama jakog rasta zaostaje za Kupi i drži za 10 do 16 procentnih poena (2016, 2019, 2020 i 2023), jer je deo godine u gotovini. Najveći pad je 22,1% naspram 33,7%. U 2022. je skoro isto kao Kupi i drži (−17,8% naspram −18,2%), jer je izašla tek početkom februara.",
+      "Za seminarski rad. Prikažite grafikon kapitala, tabelu po godinama i tabelu trgovina kao ovde, pa odgovorite na pitanje da li smanjenje najvećeg pada vredi zaostatka u prinosu (na treningu 10,6% naspram 17,3% godišnje). Proverite i da li rezultat ostaje isti kada brzi prosek pomerite sa 20 na 15 ili 25, jer je to provera osetljivosti na parametar."
     ]
   },
   'p12-s2': {
@@ -478,7 +480,9 @@ Object.assign(koraci, {
     ],
     practice: [
       "Zamke. Vilderovo izravnavanje počinje od prve vrednosti, pa se RSI na početku niza razlikuje od vrednosti iz biblioteka. Prvih 200 dana nema SMA(200). Na testu ima malo kupovina, pa je rezultat osetljiv na slučaj.",
-      "Proširenja za seminar. Izlaz kada RSI pređe 65. Prag 5 umesto 10. Vremenski stop (izađi posle 5 dana). Kamata na gotovinu. Drugi instrumenti."
+      "Proširenja za seminar. Izlaz kada RSI pređe 65. Prag 5 umesto 10. Vremenski stop (izađi posle 5 dana). Kamata na gotovinu. Drugi instrumenti.",
+      "Šta pokazuju stvarni podaci. Strategija ima 72 trgovine i 53 su dobitne (74%). Prosečna trgovina donosi 0,30%, najduža traje 8 dana, a u tržištu je samo 5 do 16% dana po godinama. Trošak od 0,2% po trgovini (0,1% pri ulazu i 0,1% pri izlazu) čini oko 40% prosečnog bruto prinosa od 0,5%, pa je rezultat jako osetljiv na trošak. Najveći pad je 13,9% naspram 33,7%, ali kapital raste samo do 1,23 naspram 3,44. Zato strategija služi kao dopuna, a ne kao zamena za držanje.",
+      "Za seminarski rad. Ponovite izračunavanje sa troškom 0, 0,1% i 0,2% po promeni pozicije i prikažite koliko se rezultat menja, jer je to najvažnija osobina ove strategije. Uporedite i prag 10 sa pragom 5 i 15, i dužinu RSI 2 sa 3 i 4. Navedite da za Vajlderovo izravnavanje i Konorsovo pravilo knjige nisu pročitane, pa se pozovite samo na izvor koji ste stvarno imali."
     ]
   },
   'p12-s3': {
@@ -519,7 +523,9 @@ Object.assign(koraci, {
     ],
     practice: [
       "Zamke. Spor izlaz vraća dobit tržištu. Prebrz izlaz povećava trošak i lažne signale. Na testu je malo kupovina, pa zaključak ne gradite na jednom testu.",
-      "Proširenja za seminar. Dnevni maksimumi i minimumi umesto zatvaranja. Filter volatilnosti. Veličina pozicije prema ATR-u (average true range, prosečan pravi raspon). Prvi sistem „kornjača”, ulaz 20 i izlaz 10."
+      "Proširenja za seminar. Dnevni maksimumi i minimumi umesto zatvaranja. Filter volatilnosti. Veličina pozicije prema ATR-u (average true range, prosečan pravi raspon). Prvi sistem „kornjača”, ulaz 20 i izlaz 10.",
+      "Šta pokazuju stvarni podaci. Strategija ima 26 trgovina i 16 je dobitnih (62%). Prosečna trgovina donosi 2,2%, najbolja 12,8%, najgora −6,3%, a prosečno traje 47 dana. U tržištu je 74 do 80% dana u 2017, 2021. i 2024, a svega 14% u 2022. Najveći pad je 18,8% naspram 33,7%. U 2022. gubi 13% naspram 18% za Kupi i drži.",
+      "Za seminarski rad. Pošto su trgovine retke, prikažite celu tabelu trgovina i izdvojite koliko ih je izgubilo i koliko su tada izgubile. Promenite ulazni prozor sa 55 na 40 i 70 i izlazni sa 20 na 15 i 25, pa pokažite da li rezultat ostaje sličan. Navedite da su pravila 20/10 i 55/20 preuzeta iz sekundarnih izvora koje niste proverili u originalu."
     ]
   },
   'p12-s4': {
@@ -557,7 +563,9 @@ Object.assign(koraci, {
     ],
     practice: [
       "Zamke. Kratki prozori (21, 42) prave mnogo lažnih signala u bočnom tržištu. Prozor od 252 dana reaguje kasno na krah. Strategija se oslanja na to da trendovi postoje, što nije zakon.",
-      "Proširenja za seminar. Više instrumenata (akcije, obveznice, zlato). Apsolutni naspram relativnog momentuma. Ponderisanje pozicije prema volatilnosti. Ansambl više prozora (63, 126, 252)."
+      "Proširenja za seminar. Više instrumenata (akcije, obveznice, zlato). Apsolutni naspram relativnog momentuma. Ponderisanje pozicije prema volatilnosti. Ansambl više prozora (63, 126, 252).",
+      "Šta pokazuju stvarni podaci. Strategija ima 21 trgovinu i samo 6 je dobitnih (29%), ali prosečna trgovina donosi 4,8%, najbolja 48,9%, a najgora −7,6%. Najduža pozicija traje 621 dan. Nekoliko velikih dobitaka pokriva mnogo malih gubitaka, što je uobičajen oblik praćenja trenda. Najveći pad je 31,6% naspram 33,7%, jer je strategija izašla 13. marta 2020. uz gubitak od 7,6%, a vratila se tek 7. maja posle dva kratka gubitka u aprilu i početkom maja. Zato je 2020. završila sa −3% naspram +18% za Kupi i drži.",
+      "Za seminarski rad. Pokažite da je izbor prozora važan tako što ćete uporediti 126, 189, 252 i 315 dana na istom grafikonu kapitala. Objasnite zašto je udeo dobitnih trgovina nizak, a prosek visok, i zašto to ne znači da je strategija loša. Uporedite je sa presekom proseka iz prvog odeljka, jer obe prate trend, pa se rezultati ne smeju tretirati kao nezavisne potvrde."
     ]
   },
   'p12-s5': {
@@ -779,3 +787,50 @@ const pocSim = id => ({
 ['s1', 's2', 's3', 's4'].forEach(id => { stepWidgets['pocetnaSim_' + id] = pocSim(id); });
 
 spojiTok();
+
+/* ===== Stvarni SPY, kapital, pad, pozicija i trgovine za početne parametre svake strategije ===== */
+const serSe = id => ({
+  render: key => pgShell(key, 'Strategija na stvarnom SPY, 2016. do novembra 2024.', 'početni parametri', [
+    ['check', 'oznake', 'Prikaži kupovine i prodaje', true]
+  ], `<canvas class="ta-canvas" data-c aria-label="Kapital strategije i Kupi i drži, pad od prethodnog vrha i pozicija"></canvas>
+     ${pgLegend([['Strategija posle troškova', pgPalette.a], ['Kupi i drži', pgPalette.b], ['Kupovina', pgPalette.a], ['Prodaja', pgPalette.d], ['Osenčeno je test razdoblje od 2022.', '#cfe0ea']])}
+     <p class="ta-feedback" data-f></p>
+     <div class="ta-readout" data-read></div>
+     <p class="micro">Kapital je normalizovan na 1 na početku, prikazan je jednom nedeljno i računat je posle troška od 0,1% po promeni pozicije. Pad je najgori u svakom petodnevnom razmaku. Cene se ne objavljuju.</p>
+     <div class="table-wrap" data-god></div>
+     <div class="table-wrap pg-skrol" data-trg></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const D = window.strategijeSerije, S = D && D[id];
+    if (!S) { root.querySelector('[data-f]').textContent = 'Podaci nisu učitani.'; return; }
+    const f = (x, k = 1) => (x * 100).toFixed(k).replace('.', ',') + '%', n = S.datumi.length;
+    const pos = S.datumi.map(d => S.trgovine.some(t => t[0] <= d && (t[1] === null || d < t[1])) ? 1 : 0);
+    const at = d => { let j = 0; while (j < n - 1 && S.datumi[j] < d) j++; return j; };
+    const mk = [];
+    if (s.oznake) S.trgovine.forEach(t => {
+      mk.push({i: at(t[0]), y: S.kapital[at(t[0])], type: 'up', color: pgPalette.a});
+      if (t[1]) mk.push({i: at(t[1]), y: S.kapital[at(t[1])], type: 'down', color: pgPalette.d});
+    });
+    const god = d => d.slice(0, 4);
+    pgChart(root.querySelector('[data-c]'), {
+      height: window.innerWidth < 600 ? 380 : 460, n, xLabel: 'Mesec i godina', xTick: i => S.datumi[i].slice(5, 7) + '.' + S.datumi[i].slice(0, 4), hoverTitle: i => 'Nedelja koja se završava ' + S.datumi[i],
+      shade: {from: at('2022-01-03'), to: n - 1, label: 'test'},
+      panels: [
+        {weight: 1.7, label: 'Kapital (početak = 1)', lines: [{values: S.kapital, color: pgPalette.a, width: 2.4, name: 'Strategija'}, {values: S.bh, color: pgPalette.b, width: 1.8, name: 'Kupi i drži'}], markers: mk},
+        {weight: 0.9, label: 'Pad od prethodnog vrha', min: Math.floor(Math.min(...S.padBh) * 10) / 10, max: 0.02, fmt: v => (v * 100).toFixed(0) + '%', lines: [{values: S.padBh, color: pgPalette.b, width: 1.6, name: 'Kupi i drži'}, {values: S.pad, color: pgPalette.a, width: 2.2, name: 'Strategija'}]},
+        {weight: 0.55, label: 'Pozicija (1 drži, 0 gotovina)', min: -0.2, max: 1.2, fmt: v => (Math.abs(v) < 0.05 || Math.abs(v - 1) < 0.05) ? v.toFixed(0) : '', lines: [{values: pos, color: pgPalette.d, width: 2, name: 'Pozicija'}]}
+      ]
+    });
+    const t = S.trgovine, w = t.filter(x => x[2] > 0).length, pr = t.map(x => x[2]), dn = t.map(x => x[3]);
+    const un = Math.round(pos.reduce((a, b) => a + b, 0) / n * 100);
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Broj trgovina', String(t.length)], ['Dobitnih', `${w} od ${t.length}, ${Math.round(w / t.length * 100)}%`],
+      ['Prosečna trgovina', f(pr.reduce((a, b) => a + b, 0) / t.length, 2)], ['Najbolja, najgora', `${f(Math.max(...pr))}, ${f(Math.min(...pr))}`],
+      ['Prosečno trajanje', Math.round(dn.reduce((a, b) => a + b, 0) / t.length) + ' dana'], ['Najduža pozicija', Math.max(...dn) + ' dana'],
+      ['Najveći pad strategije, Kupi i drži', `${f(Math.min(...S.pad), 1)}, ${f(Math.min(...S.padBh), 1)}`]
+    ]);
+    root.querySelector('[data-f]').textContent = `Kapital od 1 narastao je do ${S.kapital[n - 1].toFixed(2).replace('.', ',')} za strategiju i do ${S.bh[n - 1].toFixed(2).replace('.', ',')} za Kupi i drži. Nedeljna tačka pokazuje stanje na kraju nedelje, a pozicija u donjem panelu je 1 kada se drži SPY. Pređite mišem preko grafikona da biste videli vrednosti.`;
+    root.querySelector('[data-god]').innerHTML = `<table><caption>Prinos po godinama posle troškova</caption><thead><tr><th scope="col">Godina</th><th scope="col">Strategija</th><th scope="col">Kupi i drži</th><th scope="col">Razlika</th><th scope="col">Dana u tržištu</th></tr></thead><tbody>${Object.entries(S.godine).map(([y, v]) => `<tr><th scope="row">${y}</th><td>${f(v[0])}</td><td>${f(v[1])}</td><td>${f(v[0] - v[1])}</td><td>${Math.round(v[2] * 100)}%</td></tr>`).join('')}</tbody></table>`;
+    root.querySelector('[data-trg]').innerHTML = `<table><caption>Sve trgovine, redom, prinos posle troškova obe strane</caption><thead><tr><th scope="col">Ulaz</th><th scope="col">Izlaz</th><th scope="col">Dana</th><th scope="col">Prinos</th></tr></thead><tbody>${t.map(x => `<tr><td>${x[0]}</td><td>${x[1] || 'još otvorena'}</td><td>${x[3]}</td><td>${f(x[2], 2)}</td></tr>`).join('')}</tbody></table>`;
+  })
+});
+['s1', 's2', 's3', 's4'].forEach(id => { stepWidgets['pocetnaStvarno_' + id] = serSe(id); });

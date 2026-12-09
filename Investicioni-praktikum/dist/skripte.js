@@ -12,7 +12,7 @@
     statistika: ['technical-lab.js', 'python-lab.js'], pretprocesiranje: ['technical-lab.js', 'python-lab.js'],
     svece: ['technical-lab.js'], izvestaji: ['fundamentals.js', 'synthesis.js'],
     sentiment: ['synthesis.js'], rizik: ['synthesis.js'],
-    optimizacija: ['strategije.js', 'podaci/spy-t12.js', 'podaci/strategije-seminar.js', 'lekcija-optimizacija.js']
+    optimizacija: ['strategije.js', 'podaci/spy-t12.js', 'podaci/strategije-seminar.js', 'podaci/strategije-serije.js', 'lekcija-optimizacija.js']
   };
   const GRUPE = {};
   window.kursMeta.forEach(({id}) => { GRUPE[id] = [...(DODACI[id] || []), 'lekcije/' + id + '.js']; });
