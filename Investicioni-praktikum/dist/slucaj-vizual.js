@@ -179,7 +179,7 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
           <div class="pg-case-card good" tabindex="0" data-focus="ispravno"><span class="pg-case-label">Ispravan postupak</span><strong>${e(c.ispravno.naslov)}</strong><p>${e(c.ispravno.tekst)}</p></div>
         </div>
       </div>
-      ${tokHtml ? `<div class="pg-case-walk"><h5>Kako se slučaj razvijao</h5><p class="pg-case-walk-uvod">Pređite mišem preko koraka ili ga dodirnite, pa će grafikon prikazati stanje u tom trenutku.</p>${tokHtml}</div>` : ''}
+      ${tokHtml ? `<div class="pg-case-walk"><h5>Kako se slučaj razvijao</h5>${tokHtml}</div>` : ''}
     </div>`;
   }
   function postavi(box, t, proba) {

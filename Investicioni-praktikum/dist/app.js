@@ -139,8 +139,7 @@ function renderLesson(lesson,topic) {
   byId('sadrzaj').innerHTML = `
     <header class="panel lesson-header">
      ${topic?`<p class="lesson-module">${esc(topic.title)}</p>`:''}
-     <h2>${esc(lesson.title)}</h2><p class="lead">${esc(lesson.intro)}</p>
-     <p class="pg-howto">Svaki deo lekcije gradi znanje istim redom. Prvo saznajete zašto je tema važna i koje pojmove uvodi, zatim pratite rešen primer kroz pojedinačne korake, a onda isti postupak sami isprobate u simulaciji. Deo se završava primerima koji pokazuju kako se ideja primenjuje i gde se najčešće greši.</p>
+     <h2>${esc(lesson.title)}</h2>
     </header>
     ${total>1?`<nav class="panel pg-route" aria-label="Tok lekcije">
       <p class="pg-route-title">Delovi lekcije</p>

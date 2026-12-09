@@ -1,9 +1,6 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: koraci, simulacije, dopune i slučajevi iz prakse. */
 Object.assign(koraci, {
   'p3-nedostajuci': {
-    context: [
-      'Model je pouzdan samo onoliko koliko su pouzdani podaci koji u njega ulaze. Pretprocesiranje nije puko ulepšavanje tabele, već skup metodoloških odluka koje neposredno menjaju rezultat i moraju biti dokumentovane i ponovljive, naročito kod vremenskih serija gde jedan pogrešan korak lako unosi informaciju iz budućnosti.'
-    ],
     theory: [
       'Pre svake transformacije utvrđujemo tip atributa, jer od njega zavise dozvoljene operacije. Numerički podaci su kontinuirani (cena) ili diskretni (broj transakcija), dok su kategorijski nominalni bez redosleda (sektor) ili ordinalni sa redosledom (kreditni rejting). Ordinalne kategorije kodiramo rednim brojevima (label encoding), a nominalne binarnim 0/1 kolonama (one-hot encoding) kako ne bismo uveli nepostojeći redosled.',
       'Razlikujemo tri mehanizma nedostajanja. Kod MCAR nedostajanje nije povezano ni sa jednim podatkom, kod MAR zavisi od drugih posmatranih promenljivih, a kod MNAR zavisi od same nedostajuće vrednosti ili njenog neopaženog uzroka. Kada nedostaju cene upravo u danima velikih padova, svako jednostavno brisanje ili popunjavanje sistematski potcenjuje rizik.',
@@ -14,7 +11,9 @@ Object.assign(koraci, {
       ['Linearna interpolacija', 'x̂ₜ = xₐ + (x_b − xₐ)(t − a) / (b − a)', 'zahteva buduću vrednost x_b'],
       ['RMSE popune', 'RMSE = √( (1/m) Σ (x̂ₜ − xₜ)² )', 'prosečna greška na popunjenim tačkama']
     ],
-    exampleIntro: ['Posmatrajmo niz prihoda 40, 45, nedostajuća vrednost, 50 i 120.'],
+    exampleIntro: [
+      "Niz prihoda glasi 40, 45, nedostajuća vrednost, 50 i 120."
+    ],
     guided: [
       ['Izračunajte aritmetičku sredinu poznatih vrednosti.', 'Sredina iznosi (40 + 45 + 50 + 120) / 4 = 63,75, što je iznad svih uobičajenih vrednosti zbog ekstrema 120.'],
       ['Uporedite je sa medijanom.', 'Medijana poznatih vrednosti iznosi (45 + 50) / 2 = 47,5 i ostaje u realnom opsegu tipičnih opažanja.'],
@@ -29,13 +28,11 @@ Object.assign(koraci, {
     ]
   },
   'p3-outlieri': {
-    context: [
-      'Ekstremna vrednost može biti greška unosa (cena 1085 umesto 1,085), retka tržišna pojava ili stvarna promena režima. U finansijama je ekstremni dan često najvažniji podatak za procenu rizika, pa je slepo brisanje svih outliera ozbiljna metodološka greška.'
-    ],
     theory: [
-      'Univarijantne metode posmatraju svaki atribut zasebno. Po IQR pravilu ekstremom se označavaju vrednosti izvan ograda Q₁ − k·IQR i Q₃ + k·IQR (najčešće k = 1,5). Klasični z-skor poredi |z| sa pragom poput 3, ali je osetljiv na nenormalnost i na efekat maskiranja, jer više ekstremnih tačaka povećava standardnu devijaciju s i skriva jedna drugu. Robusni z-skor zasnovan na medijani i MAD ostaje znatno stabilniji.',
-      'Postupak rada sa ekstremima ima četiri koraka, najpre detekcija pomoću IQR pravila, z-skora i grafikona, zatim provera u izvoru podataka i kontekstu, potom odluka da li vrednost ispraviti, zadržati ili transformisati, i na kraju dokumentovanje pravila i njegovog uticaja.',
-      'Potvrđenu grešku ispravljamo iz izvora, stvaran događaj zadržavamo u proceni rizika, a kod modela osetljivih na repove možemo primeniti winsorizaciju kojom vrednosti izvan granica spuštamo na same granice bez smanjenja veličine uzorka.'
+      "Ekstremna vrednost može biti greška unosa (cena 1085 umesto 1,085), retka tržišna pojava ili stvarna promena režima. U finansijama je ekstremni dan često najvažniji podatak za procenu rizika, pa je slepo brisanje svih outliera ozbiljna metodološka greška.",
+      "Univarijantne metode posmatraju svaki atribut zasebno. Po IQR pravilu ekstremom se označavaju vrednosti izvan ograda Q₁ − k·IQR i Q₃ + k·IQR (najčešće k = 1,5). Klasični z-skor poredi |z| sa pragom poput 3, ali je osetljiv na nenormalnost i na efekat maskiranja, jer više ekstremnih tačaka povećava standardnu devijaciju s i skriva jedna drugu. Robusni z-skor zasnovan na medijani i MAD ostaje znatno stabilniji.",
+      "Postupak rada sa ekstremima ima četiri koraka, najpre detekcija pomoću IQR pravila, z-skora i grafikona, zatim provera u izvoru podataka i kontekstu, potom odluka da li vrednost ispraviti, zadržati ili transformisati, i na kraju dokumentovanje pravila i njegovog uticaja.",
+      "Potvrđenu grešku ispravljamo iz izvora, stvaran događaj zadržavamo u proceni rizika, a kod modela osetljivih na repove možemo primeniti winsorizaciju kojom vrednosti izvan granica spuštamo na same granice bez smanjenja veličine uzorka."
     ],
     formulas: [
       ['IQR ograde', '[Q₁ − 1,5 · IQR,  Q₃ + 1,5 · IQR]'],
@@ -43,7 +40,9 @@ Object.assign(koraci, {
       ['Robusni z (MAD)', 'z* = 0,6745 · (x − medijana) / MAD,  |z*| > 3,5', 'MAD = medijana |xᵢ − medijana|'],
       ['Winsorizacija', 'x̃ᵢ = min(max(xᵢ, donja), gornja)', 'granice se uvek uče na trening skupu']
     ],
-    exampleIntro: ['Posmatrajmo niz od pet vrednosti 18, 21, 21, 24 i 52.'],
+    exampleIntro: [
+      "Niz ima vrednosti 18, 21, 21, 24 i 52."
+    ],
     guided: [
       ['Proverite IQR ograde.', 'Kvartili iznose Q₁ = 21 i Q₃ = 24, pa je IQR = 3, a gornja ograda 24 + 4,5 = 28,5, čime je vrednost 52 jasno označena.'],
       ['Izračunajte klasični z-skor.', 'Sredina iznosi x̄ = 27,2, a s ≈ 14,0, pa z-skor za 52 iznosi svega 1,77 jer je sam ekstrem naduvao standardnu devijaciju (maskiranje).'],
@@ -58,13 +57,11 @@ Object.assign(koraci, {
     ]
   },
   'p3-skaliranje': {
-    context: [
-      'Metode osetljive na skalu, kao što su k-NN, SVM, PCA, neuronske mreže i agregacija atributa, zahtevaju da atributi budu na uporedivoj skali. Skaliranje je jednostavna operacija, ali i najčešće mesto curenja podataka kada se parametri transformacije greškom računaju na celom skupu.'
-    ],
     theory: [
-      'Min-maks normalizacija preslikava vrednosti na [0, 1] i čuva relativni raspored, ali je osetljiva na ekstreme. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da trening skup dobija sredinu 0 i standardnu devijaciju 1, dok robusno skaliranje koristi medijanu i IQR.',
-      'Osnovno metodološko pravilo glasi da se svi parametri transformacije (min, max, μ, σ, medijana, IQR) računaju isključivo na trening skupu i nepromenjeni primenjuju na validacioni i test skup. Zbog toga test vrednosti mogu izaći iznad 1 ili ispod 0, što nije greška, već vredna informacija da je nova cena izašla iz istorijskog opsega.',
-      'Standardizacija ne pretvara raspodelu u normalnu, već samo menja centar i razmeru. Isti princip učenja parametara isključivo na treningu važi i za izbor atributa, popunjavanje medijanom i svaku drugu pripremu podataka.'
+      "Metode osetljive na skalu, kao što su k-NN, SVM, PCA, neuronske mreže i agregacija atributa, zahtevaju da atributi budu na uporedivoj skali.",
+      "Min-maks normalizacija preslikava vrednosti na [0, 1] i čuva relativni raspored, ali je osetljiva na ekstreme. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da trening skup dobija sredinu 0 i standardnu devijaciju 1, dok robusno skaliranje koristi medijanu i IQR.",
+      "Osnovno metodološko pravilo glasi da se svi parametri transformacije (min, max, μ, σ, medijana, IQR) računaju isključivo na trening skupu i nepromenjeni primenjuju na validacioni i test skup. Zbog toga test vrednosti mogu izaći iznad 1 ili ispod 0, što nije greška, već vredna informacija da je nova cena izašla iz istorijskog opsega.",
+      "Standardizacija ne pretvara raspodelu u normalnu, već samo menja centar i razmeru. Isti princip učenja parametara isključivo na treningu važi i za izbor atributa, popunjavanje medijanom i svaku drugu pripremu podataka."
     ],
     formulas: [
       ['Min-maks', 'x′ = (x − x_min) / (x_max − x_min)', 'x_min i x_max samo iz treninga'],
@@ -83,24 +80,24 @@ Object.assign(koraci, {
       'Postavite kraj trening perioda na dan 100 uz transformaciju Min-maks i zapišite najveću skaliranu vrednost u testu i broj test tačaka izvan [0, 1]. Zatim uključite opciju „Parametri izračunati na celoj seriji (pogrešno)“ i proverite kako se te dve vrednosti menjaju.'
     ],
     practice: [
-      'Kod serija cena sa dugoročnim trendom skaliranje nivoa gotovo uvek dovodi do izlaska budućih vrednosti iz trening opsega. Zbog toga se u praksi skaliraju prinosi, odnosi cene i pokretnog proseka ili se parametri računaju u pokretnom prozoru poslednjih N dana.'
+      "Kod serija cena sa dugoročnim trendom skaliranje nivoa gotovo uvek dovodi do izlaska budućih vrednosti iz trening opsega. Zbog toga se skaliraju prinosi, odnosi cene i pokretnog proseka ili se parametri računaju u pokretnom prozoru poslednjih N dana."
     ]
   },
   'p3-pca': {
-    context: [
-      'Kada više atributa prenosi gotovo istu informaciju, poput nekoliko pokretnih proseka iste cene, model postaje redundantan i nestabilan. Redukcija dimenzionalnosti sažima podatke uz očuvanje najvećeg dela varijabilnosti.'
-    ],
     theory: [
-      'Izbor atributa (feature selection) zadržava podskup izvornih promenljivih kroz metode filtriranja, omotača (wrapper) ili ugrađene metode. Ekstrakcija atributa (feature extraction), poput analize glavnih komponenti (PCA), stvara nove ortogonalne promenljive kao linearne kombinacije postojećih.',
-      'PCA pronalazi međusobno nekorelisane pravce (glavne komponente) koji redom objašnjavaju najveći udeo varijanse podataka, pri čemu udeo j-te komponente iznosi λⱼ / Σλ. Nekorelisanost komponenti pritom sama po sebi ne podrazumeva statističku nezavisnost.',
-      'Pošto PCA meri varijansu, izrazito je osetljiva na jedinice merenja, pa atribut sa najvećim brojevima preuzima prvu komponentu ako podaci nisu standardizovani. Kao i kod skaliranja, sredine, devijacije i sopstveni vektori PCA uče se isključivo na trening skupu.'
+      "Kada više atributa prenosi gotovo istu informaciju, poput nekoliko pokretnih proseka iste cene, model postaje redundantan i nestabilan. Redukcija dimenzionalnosti sažima podatke uz očuvanje najvećeg dela varijabilnosti.",
+      "Izbor atributa (feature selection) zadržava podskup izvornih promenljivih kroz metode filtriranja, omotača (wrapper) ili ugrađene metode. Ekstrakcija atributa (feature extraction), poput analize glavnih komponenti (PCA), stvara nove ortogonalne promenljive kao linearne kombinacije postojećih.",
+      "PCA pronalazi međusobno nekorelisane pravce (glavne komponente) koji redom objašnjavaju najveći udeo varijanse podataka. Udeo j-te komponente iznosi λⱼ / Σλ. Nekorelisanost komponenti pritom sama po sebi ne podrazumeva statističku nezavisnost.",
+      "Pošto PCA meri varijansu, izrazito je osetljiva na jedinice merenja, pa atribut sa najvećim brojevima preuzima prvu komponentu ako podaci nisu standardizovani. Kao i kod skaliranja, sredine, devijacije i sopstveni vektori PCA uče se isključivo na trening skupu."
     ],
     formulas: [
       ['Kovarijaciona matrica', 'Σ = (1 / (n − 1)) XᵀX', 'X je centrirana matrica trening podataka'],
       ['Glavne komponente', 'Σ vⱼ = λⱼ vⱼ,  PCⱼ = X vⱼ'],
       ['Objašnjena varijansa', 'udeoⱼ = λⱼ / Σₖ λₖ', 'za 2 standardizovana atributa važi λ = 1 ± |r|']
     ],
-    exampleIntro: ['Posmatrajmo dva standardizovana atributa čija je korelacija r = 0,8.'],
+    exampleIntro: [
+      "Dva standardizovana atributa imaju korelaciju r = 0,8."
+    ],
     guided: [
       ['Izračunajte sopstvene vrednosti korelacione matrice.', 'Matrica sa jedinicama na dijagonali i 0,8 van dijagonale ima sopstvene vrednosti λ₁ = 1,8 i λ₂ = 0,2.'],
       ['Odredite udeo prve komponente.', 'PC1 u pravcu (1, 1)/√2 objašnjava 1,8 / 2 = 90% ukupne varijanse i predstavlja zajednički nivo oba atributa.'],
@@ -328,7 +325,7 @@ Object.assign(dopuna, {
   },
   'termin-3': {
     teorija: [
-      'Python vežba iz pretprocesiranja sprovodi ceo postupak pripreme na jednoj seriji, pri čemu se najpre popunjavaju praznine, zatim se serija hronološki deli na trening i test, i na kraju se transformacije uče na treningu i primenjuju na test. U pandas biblioteci to odgovara metodama ffill ili interpolate, zatim podeli po indeksu i na kraju ručnom računanju parametara na trening delu.',
+      'Python vežba iz pretprocesiranja sprovodi ceo postupak pripreme na jednoj seriji. Najpre se popunjavaju praznine, zatim se serija hronološki deli na trening i test, i na kraju se transformacije uče na treningu i primenjuju na test. U pandas biblioteci to odgovara metodama ffill ili interpolate, zatim podeli po indeksu i na kraju ručnom računanju parametara na trening delu.',
       'Važno je da se redosled koraka poštuje, jer zamena redosleda, na primer skaliranje pre podele, unosi curenje informacija koje se kasnije teško otkriva.'
     ],
     formule: [
@@ -497,7 +494,7 @@ Object.assign(appliedNotes, {
       'Za nedostajuće podatke na raspolaganju su brisanje, zamena medijanom, popunjavanje poslednjom poznatom vrednošću i interpolacija, a izbor zavisi od toga da li opisujete završenu istoriju ili računate signal u trenutku odluke, jer interpolacija koristi buduću vrednost. Obim trgovanja deset puta veći od medijane prvo uporedite sa objavama, promenama izvora podataka i korporativnim događajima. Pravilo tri standardne devijacije i interkvartilni raspon služe za pregled podataka, a uklanjanje, ograničavanje ili logaritmovanje ekstremnih vrednosti menja ono što model može da nauči.',
       'Agregacija kroz vreme formira novu sveću od prvog otvaranja O, najveće cene H, najmanje cene L, poslednjeg zatvaranja C i zbira obima V, dok agregacija atributa objedinjuje različite kriterijume u jednu ocenu. Ako likvidnost ima ocenu 0,8, profitabilnost 0,6, a njihove težine iznose 0,4 i 0,6, ponderisana ocena iznosi 0,68. Pre objedinjavanja uskladite skalu i smer poželjnosti, i imajte na umu da jako korelisani atributi mogu dvostruko nagraditi istu osobinu.',
       'Ponderisana suma dozvoljava da visoka ocena po jednom kriterijumu nadoknadi slabu ocenu po drugom. Ako zahtevate da i likvidnost i kvalitet podataka pređu određeni prag, minimum ili proizvod dovode do drugačije odluke, dok maksimum predstavlja pravilo po kome je dovoljno da jedan kriterijum bude jak. Ova ideja se dalje razvija kroz t-norme i t-konorme, Sugeno i Šokeov integral i logičku agregaciju. Pre izbora operatora proverite ograničenost rezultata, monotonost u odnosu na poželjne kriterijume i da li međusobna zavisnost kriterijuma menja smisao ocene.',
-      'Selekcija atributa zadržava originalne promenljive, dok PCA formira nove promenljive kao linearne kombinacije postojećih. Najpre standardizujte atribute na trening skupu, izračunajte komponente, pogledajte udeo objašnjene varijanse, a zatim iste transformacije primenite na test skup. Prva komponenta često predstavlja zajedničko kretanje sredstava, ali njeno tumačenje treba proveriti preko težina i ponašanja komponente kroz vreme. Metode filtera rangiraju atribute pre obuke, metode omotača mere učinak modela na podskupovima atributa, a ugrađena selekcija odvija se tokom samog učenja, pri čemu se u svim slučajevima izbor vrši isključivo na trening skupu.',
+      'Selekcija atributa zadržava originalne promenljive, dok PCA formira nove promenljive kao linearne kombinacije postojećih. Najpre standardizujte atribute na trening skupu, izračunajte komponente, pogledajte udeo objašnjene varijanse, a zatim iste transformacije primenite na test skup. Prva komponenta često predstavlja zajedničko kretanje sredstava, ali njeno tumačenje treba proveriti preko težina i ponašanja komponente kroz vreme. Metode filtera rangiraju atribute pre obuke, metode omotača mere učinak modela na podskupovima atributa, a ugrađena selekcija odvija se tokom samog učenja. U svim slučajevima izbor se vrši isključivo na trening skupu.',
       'Isti redosled primenjuje se i na slike, gde se najpre čiste oznake i usklađuju dimenzije, zatim se skaliraju vrednosti piksela, a potom se proverava da li augmentacija čuva značenje klase. Kod grafikona rotacija može promeniti značenje vremenske ose. Ako rešavate problem klasifikacije sa retkim signalima, naduzorkovanje ili poduzorkovanje primenite isključivo unutar trening skupa, dok test skup zadržava originalnu učestalost klasa.'
     ]]
   ]

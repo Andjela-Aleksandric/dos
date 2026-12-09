@@ -1,15 +1,12 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: koraci, simulacije, dopune i slučajevi iz prakse. */
 Object.assign(koraci, {
   'p1-sistem': {
-    context: [
-      'Dinamika organizacionih sistema posmatra organizaciju, bilo da je reč o preduzeću, banci, portfoliju ili tržištu u celini, kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili devizni kurs predstavlja izlaz takvog sistema, odnosno zbir odluka hiljada učesnika koji reaguju na nove informacije i na kretanje same cene.',
-      'Zbog toga je ceo kurs organizovan oko jednog centralnog pitanja, a to je kako iz vremenski uređenih podataka doneti proverljivu odluku. Najpre upoznajemo podatke kroz statistiku i pretprocesiranje, zatim sistem u kome odluka nastaje na finansijskim tržištima, potom alate za izvođenje signala pomoću tehničke, fundamentalne i analize sentimenta, i na kraju postupak kojim odluku pretvaramo u pravilo, merimo i dokumentujemo.'
-    ],
     theory: [
-      'Stanje sistema čini skup veličina koje u datom trenutku opisuju sistem, kao što su stanje računa, otvorene pozicije, nivo zaliha ili tekuća cena. Ulaz je ono što na sistem deluje spolja ili putem odluke, poput nove informacije, kamatne stope ili poslate porudžbine, dok je izlaz ono što merimo, kao što su ostvareni prinos ili profit. Stanje u narednom trenutku zavisi od tekućeg stanja i ulaza koji su delovali u međuvremenu, pa se dinamika sistema zapisuje kao pravilo prelaza stanja kroz vreme.',
-      'Povratna sprega postoji onda kada izlaz ili stanje sistema utiču na buduće ulaze. Kada rast cene privlači nove kupce koji dalje podižu cenu, nastaje pozitivna, pojačavajuća sprega. Kada precenjenost podstiče prodaju i vraća cenu ka ravnoteži, deluje negativna, stabilizujuća sprega. Međutim, kada između odluke i njenog efekta postoji vremensko kašnjenje, i stabilizujuća sprega može da izazove oscilacije ako donosilac odluke ne uzima u obzir ono što je već pokrenuto.',
-      'Vremenski uređeni podaci imaju svojstvo koje obični tabelarni podaci nemaju, jer njihov redosled nosi informaciju i svaki podatak postaje dostupan tek od određenog trenutka. Svaka analiza u ovom kursu zato mora da odgovori na pitanje šta je bilo poznato u trenutku donošenja odluke. Korišćenje podataka koji tada još nisu bili dostupni predstavlja curenje informacija (engl. look-ahead bias) i daje rezultat koji se u stvarnom vremenu ne bi mogao ostvariti.',
-      'Problem odlučivanja može biti jednokriterijumski, kada se alternativa bira na osnovu jedne vrednosti poput troška, ili višekriterijumski, kada istovremeno vrednujemo prinos, rizik, likvidnost i cenu. Višekriterijumski problem rešavamo agregacijom, kojom se više atributa sažima u jednu uporedivu ocenu.'
+      "Dinamika organizacionih sistema posmatra organizaciju, bilo da je reč o preduzeću, banci, portfoliju ili tržištu u celini, kao sistem čije se stanje menja kroz vreme pod uticajem ulaza, odluka i povratnih sprega. Cena akcije ili devizni kurs predstavlja izlaz takvog sistema, odnosno zbir odluka hiljada učesnika koji reaguju na nove informacije i na kretanje same cene.",
+      "Stanje sistema čini skup veličina koje u datom trenutku opisuju sistem, kao što su stanje računa, otvorene pozicije, nivo zaliha ili tekuća cena. Ulaz je ono što na sistem deluje spolja ili putem odluke, poput nove informacije, kamatne stope ili poslate porudžbine, dok je izlaz ono što merimo, kao što su ostvareni prinos ili profit. Stanje u narednom trenutku zavisi od tekućeg stanja i ulaza koji su delovali u međuvremenu, pa se dinamika sistema zapisuje kao pravilo prelaza stanja kroz vreme.",
+      "Povratna sprega postoji onda kada izlaz ili stanje sistema utiču na buduće ulaze. Kada rast cene privlači nove kupce koji dalje podižu cenu, nastaje pozitivna, pojačavajuća sprega. Kada precenjenost podstiče prodaju i vraća cenu ka ravnoteži, deluje negativna, stabilizujuća sprega. Međutim, kada između odluke i njenog efekta postoji vremensko kašnjenje, i stabilizujuća sprega može da izazove oscilacije ako donosilac odluke ne uzima u obzir ono što je već pokrenuto.",
+      "Vremenski uređeni podaci imaju svojstvo koje obični tabelarni podaci nemaju, jer njihov redosled nosi informaciju i svaki podatak postaje dostupan tek od određenog trenutka. Svaka analiza u ovom kursu zato mora da odgovori na pitanje šta je bilo poznato u trenutku donošenja odluke. Korišćenje podataka koji tada još nisu bili dostupni predstavlja curenje informacija (engl. look-ahead bias) i daje rezultat koji se u stvarnom vremenu ne bi mogao ostvariti.",
+      "Problem odlučivanja može biti jednokriterijumski, kada se alternativa bira na osnovu jedne vrednosti poput troška, ili višekriterijumski, kada istovremeno vrednujemo prinos, rizik, likvidnost i cenu. Višekriterijumski problem rešavamo agregacijom, kojom se više atributa sažima u jednu uporedivu ocenu."
     ],
     formulas: [
       ['Prelaz stanja', 'Sₜ₊₁ = f(Sₜ, Uₜ)', 'stanje u narednom trenutku zavisi od tekućeg stanja i ulaza'],
@@ -26,7 +23,6 @@ Object.assign(koraci, {
         ['Odluka', 'Kako pravilo merimo, optimizujemo i dokumentujemo?', 'Strategije, testiranje i dokumentacija']
       ]
     },
-    exampleIntro: ['Posmatrajmo primer povratne sprege na tržištu kroz četiri uzastopna koraka.'],
     guided: [
       ['Spoljni ulaz pokreće promenu.', 'Kompanija objavi bolji finansijski rezultat od očekivanog, što predstavlja novu informaciju u trenutku t.'],
       ['Pozitivna sprega ubrzava rast.', 'Cena raste već na otvaranju, jer deo učesnika kupuje zbog same informacije, a deo zbog rasta cene koji privlači dodatnu tražnju.'],
@@ -37,19 +33,16 @@ Object.assign(koraci, {
       'U simulaciji sistema sa kašnjenjem ostavite režim „Samo trenutno stanje“, jačinu korekcije 0,5 i ciljni nivo 400, pa povećajte kašnjenje isporuke sa 2 na 3 nedelje i zapišite najniži nivo zaliha i najveći pad ispod cilja. Zatim, pri istom kašnjenju od 3 nedelje, promenite režim na „Stanje plus roba u dolasku“ i uporedite pad ispod cilja i završno stanje u 16. nedelji.'
     ],
     practice: [
-      'U praksi se dinamika sistema prepoznaje po tome što isti signal ne daje isti ishod u različitim tržišnim režimima, jer u snažnom trendu deluje pojačavajuća sprega, dok u bočnom kretanju preovlađuje stabilizujuća. Pored toga, mešanje trenutka kada je podatak nastao i trenutka kada je objavljen, kao kod kvartalnog izveštaja dostupnog tek nedeljama kasnije, vodi ka lažnim rezultatima u testiranju. Primer ispod pokazuje kako isto kašnjenje u upravljanju zalihama pretvara stabilizujuću spregu u oscilacije.'
+      'Dinamika sistema se prepoznaje po tome što isti signal ne daje isti ishod u različitim tržišnim režimima, jer u snažnom trendu deluje pojačavajuća sprega, dok u bočnom kretanju preovlađuje stabilizujuća. Pored toga, mešanje trenutka kada je podatak nastao i trenutka kada je objavljen, kao kod kvartalnog izveštaja dostupnog tek nedeljama kasnije, vodi ka lažnim rezultatima u testiranju.'
     ]
   },
   'p1-agregacija': {
-    context: [
-      'Kako uporedivo sabrati bruto domaći proizvod od 100.000.000 USD i stopu nezaposlenosti od 0,22, ili u investicionom kontekstu prinos od 18%, volatilnost od 32% i dnevni obim od 40 miliona? Atributi imaju različite jedinice, opsege i smer poželjnosti, jer je veći prinos bolji, a veća volatilnost gora. Bez normalizacije bi atribut sa najvećim brojevima potisnuo sve ostale.',
-      'Postupak višekriterijumskog odlučivanja ima tri koraka. Najpre treba upoznati atribute, njihovo značenje, deskriptivne statistike, raspodele, nedostajuće i ekstremne vrednosti. Zatim ih treba pretprocesirati kroz analizu korelacija i normalizaciju, a tek na kraju izabrati operator agregacije koji odgovara logici odluke.'
-    ],
     theory: [
-      'Normalizacija svodi atribute na zajednički bezdimenzioni interval, najčešće [0, 1]. Za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, primenjujemo preslikavanje 1 − x′ kako bi veća normalizovana vrednost uvek označavala povoljniju ocenu. Deljenje maksimumom preslikava nenegativne vrednosti u [0, 1] kada je maksimum pozitivan, dok se opseg [0,1; 0,9] koristi kada multiplikativni operator, poput proizvoda ili geometrijske sredine, ne sme da dobije čistu nulu.',
-      'Operator agregacije A preslikava n vrednosti iz [0, 1] u jednu ocenu iz [0, 1] i mora da zadovolji ograničenost, A(0,…,0) = 0 i A(1,…,1) = 1, kao i monotonost, što znači da ocena ne opada ako nijedan ulaz nije opao. Za iste težine i normalizovane vrednosti uvek važi nejednakost min(x) ≤ G(x) ≤ A(x) ≤ max(x).',
-      'Izbor operatora nije čisto tehničko pitanje, već izraz stava donosioca odluke prema kompenzaciji. Težinska suma je potpuno kompenzatorna, jer visok prinos može da nadoknadi visok rizik u odnosu koji određuju težine. Minimum je nekompenzatorni operator koji modeluje neophodan uslov, dok maksimum modeluje dovoljan uslov. Težinska geometrijska sredina nalazi se između njih, jer snažno kažnjava slabe ocene, a ipak dopušta delimičnu kompenzaciju.',
-      'Kod OWA operatora (engl. Ordered Weighted Averaging) težine se ne dodeljuju pojedinačnom kriterijumu, već poziciji u opadajuće sortiranom nizu vrednosti, pa stepen optimizma (orness) neprekidno pomera operator od minimuma ka maksimumu. Iz fazi logike potiču t-norme i t-konorme, poput proizvoda i Lukašijevičeve norme, kao i fazi integrali, poput Šokeovog integrala koji obuhvata međusobno dopunjavanje ili preklapanje kriterijuma.'
+      "Atributi imaju različite jedinice, opsege i smer poželjnosti. Bez normalizacije bi atribut sa najvećim brojevima potisnuo sve ostale.",
+      "Normalizacija svodi atribute na zajednički bezdimenzioni interval, najčešće [0, 1]. Za kriterijume tipa „trošak“, kod kojih je manja vrednost bolja, primenjujemo preslikavanje 1 − x′ kako bi veća normalizovana vrednost uvek označavala povoljniju ocenu. Deljenje maksimumom preslikava nenegativne vrednosti u [0, 1] kada je maksimum pozitivan, dok se opseg [0,1; 0,9] koristi kada multiplikativni operator, poput proizvoda ili geometrijske sredine, ne sme da dobije čistu nulu.",
+      "Operator agregacije A preslikava n vrednosti iz [0, 1] u jednu ocenu iz [0, 1] i mora da zadovolji ograničenost, A(0,…,0) = 0 i A(1,…,1) = 1, kao i monotonost, što znači da ocena ne opada ako nijedan ulaz nije opao. Za iste težine i normalizovane vrednosti uvek važi nejednakost min(x) ≤ G(x) ≤ A(x) ≤ max(x).",
+      "Izbor operatora nije čisto tehničko pitanje, već izraz stava donosioca odluke prema kompenzaciji. Težinska suma je potpuno kompenzatorna, jer visok prinos može da nadoknadi visok rizik u odnosu koji određuju težine. Minimum je nekompenzatorni operator koji modeluje neophodan uslov, dok maksimum modeluje dovoljan uslov. Težinska geometrijska sredina nalazi se između njih, jer snažno kažnjava slabe ocene, a ipak dopušta delimičnu kompenzaciju.",
+      "Kod OWA operatora (engl. Ordered Weighted Averaging) težine se ne dodeljuju pojedinačnom kriterijumu, već poziciji u opadajuće sortiranom nizu vrednosti, pa stepen optimizma (orness) neprekidno pomera operator od minimuma ka maksimumu. Iz fazi logike potiču t-norme i t-konorme, poput proizvoda i Lukašijevičeve norme, kao i fazi integrali, poput Šokeovog integrala koji obuhvata međusobno dopunjavanje ili preklapanje kriterijuma."
     ],
     formulas: [
       ['Min-maks normalizacija', 'x′ = (x − min X) / (max X − min X)', 'za kriterijum troška koristi se 1 − x′'],
@@ -60,7 +53,6 @@ Object.assign(koraci, {
       ['OWA operator', 'A(x) = Σ wⱼ x₍ⱼ₎,  x₍₁₎ ≥ x₍₂₎ ≥ …', 'orness = Σ wⱼ (n − j) / (n − 1)'],
       ['t-norma proizvod', 'T(x) = Π xᵢ', 'nekompenzatorno zajedničko ispunjavanje uslova']
     ],
-    exampleIntro: ['Normalizujmo prinos i volatilnost akcija A, B, C i D i izračunajmo njihov delimični doprinos težinskoj sumi.'],
     guided: [
       ['Odredite raspon prinosa.', 'Prinosi akcija A, B, C i D iznose 18%, 11%, 7% i 24%, pa je minimum 7%, maksimum 24%, a raspon 17 procentnih poena.'],
       ['Normalizujte kriterijum koristi.', 'Primenom min-maks formule dobijamo A = (18 − 7)/17 = 0,647, B = 4/17 = 0,235, C = 0 i D = 1.'],

@@ -60,7 +60,7 @@ const dosExercises = {
   },
   grid:{
     title:'Izbor skora na treningu',variables:{trening:[0.4,0.8,0.6],test:[0.9,0.2,0.7]},starter:'max(test)',
-    prompt:'Izračunajte najbolji skor na osnovu trening rezultata, pri čemu pozicije u listama odgovaraju periodima 10, 20 i 40.',
+    prompt:'Izračunajte najbolji skor na osnovu trening rezultata, a pozicije u listama odgovaraju periodima 10, 20 i 40.',
     solution:'max(trening)',hint:'Izaberite maksimum iz liste trening rezultata, a rezultate testa pogledajte tek nakon izbora.',
     cases:[[[0.4,0.8,0.6],[0.9,0.2,0.7],0.8],[[0.2,0.1,0.3],[1,0.2,0.2],0.3],[[-0.5,-0.3,-0.4],[0.6,0.9,1],-0.3]]
   }

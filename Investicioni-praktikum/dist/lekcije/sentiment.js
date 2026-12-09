@@ -1,13 +1,11 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
 Object.assign(koraci, {
   'p10-sentiment': {
-    context: [
-      'Sentiment je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od fundamentalne vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.'
-    ],
     theory: [
-      'Podaci o sentimentu prikupljaju se iz anketa investitora (udeo optimista i pesimista), tržišnih pokazatelja (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podataka o pozicioniranju na terminskim tržištima i obrade teksta iz vesti i društvenih mreža.',
-      'Kontrarijanski princip polazi od toga da su ekstremni nivoi sentimenta znak da je većina učesnika već delovala, pa se euforija tumači kao rizik pada, a strah kao moguća prilika za kupovinu. U srednjoj zoni sentiment ne nosi korisnu informaciju, a pošto ekstremi mogu trajati mesecima, koristi se kao filter režima i upozorenje na rizik, a ne kao precizan okidač za ulaz.',
-      'Da bismo pokazatelje u različitim jedinicama objedinili u složeni indeks, standardizujemo ih prema prethodnoj istoriji (z-skor) i usklađujemo smer tako da viša vrednost svuda označava veći optimizam (znak se okreće kod put/call odnosa i volatilnosti). Time primenjujemo istu logiku normalizacije i agregacije kao u uvodnoj lekciji.'
+      "Sentiment je preovlađujuće raspoloženje učesnika na tržištu, koje se kreće između optimizma i straha. Cena ne zavisi samo od fundamentalne vrednosti kompanije, već i od toga koliko je učesnika već kupilo ili prodalo. Kada su gotovo svi optimisti, potencijalnih novih kupaca je malo, a kada su svi u panici, prodavci su se već iscrpli.",
+      "Podaci o sentimentu prikupljaju se iz anketa investitora (udeo optimista i pesimista), tržišnih pokazatelja (odnos put i call opcija, indeksi implicitne volatilnosti, obim i širina tržišta), podataka o pozicioniranju na terminskim tržištima i obrade teksta iz vesti i društvenih mreža.",
+      "Kontrarijanski princip polazi od toga da su ekstremni nivoi sentimenta znak da je većina učesnika već delovala, pa se euforija tumači kao rizik pada, a strah kao moguća prilika za kupovinu. U srednjoj zoni sentiment ne nosi korisnu informaciju, a pošto ekstremi mogu trajati mesecima, koristi se kao filter režima i upozorenje na rizik, a ne kao precizan okidač za ulaz.",
+      "Da bismo pokazatelje u različitim jedinicama objedinili u složeni indeks, standardizujemo ih prema prethodnoj istoriji (z-skor) i usklađujemo smer tako da viša vrednost svuda označava veći optimizam (znak se okreće kod put/call odnosa i volatilnosti). Time primenjujemo istu logiku normalizacije i agregacije kao u uvodnoj lekciji."
     ],
     formulas: [
       ['Bull-bear razlika', 'S = %optimista − %pesimista'],
@@ -73,7 +71,7 @@ Object.assign(dopuna, {
       zakljucak: 'Sentiment je bolji kao upozorenje na rizik nego kao precizan signal za ulaz, jer ekstremno raspoloženje može trajati mesecima.'
     },
     citanje: [
-      'Stubovi prikazuju standardizovane vrednosti svakog pokazatelja, pri čemu su put/call i volatilnost okrenuti po znaku kako bi viša vrednost svuda označavala veći optimizam.',
+      'Stubovi prikazuju standardizovane vrednosti svakog pokazatelja, a put/call i volatilnost okrenuti po znaku kako bi viša vrednost svuda označavala veći optimizam.',
       'Složeni z predstavlja prosek tri pokazatelja, a tumačenje se menja kada pređe pragove +1 ili −1.',
       'Pomerite samo jedan pokazatelj do ekstrema dok su ostali neutralni i uočite kako kombinovanje smanjuje uticaj šuma pojedinačnog izvora.'
     ]
@@ -258,7 +256,7 @@ Object.assign(praksaTok, {
 });
 Object.assign(praksaPrimeri, {
   'sentiment': [
-    'Analitičke kuće danas automatski obrađuju hiljade vesti dnevno i svakoj dodeljuju ocenu tona, a zatim prate kako se ocena odnosi prema očekivanjima i reakciji cene. Ključna praktična lekcija je da tržište reaguje na iznenađenje, a ne na samu vest, pa se dobra vest koja je bila očekivana često završava padom cene.',
+    'Analitičke kuće danas automatski obrađuju hiljade vesti dnevno i svakoj dodeljuju ocenu tona, a zatim prate kako se ocena odnosi prema očekivanjima i reakciji cene. Tržište reaguje na iznenađenje, a ne na samu vest, pa se dobra vest koja je bila očekivana često završava padom cene.',
     'U studijama događaja koje se koriste u istraživanjima i u sudskim veštačenjima o šteti za investitore, upravo tržišno prilagođeni prinos služi za procenu koliko je neka objava zaista uticala na cenu.'
   ],
   '3-3/c1': [

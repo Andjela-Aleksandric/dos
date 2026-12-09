@@ -1,13 +1,11 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
 Object.assign(koraci, {
   'p8-oscilatori': {
-    context: [
-      'Pored SMA, EMA, RSI, MACD, Bollinger traka i ATR-a iz prethodnih delova ove lekcije, u automatskim strategijama posebno često se koriste presek dva pokretna proseka za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.'
-    ],
     theory: [
-      'Kod preseka pokretnih proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA_k > MA_d opisivalo stanje režima, a ne trenutak preseka.',
-      'Envelope postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.',
-      'Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog.'
+      "U automatskim strategijama često se koriste presek dva pokretna proseka za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.",
+      "Kod preseka pokretnih proseka kraći MA brže reaguje na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA_k ≤ MA_d, a na tekućem MA_k > MA_d, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA_k > MA_d opisivalo stanje režima, a ne trenutak preseka.",
+      "Envelope postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.",
+      "Stohastički oscilator ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog."
     ],
     formulas: [
       ['Presek naviše', 'MA_k(1) ≤ MA_d(1)  ∧  MA_k(0) > MA_d(0)', 'događaj preseka zahteva proveru dva uzastopna bara'],
@@ -16,7 +14,6 @@ Object.assign(koraci, {
       ['Stochastic %D', '%D = SMA_m(%K)', 'kod usporenog oscilatora %K se prethodno izgladi sa 3']
     ],
     note: 'Dug ostanak ispod 20 znači da su zatvaranja blizu dna skorijeg raspona i u silaznom trendu može trajati više barova. Kada je raspon nula, osnovna formula je nedefinisana, a simulator za takav bar koristi neutralnu vrednost 50.',
-    exampleIntro: ['Razložimo logiku strategije koja kombinuje pokretni prosek, Envelope traku i stohastički oscilator.'],
     guided: [
       ['Definišite ulazni BUY uslov.', 'BUY nastaje kada je na prethodnom baru MA(20) bio iznad donje Envelope(10) trake, a na tekućem je ispod nje, uz dodatni uslov da je prethodni bar bio izrazito silazni (Open = High).'],
       ['Definišite ulazni SELL uslov.', 'SELL signal nastaje kada stohastički oscilator pređe iznad 80, što označava ulazak u zonu prekupljenosti.'],
@@ -462,7 +459,7 @@ Object.assign(praksaTok, {
 Object.assign(praksaPrimeri, {
   '2-2/c1': [
     'Pokretni prosek od 200 dana jedan je od najpraćenijih pokazatelja na svetskim tržištima, pa finansijski mediji redovno izveštavaju kada indeks poput S&P 500 padne ispod njega, dok ga mnogi fondovi koriste kao jednostavan filter režima i smanjuju izloženost akcijama kada je cena ispod proseka.',
-    'Kraći proseci, poput EMA 20, češće se koriste za praćenje dinamičke podrške u trendu i za određivanje trenutka ulaza, pri čemu trgovac čeka da se cena povuče do proseka pre nego što kupi.'
+    'Kraći proseci, poput EMA 20, češće se koriste za praćenje dinamičke podrške u trendu i za određivanje trenutka ulaza, gde trgovac čeka da se cena povuče do proseka pre nego što kupi.'
   ],
   '2-2/c2': [
     'RSI se u praksi najčešće koristi kao filter, a ne kao samostalan signal. Strategije povratka ka proseku na akcijama, poput kupovine kada RSI(2) padne ispod 10 dok je cena iznad SMA(200), godinama su bile predmet istraživanja upravo zato što kombinuju kratkoročnu preprodatost sa dugoročnim uzlaznim trendom.',
@@ -481,7 +478,7 @@ Object.assign(praksaPrimeri, {
     'Upravnici fondova ATR koriste i za poređenje volatilnosti različitih instrumenata, pa u portfoliju sa više valutnih parova manju poziciju dobijaju oni čiji je ATR, izražen u procentima cene, veći.'
   ],
   '2-5/c2': [
-    'U praksi se nekoliko indikatora obično posmatra zajedno na istom grafikonu, ali iskusni analitičari biraju po jedan indikator za svaku dimenziju, odnosno pokretne proseke za trend, RSI ili MACD za zamah, ATR za volatilnost i obim za potvrdu. Tako izbegavaju da im tri indikatora izvedena iz iste cene daju lažan utisak tri nezavisne potvrde.',
+    'Nekoliko indikatora se obično posmatra zajedno na istom grafikonu, ali iskusni analitičari biraju po jedan indikator za svaku dimenziju, odnosno pokretne proseke za trend, RSI ili MACD za zamah, ATR za volatilnost i obim za potvrdu. Tako izbegavaju da im tri indikatora izvedena iz iste cene daju lažan utisak tri nezavisne potvrde.',
     'Pri pisanju istraživačkog izveštaja o preokretu uobičajeno je da se za svaki indikator navede tačan trenutak signala, kako bi čitalac mogao da proceni koliko je svaki od njih kasnio za cenom.'
   ]
 });

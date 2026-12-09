@@ -1,14 +1,12 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
 Object.assign(koraci, {
   'p5-forex': {
-    context: [
-      'Finansijska tržišta su organizovana mesta na kojima se susreću ponuda i tražnja za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.',
-      'FOREX je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji, od otvaranja azijsko-pacifičkih tržišta do zatvaranja njujorške sesije u petak. U ovom kursu FOREX koristimo zbog dostupnosti besplatnih demo naloga i dugih istorijskih serija.'
-    ],
     theory: [
-      'Valutni par izražava cenu bazne valute u kotiranoj, pa EUR/USD = 1,0850 znači da jedan evro košta 1,0850 dolara. Kupovina para (BUY) znači kupovinu bazne i istovremenu prodaju kotirane valute, dok prodaja (SELL) deluje obrnuto. Broker kotira dve cene, pri čemu je Bid cena po kojoj prodajete, a Ask cena po kojoj kupujete, uz Ask > Bid. Njihova razlika čini spred, koji predstavlja neposredni trošak otvaranja pozicije.',
-      'Dobit ili gubitak realizuje se tek zatvaranjem pozicije, dok je tokom trajanja pozicije samo nerealizovana. Pip je osnovna jedinica promene kursa i za većinu parova iznosi četvrtu decimalu (0,0001), dok za parove sa japanskim jenom iznosi drugu decimalu (0,01). Standardni lot obuhvata 100.000 jedinica bazne valute (mini 10.000, mikro 1.000).',
-      'Leveridž (odnos 1:X) omogućava otvaranje velike nominalne vrednosti uz manju uloženu marginu, ali time ne menja vrednost pipa ni novčani rizik za isti lot, već uvećava relativni efekat svake promene kursa u odnosu na uloženu marginu. Kada gubitak obori nivo margine ispod praga brokera, dolazi do poziva za doplatu ili prinudnog zatvaranja pozicije.'
+      "Finansijska tržišta su organizovana mesta na kojima se susreću ponuda i tražnja za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.",
+      "FOREX je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji, od otvaranja azijsko-pacifičkih tržišta do zatvaranja njujorške sesije u petak.",
+      "Valutni par izražava cenu bazne valute u kotiranoj, pa EUR/USD = 1,0850 znači da jedan evro košta 1,0850 dolara. Kupovina para (BUY) znači kupovinu bazne i istovremenu prodaju kotirane valute, dok prodaja (SELL) deluje obrnuto. Broker kotira dve cene. Bid je cena po kojoj prodajete, a Ask cena po kojoj kupujete, uz Ask > Bid. Njihova razlika čini spred, koji predstavlja neposredni trošak otvaranja pozicije.",
+      "Dobit ili gubitak realizuje se tek zatvaranjem pozicije, dok je tokom trajanja pozicije samo nerealizovana. Pip je osnovna jedinica promene kursa i za većinu parova iznosi četvrtu decimalu (0,0001), dok za parove sa japanskim jenom iznosi drugu decimalu (0,01). Standardni lot obuhvata 100.000 jedinica bazne valute (mini 10.000, mikro 1.000).",
+      "Leveridž (odnos 1:X) omogućava otvaranje velike nominalne vrednosti uz manju uloženu marginu, ali time ne menja vrednost pipa ni novčani rizik za isti lot, već uvećava relativni efekat svake promene kursa u odnosu na uloženu marginu. Kada gubitak obori nivo margine ispod praga brokera, dolazi do poziva za doplatu ili prinudnog zatvaranja pozicije."
     ],
     formulas: [
       ['Spred', 'spred = Ask − Bid', 'u pipsima (Ask − Bid) / pip'],
@@ -32,9 +30,6 @@ Object.assign(koraci, {
     ]
   },
   'p5-nalozi': {
-    context: [
-      'Platforme za trgovanje objedinjuju kotacije, grafikone, unos naloga, praćenje otvorenih pozicija i istoriju trgovanja. Za učenje se koristi demo nalog sa istim tokom izvršenja bez finansijskog rizika, a pravila rada sa nalozima zajednička su svim platformama nezavisno od proizvođača.'
-    ],
     theory: [
       'Nalog definiše instrument, količinu (lot), smer (BUY ili SELL), tip izvršenja i zaštitne nivoe. Tržišni nalog izvršava se odmah po tekućoj ceni, dok se čekajući nalozi aktiviraju tek kada cena dostigne zadati nivo. Limit nalozi (Buy Limit, Sell Limit) postavljaju se na povoljniji nivo od trenutne cene, a stop nalozi (Buy Stop, Sell Stop) na nepovoljniji nivo radi hvatanja proboja ili ograničenja gubitka.',
       'Pri izvršenju važno je na kojoj strani spreda se nalog proverava. Nalozi za kupovinu porede se sa Ask cenom (Bid + spred), a nalozi za prodaju sa Bid cenom, pa grafikon koji crta samo Bid cene može stvoriti utisak da nivo nije dostignut iako je Ask već aktivirao nalog.',
@@ -188,7 +183,7 @@ Object.assign(dopuna, {
       zakljucak: 'Izbor vrste naloga je izbor između izvesnosti izvršenja i kontrole cene.'
     },
     citanje: [
-      'Leva strana knjige prikazuje kupce, a desna prodavce, pri čemu su najbolje cene najbliže sredini.',
+      'Leva strana knjige prikazuje kupce, a desna prodavce, a najbolje cene su najbliže sredini.',
       'Kada pošaljete tržišni nalog, pratite koje nivoe je nalog potrošio i kolika je prosečna cena u odnosu na najbolju ponudu.',
       'Povećajte količinu i uočite da prosečna cena izvršenja raste stepenasto, jer svaki novi nivo ima lošiju cenu.',
       'Posle izvršenja nova najbolja ponuda je viša, pa je vaš nalog sam pomerio tržišnu cenu.'
@@ -439,7 +434,7 @@ Object.assign(praksaPrimeri, {
     'Na Beogradskoj berzi, gde je likvidnost mnogih akcija niska, ovaj problem je još izraženiji, pa pre kupovine treba pogledati dubinu knjige naloga i proceniti koliko bi vaš nalog pomerio cenu, jer razlika između poslednje cene i stvarne cene izvršenja može biti veća od očekivanog prinosa.'
   ],
   'trzista-ucesnici': [
-    'Domaći investitor koji kupuje akcije preko brokera prolazi kroz ceo lanac opisan u ovom delu, pri čemu broker prosleđuje nalog berzi, nalog se uparuje u knjizi naloga, a Centralni registar promenu vlasništva evidentira pri saldiranju, dva radna dana posle zaključenja posla (T+2). Zbog minimalnih naknada mali nalozi su relativno skupi, pa se u praksi isplati ređe trgovati većim iznosima.',
+    'Domaći investitor koji kupuje akcije preko brokera prolazi kroz ceo lanac opisan u ovom delu. Broker prosleđuje nalog berzi, nalog se uparuje u knjizi naloga, a Centralni registar promenu vlasništva evidentira pri saldiranju, dva radna dana posle zaključenja posla (T+2). Zbog minimalnih naknada mali nalozi su relativno skupi, pa se u praksi isplati ređe trgovati većim iznosima.',
     'Kompanije koje izvoze ili uvoze robu svakodnevno su izložene deviznom riziku. Izvoznik koji za tri meseca očekuje uplatu u evrima može forward ugovorom unapred fiksirati kurs i tako zaštititi maržu, čak i ako se kurs u međuvremenu promeni na njegovu štetu.'
   ],
   'trzista-monetarno': [
@@ -451,7 +446,7 @@ Object.assign(appliedNotes, {
  'trzista-vreme':[
   ['Od kamate do odluke o projektu',[
    'Nacrtajte vremensku liniju i trenutak „danas“ označite sa t = 0. Neto sadašnja vrednost (NPV) jednaka je sadašnjoj vrednosti svih budućih priliva i odliva umanjenoj za početno ulaganje. Ako danas uložite 100, a na kraju svake od naredne dve godine dobijete po 60, pri stopi od 8% NPV iznosi oko 7,00. Pozitivna NPV znači da projekat, pod datim pretpostavkama, stvara više vrednosti od alternative koju predstavlja diskontna stopa.',
-   'Za kredit sa jednakim ratama koje dospevaju na kraju perioda važi A = PV × r / (1 − (1 + r)⁻ⁿ). Za kredit od 15.000 evra na pet godina, uz nominalnu kamatnu stopu od 6% i mesečne rate, r iznosi 0,005, n iznosi 60, a rata oko 289,99 evra bez naknada. Kod redovne štednje, nasuprot tome, posmatrate buduću vrednost niza uplata, pa ako na kraju svakog meseca tokom 40 godina uplaćujete po 200 uz nominalnih 7% sa mesečnim kamatenjem, ukupno ćete uplatiti 96.000, dok će buduća vrednost iznositi oko 525.000, pri čemu razliku čini upravo složena kamata.',
+   'Za kredit sa jednakim ratama koje dospevaju na kraju perioda važi A = PV × r / (1 − (1 + r)⁻ⁿ). Za kredit od 15.000 evra na pet godina, uz nominalnu kamatnu stopu od 6% i mesečne rate, r iznosi 0,005, n iznosi 60, a rata oko 289,99 evra bez naknada. Kod redovne štednje, nasuprot tome, posmatrate buduću vrednost niza uplata, pa ako na kraju svakog meseca tokom 40 godina uplaćujete po 200 uz nominalnih 7% sa mesečnim kamatenjem, ukupno ćete uplatiti 96.000, dok će buduća vrednost iznositi oko 525.000. Razliku čini upravo složena kamata.',
    'Vreme udvostručenja ulaganja pri složenoj kamati računa se kao ln(2) / ln(1 + r), dok pravilo 72 daje brzu približnu procenu, po kojoj se pri godišnjoj stopi od 8% novac udvostručuje za oko devet godina. Ovaj račun možete odmah uporediti sa diskontovanjem i sa realnom vrednošću novca, koja se obrađuje u celini o inflaciji.'
   ]]
  ],

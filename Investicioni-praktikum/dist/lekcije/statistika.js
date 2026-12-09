@@ -1,14 +1,12 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: koraci, simulacije, dopune i slučajevi iz prakse. */
 Object.assign(koraci, {
   'p2-prinosi': {
-    context: [
-      'Vremenska serija predstavlja niz opažanja xₜ zabeleženih u uzastopnim trenucima. Možemo je razložiti na trend, koji opisuje dugoročno kretanje nivoa, sezonalnost, koja predstavlja obrazac što se ponavlja u pravilnim intervalima, i šum, odnosno kratkoročna nepravilna kolebanja. Cene se beleže diskretno, po tiku, minutu ili danu, iako se trgovanje odvija gotovo neprekidno.',
-      'Nivo cene sam po sebi ne omogućava poređenje različitih hartija, jer rast od 5 novčanih jedinica predstavlja 5% za akciju od 100, ali svega 0,5% za akciju od 1000. Statistička analiza se zato gotovo uvek sprovodi na prinosima, koji su bezdimenzionalni i neposredno uporedivi, dok su cene nestacionarne i njihov prosek i varijansa se menjaju kroz vreme.'
-    ],
     theory: [
-      'Prost prinos meri relativnu promenu između dve uzastopne cene. Za višeperiodski rezultat prosti prinosi se ne sabiraju, već se množe faktori (1 + r₁)(1 + r₂)… − 1. Prost prinos je prirodan u analizi portfolija, jer je prinos portfolija ponderisani zbir prostih prinosa pojedinačnih hartija.',
-      'Logaritamski prinos predstavlja prirodni logaritam količnika cena i ima svojstvo aditivnosti kroz vreme, što ga čini izuzetno pogodnim za vremensku agregaciju i statističko modelovanje. Za male promene log-prinos približno je jednak prostom prinosu (ln(1 + r) ≈ r − r²/2), dok razlika raste sa veličinom promene, pa rast od 10% daje log-prinos od 9,53%, a pad od 10% daje −10,54%.',
-      'Logaritamska transformacija nivoa (yₜ = ln Pₜ) može smanjiti asimetriju i stabilizovati varijansu, ali je definisana isključivo za pozitivne vrednosti i sama po sebi ne garantuje normalnost. I kod prinosa se proseci i volatilnost mogu menjati između tržišnih režima, pa stacionarnost uvek treba proveriti.'
+      "Vremenska serija predstavlja niz opažanja xₜ zabeleženih u uzastopnim trenucima. Možemo je razložiti na trend, koji opisuje dugoročno kretanje nivoa, sezonalnost, koja predstavlja obrazac što se ponavlja u pravilnim intervalima, i šum, odnosno kratkoročna nepravilna kolebanja.",
+      "Statistička analiza se radi na prinosima, jer su uporedivi među hartijama, dok se prosek i varijansa cena menjaju kroz vreme.",
+      "Prost prinos meri relativnu promenu između dve uzastopne cene. Za višeperiodski rezultat prosti prinosi se ne sabiraju, već se množe faktori (1 + r₁)(1 + r₂)… − 1. Prost prinos je prirodan u analizi portfolija, jer je prinos portfolija ponderisani zbir prostih prinosa pojedinačnih hartija.",
+      "Logaritamski prinos predstavlja prirodni logaritam količnika cena i ima svojstvo aditivnosti kroz vreme, što ga čini izuzetno pogodnim za vremensku agregaciju i statističko modelovanje. Za male promene log-prinos približno je jednak prostom prinosu (ln(1 + r) ≈ r − r²/2), dok razlika raste sa veličinom promene, pa rast od 10% daje log-prinos od 9,53%, a pad od 10% daje −10,54%.",
+      "Logaritamska transformacija nivoa (yₜ = ln Pₜ) može smanjiti asimetriju i stabilizovati varijansu, ali je definisana isključivo za pozitivne vrednosti i sama po sebi ne garantuje normalnost. I kod prinosa se proseci i volatilnost mogu menjati između tržišnih režima, pa stacionarnost uvek treba proveriti."
     ],
     formulas: [
       ['Apsolutna promena', 'ΔPₜ = Pₜ − Pₜ₋₁'],
@@ -33,14 +31,11 @@ Object.assign(koraci, {
     ]
   },
   'p2-deskriptiva': {
-    context: [
-      'Pre definisanja bilo kog pravila trgovanja moramo da znamo kako izgleda uobičajen dan i koliko su česti ekstremni dani. Deskriptivna statistika opisuje gde se nalazi centar raspodele, koliko su vrednosti rasute i kakav je oblik raspodele kroz asimetriju i težinu repova.',
-      'Mnoge statističke metode pretpostavljaju normalnu raspodelu, ali dnevni prinosi akcija i valuta po pravilu imaju pozitivan višak spljoštenosti i deblje repove, pa se padovi od četiri do pet standardnih devijacija javljaju znatno češće nego što normalna raspodela predviđa.'
-    ],
     theory: [
-      'Aritmetička sredina osetljiva je na ekstremne vrednosti i asimetriju raspodele, pa je medijana, odnosno 50. percentil, robusnija mera centra. Standardna devijacija uzorka, koja se računa deljenjem sa n − 1 (Beselova korekcija), meri rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja, pa kvartili Q₁, Q₂ i Q₃ dele podatke na četiri dela, dok istorijski VaR na nivou 95% predstavlja 5. percentil raspodele prinosa sa suprotnim znakom.',
-      'Asimetrija (skewness) predstavlja standardizovani treći centralni moment, dok je spljoštenost (kurtosis) četvrti, koji snažno naglašava velika odstupanja od sredine. Za normalnu raspodelu asimetrija iznosi 0, a spljoštenost 3, odnosno višak spljoštenosti je 0. Histogram prikazuje empirijsku raspodelu, dok box plot prikazuje kvartile, medijanu i potencijalne ekstremne vrednosti izvan ograda Q₁ − 1,5·IQR i Q₃ + 1,5·IQR.',
-      'Testovi normalnosti polaze od nulte hipoteze H₀ da podaci potiču iz normalne raspodele. Šapiro-Vilkov test pogodan je za manje uzorke, Jarque-Bera test zasniva se na asimetriji i spljoštenosti i često se primenjuje na finansijske serije, a Kolmogorov-Smirnov test poredi empirijsku i teorijsku funkciju raspodele. Pri nivou značajnosti od 5% odbacujemo H₀ kada je p < 0,05, dok p ≥ 0,05 ne dokazuje normalnost, već samo pokazuje da nema dovoljno dokaza za njeno odbacivanje.'
+      "Mnoge statističke metode pretpostavljaju normalnu raspodelu, ali dnevni prinosi akcija i valuta po pravilu imaju pozitivan višak spljoštenosti i deblje repove, pa se padovi od četiri do pet standardnih devijacija javljaju znatno češće nego što normalna raspodela predviđa.",
+      "Aritmetička sredina osetljiva je na ekstremne vrednosti i asimetriju raspodele, pa je medijana, odnosno 50. percentil, robusnija mera centra. Standardna devijacija uzorka, koja se računa deljenjem sa n − 1 (Beselova korekcija), meri rasipanje oko sredine. Kvantili dele uređene podatke na delove sa jednakim udelom opažanja, pa kvartili Q₁, Q₂ i Q₃ dele podatke na četiri dela, dok istorijski VaR na nivou 95% predstavlja 5. percentil raspodele prinosa sa suprotnim znakom.",
+      "Asimetrija (skewness) predstavlja standardizovani treći centralni moment, dok je spljoštenost (kurtosis) četvrti, koji snažno naglašava velika odstupanja od sredine. Za normalnu raspodelu asimetrija iznosi 0, a spljoštenost 3, odnosno višak spljoštenosti je 0. Histogram prikazuje empirijsku raspodelu, dok box plot prikazuje kvartile, medijanu i potencijalne ekstremne vrednosti izvan ograda Q₁ − 1,5·IQR i Q₃ + 1,5·IQR.",
+      "Testovi normalnosti polaze od nulte hipoteze H₀ da podaci potiču iz normalne raspodele. Šapiro-Vilkov test pogodan je za manje uzorke, Jarque-Bera test zasniva se na asimetriji i spljoštenosti i često se primenjuje na finansijske serije, a Kolmogorov-Smirnov test poredi empirijsku i teorijsku funkciju raspodele. Pri nivou značajnosti od 5% odbacujemo H₀ kada je p < 0,05, dok p ≥ 0,05 ne dokazuje normalnost, već samo pokazuje da nema dovoljno dokaza za njeno odbacivanje."
     ],
     formulas: [
       ['Aritmetička sredina', 'x̄ = (1/n) Σ xᵢ'],
@@ -50,7 +45,9 @@ Object.assign(koraci, {
       ['Jarque-Bera test', 'JB = (n/6) · (S² + (K − 3)² / 4)', 'pod H₀ približno χ² sa 2 stepena slobode'],
       ['Istorijski VaR 95%', 'VaR = −P₅(prinosi)', 'gubitak koji nije premašen u 95% dana']
     ],
-    exampleIntro: ['Posmatrajmo pet dnevnih prinosa koji iznose 0,4%, −0,2%, 0,1%, 0,3% i −3,0%.'],
+    exampleIntro: [
+      "Pet dnevnih prinosa iznosi 0,4%, −0,2%, 0,1%, 0,3% i −3,0%."
+    ],
     guided: [
       ['Izračunajte aritmetičku sredinu.', 'Zbir pet prinosa iznosi −2,4%, pa aritmetička sredina iznosi −2,4% / 5 = −0,48%.'],
       ['Odredite medijanu uređenog niza.', 'Kada prinose sortiramo (−3,0%, −0,2%, 0,1%, 0,3%, 0,4%), medijana iznosi 0,1%, jer jedan loš dan povlači sredinu daleko ispod tipičnog dana.'],
@@ -65,9 +62,6 @@ Object.assign(koraci, {
     ]
   },
   'p2-pokretni': {
-    context: [
-      'Kratkoročni šum otežava uočavanje smera kretanja, pa pokretni prozor izglađuje seriju tako što svaku tačku zamenjuje sažetkom poslednjih k opažanja. Pokretni prosek je zbog toga osnova velikog broja tehničkih indikatora, uključujući SMA, EMA, MACD i Bollingerove trake.'
-    ],
     theory: [
       'Pokretni prosek MAₜ je aritmetička sredina poslednjih k vrednosti i deluje kao linearni filter niskih frekvencija koji propušta spori trend, a prigušuje brzi šum. Osetljiv je na ekstremne vrednosti i za linearnim trendom kasni približno (k − 1)/2 perioda.',
       'Pokretna medijana MMₜ računa medijanu istog prozora i predstavlja nelinearni filter koji je otporan na pojedinačne skokove i greške u podacima sve dok je zahvaćeno manje od polovine prozora, ali daje stepenastu krivu.',
@@ -79,7 +73,9 @@ Object.assign(koraci, {
       ['Pokretna medijana', 'MMₜ = medijana(xₜ₋ₖ₊₁, …, xₜ)'],
       ['Eksponencijalni prosek', 'EMAₜ = α xₜ + (1 − α) EMAₜ₋₁,  α = 2 / (k + 1)']
     ],
-    exampleIntro: ['Posmatrajmo seriju 10, 11, 12, 40, 13, 14 sa prozorom dužine k = 3.'],
+    exampleIntro: [
+      "Serija glasi 10, 11, 12, 40, 13, 14, a prozor je k = 3."
+    ],
     guided: [
       ['Izračunajte pokretni prosek.', 'Dobijamo MA₃ = (10 + 11 + 12)/3 = 11, zatim MA₄ = (11 + 12 + 40)/3 = 21, MA₅ = 21,67 i MA₆ = 22,33.'],
       ['Izračunajte pokretnu medijanu.', 'Dobijamo MM₃ = 11, zatim MM₄ = medijana(11, 12, 40) = 12, MM₅ = 13 i MM₆ = 14.'],
@@ -94,11 +90,8 @@ Object.assign(koraci, {
     ]
   },
   'p2-korelacija': {
-    context: [
-      'Diverzifikacija portfolija, izbor atributa i provera da li serija pamti sopstvenu prošlost svode se na merenje zajedničkog kretanja. Korelacija između instrumenata neposredno određuje rizik portfolija, dok autokorelacija prinosa pokazuje da li u vremenskoj seriji postoji obrazac zavisnosti kroz vreme.'
-    ],
     theory: [
-      'Pirsonov koeficijent r ∈ [−1, 1] meri jačinu i smer linearne veze između dve promenljive, pri čemu ekstremni parovi mogu snažno da ga pomere. Spirmanov koeficijent ρ predstavlja Pirsonov koeficijent izračunat nad rangovima, pa meri svaku monotonu vezu i znatno je otporniji na ekstremne vrednosti. Korelaciona matrica je simetrična i ima jedinice na glavnoj dijagonali.',
+      'Pirsonov koeficijent r ∈ [−1, 1] meri jačinu i smer linearne veze između dve promenljive, a ekstremni parovi mogu snažno da ga pomere. Spirmanov koeficijent ρ predstavlja Pirsonov koeficijent izračunat nad rangovima, pa meri svaku monotonu vezu i znatno je otporniji na ekstremne vrednosti. Korelaciona matrica je simetrična i ima jedinice na glavnoj dijagonali.',
       'Autokorelacija ρₖ = Corr(xₜ, xₜ₋ₖ) meri povezanost serije sa sopstvenim prošlim vrednostima na kašnjenju k. Autokorelaciona funkcija (ACF) otkriva sezonalnost kroz vrhove na kašnjenjima p, 2p i tako dalje, a približne granice ±1,96/√n služe kao orijentir pod pretpostavkom belog šuma.',
       'Korelacija ne podrazumeva uzročnost. Dve nezavisne serije sa trendom, poput nivoa cena dve akcije, mogu imati visoku lažnu korelaciju, zbog čega se korelacija u finansijama uvek računa na prinosima. Osim toga, korelacija nije stalna kroz vreme i u krizama po pravilu raste upravo kada je diverzifikacija najpotrebnija.'
     ],
@@ -309,7 +302,7 @@ Object.assign(dopuna, {
   'p2-pokretni': {
     primer: {
       naslov: 'Pogrešna cena u podacima',
-      uvod: 'Serija cena glasi 50, 51, 50, 52, 510, 53, 52, pri čemu je 510 greška u unosu umesto 51.',
+      uvod: 'Serija cena glasi 50, 51, 50, 52, 510, 53, 52, gde je 510 greška u unosu umesto 51.',
       koraci: [
         'Pokretni prosek dužine 3 na petoj tački iznosi (50 + 52 + 510)/3 ≈ 204, pa jedna greška pravi lažni skok koji traje tri perioda.',
         'Pokretna medijana dužine 3 na istoj tački iznosi medijana(50, 52, 510) = 52, pa greška praktično nema uticaja.',
@@ -515,7 +508,7 @@ Object.assign(appliedNotes, {
   'termin-2': [
     ['Opis serije, regresija i procena rizika', [
       'U pandas tabeli datum koristite kao indeks, a cene pretvorite u prinose pre nego što počnete da poredite različite instrumente. Kada poredite tržišni fond, pojedinačnu akciju, kriptoimovinu i valutni par, imajte u vidu da oni imaju različite kalendare trgovanja, pa pre računanja korelacije uskladite datume na kojima obe serije imaju valjan prinos. Geometrijska stopa korisna je za opis prosečnog rasta uloženog kapitala, dok su medijana i kvartili korisni kada najveći pomaci iskrivljuju aritmetički prosek.',
-      'Kod vremenske serije zabeležite frekvenciju, vremensku zonu i pravilnost razmaka između opservacija. Trend opisuje dugotrajnije pomeranje nivoa, sezonalnost ponavljanje vezano za kalendar, a rezidual ono što preostaje posle modeliranih komponenti. Za uzastopne cene 100, 102, 125, 103 i 104 pokretni prosek dužine pet iznosi 106,8, a pokretna medijana 103, pri čemu obe mere ublažavaju sitna kolebanja, ali medijana znatno snažnije ograničava uticaj izdvojenog skoka.',
+      'Kod vremenske serije zabeležite frekvenciju, vremensku zonu i pravilnost razmaka između opservacija. Trend opisuje dugotrajnije pomeranje nivoa, sezonalnost ponavljanje vezano za kalendar, a rezidual ono što preostaje posle modeliranih komponenti. Za uzastopne cene 100, 102, 125, 103 i 104 pokretni prosek dužine pet iznosi 106,8, a pokretna medijana 103. Obe mere ublažavaju sitna kolebanja, ali medijana znatno snažnije ograničava uticaj izdvojenog skoka.',
       'Istu seriju posmatrajte kroz histogram, kutijasti dijagram i QQ grafikon. Koeficijent asimetrije govori o razlici između levog i desnog repa, a eksces spljoštenosti o koncentraciji velikih odstupanja u poređenju sa normalnom raspodelom, dok test normalnosti formalno ispituje pretpostavku o raspodeli. Pri testiranju prosečnog prinosa posebno proverite zavisnost prinosa kroz vreme, koja se u finansijskim serijama često jasnije vidi u apsolutnim prinosima nego u samim prinosima.',
       'U regresiji prinosa akcije na prinos indeksa nagib predstavlja procenjenu tržišnu osetljivost, tako da beta od 1,4 znači da model, pri promeni indeksa od jednog procentnog poena, očekuje promenu akcije od 1,4 procentna poena. R² opisuje udeo objašnjene varijabilnosti, MAE prosečnu apsolutnu grešku, a RMSE snažnije kažnjava velike promašaje. Za procenu rizika pogledajte i istorijski VaR, kao kvantil raspodele gubitaka, i najveći pad kapitala od prethodnog vrha, jer ove dve mere opisuju različite aspekte rizika.'
     ]]

@@ -303,7 +303,7 @@ Object.assign(praksaSlucaj2, {
     greska: {naslov: 'Prodaja na naslovu', tekst: 'Investitor prodaje akciju zbog pada dobiti, ne gledajući da je pad posledica računovodstvenog troška.'},
     ispravno: {naslov: 'Čitanje sva tri izveštaja', tekst: 'Razlika između CFO i dobiti potiče od amortizacije. Fabrika radi i donosi novac, pa je pad cene prilika, a ne upozorenje.'},
     tok: [
-      {i: 2, naslov: 'Pad dobiti', tekst: 'Dobit pada na 34, a novčani tok iz poslovanja raste na 55, pri čemu razlika potiče od amortizacije nove investicije.'},
+      {i: 2, naslov: 'Pad dobiti', tekst: 'Dobit pada na 34, a novčani tok iz poslovanja raste na 55, a razlika potiče od amortizacije nove investicije.'},
       {i: 3, naslov: 'Rast gotovine', tekst: 'Novčani tok je dvostruko veći od dobiti, pa proverite da li razlika potiče od nenovčanih troškova, kao u ovom slučaju, ili od jednokratnih priliva.'},
       {i: 4, naslov: 'Oporavak', tekst: 'Dobit raste na 36 i tržište menja procenu kompanije.'}
     ]
@@ -380,7 +380,7 @@ Object.assign(praksaPrimeri, {
   ],
   '1-2/c1': [
     'P/E je najčešće citiran pokazatelj vrednovanja u finansijskoj štampi i izveštajima brokera, pa se indeksi i sektori redovno porede po prosečnom P/E. Iskusni analitičari, međutim, uvek proveravaju da li je P/E izračunat na prošloj ili očekivanoj zaradi, jer razlika u ciklusu može biti velika.',
-    'PEG je postao popularan kao alat za izbor akcija rasta, pri čemu investitori traže kompanije sa PEG ispod 1, smatrajući da tržište tada nedovoljno ceni rast, ali uz obaveznu proveru kvaliteta i održivosti tog rasta.'
+    'PEG je postao popularan kao alat za izbor akcija rasta. Investitori traže kompanije sa PEG ispod 1, smatrajući da tržište tada nedovoljno ceni rast, ali uz obaveznu proveru kvaliteta i održivosti tog rasta.'
   ],
   '1-2/c3': [
     'Investitori poput Vorena Bafeta ističu da je dugoročno visok povrat na kapital uz nisku zaduženost jedan od najpouzdanijih znakova kvalitetne kompanije, a DuPont analiza u praksi služi upravo tome da se proveri da li visok ROE potiče iz marže i obrta ili iz poluge.',

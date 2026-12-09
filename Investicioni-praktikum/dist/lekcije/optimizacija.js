@@ -1,17 +1,14 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: koraci, simulacije, dopune i slučajevi iz prakse. */
 Object.assign(koraci, {
   'p12-trenddoji': {
-    context: [
-      'Strategija „Trend i doji“ spaja elemente iz cele druge polovine kursa. Pokretni prosek određuje smer trenda, doji ukazuje na moguće slabljenje kretanja, a pozicija se otvara suprotno trendu i zatvara na unapred zadatom cilju (TP) ili stopu (SL).',
-      'Kroz ovu celinu prolazite ceo put jedne strategije, od preciznog opisa i logičkog modela do podele na optimizacioni i test period, kao obrazac koji možete primeniti na sopstveni rad.',
-      'Dva pojma trebaju vam odmah. Optimizacija je isprobavanje različitih vrednosti parametara da bi se našle one sa najboljim rezultatom na jednom delu podataka. Test je kasniji deo podataka koji pri tom izboru niste gledali, pa na njemu proveravate da li pravilo i dalje radi. Oba pojma detaljno obrađuje sledeći deo.'
-    ],
     theory: [
-      'Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja. Ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se na prethodnom završenom baru pojavi doji sa tolerancijom x u pipsima, smatra se da je trend posustao i otvara se pozicija suprotna trendu, dakle BUY posle silaznog i SELL posle uzlaznog trenda.',
-      'Istovremeno je otvorena najviše jedna pozicija, sa fiksnim obimom od jednog lota i fiksnim nivoima TP i SL u pipsima. Novi signali se zanemaruju dok je pozicija otvorena, a pozicija koja ostane otvorena na poslednjem baru zatvara se po modelovanoj kotaciji tog zatvaranja.',
-      'Strategija ima četiri parametra, period proseka n, toleranciju doji sveće x, cilj TP i stop SL. U izvornom testu na paru EUR/USD i okviru M15 tokom 18 meseci pretraživani su intervali za x od 0 do 10 sa korakom 1, za n od 10 do 20 sa korakom 1, za TP od 400 do 1000 sa korakom 50 i za SL od −400 do −1000 sa korakom 50 u poenima platforme. Puna mreža ima 13 · 13 · 11 · 11 = 20.449 kombinacija, a genetska pretraga je pronašla 253 profitabilne kombinacije.',
-      'Najbolje kombinacije u izvornom testu imale su TP = 500 i x = 0 („pravi“ doji), uz profitni faktor između 3 i 4,2, ali na svega 24 naloga. Mali broj naloga i hiljade isprobanih kombinacija znače da je deo rezultata verovatno slučajan, pa se podaci dele na optimizacioni period, na kome se biraju parametri, i kasniji test period, na kome se izabrani parametri proveravaju bez izmene.',
-      'Pad rezultata sa optimizacionog na test period meri se degradacijom, kao 1 − rezultat_test / rezultat_opt. Slabiji test može nastati zbog preprilagođavanja, ali i zbog promene tržišnog režima, pa degradaciju uvek čitate uz jednostavan reper na istom periodu.'
+      "Strategija „Trend i doji“ spaja elemente iz cele druge polovine kursa. Pokretni prosek određuje smer trenda, doji ukazuje na moguće slabljenje kretanja, a pozicija se otvara suprotno trendu i zatvara na unapred zadatom cilju (TP) ili stopu (SL).",
+      "Optimizacija je isprobavanje različitih vrednosti parametara da bi se našle one sa najboljim rezultatom na jednom delu podataka. Test je kasniji deo podataka koji pri tom izboru niste gledali, pa na njemu proveravate da li pravilo i dalje radi.",
+      "Strategija koristi prost pokretni prosek perioda n nad cenama otvaranja. Ako je SMA tekućeg bara manji od SMA pre pet barova, trend je silazni, a ako je veći, uzlazni. Kada se na prethodnom završenom baru pojavi doji sa tolerancijom x u pipsima, smatra se da je trend posustao i otvara se pozicija suprotna trendu, dakle BUY posle silaznog i SELL posle uzlaznog trenda.",
+      "Istovremeno je otvorena najviše jedna pozicija, sa fiksnim obimom od jednog lota i fiksnim nivoima TP i SL u pipsima. Novi signali se zanemaruju dok je pozicija otvorena, a pozicija koja ostane otvorena na poslednjem baru zatvara se po modelovanoj kotaciji tog zatvaranja.",
+      "Strategija ima četiri parametra, period proseka n, toleranciju doji sveće x, cilj TP i stop SL. U izvornom testu na paru EUR/USD i okviru M15 tokom 18 meseci pretraživani su intervali za x od 0 do 10 sa korakom 1, za n od 10 do 20 sa korakom 1, za TP od 400 do 1000 sa korakom 50 i za SL od −400 do −1000 sa korakom 50 u poenima platforme. Puna mreža ima 13 · 13 · 11 · 11 = 20.449 kombinacija, a genetska pretraga je pronašla 253 profitabilne kombinacije.",
+      "Najbolje kombinacije u izvornom testu imale su TP = 500 i x = 0 („pravi“ doji), uz profitni faktor između 3 i 4,2, ali na svega 24 naloga. Mali broj naloga i hiljade isprobanih kombinacija znače da je deo rezultata verovatno slučajan, pa se podaci dele na optimizacioni period, na kome se biraju parametri, i kasniji test period, na kome se izabrani parametri proveravaju bez izmene.",
+      "Pad rezultata sa optimizacionog na test period meri se degradacijom, kao 1 − rezultat_test / rezultat_opt. Slabiji test može nastati zbog preprilagođavanja, ali i zbog promene tržišnog režima, pa degradaciju uvek čitate uz jednostavan reper na istom periodu."
     ],
     formulas: [
       ['Uslov za BUY', 'SMA_n(0) < SMA_n(5)  ∧  |O₁ − C₁| / pip ≤ x'],
@@ -19,7 +16,9 @@ Object.assign(koraci, {
       ['Izlaz iz pozicije', 'P/L u pipsima ≥ TP  ∨  P/L u pipsima ≤ −SL'],
       ['Degradacija', '1 − rezultat_test / rezultat_opt']
     ],
-    exampleIntro: ['Pratimo jedan kupovni nalog strategije „Trend i doji“ na paru EUR/USD sa parametrima n = 11, x = 0,5 pipsa, TP = 50 pipsa i SL = 45 pipsa.'],
+    exampleIntro: [
+      "Kupovni nalog na paru EUR/USD uz n = 11, x = 0,5 pipsa, TP = 50 pipsa i SL = 45 pipsa."
+    ],
     guided: [
       ['Odredite smer trenda.', 'SMA(11) nad cenama otvaranja iznosi 1,08420 na tekućem baru, a 1,08510 pet barova ranije. Pošto je prosek pao, trend je silazni.'],
       ['Proverite prethodnu sveću.', 'Prethodni završeni bar ima O = 1,08395 i C = 1,08399, pa telo iznosi 0,4 pipsa. To je manje od granice x = 0,5 pipsa, pa je uslov za doji ispunjen.'],
@@ -31,14 +30,10 @@ Object.assign(koraci, {
       'Prikaz radi na simuliranim cenama koje liče na EUR/USD, pa dobijeni profit ne govori ništa o stvarnom tržištu. Ostavite podrazumevane parametre (n = 11, x = 0,5, TP = 50, SL = 45, spred 1,3 i granica na baru 1000) i zapišite broj naloga, profit i profitni faktor na optimizaciji i na testu. Zatim promenite samo period SMA na n = 10, pa na n = 12, i zapišite koliko se menja profit na optimizaciji pri pomeraju od samo jednog bara.'
     ],
     practice: [
-      'Moguća unapređenja ove strategije obuhvataju filter volatilnosti pomoću ATR-a, potvrdu sledećom svećom, izlaz na suprotan signal, određivanje veličine pozicije prema procentu rizika i proveru na više valutnih parova. Primer ispod pokazuje zašto rezultat sa treninga ne sme služiti kao očekivanje buduće zarade.'
+      "Moguća unapređenja ove strategije obuhvataju filter volatilnosti pomoću ATR-a, potvrdu sledećom svećom, izlaz na suprotan signal, određivanje veličine pozicije prema procentu rizika i proveru na više valutnih parova."
     ]
   },
   'termin-12': {
-    context: [
-      'U lekciji o testiranju Bollinger trake su koristile parametre iz literature, prozor od 20 dana i dve standardne devijacije. Na treningu SPY od 2016. do 2021. to pravilo ima Šarpov racio 0,24, a pretraga mreže od 77 kombinacija nalazi prozor 15 i širinu 2,0 sa Šarpovim raciom 0,44.',
-      'Pitanje je da li je pronađena kombinacija zaista bolje pravilo ili je samo najveća od 77 slučajnih procena. Zato izbor parametara posmatramo kao učenje modela, uz strogu podelu na trening i izdvojeni test.'
-    ],
     theory: [
       'Parametri strategije čine vektor θ, za Bollinger trake par (n, k), a funkcija cilja (objective function) meri kvalitet pravila na izabranom skupu dana T. U vežbi za termin 12 funkcija cilja je Šarpov racio dnevnih prinosa posle troškova, uz bezrizičnu stopu nula.',
       'Pretraga po mreži (grid search) računa funkciju cilja za svaku kombinaciju iz konačnog skupa Θ i bira onu sa najvećom ocenom na treningu. Za prozor od 10 do 60 dana sa korakom 5 i širinu k od 1 do 2,5 sa korakom 0,25 mreža ima 11 · 7 = 77 kombinacija. Izabrana kombinacija θ* zatim se jednom ocenjuje na test periodu.',
@@ -52,7 +47,9 @@ Object.assign(koraci, {
       ['Izbor i pošten test', 'θ* = argmax Ŝ(θ; trening),   ocena = Ŝ(θ*; test)'],
       ['Standardna greška Šarpa', 'σ(Ŝ) ≈ √((1 + S² / 2) / Y)', 'Y je broj godina u uzorku']
     ],
-    exampleIntro: ['Pratimo pretragu mreže od 77 kombinacija Bollinger traka na SPY, sa treningom od 2016. do 2021. i testom od 2022. do 29. novembra 2024.'],
+    exampleIntro: [
+      "Mreža od 77 kombinacija Bollinger traka na SPY, sa treningom od 2016. do 2021. i testom od 2022. do 29. novembra 2024."
+    ],
     guided: [
       ['Zadajte mrežu i funkciju cilja.', 'Prozor n ide od 10 do 60 sa korakom 5, a širina k od 1 do 2,5 sa korakom 0,25. Funkcija cilja je Šarpov racio na treningu uz trošak od 0,1% po promeni.'],
       ['Izaberite najbolju kombinaciju na treningu.', 'Mreža na treningu bira n = 15 i k = 2,0 sa Šarpovim raciom 0,44, iznad kombinacije 20 i 2,0 iz literature koja ima 0,24.'],
@@ -64,26 +61,22 @@ Object.assign(koraci, {
       'U prvoj mapi uporedite najbolju ćeliju na treningu (15 i 2,0) sa središtem platoa na uglačanoj mapi (35 i 1,0). U drugom prikazu za širinu k = 2,0 uporedite koji prozor n pobeđuje na treningu, a koji na testu. U trećem prikazu povećajte broj isprobanih pravila K sa 1 na 100 pri pravom Šarpovom raciju 0 i zapišite koliko poraste očekivani maksimum na treningu.'
     ],
     practice: [
-      'Pretraga po mreži je standardni prvi korak u kvantitativnim istraživanjima i u izboru hiperparametara modela mašinskog učenja. Primer ispod pokazuje zašto ni dobar rezultat izabrane ćelije na jednom test periodu nije dovoljan dokaz kada je veza rangova slaba.'
+      "Pretraga po mreži je standardni prvi korak u kvantitativnim istraživanjima i u izboru hiperparametara modela mašinskog učenja."
     ]
   },
   'v10-optimizacija2d': {
-    context: [
-      'Kada optimizujete dva parametra istovremeno, pojedinačne tabele lako sakriju oblik prostora rezultata. Dvodimenzionalna toplotna mapa prikazuje svaku kombinaciju kao jedno polje, pa se odmah vidi da li je dobar rezultat okružen dobrim susedima ili stoji sam.',
-      'Postupak je isti na svakoj platformi za trgovanje i u Pythonu, pa u ovoj celini vežbate čitanje mape, izbor platoa i proveru na zamrznutom testu.'
-    ],
     theory: [
-      'Optimizacija sistematski pretražuje zadate intervale i korake dva parametra. Za 9 vrednosti cilja TP i 9 vrednosti stopa SL, od 20 do 100 pipsa sa korakom 10, dobija se 9 · 9 = 81 backtest na optimizacionom periodu. Kriterijum izbora bira se unapred, a može biti profit, profitni faktor, najveći pad ili broj naloga.',
-      'Dobra kombinacija je ona čiji su i susedi dobri, takozvani plato, a ne izolovan vrh okružen lošim rezultatima. Izolovan vrh je najčešće posledica šuma, jer će i mala promena volatilnosti na novim podacima pomeriti tržište iz te jedne ćelije.',
-      'Jednostavna mera robusnosti je prosek rezultata u 3 × 3 okolini izabranog polja. Uz robusnost obavezno proveravate i broj naloga, jer visok profitni faktor na desetak naloga nosi veliku nesigurnost.',
-      'Različiti kriterijumi nagrađuju različite osobine. Kriterijum profita može izabrati oblast sa velikim padovima, kriterijum najmanjeg pada oblast sa veoma malo naloga, a kriterijum broja naloga uske nivoe TP i SL koji gomilaju troškove spreda.'
+      "Dvodimenzionalna toplotna mapa prikazuje svaku kombinaciju kao jedno polje, pa se odmah vidi da li je dobar rezultat okružen dobrim susedima ili stoji sam.",
+      "Optimizacija sistematski pretražuje zadate intervale i korake dva parametra. Za 9 vrednosti cilja TP i 9 vrednosti stopa SL, od 20 do 100 pipsa sa korakom 10, dobija se 9 · 9 = 81 backtest na optimizacionom periodu. Kriterijum izbora bira se unapred, a može biti profit, profitni faktor, najveći pad ili broj naloga.",
+      "Dobra kombinacija je ona čiji su i susedi dobri, takozvani plato, a ne izolovan vrh okružen lošim rezultatima. Izolovan vrh je najčešće posledica šuma, jer će i mala promena volatilnosti na novim podacima pomeriti tržište iz te jedne ćelije.",
+      "Jednostavna mera robusnosti je prosek rezultata u 3 × 3 okolini izabranog polja. Uz robusnost obavezno proveravate i broj naloga, jer visok profitni faktor na desetak naloga nosi veliku nesigurnost.",
+      "Različiti kriterijumi nagrađuju različite osobine. Kriterijum profita može izabrati oblast sa velikim padovima, kriterijum najmanjeg pada oblast sa veoma malo naloga, a kriterijum broja naloga uske nivoe TP i SL koji gomilaju troškove spreda."
     ],
     formulas: [
       ['Veličina 2D mreže', 'K = k₁ · k₂', 'za po 9 vrednosti TP i SL ukupno 81 kombinacija'],
       ['Stabilnost izbora', 'R̄ᵢⱼ = prosek rezultata u 3 × 3 okolini ćelije (i, j)'],
       ['Višekriterijumski uslov', 'PF ≥ prag  ∧  broj naloga ≥ minimum']
     ],
-    exampleIntro: ['Pratimo postupak optimizacije dva parametra bez curenja informacija kroz četiri koraka.'],
     guided: [
       ['Podelite podatke pre pretrage.', 'Barovi od 1 do 1000 služe za optimizaciju, a barovi od 1001 do 1500 ostaju sakriveni za test. Test se ne otvara dok izbor nije završen.'],
       ['Pregledajte celu 2D mapu.', 'Za fiksne vrednosti n = 11 i x = 0,5 računate svih 81 kombinacija TP i SL od 20 do 100 pipsa sa korakom 10.'],
@@ -94,14 +87,10 @@ Object.assign(koraci, {
       'Mapa radi na simuliranim cenama koje liče na EUR/USD, pa služi za vežbanje postupka, a ne za zaključke o tržištu. Ostavite n = 11 i x = 0,5 i kriterijum „Profit“. Zapišite koje polje TP i SL ima najveći profit na optimizaciji, koliki je prosek profita njegovih 3 × 3 suseda, a zatim zamrznite izbor, otkrijte test i zapišite profit na testu. Na kraju prebacite kriterijum na „Broj naloga“ i proverite da li se najbolja ćelija pomera u drugi ugao mape.'
     ],
     practice: [
-      'U praksi se 2D mape koriste za proveru osetljivosti svake strategije, a zatim se isti izbor proverava kroz walk-forward pomeranje prozora. Primer ispod pokazuje kako se izolovani vrh raspada na testu, dok središte platoa čuva veći deo rezultata.'
+      '2D mape služe za proveru osetljivosti strategije, a zatim se isti izbor proverava kroz walk-forward pomeranje prozora.'
     ]
   },
   '2-4/c3': {
-    context: [
-      'Kombinacija 15 i 2,0 za Bollinger trake izabrana na treningu SPY dala je na testu Šarpov racio 0,82, više i od parametara iz knjige i od kupi i drži. Pitanje je da li je optimizacija zaista pomogla ili je to ishod jedne podele koji se ne bi ponovio da je test počeo godinu ranije.',
-      'Kada prostor parametara postane prevelik za punu mrežu, prelazimo na genetski algoritam, a zatim izbor proveravamo sa pet nezavisnih provera, uključujući walk-forward proveru kroz vreme i potpun zapis eksperimenta.'
-    ],
     theory: [
       'MACD ima tri parametra, brzi, spori i signalni prosek. Za brzi od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima 29 · 91 · 29 = 76.531 kombinaciju. Genetski algoritam taj prostor pretražuje populacijom od N jedinki kroz G generacija, tako što zadržava bolju polovinu, ukršta roditelje i mutira parametre sa verovatnoćom p_m. Posle G generacija obavi najviše N · G pokretanja, u svesci 20 · 15 = 300.',
       'Bajesova optimizacija, na primer u biblioteci Optuna, pamti sve dotadašnje pokušaje i naredni bira tamo gde očekuje dobar rezultat ili veliku neizvesnost. Svi algoritmi pretrage rade isključivo na treningu i svi nose pristrasnost izbora koja raste sa brojem evaluacija.',
@@ -124,7 +113,6 @@ Object.assign(koraci, {
         ['Walk-forward (prozor 3 god.)', 'Šarpov racio 0,06 naspram 0,40 za uvek 20 / 2,0', 'ne']
       ]
     },
-    exampleIntro: ['Pratimo kako pet provera na SPY za Bollinger trake vodi do konačne odluke o izboru parametara.'],
     guided: [
       ['Izmerite rezultat izabrane kombinacije.', 'Kombinacija 15 i 2,0 na testu daje 0,82 i bolja je od 89,6% mreže, pa prve dve provere deluju ohrabrujuće.'],
       ['Proverite ceo poredak na mapi.', 'Spirmanova korelacija rangova između treninga i testa je samo 0,20, što znači da trening slabo predviđa koje će polje biti dobro na testu.'],

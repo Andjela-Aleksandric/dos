@@ -1,16 +1,13 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: koraci, simulacije, dopune i slučajevi iz prakse. */
 Object.assign(koraci, {
   'termin-4': {
-    context: [
-      'Posle oštrog pada na berzi često se čuje da je tržište preteralo i da će se cena uskoro vratiti. To je hipoteza, a ne strategija. Hipoteza tvrdi nešto o prosečnom ishodu posle određenog događaja, dok strategija mora da kaže kada tačno kupujete, koliko dugo držite poziciju i koliko vas svaki nalog košta.',
-      'U ovom delu istu ideju provodite kroz oba koraka. Najpre merite da li naredna sesija posle pada u proseku donosi više od obične sesije, a zatim proveravate da li od te razlike posle troškova ostaje bilo šta u poređenju sa pukim držanjem indeksa.'
-    ],
     theory: [
-      'Da bi se hipoteza mogla proveriti, prag i horizont zadajete unapred. Signal je dan u kome je prinos manji od minus praga, na primer od −1%, a ishod je prinos naredne sesije. Prosečan ishod posle signala ima smisla samo uz poređenje sa osnovom, odnosno sa prosekom svih sesija. Pozitivan prosek posle pada ništa ne dokazuje ako je i prosečna sesija jednako pozitivna.',
-      'Razlika dva proseka nosi i slučajnu grešku. Standardna greška proseka posle signala jednaka je standardnoj devijaciji tih ishoda podeljenoj korenom broja signala, pa sa manje signala brzo raste. Odnos razlike i standardne greške je t vrednost. Kada je ona manja od približno dva, uzorak ne razlikuje efekat od slučaja. Viši prag daje izraženiji prosečan efekat, ali na manjem broju slučajeva, pa dokaz zbog toga ne mora biti jači.',
-      'Signal je poznat tek na zatvaranju dana pada. Pravilo zato drži poziciju od tog zatvaranja do sledećeg, što je u praksi približno ostvarivo nalogom pred zatvaranje berze. Strožija varijanta kupuje na otvaranju narednog dana i propušta deo oporavka koji se dogodi preko noći. Kod uzastopnih signala pozicija ostaje otvorena, a trošak se plaća pri svakom ulasku i svakom izlasku.',
-      'Uslovni prosek ne govori koliko često pravilo menja poziciju. Pravilo koje je u tržištu samo nekoliko procenata dana ima i mali godišnji prinos, iako je svaki njegov dan u proseku dobar. Svaka promena pozicije nosi trošak, pa je gubitak godišnjeg prinosa približno jednak broju promena godišnje pomnoženom troškom po promeni. Pravilo se zato uvek poredi sa strategijom kupi i drži, i to po neto godišnjem prinosu i po Šarpovom raciju.',
-      'Šarpov racio meri prinos po jedinici volatilnosti. Pravilo koje je retko u tržištu ima malu volatilnost, pa može imati viši Šarpov racio od indeksa, a ipak donositi manje novca. Ova dva pokazatelja zato čitate zajedno.'
+      "Hipoteza tvrdi nešto o prosečnom ishodu posle određenog događaja, dok strategija mora da kaže kada tačno kupujete, koliko dugo držite poziciju i koliko vas svaki nalog košta.",
+      "Da bi se hipoteza mogla proveriti, prag i horizont zadajete unapred. Signal je dan u kome je prinos manji od minus praga, na primer od −1%, a ishod je prinos naredne sesije. Prosečan ishod posle signala ima smisla samo uz poređenje sa osnovom, odnosno sa prosekom svih sesija. Pozitivan prosek posle pada ništa ne dokazuje ako je i prosečna sesija jednako pozitivna.",
+      "Razlika dva proseka nosi i slučajnu grešku. Standardna greška proseka posle signala jednaka je standardnoj devijaciji tih ishoda podeljenoj korenom broja signala, pa sa manje signala brzo raste. Odnos razlike i standardne greške je t vrednost. Kada je ona manja od približno dva, uzorak ne razlikuje efekat od slučaja. Viši prag daje izraženiji prosečan efekat, ali na manjem broju slučajeva, pa dokaz zbog toga ne mora biti jači.",
+      "Signal je poznat tek na zatvaranju dana pada. Pravilo zato drži poziciju od tog zatvaranja do sledećeg, što je u praksi približno ostvarivo nalogom pred zatvaranje berze. Strožija varijanta kupuje na otvaranju narednog dana i propušta deo oporavka koji se dogodi preko noći. Kod uzastopnih signala pozicija ostaje otvorena, a trošak se plaća pri svakom ulasku i svakom izlasku.",
+      "Uslovni prosek ne govori koliko često pravilo menja poziciju. Pravilo koje je u tržištu samo nekoliko procenata dana ima i mali godišnji prinos, iako je svaki njegov dan u proseku dobar. Svaka promena pozicije nosi trošak, pa je gubitak godišnjeg prinosa približno jednak broju promena godišnje pomnoženom troškom po promeni. Pravilo se zato uvek poredi sa strategijom kupi i drži, i to po neto godišnjem prinosu i po Šarpovom raciju.",
+      "Šarpov racio meri prinos po jedinici volatilnosti. Pravilo koje je retko u tržištu ima malu volatilnost, pa može imati viši Šarpov racio od indeksa, a ipak donositi manje novca. Ova dva pokazatelja zato čitate zajedno."
     ],
     formulas: [
       ['Signal', 'sₜ = 1 ako je rₜ < −prag, inače sₜ = 0'],
@@ -19,7 +16,9 @@ Object.assign(koraci, {
       ['Neto prinos pravila', 'rᴾₜ₊₁ = sₜ · rₜ₊₁ − c · |sₜ − sₜ₋₁|'],
       ['Gubitak zbog troška', 'približno broj promena godišnje · c']
     ],
-    exampleIntro: ['U svesci za termin 3 ova hipoteza je proverena na stvarnim dnevnim cenama SPY. Pravilo drži SPY samo dan posle dana pada, a trošak je 0,1% po promeni pozicije. Pratite postupak redom kojim biste ga izveli u Pythonu.'],
+    exampleIntro: [
+      "U svesci za termin 3 ova hipoteza je proverena na stvarnim dnevnim cenama SPY. Pravilo drži SPY samo dan posle dana pada, a trošak je 0,1% po promeni pozicije."
+    ],
     guided: [
       ['Izračunajte osnovu.', 'Prosečan dnevni prinos SPY za sve dane iznosi 0,061%. Sa tim brojem poredite svaki uslovni prosek.'],
       ['Izračunajte uslovne proseke.', 'Posle dana pada naredna sesija u proseku donosi 0,089%, a posle dana rasta 0,039%. Razlika od oko 0,03 procentna poena ide u smeru hipoteze.'],
@@ -31,19 +30,18 @@ Object.assign(koraci, {
     experiment: [
       'Simulacija koristi sintetičku seriju od 2.231 dana sa istim prosekom i volatilnošću kao dnevni prinosi SPY i sa blagom negativnom autokorelacijom, pa je efekat oporavka u njoj izraženiji nego u stvarnim podacima. Pri trošku 0 pomerajte prag od 0,5% do 3% i zapišite pri kom pragu je razlika proseka najveća, a pri kom je t vrednost najveća. Zatim postavite prag na 1% i povećavajte trošak dok Šarpov racio pravila ne padne ispod Šarpovog racija kupi i drži.'
     ],
-    practice: ['Uslovni prosek je prvi filter za svaku ideju. Kvantitativni analitičari pre pisanja strategije proveravaju da li efekat postoji i koliko je velik u odnosu na troškove, a pravilo grade tek posle toga. Dva primera ispod pokazuju kako dobar uslovni prosek ne postaje dobra strategija i kako ista hipoteza na drugom sredstvu daje obrnut rezultat.']
+    practice: [
+      "Uslovni prosek je prvi filter za svaku ideju. Kvantitativni analitičari pre pisanja strategije proveravaju da li efekat postoji i koliko je velik u odnosu na troškove, a pravilo grade tek posle toga."
+    ]
   },
   '2-5/c3': {
-    context: [
-      'Prethodni deo je proveravao jednu ideju sa jednim pragom. Ovde birate između više pravila, a sa brojem pokušaja raste i opasnost da izaberete pravilo koje je slučajno dobro izgledalo na podacima koje ste već videli.',
-      'Zato radite kao u pravom istraživanju. Pravilo zapisujete do kraja, zajedno sa izvršenjem i troškom, parametre birate samo na razvojnom periodu, a skriveni test otkrivate jednom, tek kada su parametri zamrznuti.'
-    ],
     theory: [
-      'Pravila se mogu zasnivati na stanju ili na događaju. Kod pravila zasnovanog na stanju pozicija je otvorena dokle god važi uslov, na primer dok je MACD iznad signalne linije ili dok je SMA(5) iznad SMA(20). Takva pravila prirodno prate trend. Kod pravila zasnovanog na događaju ulaz i izlaz su odvojeni uslovi, na primer ulaz kada RSI padne ispod 30 i izlaz kada pređe 50, pa pravilo između njih pamti otvorenu poziciju. Ova pravila češće služe za povratak ka proseku.',
-      'Pravilo je potpuno tek kada odgovara na pet pitanja. To su uslov ulaza, uslov izlaza, trenutak izvršenja, trošak i postupak sa pozicijom koja je otvorena na kraju perioda. U simulaciji se signal računa na zatvorenoj sveći t, nalog se izvršava na otvaranju sveće t + 1, a moguća je samo kupovna pozicija ili gotovina. Pozicija otvorena na kraju vrednuje se po poslednjem zatvaranju, bez prinudne prodaje.',
-      'Filter je dodatni uslov za ulaz. Filter trenda dopušta kupovinu samo dok je zatvaranje iznad SMA(200), a filter obima samo kada je relativni obim najmanje 1,2. Filter smanjuje broj naloga i često i najveći pad, ali može izbaciti upravo dobre ulaze, pa se njegova korist meri, a ne pretpostavlja.',
-      'Razvojni period služi za izbor pravila i parametara. Test period se ne gleda dok izbor nije završen, jer svaki pogled na test i njega pretvara u razvojni period. Ako posle otkrivanja testa promenite pravilo, za poštenu proveru vam treba novi, kasniji period. Na testu od nekoliko desetina sesija i sa malo naloga razlika između pravila često je slučajna, pa uz rezultat uvek navodite i broj naloga.',
-      'Svako pravilo se poredi sa strategijom kupi i drži na istom periodu i uz isti trošak. Pravilo ima smisla ako donosi veći prinos uz isti rizik ili isti prinos uz manji rizik, pa se pored prinosa prate najveći pad od vrha i udeo vremena provedenog u tržištu.'
+      "Pravilo zapisujete do kraja, zajedno sa izvršenjem i troškom. Parametre birate samo na razvojnom periodu, a skriveni test otkrivate jednom, kada su parametri zamrznuti.",
+      "Pravila se mogu zasnivati na stanju ili na događaju. Kod pravila zasnovanog na stanju pozicija je otvorena dokle god važi uslov, na primer dok je MACD iznad signalne linije ili dok je SMA(5) iznad SMA(20). Takva pravila prirodno prate trend. Kod pravila zasnovanog na događaju ulaz i izlaz su odvojeni uslovi, na primer ulaz kada RSI padne ispod 30 i izlaz kada pređe 50, pa pravilo između njih pamti otvorenu poziciju. Ova pravila češće služe za povratak ka proseku.",
+      "Pravilo je potpuno tek kada odgovara na pet pitanja. To su uslov ulaza, uslov izlaza, trenutak izvršenja, trošak i postupak sa pozicijom koja je otvorena na kraju perioda. U simulaciji se signal računa na zatvorenoj sveći t, nalog se izvršava na otvaranju sveće t + 1, a moguća je samo kupovna pozicija ili gotovina. Pozicija otvorena na kraju vrednuje se po poslednjem zatvaranju, bez prinudne prodaje.",
+      "Filter je dodatni uslov za ulaz. Filter trenda dopušta kupovinu samo dok je zatvaranje iznad SMA(200), a filter obima samo kada je relativni obim najmanje 1,2. Filter smanjuje broj naloga i često i najveći pad, ali može izbaciti upravo dobre ulaze, pa se njegova korist meri, a ne pretpostavlja.",
+      "Razvojni period služi za izbor pravila i parametara. Test period se ne gleda dok izbor nije završen, jer svaki pogled na test i njega pretvara u razvojni period. Ako posle otkrivanja testa promenite pravilo, za poštenu proveru vam treba novi, kasniji period. Na testu od nekoliko desetina sesija i sa malo naloga razlika između pravila često je slučajna, pa uz rezultat uvek navodite i broj naloga.",
+      "Svako pravilo se poredi sa strategijom kupi i drži na istom periodu i uz isti trošak. Pravilo ima smisla ako donosi veći prinos uz isti rizik ili isti prinos uz manji rizik, pa se pored prinosa prate najveći pad od vrha i udeo vremena provedenog u tržištu."
     ],
     formulas: [
       ['Izvršenje', 'signal na zatvaranju t, nalog po otvaranju t + 1'],
@@ -63,13 +61,11 @@ Object.assign(koraci, {
     experiment: [
       'Izaberite seriju „Bočno kretanje · lažni prelazi“ i trošak od 10 baznih poena. Na razvojnom periodu uporedite MACD i Bollinger trake i zapišite prinos i broj naloga za oba pravila. Zatim podignite trošak na 50 baznih poena i proverite koje pravilo gubi više i zašto. Na kraju izaberite bolje pravilo, zamrznite parametre, otkrijte test i zapišite da li je prednost opstala.'
     ],
-    practice: ['Pre nego što strategiju puste u rad sa stvarnim novcem, kvantitativni timovi je testiraju na istorijskim podacima sa realističnim troškovima, a zatim je nekoliko meseci prate na demo računu ili sa malim iznosom. Kapital se povećava tek kada se rezultati u stvarnom vremenu slažu sa testom. Dva primera ispod pokazuju strategiju koja zaostaje po prinosu, a vodi po riziku, i izbor pravila koji ne preživi skriveni test.']
+    practice: [
+      "Pre nego što strategiju puste u rad sa stvarnim novcem, kvantitativni timovi je testiraju na istorijskim podacima sa realističnim troškovima, a zatim je nekoliko meseci prate na demo računu ili sa malim iznosom. Kapital se povećava tek kada se rezultati u stvarnom vremenu slažu sa testom."
+    ]
   },
   'termin-11': {
-    context: [
-      'Na grafiku RSI(14) za SPY lako je naći trenutke kada je indikator pao ispod 30, a cena se zatim oporavila. Takav utisak ne odgovara na pravo pitanje, a to je da li pravilo „kupi ispod 30, prodaj iznad 50“ posle troškova donosi više od pukog držanja SPY.',
-      'Da biste to proverili, indikator mora da postane niz pozicija u kome svaki dan sadrži samo ono što je u trenutku odluke bilo poznato. U ovom delu taj prevod radite u pandas-u, funkcijom drzi, na četiri pravila iz vežbe.'
-    ],
     theory: [
       'Pravilo daje dva logička niza. Uslov ulaza uₜ i uslov izlaza zₜ zavise samo od cena do dana t. Funkcija drzi od njih pravi stanje pozicije. Na dan ulaza stanje je 1, na dan izlaza 0, a u svim ostalim danima ostaje kao prethodnog dana. Kada su istog dana ispunjena oba uslova, prednost ima ulaz.',
       'U pandas-u ovo ide bez petlje. Izraz ulaz.astype(float).where(ulaz | izlaz) upisuje 1 na dan ulaza, 0 na dan izlaza i NaN u ostale dane. Metoda ffill() zatim prenosi poslednje poznato stanje unapred, a fillna(0) popunjava dane pre prvog signala.',
@@ -84,7 +80,9 @@ Object.assign(koraci, {
       ['EMA', 'eₜ = α · cₜ + (1 − α) · eₜ₋₁,   α = 2 / (n + 1)'],
       ['RSI', 'RSI = 100 − 100 / (1 + G / L)', 'G i L su Vajlderovi proseci rasta i pada, sa α = 1 / n']
     ],
-    exampleIntro: ['Prvi grafikon ispod koristi dvanaest izmišljenih cena. Ulaz je uključen na dane 3 i 9, a izlaz na dane 6 i 11, uz trošak od 0,1% po promeni pozicije. Pratite kako drzi i shift(1) od toga prave pozicije.'],
+    exampleIntro: [
+      "Prvi grafikon ispod koristi dvanaest izmišljenih cena. Ulaz je uključen na dane 3 i 9, a izlaz na dane 6 i 11, uz trošak od 0,1% po promeni pozicije."
+    ],
     guided: [
       ['Zapišite uslove.', 'Ulaz važi na dane 3 i 9, izlaz na dane 6 i 11. Dan 3 je posle dva dana pada, sa cenom 97,1.'],
       ['Primenite drzi.', 'Stanje je 1 od dana 3 do dana 5, jer ffill() prenosi jedinicu do prvog izlaza na dan 6. Zatim je 0 sve do ulaza na dan 9, pa 1 na dane 9 i 10.'],
@@ -96,13 +94,11 @@ Object.assign(koraci, {
     experiment: [
       'U prvom grafikonu uključite izlaz i na dan 3, tako da je taj dan istovremeno i ulaz i izlaz, i proverite da li se stanje menja. Zatim prebacite na „Bez shift(1)“ i objasnite zašto se rezultat menja. U drugom grafikonu, na sintetičkoj seriji i periodu „Ceo period“, nađite pravilo sa najviše promena pozicije godišnje i zapišite koliko godišnjeg prinosa ono izgubi kada trošak poraste sa 0 na 0,5%.'
     ],
-    practice: ['Pretvaranje signala u pozicije je mesto na kome nastaje najveći broj grešaka u testovima. Iskusni analitičari zato pre bilo kakvog zbirnog rezultata ispišu tabelu sa signalom, stanjem i pozicijom za nekoliko dana i ručno provere prvi nalog. Dva primera ispod pokazuju istu bruto zaradu sa različitim brojem naloga i grešku od jednog dana koja menja znak rezultata.']
+    practice: [
+      "Pretvaranje signala u pozicije je mesto na kome nastaje najveći broj grešaka u testovima. Iskusni analitičari zato pre bilo kakvog zbirnog rezultata ispišu tabelu sa signalom, stanjem i pozicijom za nekoliko dana i ručno provere prvi nalog."
+    ]
   },
   'p11-merila': {
-    context: [
-      'Na SPY od januara 2016. do novembra 2024. pravilo MACD > signal donosi 6,79% godišnje, a kupi i drži 14,89%. Najveći pad MACD pravila je 16,2%, upola manji od 33,7% kod kupi i drži. Koje pravilo je bolje i da li je razlika među njima stvarna ili je posledica slučaja?',
-      'Odgovor traži više pokazatelja, jer svaki meri drugi deo rezultata. U ovom delu računate prinos, rizik, pad od vrha i pokazatelje naloga, a zatim t-testom proveravate da li se razlika prema kupi i drži može odvojiti od slučaja.'
-    ],
     theory: [
       'Iz niza dnevnih prinosa strategije računa se vrednost jedne uložene jedinice Vₜ. Godišnji prinos je geometrijski, uz 252 dana trgovanja u godini. Volatilnost je standardna devijacija dnevnih prinosa pomnožena sa √252. Šarpov racio (Sharpe ratio) je u vežbi prosečan dnevni prinos podeljen standardnom devijacijom i pomnožen sa √252, uz bezrizičnu stopu nula.',
       'Najveći pad (maximum drawdown) je najdublji pad vrednosti ispod prethodnog vrha i meri se hronološki, od vrha do kasnijeg dna. Razlika najvećeg i najmanjeg stanja nije isto, jer kada je najmanje stanje nastupilo pre najvećeg, ta razlika meri rast. Pad od D traži rast od 1 / (1 − D) − 1 samo za povratak na vrh, pa je pad SPY od 33,7% u martu 2020. tražio rast od 50,9%. Zato se prinos stavlja u odnos sa padom, kao Kalmarov racio (Calmar ratio) ili kao faktor oporavka.',
@@ -120,7 +116,9 @@ Object.assign(koraci, {
       ['Očekivanje naloga', 'E = p · W̄ − (1 − p) · L̄,   E > 0 kada je p > L̄ / (W̄ + L̄)'],
       ['t statistika', 't = d̄ / (s_d / √n)']
     ],
-    exampleIntro: ['Uporedićemo MACD > signal i kupi i drži na SPY od 4. januara 2016. do 29. novembra 2024, uz trošak od 0,1% po promeni pozicije. Brojevi su izračunati istim kodom kao u svesci.'],
+    exampleIntro: [
+      "MACD > signal i kupi i drži na SPY od 4. januara 2016. do 29. novembra 2024, uz trošak od 0,1% po promeni pozicije."
+    ],
     guided: [
       ['Izračunajte godišnji prinos.', 'MACD > signal donosi 6,79% godišnje, a kupi i drži 14,89%. Po prinosu je kupi i drži jasno bolji.'],
       ['Uporedite rizik.', 'Volatilnost pravila je 10,36%, a kupi i drži 17,89%, jer je pravilo u tržištu samo 52,8% dana. Šarpov racio je 0,69 naspram 0,87, pa kupi i drži vodi i po prinosu po jedinici rizika.'],
@@ -132,7 +130,9 @@ Object.assign(koraci, {
     experiment: [
       'U prikazu šest pravila izaberite trening period i trošak od 0,1% i nađite pravilo sa najvišim Šarpovim raciom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1.500 i gubitak od 1.000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
     ],
-    practice: ['U izveštajima fondova i u stručnoj literaturi rezultat strategije se navodi uz najveći pad, broj naloga i period testa, a sve češće i uz broj isprobanih varijanti. Primeri ispod pokazuju zašto ni uspešnost ni jedna istorijska putanja ne opisuju strategiju same.']
+    practice: [
+      "U izveštajima fondova i u stručnoj literaturi rezultat strategije se navodi uz najveći pad, broj naloga i period testa, a sve češće i uz broj isprobanih varijanti."
+    ]
   }
 });
 

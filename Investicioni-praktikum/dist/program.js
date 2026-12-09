@@ -492,7 +492,6 @@ function renderSteps(item, key) {
   const guided = st.guided ? `<ol class="pg-guided">${st.guided.map(g => Array.isArray(g) ? `<li><strong>${esc(g[0])}</strong> ${esc(g[1])}</li>` : `<li>${esc(g)}</li>`).join('')}</ol>` : '';
   const widget = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].render(key.replace('/', '-') + '-' + j) : '').join('');
   return pgStepList([
-    ['Ideja', paras(st.context)],
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${esc(st.note)}</p>` : '')],
     ['Primer korak po korak', paras(st.exampleIntro) + guided + dopunaPrimer(item.sourceKey)],
     ['Isprobajte', paras(st.experiment) + widget + dopunaCitanje(item.sourceKey)],
