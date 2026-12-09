@@ -1,4 +1,4 @@
-/* Tema, projektor, platno i offline rad. Učitava se pre ostalih skripti,
+/* Tema, platno i offline rad. Učitava se pre ostalih skripti,
    da bi prvi crtež grafikona već imao boje izabranog režima. */
 (function () {
   const doc = document.documentElement;
@@ -11,7 +11,6 @@
 
   const savedTheme = store.get('ip-tema');
   if (savedTheme === 'light' || savedTheme === 'dark') doc.dataset.theme = savedTheme;
-  if (store.get('ip-projektor') === '1') doc.classList.add('projektor');
 
   const mode = () => doc.dataset.theme || (mq.matches ? 'dark' : 'light');
   window.ipMode = mode;
@@ -109,14 +108,7 @@
     syncButtons();
     softRedraw();
   }
-  function setProjector(on) {
-    doc.classList.toggle('projektor', on);
-    store.set('ip-projektor', on ? '1' : null);
-    syncButtons();
-    dispatchEvent(new Event('resize'));
-  }
   window.ipSetTheme = setTheme;
-  window.ipSetProjector = setProjector;
 
   function syncButtons() {
     const t = document.querySelector('[data-tema]');
@@ -125,19 +117,15 @@
       t.setAttribute('aria-pressed', String(dark));
       t.querySelector('span').textContent = dark ? 'Svetli režim' : 'Tamni režim';
     }
-    const p = document.querySelector('[data-projektor]');
-    if (p) p.setAttribute('aria-pressed', String(doc.classList.contains('projektor')));
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     const bar = document.querySelector('.site-header');
     if (bar && !bar.querySelector('.view-tools')) {
       bar.insertAdjacentHTML('beforeend', `<div class="view-tools">
-        <button type="button" class="view-btn" data-projektor aria-pressed="false" title="Prikaži lekciju na ceo ekran sa većim tekstom i grafikonima"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg><span>Prikaži na ceo ekran</span></button>
         <button type="button" class="view-btn" data-tema aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span>Tamni režim</span></button>
       </div>`);
       bar.querySelector('[data-tema]').addEventListener('click', () => setTheme(mode() === 'dark' ? 'light' : 'dark'));
-      bar.querySelector('[data-projektor]').addEventListener('click', () => setProjector(!doc.classList.contains('projektor')));
     }
     syncButtons();
     sweep(document.body);

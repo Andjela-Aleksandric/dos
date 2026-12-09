@@ -57,38 +57,36 @@
 .hero mark::after,.hero h1 mark::after{background:#7cc4eb!important}
 .site-footer{border-top-color:#7cc4eb}
 .site-footer a:is(:hover,:focus-visible){color:#9ad1ef}
-[data-theme="osnove"],[data-topic="osnove"],body[data-modul="osnove"],
-[data-theme="analiza"],[data-topic="analiza"],body[data-modul="analiza"],
-[data-theme="strategije"],[data-topic="strategije"],body[data-modul="strategije"]{
-  --mod:#032943;--mod-soft:#e6f0f7;--mod-deep:#032943;
-  --mod-banner:#032943;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#dce7f0
-}
+/* tri modula, tri boje sa sajta fakulteta (plava, ljubicasta, breskva) */
+[data-theme="osnove"],
+[data-topic="osnove"],
+body[data-modul="osnove"]{--mod:#0b5f99;--mod-soft:#e6f0f7;--mod-deep:#032943;--mod-banner:#032943;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+[data-theme="analiza"],
+[data-topic="analiza"],
+body[data-modul="analiza"]{--mod:#5c56a0;--mod-soft:#eeedf7;--mod-deep:#2f2a63;--mod-banner:#2f2a63;--mod-eyebrow:#cbc7f2;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+[data-theme="strategije"],
+[data-topic="strategije"],
+body[data-modul="strategije"]{--mod:#99500f;--mod-soft:#fdefe2;--mod-deep:#552a08;--mod-banner:#552a08;--mod-eyebrow:#ffbc7d;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) [data-theme="osnove"],
-  :root:not([data-theme="light"]) [data-topic="osnove"],
-  :root:not([data-theme="light"]) body[data-modul="osnove"],
-  :root:not([data-theme="light"]) [data-theme="analiza"],
-  :root:not([data-theme="light"]) [data-topic="analiza"],
-  :root:not([data-theme="light"]) body[data-modul="analiza"],
-  :root:not([data-theme="light"]) [data-theme="strategije"],
-  :root:not([data-theme="light"]) [data-topic="strategije"],
-  :root:not([data-theme="light"]) body[data-modul="strategije"]{
-    --mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;
-    --mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#f2f6fa;--mod-lead:#cfe0ec
-  }
+:root:not([data-theme="light"]) [data-theme="osnove"],
+:root:not([data-theme="light"]) [data-topic="osnove"],
+:root:not([data-theme="light"]) body[data-modul="osnove"]{--mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;--mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root:not([data-theme="light"]) [data-theme="analiza"],
+:root:not([data-theme="light"]) [data-topic="analiza"],
+:root:not([data-theme="light"]) body[data-modul="analiza"]{--mod:#b3aee6;--mod-soft:#262340;--mod-deep:#231f45;--mod-banner:#231f45;--mod-eyebrow:#cbc7f2;--mod-title:#ffffff;--mod-lead:#e4ebf2}
+:root:not([data-theme="light"]) [data-theme="strategije"],
+:root:not([data-theme="light"]) [data-topic="strategije"],
+:root:not([data-theme="light"]) body[data-modul="strategije"]{--mod:#ffbc7d;--mod-soft:#35261a;--mod-deep:#3a2311;--mod-banner:#3a2311;--mod-eyebrow:#ffbc7d;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 }
 :root[data-theme="dark"] [data-theme="osnove"],
 :root[data-theme="dark"] [data-topic="osnove"],
-:root[data-theme="dark"] body[data-modul="osnove"],
+:root[data-theme="dark"] body[data-modul="osnove"]{--mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;--mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 :root[data-theme="dark"] [data-theme="analiza"],
 :root[data-theme="dark"] [data-topic="analiza"],
-:root[data-theme="dark"] body[data-modul="analiza"],
+:root[data-theme="dark"] body[data-modul="analiza"]{--mod:#b3aee6;--mod-soft:#262340;--mod-deep:#231f45;--mod-banner:#231f45;--mod-eyebrow:#cbc7f2;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 :root[data-theme="dark"] [data-theme="strategije"],
 :root[data-theme="dark"] [data-topic="strategije"],
-:root[data-theme="dark"] body[data-modul="strategije"]{
-  --mod:#7cc4eb;--mod-soft:#182c3d;--mod-deep:#0b2236;
-  --mod-banner:#0b2236;--mod-eyebrow:#9ad1ef;--mod-title:#f2f6fa;--mod-lead:#cfe0ec
-}
+:root[data-theme="dark"] body[data-modul="strategije"]{--mod:#ffbc7d;--mod-soft:#35261a;--mod-deep:#3a2311;--mod-banner:#3a2311;--mod-eyebrow:#ffbc7d;--mod-title:#ffffff;--mod-lead:#e4ebf2}
 body[data-modul] .lesson-header{background:var(--mod-banner);color:var(--mod-title);box-shadow:none}
 body[data-modul] .lesson-header h2{color:var(--mod-title)}
 body[data-modul] .lesson-header .lesson-module,body[data-modul] .lesson-header .eyebrow{color:var(--mod-eyebrow)}
@@ -117,19 +115,6 @@ table,.ta-readout dd,.pg-lab dd,output,.num{font-variant-numeric:tabular-nums}
 .view-btn:focus-visible{outline:3px solid var(--fon-mint);outline-offset:2px}
 @media(max-width:560px){.view-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.view-btn{min-width:44px;min-height:44px;justify-content:center}}
 
-/* projektor: veći tekst, bez bočnog menija i sporednih delova */
-.projektor body{font-size:20px}
-.projektor .layout{grid-template-columns:minmax(0,1fr)!important;width:min(1500px,calc(100% - 32px))}
-.projektor .layout>.outline,.projektor .pg-howto,.projektor .pg-route,.projektor .lesson-sources,.projektor .site-footer,.projektor .to-top,.projektor .lk-sporedno{display:none!important}
-.projektor .lesson-chapter p,.projektor .lk p{max-width:80ch}
-.projektor .lk-fig{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:4px 22px;align-items:start}
-.projektor .lk-fig>*{grid-column:1/-1}
-.projektor .lk-fig>.lk-fig-body{grid-column:1}
-.projektor .lk-fig>.lk-explain{grid-column:2;grid-row:span 1;margin-top:0;font-size:1.02rem}
-.projektor .lk-ctrl{margin-bottom:6px}
-.projektor .lk-canvas{height:min(48vh,420px)!important}
-.projektor .lk-read{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.projektor .top .wrap{min-height:48px}
 
 /* putanja kroz kurs */
 .putanja{margin:28px auto 8px;background:var(--list);border:1px solid var(--linija);border-radius:14px;padding:clamp(16px,3vw,28px)}
@@ -290,7 +275,7 @@ span[data-tex]:not([data-done]) .tex-izvor{display:inline-block;max-width:7em;ov
 .ponavljanje h3{font:600 1.05rem var(--sans);margin:0 0 4px}
 .qr-blok img{width:132px;height:132px;flex:none;background:#fff;padding:6px;border-radius:6px}
 /* oznaka slučaja: zlatna nosi samo okvir, tekst je u tamnijoj nijansi zbog kontrasta */
-.pg-case-tag{background:transparent!important;color:var(--zlatna-tekst)!important;border:1px solid var(--zlatna)!important}
+.pg-case-tag{background:#9ad1ef!important;color:#032943!important;border:1px solid #9ad1ef!important}
 .mapa li[data-s="upoznata"]{border-color:var(--tinta);border-width:2px}
 .lk-csv label:focus-within{outline:3px solid var(--zlatna);outline-offset:2px}
 
@@ -328,3 +313,19 @@ span[data-tex]:not([data-done]) .tex-izvor{display:inline-block;max-width:7em;ov
 .pg-case-tok li{cursor:pointer}
 .sidebar-modules details[data-topic] .pg-side-parts a[aria-current="step"]{color:var(--mod-title)}
 .pg-presets-uvod{color:var(--tinta-2)}
+
+/* ikonica i boja modula unutar lekcija */
+.mod-ikona{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.topic-entry .topic-symbol .mod-ikona{width:32px;height:32px}
+.lesson-module .mod-ikona{vertical-align:-.28em;margin-right:8px}
+.sidebar-modules details[data-topic]>summary .mod-ikona{vertical-align:-.28em;margin-right:7px;color:var(--mod)}
+body[data-modul] .lesson-chapter>h2,body[data-modul] .pg-step h3,body[data-modul] .pg-route-title{color:var(--mod)}
+body[data-modul] .pg-stepper a[aria-current]{background:var(--mod-soft);border-color:var(--mod);box-shadow:inset 0 -3px 0 var(--mod);color:var(--ink)}
+body[data-modul] .pg-stepper a[aria-current] .pg-route-name{color:var(--ink)}
+body[data-modul] .lesson-content{border-top:4px solid var(--mod)}
+.sidebar-modules details[data-topic]>summary{justify-content:flex-start;text-align:left}
+.sidebar-modules details[data-topic]>summary::after{margin-left:auto}
+.topic-card[data-theme="osnove"] .topic-action{background:#0b5f99!important}
+.topic-card[data-theme="analiza"] .topic-action{background:#5c56a0!important}
+.topic-card[data-theme="strategije"] .topic-action{background:#99500f!important}
+.topic-card[data-theme] .pg-card-lessons li::before{background:var(--mod);color:var(--mod)}

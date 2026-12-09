@@ -56,7 +56,7 @@ function renderSidebar(activeTopic,hash) {
     <div id="sidebar-contents">
       <nav aria-label="Moduli i lekcije"><div class="sidebar-modules">${materialTopics.map(topic=>`
         <details data-topic="${topic.id}" ${topic===activeTopic||expanded.has(topic.id)?'open':''}>
-          <summary>${esc(topic.title)}</summary>
+          <summary>${modIkona(topic.id)}${esc(topic.title)}</summary>
           <ul class="module-side-links">
             ${topic.lessons.map((id,n)=>{
               const lesson=course.find(item=>item.id===id);
@@ -138,7 +138,7 @@ function renderLesson(lesson,topic) {
   const total=lesson.sections.length;
   byId('sadrzaj').innerHTML = `
     <header class="panel lesson-header">
-     ${topic?`<p class="lesson-module">${esc(topic.title)}</p>`:''}
+     ${topic?`<p class="lesson-module">${modIkona(topic.id)}${esc(topic.title)}</p>`:''}
      <h2>${esc(lesson.title)}</h2>
     </header>
     ${total>1?`<nav class="panel pg-route" aria-label="Tok lekcije">

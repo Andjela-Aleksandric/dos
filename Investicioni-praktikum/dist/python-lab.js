@@ -1,7 +1,7 @@
 const pyLabs = {
   2:{
     title:'Prinos, volatilnost i pokretni prozor',
-    question:'Dve akcije imaju sličan prosečan dnevni prinos, ali da li su slične i oscilacije njihovih cena?',
+    question:'Koliko se dve akcije razlikuju po prosečnom dnevnom prinosu, a koliko po oscilacijama cena?',
     theory:[
       'Polazimo od dve serije cena zatvaranja. Dnevni prinos je odnos današnje i prethodne cene umanjen za jedan, a ako vas zanima koliko je početnih 100 jedinica vredelo na kraju perioda, potrebno je pomnožiti faktore 1 + r. Aritmetička sredina dnevnih prinosa odgovara na drugo pitanje, odnosno kolika je bila prosečna dnevna promena.',
       'Volatilnost merimo standardnom devijacijom uzorka, a pokretni prozor ponavlja taj račun iz dana u dan. Prozor od pet sesija brzo reaguje kada u njega uđe veliki skok, ali se jednako brzo menja i kada taj skok iz njega ispadne. Za prvi prinos i prve nepotpune prozore nema dovoljno podataka, pa te vrednosti ostaju prazne.'

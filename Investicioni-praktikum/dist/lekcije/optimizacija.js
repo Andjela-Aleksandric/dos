@@ -110,7 +110,7 @@ Object.assign(koraci, {
         ['Mesto na testu', 'bolja od 89,6% od 77 kombinacija', 'da'],
         ['Spirmanova korelacija ranga', '0,20 za svih 77 polja', 'ne'],
         ['Plato ili usamljeni vrh', 'plato je u 35 / 1,0, daleko od 15 / 2,0', 'ne'],
-        ['Walk-forward (prozor 3 god.)', 'Šarpov racio 0,06 naspram 0,40 za uvek 20 / 2,0', 'ne']
+        ['Walk-forward (prozor 3 god.)', 'Šarpov racio 0,06 naspram 0,32 za uvek 20 / 2,0', 'ne']
       ]
     },
     guided: [

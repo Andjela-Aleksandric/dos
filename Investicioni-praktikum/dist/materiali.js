@@ -4,6 +4,12 @@ function escapeHtml(value) {
 }
 const esc = escapeHtml;
 
+// podaci (stubovi), tržišta (sveće), strategije (meta)
+const modIkona = id => `<svg class="mod-ikona" viewBox="0 0 24 24" aria-hidden="true">${{
+  osnove:'<path d="M4 20h16M7 17v-5M12 17V6M17 17v-8"/>',
+  analiza:'<path d="M7 3v3M7 16v4M17 5v3M17 17v3"/><rect x="4.5" y="6" width="5" height="10" rx="1"/><rect x="14.5" y="8" width="5" height="9" rx="1"/>',
+  strategije:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>'
+}[id]||''}</svg>`;
 const materialTopics = [
   {
     id:'osnove', title:'Podaci i statistika', terms:'P1-P3 · V2-V3',
@@ -78,7 +84,7 @@ function renderMaterialHub() {
     <div class="topic-grid">${materialTopics.map(topic=>`
       <article class="topic-card" data-theme="${topic.id}">
         <div class="topic-entry">
-          <span class="topic-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="topic-symbol" aria-hidden="true">${modIkona(topic.id)}</span>
           <span class="pg-terms">${topic.lessons.length} ${topic.lessons.length<5?'lekcije':'lekcija'}</span>
           <h3>${esc(topic.title)}</h3>
           <p>${esc(topic.intro)}</p>

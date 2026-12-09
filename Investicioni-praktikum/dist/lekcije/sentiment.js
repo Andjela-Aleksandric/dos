@@ -63,10 +63,10 @@ Object.assign(dopuna, {
     primer: {
       naslov: 'Složeni indeks',
       koraci: [
-        'Bull-bear razlika iznosi +35, a istorijski prosek je +8 uz devijaciju 15, pa je z = 1,8.',
+        'Bull-bear razlika iznosi +35, a istorijski prosek je +6 uz devijaciju 15, pa je z = 1,93.',
         'Put/call odnos iznosi 0,6, a prosek je 0,9 uz devijaciju 0,15, pa je z = −2, a sa obrnutim znakom +2.',
         'Indeks volatilnosti iznosi 12, a prosek 19 uz devijaciju 6, pa je z ≈ −1,2, a sa obrnutim znakom +1,2.',
-        'Složeni indeks je (1,8 + 2 + 1,2)/3 ≈ 1,67, pa je sentiment u zoni euforije i kontrarijanski čitalac bi bio oprezan.'
+        'Složeni indeks je (1,93 + 2 + 1,2)/3 ≈ 1,71, pa je sentiment u zoni euforije i kontrarijanski čitalac bi bio oprezan.'
       ],
       zakljucak: 'Sentiment je bolji kao upozorenje na rizik nego kao precizan signal za ulaz, jer ekstremno raspoloženje može trajati mesecima.'
     },

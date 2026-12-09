@@ -16,7 +16,7 @@ Object.assign(koraci, {
       ['Ponovljivost', 'podaci + kontrolni zbir + parametri + trošak + seme']
     ],
     table: {
-      headers: ['Poglavlje dokumentacije', 'Glavno pitanje recenzenta'],
+      headers: ['Poglavlje dokumentacije', 'Glavno pitanje'],
       rows: [
         ['1. Teorijske osnove', 'Da li je svaki pojam precizno definisan i potkrepljen izvorom?'],
         ['2. Model strategije', 'Može li neko drugi iz opisa i dijagrama toka dobiti iste naloge?'],
@@ -64,7 +64,7 @@ const pgDocPresets = {
 };
 
 stepWidgets.dokumentacija = {
-  render: key => pgShell(key, 'Provera dokumentacije i šablon', 'šest uslova recenzenta i generisan zapis', [
+  render: key => pgShell(key, 'Provera dokumentacije i šablon', 'šest uslova i generisan zapis', [
     ['select', 'primer', 'Izaberite primer izveštaja', [['potpun', 'Potpun i ponovljiv zapis'], ['preklapanje', 'Preklapanje optimizacije i testa'], ['skriveno', 'Kratak test i skriveni pokušaji']], 'potpun'],
     ['range', 'optEnd', 'Kraj optimizacije (godina)', 2019, 2023, 1, 2021, 'raw'],
     ['range', 'testStart', 'Početak testa (godina)', 2019, 2024, 1, 2022, 'raw'],
@@ -174,7 +174,7 @@ Object.assign(dopuna, {
       zakljucak: 'Dobar zapis omogućava kolegi da bez dodatnih pitanja ponovi proračun i dobije iste naloge.'
     },
     citanje: [
-      'Šest kartica iznad šablona prate ključne uslove recenzenta, od odvojenosti perioda i dužine testa do Bonferonijevog praga za broj isprobanih kombinacija.',
+      'Šest kartica iznad šablona prate ključne uslove, od odvojenosti perioda i dužine testa do Bonferonijevog praga za broj isprobanih kombinacija.',
       'Kada promenite bilo koji klizač ili opciju, šablon ispod se odmah ažurira i označava stavke koje još treba dopuniti.',
       'Klikom na „Kopirajte šablon“ dobijate gotovu osnovu za sopstveni dokument.'
     ]
