@@ -696,9 +696,8 @@ Object.assign(koraci, {
       'Na grafikonu EUR/USD ili SPY pronađite jedan primer morning star ili evening star. Označite pet stvari, trend pre obrasca, telo prve sveće, telo zvezde, sredinu prvog tela i zatvaranje treće sveće. Zatim izračunajte rizik do minimuma obrasca i razmak do prvog otpora ili podrške, pa odlučite da li bi ulaz na zatvaranju treće sveće imao smisla.'
     ],
     practice: [
-      'Ograničenje obrazaca od tri sveće. Obrazac je potvrđen **tek na zatvaranju poslednje sveće**, pa se deo kretanja već dogodio. Ovo posebno važi za morning star, three black crows i rising three methods, pa se preporučuje da se sačeka korekcija ka podršci obrasca ili da se uporedi mogući profit sa rizikom do minimuma prve sveće.',
-      '**Fleksibilnost** na tržištima bez zvaničnog otvaranja i zatvaranja. Na deviznom tržištu, na mnogim indeksima i na kratkim intradnevnim grafikonima otvaranje je često blizu prethodnog zatvaranja, pa praznine među telima nisu merilo. U tim slučajevima dozvoljeno je da se tela dodiruju.',
-      'Šta nije proverljivo ovim izvorom. Obrasci se opisuju primerima sa grafikona, ali **bez statistike uspešnos**ti. Zato obrazac treba proveriti na sopstvenim podacima, kao u odeljku o skeneru obrazaca.'
+      'Obrazac od tri sveće ima i svoje ograničenje, jer je potvrđen **tek na zatvaranju poslednje sveće**, pa se deo kretanja već dogodio. Ovo posebno važi za morning star, three black crows i rising three methods, pa se preporučuje da se sačeka korekcija ka podršci obrasca ili da se uporedi mogući profit sa rizikom do minimuma prve sveće.',
+      'Na deviznom tržištu, na mnogim indeksima i na kratkim intradnevnim grafikonima otvaranje je često blizu prethodnog zatvaranja, pa praznine među telima nisu merilo. U tim slučajevima dozvoljeno je da se tela dodiruju.',
     ]
   }
 });

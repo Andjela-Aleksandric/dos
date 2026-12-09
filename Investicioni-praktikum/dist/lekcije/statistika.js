@@ -2,8 +2,7 @@
 Object.assign(koraci, {
   'p2-prinosi': {
     theory: [
-      "**Vremenska serija** predstavlja niz opažanja xₜ zabeleženih u uzastopnim trenucima. Možemo je razložiti na trend, koji opisuje dugoročno kretanje nivoa, sezonalnost, koja predstavlja obrazac što se ponavlja u pravilnim intervalima, i šum, odnosno kratkoročna nepravilna kolebanja.",
-      "Statistička analiza se radi **na prinosima**, jer su uporedivi među hartijama, dok se prosek i varijansa cena menjaju kroz vreme.",
+      "**Vremenska serija** predstavlja niz opažanja xₜ zabeleženih u uzastopnim trenucima. Možemo je razložiti na trend, koji opisuje dugoročno kretanje nivoa, sezonalnost, koja predstavlja obrazac što se ponavlja u pravilnim intervalima, i šum, odnosno kratkoročna nepravilna kolebanja. Statistička analiza se radi **na prinosima**, jer su uporedivi među hartijama, dok se prosek i varijansa cena menjaju kroz vreme.",
       "Prost prinos meri relativnu promenu između dve uzastopne cene. Za višeperiodski rezultat **prosti prinosi se ne sabiraju**, već se množe faktori (1 + r₁)(1 + r₂)… − 1. Prost prinos je prirodan u analizi portfolija, jer je prinos portfolija ponderisani zbir prostih prinosa pojedinačnih hartija.",
       "Logaritamski prinos predstavlja prirodni logaritam količnika cena i ima svojstvo **aditivnosti kroz vreme**, što ga čini izuzetno pogodnim za vremensku agregaciju i statističko modelovanje. Za male promene log-prinos približno je jednak prostom prinosu (ln(1 + r) ≈ r − r²/2), dok razlika raste sa veličinom promene, pa rast od 10% daje log-prinos od 9,53%, a pad od 10% daje −10,54%.",
       "Log-prinosi se koriste iz **četiri praktična razloga**, a svaki ćete videti na pravim podacima u simulaciji ispod.",
@@ -12,7 +11,6 @@ Object.assign(koraci, {
       "Treći razlog je **pretvaranje u godišnje brojke**. Prosečan dnevni log-prinos pomnožen sa 252 trgovačka dana daje godišnji log-prinos, a exp(godišnji log-prinos) − 1 daje godišnji složeni prinos (eng. Compound Annual Growth Rate, CAGR). Dnevna standardna devijacija log-prinosa pomnožena sa √252 daje godišnju volatilnost, pod pretpostavkom da su dnevni prinosi približno nezavisni.",
       "Četvrti razlog je **statistika**. Prost prinos ne može biti ispod −100%, dok log-prinos može imati bilo koju vrednost, pa su log-prinosi bliži simetričnoj raspodeli koju većina metoda (korelacija, regresija, testovi normalnosti) pretpostavlja. Zato se standardne statističke metode u ovoj lekciji računaju na log-prinosima.",
       "Prosti prinosi ostaju pravi izbor u dva slučaja. Prvi je **prinos portfolija**, jer je Rₚ = Σ wᵢ Rᵢ tačno samo za proste prinose, pa se pojedinačni log-prinosi pre ponderisanja pretvaraju u proste kao exp(ℓ) − 1. Drugi je izveštavanje o jednom trgovanju, jer je kupio za 100, prodao za 110, dobit 10% svima razumljivo.",
-      "Logaritamska transformacija nivoa (yₜ = ln Pₜ) može smanjiti asimetriju i stabilizovati varijansu, ali je definisana isključivo za pozitivne vrednosti i sama po sebi ne garantuje normalnost. I kod prinosa se proseci i volatilnost mogu menjati između tržišnih režima, pa **stacionarnost uvek treba proveriti**."
     ],
     formulas: [
       ['Apsolutna promena', 'ΔPₜ = Pₜ − Pₜ₋₁'],
@@ -49,7 +47,6 @@ Object.assign(koraci, {
     ],
     practice: [
       'Dobra praksa je da se prinosi računaju **iz prilagođenih zatvaranja**, da se statistika i godišnje pretvaranje rade na log-prinosima, a da se ukupni rezultat strategije prikazuje kao proizvod faktora (1 + dnevni prinos strategije) ili exp(zbir log-prinosa) − 1. Nikada ne sabirajte proste prinose da biste dobili ukupni rezultat, jer to daje manji broj od stvarnog, kao što pokazuje SPY primer iznad.',
-      'Simetričan rast i pad iste nenulte veličine **uvek ostavljaju gubitak**, jer važi (1 + a)(1 − a) = 1 − a². Pri istoj aritmetičkoj sredini, veće rasipanje umanjuje složeni rast po približnoj vezi g ≈ μ − σ²/2. Kod podataka sa dividendama ili podelama akcija prinos se računa iz prilagođenih cena, jer u suprotnom podela 2:1 izgleda kao pad od 50%.'
     ]
   },
   'p2-deskriptiva': {
