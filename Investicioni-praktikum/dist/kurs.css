@@ -339,3 +339,7 @@ body[data-modul] .lesson-content{border-top:4px solid var(--mod)}
 .candle-sheet::before{display:none}
 .candle-sheet{transform:none;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .topic-card[data-theme] .topic-action{color:#ffffff!important}
+
+/* Zuti marker ispod formula i u tamnom rezimu, providniji da tekst ostane citljiv. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):root:root{--k-ffe36128:rgba(255,214,60,.30);--k-ffe05bc7:rgba(255,208,40,.50);--k-ffec82c9:rgba(255,214,60,.50);--k-ffe05ccf:rgba(255,208,40,.50);--k-ffe36136:rgba(255,214,60,.30);--k-ffcb302e:rgba(255,203,48,.18);--k-ffcb3012:rgba(255,203,48,.10)}}
+:root[data-theme="dark"]:root:root{--k-ffe36128:rgba(255,214,60,.30);--k-ffe05bc7:rgba(255,208,40,.50);--k-ffec82c9:rgba(255,214,60,.50);--k-ffe05ccf:rgba(255,208,40,.50);--k-ffe36136:rgba(255,214,60,.30);--k-ffcb302e:rgba(255,203,48,.18);--k-ffcb3012:rgba(255,203,48,.10)}
