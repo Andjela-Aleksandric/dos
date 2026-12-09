@@ -113,7 +113,7 @@ Object.assign(koraci, {
   },
   'p2-korelacija': {
     theory: [
-      'Pirsonov koeficijent r ∈ [−1, 1] meri jačinu i smer linearne veze između dve promenljive, a ekstremni parovi mogu snažno da ga pomere. Spirmanov koeficijent ρ predstavlja Pirsonov koeficijent izračunat nad rangovima, pa meri svaku monotonu vezu i znatno je otporniji na ekstremne vrednosti. Korelaciona matrica je simetrična i ima jedinice na glavnoj dijagonali.',
+      'Pirsonov koeficijent r ∈ [−1,1] meri jačinu i smer linearne veze između dve promenljive, a ekstremni parovi mogu snažno da ga pomere. Spirmanov koeficijent ρ predstavlja Pirsonov koeficijent izračunat nad rangovima, pa meri svaku monotonu vezu i znatno je otporniji na ekstremne vrednosti. Korelaciona matrica je simetrična i ima jedinice na glavnoj dijagonali.',
       'Autokorelacija ρₖ = Corr(xₜ, xₜ₋ₖ) meri povezanost serije sa sopstvenim prošlim vrednostima na kašnjenju k. Autokorelaciona funkcija (eng. AutoCorrelation Function, ACF) otkriva sezonalnost kroz vrhove na kašnjenjima p, 2p i tako dalje, a približne granice ±1,96/√n služe kao orijentir pod pretpostavkom belog šuma.',
       'Korelacija ne podrazumeva uzročnost. Dve nezavisne serije sa trendom, poput nivoa cena dve akcije, mogu imati visoku lažnu korelaciju, zbog čega se korelacija u finansijama uvek računa na prinosima. Osim toga, korelacija nije stalna kroz vreme i u krizama po pravilu raste upravo kada je diverzifikacija najpotrebnija.'
     ],

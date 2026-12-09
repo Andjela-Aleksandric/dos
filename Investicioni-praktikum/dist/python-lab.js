@@ -122,7 +122,7 @@ function pyPreprocess(config) {
     rows:raw.map((x,i)=>[i+1,i<config.split?'Trening':'Test',taNum(x),taNum(filled[i]),knownAt[i]+1,taNum(scaled[i])]),
     metrics:[['Praznih redova',missing.length],
       ...(z?[['Sredina treninga',taNum(avg)],['Std. dev. treninga',taNum(std)],['Sredina z na testu',taNum(pyMean(scaled.slice(config.split)))]]:
-        [['Minimum treninga',taNum(low)],['Maksimum treninga',taNum(high)],['Test izvan [0, 1]',outside]])],
+        [['Minimum treninga',taNum(low)],['Maksimum treninga',taNum(high)],['Test izvan [0,1]',outside]])],
     series:[pyPlotSeries(z?'Standardizovane vrednosti':'Skalirane vrednosti',scaled)], split:config.split,
     caption:z?'Standardizacija · trening i test':'Min-max skaliranje · trening i test', data:{raw}
   };
@@ -352,7 +352,7 @@ print("Sredina z na testu:", skalirano.iloc[podela:].mean())`:`minimum, maksimum
 skalirano = (popunjeno - minimum) / (maksimum - minimum)
 test = skalirano.iloc[podela:]
 print("Opseg treninga:", minimum, maksimum)
-print("Test izvan [0, 1]:", int(((test < 0) | (test > 1)).sum()))`}
+print("Test izvan [0,1]:", int(((test < 0) | (test > 1)).sum()))`}
 print(pd.DataFrame({"ulaz": sirovo, "popunjeno": popunjeno, "skalirano": skalirano}))
 `;
   }

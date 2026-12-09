@@ -377,7 +377,7 @@ stepWidgets.mql4Sveca = {
       `<text x="146" y="${y(H) + 4}" font-size="11" fill="#3d5566">High ${H}</text>` +
       `<text x="146" y="${y(L) + 4}" font-size="11" fill="#3d5566">Low ${L}</text>` +
       `<text x="4" y="${y(O) + 4}" font-size="11" fill="#3d5566">Open</text>` +
-      `<text x="4" y="${y(C) + (C === O ? 16 : 4)}" font-size="11" fill="#3d5566">Close</text>`;
+      `<text x="4" y="${y(C) + (Math.abs(y(C) - y(O)) < 16 ? y(O) - y(C) + 20 : 4)}" font-size="11" fill="#3d5566">Close</text>`;
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Visina tela', telo + ' poena'], ['Ukupna visina', ukupno + ' poena'],
       ['Gornja, donja senka', gS + ', ' + dS + ' poena'], ['Doji (|Open − Close| ≤ x)', doji ? 'da' : 'ne'], ['Vrsta sveće', vrsta]

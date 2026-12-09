@@ -1,6 +1,6 @@
 const kdPreview='https://www.oreilly.com/library/view/technical-analysis-the/9780132599580/';
-const kdReading=['Kirkpatrick i Dahlquist · Technical Analysis, 2. izdanje, pregled sadržaja',kdPreview+'bk01-toc.html'];
-const nisonReading=['Steve Nison · Japanese Candlestick Charting Techniques, 2. izdanje, poglavlja od 3 do 8 i od 11 do 14','https://www.penguinrandomhouse.com/books/350650/japanese-candlestick-charting-techniques-by-steve-nison/9780735201811/'];
+const kdReading=['Technical Analysis, 2. izdanje, pregled sadržaja',kdPreview+'bk01-toc.html'];
+const nisonReading=['Japanese Candlestick Charting Techniques, 2. izdanje, poglavlja od 3 do 8 i od 11 do 14','https://www.penguinrandomhouse.com/books/350650/japanese-candlestick-charting-techniques-by-steve-nison/9780735201811/'];
 
 const sentimentChapter=s('Tržišne informacije i sentiment',[
   'U analizi tržišnih informacija potrebno je razdvojiti tri stvari, a to su činjenica, očekivanje i reakcija cene. Pozitivan naslov o rastu dobiti ima ograničenu vrednost ako je tržište unapred očekivalo još veći rast. Pri pripremi podataka zato čuvajte i vreme objave i vreme prijema u vašem sistemu, uz vremensku zonu, grupišite agencijske naslove koji izveštavaju o istom događaju i posebno beležite neutralnu ocenu teksta, kao i dane u kojima nijedna vest nije pristigla.',

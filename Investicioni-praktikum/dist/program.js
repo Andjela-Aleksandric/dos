@@ -459,12 +459,16 @@ function pgStepList(blocks,key) {
 }
 /* ---------- Dopuna: detaljnija teorija, formule, dodatni primeri i tumačenje rezultata ---------- */
 function dopunaDeo(k) { return (typeof dopuna !== 'undefined' && dopuna[k]) || {}; }
+function formulaTeks(expression) {
+  const t = window.formuleTex && window.formuleTex[expression];
+  return t && window.lk ? lk.tex(t, true) : `<mark>${formulaHtml(expression)}</mark>`;
+}
 function renderFormulaRows(formulas = []) {
   if (!formulas.length) return '';
   const rows = formulas.map(([name, expression, note]) => `
     <div class="pg-formula">
       <span>${esc(name)}</span>
-      <div class="pg-formula-expression"><mark>${formulaHtml(expression)}</mark></div>
+      <div class="pg-formula-expression">${formulaTeks(expression)}</div>
       ${note ? `<small>${esc(note)}</small>` : ''}
     </div>`).join('');
   return `<div class="pg-formulas">${rows}</div>`;
@@ -500,6 +504,7 @@ function renderSteps(item, key) {
   ], key);
 }
 function bindSteps(item, key) {
+  if (window.lk) lk.renderTex(document.getElementById('sadrzaj') || document);
   const out = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].bind(key.replace('/', '-') + '-' + j) : null).filter(Boolean);
   // pitanja sa obrazloženjem svake ponuđene opcije pune i mapu znanja na stranici napretka
   if (item.kraj) lk.bindQuestions(byId('section-' + key));

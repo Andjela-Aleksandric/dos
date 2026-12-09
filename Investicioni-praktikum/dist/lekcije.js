@@ -69,7 +69,7 @@ const course = [
 
   combinedLesson('sentiment','Sentiment i ponašanje investitora',
     'Kako se meri raspoloženje tržišta, kada ga tumačimo suprotno („kontrarijanski“) i koje nas kognitivne pristrasnosti same navode na loše odluke.',[
-    sentimentStep, {...sentimentChapter,sourceKey:'sentiment',refs:[['Kirkpatrick i Dahlquist · Sentiment',kdPreview+'ch07.html']]},
+    sentimentStep, {...sentimentChapter,sourceKey:'sentiment',refs:[['Sentiment',kdPreview+'ch07.html']]},
     originalChapter('3-3/c1'), originalChapter('3-3/c3')
   ], 'Sastavite indeks sentimenta od tri pokazatelja i opišite kako biste ga koristili kao filter za trgovanje, uz dnevnik odluka u kome beležite sopstvene pristrasnosti.'),
 

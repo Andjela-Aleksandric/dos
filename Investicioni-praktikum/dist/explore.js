@@ -64,11 +64,56 @@
   const tex = (src, display = false) => display
     ? `<div class="tex-blok" data-tex="${H(src)}" data-d="1"><span class="tex-izvor">${H(src)}</span></div>`
     : `<span data-tex="${H(src)}"><span class="tex-izvor">${H(src)}</span></span>`;
+  // duga formula u kartici se smanjuje dok ne stane, a ispod 70% ostaje vodoravno pomeranje
+  function texUklopi(n) {
+    if (!n.closest('.pg-formula-expression')) return;
+    n.style.fontSize = '';
+    const siroka = () => n.scrollWidth > n.clientWidth + 1;
+    const smanji = () => { n.style.fontSize = ''; for (let f = 95; f >= 80 && siroka(); f -= 5) n.style.fontSize = f + '%'; };
+    smanji();
+    // ako ni umanjena ne staje, prelama se u više redova, kao kad se piše na užem listu
+    const prelomi = [
+      /(,\\quad|,\\ )/g,
+      /(?=\\wedge|\\vee|\\Leftrightarrow|\\to(?![a-z])|\\le(?![a-z])|\\ge(?![a-z])|=|>|<)/g,
+      /(?=\\text\{i[ }]|\\ \\text\{|\+|\\cdot)/g
+    ];
+    const izvor = n.dataset.tex.replace(/\\text\{([^{}]{30,})\}/g, (m, t) => {
+      const reci = t.split(' '), pola = Math.ceil(reci.length / 2);
+      return '\\text{' + reci.slice(0, pola).join(' ') + ' }$$\\text{' + reci.slice(pola).join(' ') + '}';
+    });
+    let redovi = izvor.split('$$');
+    for (const uzorak of prelomi) {
+      if (!siroka()) return;
+      redovi = redovi.flatMap(r => {
+        const delovi = r.split(uzorak).reduce((a, d) => {
+          if (d === undefined || d === '') return a;
+          if (/^,\\(quad| )$/.test(d)) a[a.length - 1] += ',';
+          else a.push(d);
+          return a;
+        }, []);
+        // delovi se ne seku unutar zagrada, indeksa ni razlomaka
+        return delovi.reduce((a, d) => {
+          const p = a[a.length - 1];
+          const otvoreno = p !== undefined && (p.split('{').length !== p.split('}').length || p.split('\\left').length !== p.split('\\right').length);
+          if (otvoreno || (p !== undefined && p.length + d.length < 22)) a[a.length - 1] += d; else a.push(d);
+          return a;
+        }, []);
+      });
+      try {
+        katex.render('\\begin{gathered}' + redovi.join('\\\\') + '\\end{gathered}', n, {displayMode: true, throwOnError: true, output: 'htmlAndMathml', strict: false});
+      } catch { return; }
+      smanji();
+    }
+  }
+  addEventListener('resize', () => document.querySelectorAll('.pg-formula-expression .tex-blok[data-done]').forEach(texUklopi));
+  // KaTeX fontovi stižu posle slaganja i menjaju širinu, pa se tada meri ponovo
+  document.fonts?.addEventListener('loadingdone', () => document.querySelectorAll('.pg-formula-expression .tex-blok[data-done]').forEach(texUklopi));
   function texNode(n) {
     if (n.dataset.done) return;
     try {
       katex.render(n.dataset.tex, n, {displayMode: !!n.dataset.d, throwOnError: false, output: 'htmlAndMathml', strict: false});
       n.dataset.done = '1';
+      texUklopi(n);
     } catch {}
   }
   // Formula se slaže tek kad se približi ekranu, pa KaTeX ne usporava prvi prikaz lekcije.

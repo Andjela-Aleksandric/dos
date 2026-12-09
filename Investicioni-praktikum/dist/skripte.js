@@ -4,7 +4,7 @@
 (function () {
   const ver = (document.currentScript?.src.split('?')[1]) || '';
   const SADRZAJ = ['hover.js', 'stari-pomocnici.js', 'curriculum.js',
-    'trzista.js', 'nastava.js', 'program-lekcije.js', 'lekcije.js', 'slucaj-vizual.js', 'program.js', 'app.js'];
+    'trzista.js', 'nastava.js', 'formule-tex.js', 'program-lekcije.js', 'lekcije.js', 'slucaj-vizual.js', 'program.js', 'app.js'];
   // skripte koje trebaju samo pojedinim lekcijama, uz sadržaj same lekcije iz lekcije/<id>.js
   const DODACI = {
     backtest: ['technical-lab.js', 'strategije.js', 'podaci/spy-t11.js', 'podaci/ohlcv-spy.js', 'lekcija-backtest.js'],

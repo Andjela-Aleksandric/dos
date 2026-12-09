@@ -59,7 +59,7 @@ Object.assign(koraci, {
   'p3-skaliranje': {
     theory: [
       "Metode osetljive na skalu, kao što su k-NN, SVM, PCA, neuronske mreže i agregacija atributa, zahtevaju da atributi budu na uporedivoj skali.",
-      "Min-maks normalizacija preslikava vrednosti na [0, 1] i čuva relativni raspored, ali je osetljiva na ekstreme. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da trening skup dobija sredinu 0 i standardnu devijaciju 1, dok robusno skaliranje koristi medijanu i IQR.",
+      "Min-maks normalizacija preslikava vrednosti na [0,1] i čuva relativni raspored, ali je osetljiva na ekstreme. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da trening skup dobija sredinu 0 i standardnu devijaciju 1, dok robusno skaliranje koristi medijanu i IQR.",
       "Osnovno metodološko pravilo glasi da se svi parametri transformacije (min, max, μ, σ, medijana, IQR) računaju isključivo na trening skupu i nepromenjeni primenjuju na validacioni i test skup. Zbog toga test vrednosti mogu izaći iznad 1 ili ispod 0, što nije greška, već vredna informacija da je nova cena izašla iz istorijskog opsega.",
       "Standardizacija ne pretvara raspodelu u normalnu, već samo menja centar i razmeru. Isti princip učenja parametara isključivo na treningu važi i za izbor atributa, popunjavanje medijanom i svaku drugu pripremu podataka."
     ],
@@ -77,7 +77,7 @@ Object.assign(koraci, {
       ['Sačuvajte parametre treninga.', 'Sve transformacije čuvaju se zajedno sa modelom i primenjuju na buduće podatke bez ponovnog računanja.']
     ],
     experiment: [
-      'Postavite kraj trening perioda na dan 100 uz transformaciju Min-maks i zapišite najveću skaliranu vrednost u testu i broj test tačaka izvan [0, 1]. Zatim uključite opciju Parametri izračunati na celoj seriji (pogrešno) i proverite kako se te dve vrednosti menjaju.'
+      'Postavite kraj trening perioda na dan 100 uz transformaciju Min-maks i zapišite najveću skaliranu vrednost u testu i broj test tačaka izvan [0,1]. Zatim uključite opciju Parametri izračunati na celoj seriji (pogrešno) i proverite kako se te dve vrednosti menjaju.'
     ],
     practice: [
       "Kod serija cena sa dugoročnim trendom skaliranje nivoa gotovo uvek dovodi do izlaska budućih vrednosti iz trening opsega. Zbog toga se skaliraju prinosi, odnosi cene i pokretnog proseka ili se parametri računaju u pokretnom prozoru poslednjih N dana."
@@ -167,7 +167,7 @@ stepWidgets.nedostajuci = {
 /* P3 · Skaliranje bez curenja */
 stepWidgets.skaliranje = {
   render: key => pgShell(key, 'Normalizacija i standardizacija na treningu i testu', 'skaliranje', [
-    ['select', 'method', 'Transformacija', [['mm', 'Min-maks na [0, 1]'], ['mm19', 'Min-maks na [0,1; 0,9]'], ['z', 'Z-skor (standardizacija)'], ['robust', 'Robusno (medijana i IQR)'], ['max', 'Deljenje maksimumom']], 'mm'],
+    ['select', 'method', 'Transformacija', [['mm', 'Min-maks na [0,1]'], ['mm19', 'Min-maks na [0,1; 0,9]'], ['z', 'Z-skor (standardizacija)'], ['robust', 'Robusno (medijana i IQR)'], ['max', 'Deljenje maksimumom']], 'mm'],
     ['range', 'split', 'Kraj trening perioda (dan)', 60, 160, 5, 120, 'raw'],
     ['check', 'leak', 'Parametri izračunati na celoj seriji (pogrešno)', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Skalirana serija"></canvas>
@@ -186,7 +186,7 @@ stepWidgets.skaliranje = {
       ['Parametri iz', s.leak ? 'cele serije (curenje!)' : 'samo treninga', s.leak ? 'neg' : 'pos'],
       ['min / max', pgFix(mn, 1) + ' / ' + pgFix(mx, 1)], ['μ / σ', pgFix(m, 1) + ' / ' + pgFix(sd, 1)],
       ['Max skalirano u testu', pgFix(Math.max(...test), 2)],
-      [s.method === 'z' || s.method === 'robust' ? 'Test tačaka |z| > 3' : s.method === 'mm19' ? 'Test tačaka izvan [0,1; 0,9]' : 'Test tačaka izvan [0, 1]', String(outside)]
+      [s.method === 'z' || s.method === 'robust' ? 'Test tačaka |z| > 3' : s.method === 'mm19' ? 'Test tačaka izvan [0,1; 0,9]' : 'Test tačaka izvan [0,1]', String(outside)]
     ]) + `<p class="ta-feedback">${s.leak ? 'Kada min, max, μ i σ računamo na celoj seriji, trening unapred poznaje buduće ekstreme, pa test izgleda uredno ograničen, a model dobija informaciju koju u realnom vremenu ne bi imao.' : 'Parametre učimo samo na treningu i istu formulu primenjujemo na test. Ako cena u testu nadmaši raniji maksimum, skalirana vrednost prelazi 1, što je ispravan signal da smo izvan iskustva modela, a ne greška.'} Kod rastućih serija cena bolje je skalirati prinose nego nivoe.</p>`;
   })
 };
@@ -540,7 +540,7 @@ stepWidgets.kriterijumi4 = {
       ...names.map((nm, i) => ['Ocena, ' + nm, pgFix(score[i], 2)]),
       ['Prvo mesto', names[order[0][1]] + (order[1] && Math.abs(order[0][0] - order[1][0]) < 1e-9 ? ' i ' + names[order[1][1]] + ' (izjednačeni)' : ''), 'pos'],
       ['Težine posle svođenja na zbir 1', w.map(v => pgFix(v, 2)).join(' / ')]
-    ]) + `<p class="ta-feedback">${s.op === 'avg' ? 'Prosek tretira tri kriterijuma kao jednako važna, a dva od tri su mere rizika, pa vode sredstva sa malim rizikom.' : s.op === 'wsum' ? 'Težinska suma dozvoljava da visok prinos nadoknadi veći rizik. Ako težinu prinosa spustite na 0,1, a težine volatilnosti i pada podignete na 0,5 i 0,4, prvo mesto prelazi na evro, pa odluka zavisi od težina koje biramo.' : s.op === 'min' ? 'Minimum modeluje neophodan uslov, jer je sredstvo dobro koliko i njegov najgori kriterijum. Bitcoin i evro imaju 0, jer je svaki najgori po nečemu.' : 'Maksimum modeluje dovoljan uslov, jer je dovoljno da je sredstvo odlično po jednom kriterijumu. Bitcoin i evro dobijaju 1, a operator ih ne razlikuje.'} Kriterijumi su pre agregacije svedeni na [0, 1] tako da 1 uvek znači najbolje, a kod volatilnosti je smer obrnut.</p>`;
+    ]) + `<p class="ta-feedback">${s.op === 'avg' ? 'Prosek tretira tri kriterijuma kao jednako važna, a dva od tri su mere rizika, pa vode sredstva sa malim rizikom.' : s.op === 'wsum' ? 'Težinska suma dozvoljava da visok prinos nadoknadi veći rizik. Ako težinu prinosa spustite na 0,1, a težine volatilnosti i pada podignete na 0,5 i 0,4, prvo mesto prelazi na evro, pa odluka zavisi od težina koje biramo.' : s.op === 'min' ? 'Minimum modeluje neophodan uslov, jer je sredstvo dobro koliko i njegov najgori kriterijum. Bitcoin i evro imaju 0, jer je svaki najgori po nečemu.' : 'Maksimum modeluje dovoljan uslov, jer je dovoljno da je sredstvo odlično po jednom kriterijumu. Bitcoin i evro dobijaju 1, a operator ih ne razlikuje.'} Kriterijumi su pre agregacije svedeni na [0,1] tako da 1 uvek znači najbolje, a kod volatilnosti je smer obrnut.</p>`;
   })
 };
 
@@ -574,7 +574,7 @@ stepWidgets.pcaOhlcv = {
     ev.forEach(e => { const big = e.v.reduce((m, x) => Math.abs(x) > Math.abs(m) ? x : m, 0); if (big < 0) e.v = e.v.map(x => -x); });
     pgChart(root.querySelector('[data-c]'), {height: 190, n: 5, xTick: i => 'PC' + (i + 1),
       panels: [{label: 'Udeo varijanse', fmt: v => pgFix(v * 100, 0) + '%', min: 0, max: 1, bars: {values: share, color: () => pgPalette.a}}]});
-    root.querySelector('[data-t]').innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Komponenta</th>${names.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[0, 1].map(k => `<tr><th scope="row">PC${k + 1}</th>${ev[k].v.map(v => `<td>${pgFix(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    root.querySelector('[data-t]').innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Komponenta</th>${names.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[0,1].map(k => `<tr><th scope="row">PC${k + 1}</th>${ev[k].v.map(v => `<td>${pgFix(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Korelacija Open i Close', pgFix(co, 4)], ['Korelacija Volume i Close', pgFix(cv, 3)],
       ['PC1 objašnjava', pgPct(share[0], 1)], ['PC1 i PC2 zajedno', pgPct(share[0] + share[1], 1)]
@@ -640,7 +640,7 @@ stepWidgets.pcaOhlcv = {
         'Metoda resample grupiše vremensku seriju po periodima, a zatim biramo kako se sažima svaka kolona. Pravilo zavisi od značenja kolone. Open je prva cena u periodu (first), High najviša (max), Low najniža (min), Close poslednja (last), a Volume zbir (sum), jer se obim sabira kroz vreme. U pandas-u se to piše kao resample("ME").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}), gde "ME" znači kraj meseca.',
         'Prosek cene u mesecu (mean) bio bi pogrešan izbor za Close. Ne postoji dan kada se trgovalo po toj ceni, a mesečni prinos iz proseka ne odgovara stvarnom. Mesečni prinos iz poslednjih cena jednak je proizvodu dnevnih faktora rasta u tom mesecu, isto pravilo kao kod dnevnih prinosa. U simulaciji ispod to se vidi na SPY. Ukupan prinos od kraja prvog meseca do kraja novembra 2024. iznosi 258,4%, a iz mesečnih proseka bi izašlo 246,4%.',
         'Dnevnih redova za NVIDIA ima 2495, a sažeti su u 119 meseci. Poslednja tri meseca imaju zatvaranja 121,12, 132,40 i 137,88 dolara, pa su mesečni prinosi 1,7%, 9,3% i 4,1%. Isti broj redova i meseci važi i za SPY u simulaciji.',
-        'Agregacija atributa se koristi kod višekriterijumskog odlučivanja. Primer pita koje je od četiri sredstva najbolje po tri kriterijuma, a to su godišnji prinos (veći je bolji), volatilnost (manja je bolja) i najveći pad (manji je bolji). Postupak ima tri koraka. Prvo se upoznamo sa atributima, zatim se svi normalizuju na [0, 1] tako da 1 uvek znači najbolje, a na kraju se agregiraju izabranim operatorom.',
+        'Agregacija atributa se koristi kod višekriterijumskog odlučivanja. Primer pita koje je od četiri sredstva najbolje po tri kriterijuma, a to su godišnji prinos (veći je bolji), volatilnost (manja je bolja) i najveći pad (manji je bolji). Postupak ima tri koraka. Prvo se upoznamo sa atributima, zatim se svi normalizuju na [0,1] tako da 1 uvek znači najbolje, a na kraju se agregiraju izabranim operatorom.',
         'Prinos i pad su po smeru veći je bolji (pad od −23% je bolji od −83%), pa min-maks direktno daje 1 najboljem. Kod volatilnosti je obrnuto, pa se računa 1 − n. Zato su posle normalizacije sva tri kriterijuma na istoj skali i istog smera.',
         'Četiri operatora daju različite poretke. Prosek tretira sve kriterijume kao jednako važne, pa u ovom primeru vode evro i S&P 500, jer su dva od tri kriterijuma mere rizika. Težinska suma sa težinama 0,5, 0,3 i 0,2 dozvoljava da visok prinos nadoknadi (kompenzuje) veći rizik, pa je prva NVIDIA. Minimum pokazuje koliko je sredstvo dobro po svom najgorem kriterijumu i modeluje neophodan uslov, pa sredstvo mora biti prihvatljivo po svemu. Bitcoin i evro imaju 0, jer je svaki najgori po nekom kriterijumu, a prva je NVIDIA. Maksimum ocenjuje po najboljem kriterijumu i modeluje dovoljan uslov. Bitcoin i evro imaju 1, jer je svaki najbolji po nečemu, pa ih maksimum ne razlikuje.',
         'Ovi operatori ne mogu da modeluju interakciju i korelaciju kriterijuma. Volatilnost i najveći pad su povezani, pa rizik u proseku ima veći uticaj nego što izgleda. Za to postoje složeniji operatori, na primer OWA, fazi logika i Šokeov integral.'
@@ -778,7 +778,7 @@ stepWidgets.pcaOhlcv = {
     sk.table = {
       headers: ['Metoda', 'Formula', 'Rezultat'],
       rows: [
-        ['min-maks normalizacija', '(x − min) / (max − min)', 'vrednosti na [0, 1]'],
+        ['min-maks normalizacija', '(x − min) / (max − min)', 'vrednosti na [0,1]'],
         ['min-maks na [0,1; 0,9]', '(x − min) · 0,8 / (max − min) + 0,1', 'vrednosti na [0,1; 0,9]'],
         ['normalizacija maksimumom', 'x / max', 'samo za pozitivne vrednosti'],
         ['standardizacija', '(x − μ) / σ', 'sredina 0, standardna devijacija 1']
@@ -788,7 +788,7 @@ stepWidgets.pcaOhlcv = {
       'S&P 500 je oko 6.000, a evro oko 1,05. Mnoge metode, kao što su PCA, k-NN, SVM, neuronske mreže i metode zasnovane na rastojanju, tretiraju veći broj kao važniji, pa kolona sa velikim brojevima pregazi ostale. Zato kolone svodimo na uporedivu skalu. Standardizacija je ista z-vrednost koja se koristi za ekstremne vrednosti.',
       'Min-maks je jednostavna i čuva relativni raspored vrednosti, ali je osetljiva na ekstreme, jer jedna ogromna vrednost postaje 1, a sve ostale se stisnu blizu 0. Standardizacija je takođe osetljiva na ekstreme, a robusna alternativa koristi medijanu i MAD, ili IQR, umesto proseka i standardne devijacije. Normalizacija na [0,1; 0,9] koristi se kada operator, kao što je proizvod, ne sme da dobije čistu nulu.',
       'Kada pravimo model, podatke delimo na trening, na kome model uči, i test, na kome ga proveravamo kao da je budućnost. Trening su godine 2015. do 2022, a test 2023. do 2024. Parametre skaliranja računamo samo na treningu. U sklearn-u se to radi alatima MinMaxScaler i StandardScaler. Metoda fit pamti min i max, odnosno sredinu i devijaciju iz treninga, a transform ih primenjuje na test.',
-      'Najveće normalizovane vrednosti u test skupu su 4,52 za NVIDIA, 1,42 za S&P 500, 1,47 za Bitcoin i 0,56 za evro. Vrednosti izlaze iz opsega [0, 1] jer su cene 2024. bile više od svega iz perioda 2015. do 2022. To je očekivano i ispravno, jer model u stvarnosti ne zna buduće cene. Da je fit urađen na svim podacima, test bi bio tačno između 0 i 1, ali bi model tokom učenja znao najvišu cenu iz budućnosti.',
+      'Najveće normalizovane vrednosti u test skupu su 4,52 za NVIDIA, 1,42 za S&P 500, 1,47 za Bitcoin i 0,56 za evro. Vrednosti izlaze iz opsega [0,1] jer su cene 2024. bile više od svega iz perioda 2015. do 2022. To je očekivano i ispravno, jer model u stvarnosti ne zna buduće cene. Da je fit urađen na svim podacima, test bi bio tačno između 0 i 1, ali bi model tokom učenja znao najvišu cenu iz budućnosti.',
       'Isto važi za standardizaciju. Kada se StandardScaler nauči na dnevnim prinosima za 2015. do 2022, trening ima sredinu 0 i standardnu devijaciju 1. Na testu sredine iznose 0,05, 0,10, 0,03 i 0,01, a devijacije 0,68, 1,06, 0,72 i 0,82, jer je 2023. i 2024. bilo drugačije od 2015. do 2022. Standardizacija daje sredinu 0 i devijaciju 1 samo na skupu na kome je naučena.'
     ]);
     dodaj('p3-skaliranje', 'guided', [
