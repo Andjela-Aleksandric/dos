@@ -11,11 +11,27 @@ function formulaHtml(value) {
   return esc(t).replace(/([A-Za-zμσθα′*]+)_([A-Za-zčćšžđČĆŠŽĐ0-9]+(?:\/[A-Za-zčćšžđ]+)?(?:_[A-Za-zčćšžđ]+)*)/g,
     (m, a, b) => a + '<sub>' + b.replace(/_/g, ' ') + '</sub>');
 }
-function fmt(value) { return esc(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+/* e^{…} u tekstu se ispisuje kao stepen broja e, onako kako se piše na papiru */
+function stepen(html) { return html.replace(/e\^\{([^{}]*)\}/g, '<span class="stepen"><i>e</i><sup>$1</sup></span>'); }
+function fmt(value) { return stepen(esc(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')); }
+/* Podeoci y ose na okruglim vrednostima, bez ponovljenih natpisa */
+function osaPodeoci(lo, hi, visina, natpis) {
+  const cilj = Math.max(2, Math.min(5, Math.floor(visina / 30)));
+  const baza = 10 ** Math.floor(Math.log10((hi - lo) / cilj));
+  const dobri = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].map(m => {
+    const korak = m * baza, t = [];
+    for (let k = Math.ceil(lo / korak); k * korak <= hi + korak * 1e-9; k++) t.push(Number((k * korak).toFixed(12)) || 0);
+    return t;
+  }).filter(t => t.length >= 2 && new Set(t.map(natpis)).size === t.length);
+  return dobri.find(t => t.length <= cilj + 1) || dobri.at(-1) || [lo, hi];
+}
 /* Ako autor nije ručno istakao pojam, ističe se pojam koji paragraf definiše na samom početku. */
 function akcent(value) {
   const t = String(value);
   if (t.includes('**')) return fmt(t);
+  return stepen(istakniPojam(t));
+}
+function istakniPojam(t) {
   const m = t.match(/^([A-ZČĆŽŠĐ][^.,;:()]{2,58}?)( (?:je|su|označava|označavaju|meri|predstavlja|predstavljaju|se naziva|pokazuje|opisuje|čini|čine|znači|računa se|nastaje|postoji|ima|imaju)\b)/);
   if (m && m[1].split(' ').length <= 6) return '<strong>' + esc(m[1]) + '</strong>' + esc(t.slice(m[1].length));
   return esc(t);

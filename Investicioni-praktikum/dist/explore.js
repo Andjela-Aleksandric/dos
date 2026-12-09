@@ -167,7 +167,7 @@
     let y0 = 6;
     const geo = [];
     panels.forEach(p => {
-      const ph = usable * (p.weight || 1) / total, top = y0, bottom = y0 + ph; y0 = bottom + 10;
+      const ph = usable * (p.weight || 1) / total, natpis = p.label ? 17 : 0, top = y0 + natpis, bottom = y0 + ph; y0 = bottom + 10;
       const vals = [];
       (p.lines || []).forEach(l => l.values.forEach(v => Number.isFinite(v) && vals.push(v)));
       (p.bars || []).forEach(b => b.values.forEach(v => Number.isFinite(v) && vals.push(v, 0)));
@@ -185,14 +185,15 @@
       });
       (p.spans || []).forEach(s => { ctx.fillStyle = s.color; ctx.fillRect(xAt(s.from), top, xAt(s.to) - xAt(s.from), bottom - top); if (s.label) { ctx.fillStyle = col.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(s.label, xAt(s.from) + 5, top + 4); } });
       ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.fillStyle = col.muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      const poslednji = p === panels[panels.length - 1];
-      for (let k = 0; k <= 4; k++) {
-        const v = lo + (hi - lo) * k / 4, y = yAt(v);
+      const ose = p.fmt || (v => fx(v, Math.abs(hi - lo) < 5 ? 2 : 0));
+      const sledeci = panels[panels.indexOf(p) + 1];
+      osaPodeoci(lo, hi, bottom - top, ose).forEach(v => {
+        const y = yAt(v);
         ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-        // najniža oznaka gornjeg panela bi se sudarila sa najvišom oznakom panela ispod
-        if (k === 0 && !poslednji) continue;
-        ctx.fillText(p.fmt ? p.fmt(v) : fx(v, Math.abs(hi - lo) < 5 ? 2 : 0), left - 6, y);
-      }
+        // bez natpisa donjeg panela bi se oznake dva panela sudarile
+        if (sledeci && !sledeci.label && y > bottom - 7) return;
+        ctx.fillText(ose(v), left - 6, y);
+      });
       (p.hlines || []).forEach(l => {
         ctx.strokeStyle = l.color || col.muted; ctx.setLineDash(l.dash || [4, 4]);
         ctx.beginPath(); ctx.moveTo(left, yAt(l.y)); ctx.lineTo(right, yAt(l.y)); ctx.stroke(); ctx.setLineDash([]);
@@ -221,7 +222,7 @@
         else ctx.arc(x, y, m.r || 3.5, 0, 7);
         ctx.fill();
       });
-      if (p.label) { ctx.fillStyle = col.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(p.label, left + 6, top + 4); }
+      if (p.label) { ctx.fillStyle = col.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(p.label, 4, top - 9, w - 8); }
       ctx.strokeStyle = col.line; ctx.strokeRect(left, top, right - left, bottom - top);
     });
     if (osaX.oznake.length) {

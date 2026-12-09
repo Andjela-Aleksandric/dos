@@ -84,7 +84,7 @@ function renderHome() {
 
 function renderTable(data,caption) {
   return `<div class="table-wrap"><table aria-label="${esc(caption)}"><thead><tr>${data.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>i===0?`<th scope="row">${esc(item)}</th>`:`<td>${esc(item)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>i===0?`<th scope="row">${stepen(esc(item))}</th>`:`<td>${stepen(esc(item))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function renderChart(chart,key) {
@@ -178,6 +178,8 @@ function renderLesson(lesson,topic) {
 }
 
 function bindChapter(item,key) {
+  // formule se slažu u svim vrstama poglavlja, ne samo u onim sa koracima
+  if (window.lk) lk.renderTex(byId('section-'+key));
   if (item.lk) {
     lessonCleanup.push(item.lk.bind(key));
     return;

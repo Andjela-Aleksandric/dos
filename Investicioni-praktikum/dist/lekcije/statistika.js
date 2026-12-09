@@ -8,9 +8,9 @@ Object.assign(koraci, {
       "Log-prinosi se koriste iz **četiri praktična razloga**, a svaki ćete videti na pravim podacima u simulaciji ispod.",
       "Prvi razlog je **sabiranje kroz vreme**. Ukupan prinos za mnogo dana dobija se kao zbir dnevnih log-prinosa, jer je ln(P₅/P₀) = ln(P₁/P₀) + ln(P₂/P₁) + … + ln(P₅/P₄). Sa prostim prinosima to ne radi, pa se pri sabiranju dobija pogrešan ukupni rezultat. Na SPY-u od 2016. do novembra 2024. cena je porasla za 248,4%, a zbir dnevnih prostih prinosa daje samo 139,1%.",
       "Drugi razlog je **simetrija**. Ako cena ode sa 100 na 110 i vrati se na 100, prosti prinosi su +10% i −9,09%, pa njihov prosek (+0,45%) pogrešno sugeriše rast iako je cena ostala ista. Log-prinosi su +9,53% i −9,53%, njihov zbir i prosek su nula, što tačno opisuje da se ništa nije promenilo.",
-      "Treći razlog je **pretvaranje u godišnje brojke**. Prosečan dnevni log-prinos pomnožen sa 252 trgovačka dana daje godišnji log-prinos, a exp(godišnji log-prinos) − 1 daje godišnji složeni prinos (eng. Compound Annual Growth Rate, CAGR). Dnevna standardna devijacija log-prinosa pomnožena sa √252 daje godišnju volatilnost, pod pretpostavkom da su dnevni prinosi približno nezavisni.",
+      "Treći razlog je **pretvaranje u godišnje brojke**. Prosečan dnevni log-prinos pomnožen sa 252 trgovačka dana daje godišnji log-prinos, a e^{godišnji log-prinos} − 1 daje godišnji složeni prinos (eng. Compound Annual Growth Rate, CAGR), gde je e ≈ 2,718 osnova prirodnog logaritma. Dnevna standardna devijacija log-prinosa pomnožena sa √252 daje godišnju volatilnost, pod pretpostavkom da su dnevni prinosi približno nezavisni.",
       "Četvrti razlog je **statistika**. Prost prinos ne može biti ispod −100%, dok log-prinos može imati bilo koju vrednost, pa su log-prinosi bliži simetričnoj raspodeli koju većina metoda (korelacija, regresija, testovi normalnosti) pretpostavlja. Zato se standardne statističke metode u ovoj lekciji računaju na log-prinosima.",
-      "Prosti prinosi ostaju pravi izbor u dva slučaja. Prvi je **prinos portfolija**, jer je Rₚ = Σ wᵢ Rᵢ tačno samo za proste prinose, pa se pojedinačni log-prinosi pre ponderisanja pretvaraju u proste kao exp(ℓ) − 1. Drugi je izveštavanje o jednom trgovanju, jer je kupio za 100, prodao za 110, dobit 10% svima razumljivo.",
+      "Prosti prinosi ostaju pravi izbor u dva slučaja. Prvi je **prinos portfolija**, jer je Rₚ = Σ wᵢ Rᵢ tačno samo za proste prinose, pa se pojedinačni log-prinosi pre ponderisanja pretvaraju u proste kao e^{ℓ} − 1. Drugi je izveštavanje o jednom trgovanju, jer je kupio za 100, prodao za 110, dobit 10% svima razumljivo.",
     ],
     formulas: [
       ['Apsolutna promena', 'ΔPₜ = Pₜ − Pₜ₋₁'],
@@ -22,8 +22,8 @@ Object.assign(koraci, {
     table: {
       headers: ['Zadatak', 'Koristite', 'Razlog'],
       rows: [
-        ['Ukupni rezultat kroz više dana', 'Proizvod faktora (1 + r) ili exp(zbir log-prinosa) − 1', 'Prosti prinosi se množe, a ne sabiraju'],
-        ['Prosečan rast po godini (CAGR)', 'exp(prosečan dnevni log-prinos · 252) − 1', 'Prosek log-prinosa tačno opisuje rast kapitala'],
+        ['Ukupni rezultat kroz više dana', 'Proizvod faktora (1 + r) ili e^{zbir log-prinosa} − 1', 'Prosti prinosi se množe, a ne sabiraju'],
+        ['Prosečan rast po godini (CAGR)', 'e^{prosečan dnevni log-prinos · 252} − 1', 'Prosek log-prinosa tačno opisuje rast kapitala'],
         ['Volatilnost, korelacija, regresija na dnevnim serijama', 'Log-prinosi', 'Aditivni su i bliži simetričnoj raspodeli'],
         ['Prinos portfolija iz više hartija', 'Prosti prinosi sa ponderima, Σ wᵢ rᵢ', 'Ponderisani zbir važi samo za proste prinose'],
         ['Izveštaj o jednom trgovanju', 'Prost prinos', 'Najrazumljiviji, na primer 100 do 110 je +10%']
@@ -37,16 +37,16 @@ Object.assign(koraci, {
       ['Proverite aditivnost log-prinosa.', 'Log-prinosi iznose ln 1,1 = 0,0953 i ln 0,9 = −0,1054, a njihov zbir −0,0101 jednak je tačno ln 0,99.'],
       ['Primenite pravilo agregacije.', 'Pri računanju kumulativnog rezultata uvek sabiramo log-prinose ili množimo bruto faktore (1 + rₜ), a nikada ne sabiramo proste prinose.'],
       ['Pogledajte simetriju.', 'Cena ide sa 100 na 110 i nazad na 100. Prosti prinosi su +10% i −9,09%, njihov prosek je +0,45%, a ukupni prinos je 0%. Log-prinosi su +9,53% i −9,53%, njihov zbir je 0 i poklapa se sa ukupnim prinosom.'],
-      ['Primenite to na pravim podacima.', 'SPY od januara 2016. do novembra 2024. ima 2242 dnevna prinosa. Cena je ukupno porasla za 248,4%, ali je zbir dnevnih prostih prinosa 139,1%, što je pogrešno, dok je zbir dnevnih log-prinosa 1,2482, a exp(1,2482) − 1 = 248,4%, što je tačno.'],
-      ['Pretvorite u godišnju brojku.', '2242 dana je 2242 / 252 ≈ 8,9 godina. Prosečan dnevni log-prinos pomnožen sa 252 daje 14,03% godišnje, a exp(0,1403) − 1 = 15,06% je godišnji složeni prinos. Prosek prostih prinosa pomnožen sa 252 daje 15,64% i precenjuje rast.'],
+      ['Primenite to na pravim podacima.', 'SPY od januara 2016. do novembra 2024. ima 2242 dnevna prinosa. Cena je ukupno porasla za 248,4%, ali je zbir dnevnih prostih prinosa 139,1%, što je pogrešno, dok je zbir dnevnih log-prinosa 1,2482, a e^{1,2482} − 1 = 248,4%, što je tačno.'],
+      ['Pretvorite u godišnju brojku.', '2242 dana je 2242 / 252 ≈ 8,9 godina. Prosečan dnevni log-prinos pomnožen sa 252 daje 14,03% godišnje, a e^{0,1403} − 1 = 15,06% je godišnji složeni prinos. Prosek prostih prinosa pomnožen sa 252 daje 15,64% i precenjuje rast.'],
       ['Izračunajte rizik istim prinosima.', 'Standardna devijacija dnevnih log-prinosa pomnožena sa √252 daje godišnju volatilnost od 17,94%. Ta brojka je uporediva sa drugim hartijama, a dnevna nije.']
     ],
     experiment: [
       'Na prvom grafikonu pomerajte prost prinos r od −50% do 100% i pratite kako se kriva ln(1 + r) odvaja od prave linije. Zatim izaberite rast od 50% i uočite da je prost prinos koji vraća cenu na početak −33,3%, dok su log-prinosi +40,55% i −40,55%, pa im je zbir tačno nula.',
-      'Na drugom grafikonu izaberite mirnu 2017. godinu i zapišite stvarni prinos, zbir prostih prinosa i exp(zbir log-prinosa) − 1. Zatim izaberite krah iz februara i marta 2020. i ceo period do novembra 2024. i uporedite razliku između stvarnog prinosa i zbira prostih prinosa. Razlika je velika kada je tržište nemirno ili je period dug.'
+      'Na drugom grafikonu izaberite mirnu 2017. godinu i zapišite stvarni prinos, zbir prostih prinosa i e^{zbir log-prinosa} − 1. Zatim izaberite krah iz februara i marta 2020. i ceo period do novembra 2024. i uporedite razliku između stvarnog prinosa i zbira prostih prinosa. Razlika je velika kada je tržište nemirno ili je period dug.'
     ],
     practice: [
-      'Dobra praksa je da se prinosi računaju **iz prilagođenih zatvaranja**, da se statistika i godišnje pretvaranje rade na log-prinosima, a da se ukupni rezultat strategije prikazuje kao proizvod faktora (1 + dnevni prinos strategije) ili exp(zbir log-prinosa) − 1. Nikada ne sabirajte proste prinose da biste dobili ukupni rezultat, jer to daje manji broj od stvarnog, kao što pokazuje SPY primer iznad.',
+      'Dobra praksa je da se prinosi računaju **iz prilagođenih zatvaranja**, da se statistika i godišnje pretvaranje rade na log-prinosima, a da se ukupni rezultat strategije prikazuje kao proizvod faktora (1 + dnevni prinos strategije) ili e^{zbir log-prinosa} − 1. Nikada ne sabirajte proste prinose da biste dobili ukupni rezultat, jer to daje manji broj od stvarnog, kao što pokazuje SPY primer iznad.',
     ]
   },
   'p2-deskriptiva': {
@@ -297,8 +297,8 @@ stepWidgets.logKriva = {
 stepWidgets.logPrinos = {
   render: key => pgShell(key, 'Zbir prostih prinosa naspram zbira log-prinosa na stvarnom SPY-u', 'četiri stvarna perioda', [
     ['select', 'prozor', 'Period', (window.prinosiSpy?.prozori || []).map(w => [w.id, w.naziv]), 'sve']
-  ], `<canvas class="ta-canvas" data-c aria-label="Kumulativni prinos SPY-a, zbir prostih prinosa i exp(zbir log-prinosa) minus 1"></canvas>
-     ${pgLegend([['Stvarni prinos cene', pgPalette.a], ['Zbir dnevnih prostih prinosa', pgPalette.b], ['exp(zbir log-prinosa) − 1', pgPalette.d]])}
+  ], `<canvas class="ta-canvas" data-c aria-label="Kumulativni prinos SPY-a, zbir prostih prinosa i broj e na zbir log-prinosa, minus 1"></canvas>
+     ${pgLegend([['Stvarni prinos cene', pgPalette.a], ['Zbir dnevnih prostih prinosa', pgPalette.b], ['e^{zbir log-prinosa} − 1', pgPalette.d]])}
      <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
   bind: key => pgWire(key, (root, s) => {
     const w = (window.prinosiSpy?.prozori || []).find(x => x.id === s.prozor);
@@ -312,7 +312,7 @@ stepWidgets.logPrinos = {
     pgChart(root.querySelector('[data-c]'), {height: 300, n: n + 1, xLabel: 'Trgovački dan', xTick: i => String(i),
       hoverTitle: i => 'Dan ' + i,
       panels: [{label: 'Kumulativni prinos od prvog dana', fmt: v => pgFix(v * 100, 0) + '%', lines: [
-        {values: zbirP, color: pgPalette.b, width: 2}, {values: stvarni, color: pgPalette.a, width: 2.4}, {values: eksp, color: pgPalette.d, width: 1.2, dash: [5, 4]}],
+        {values: zbirP, color: pgPalette.b, width: 2}, {values: stvarni, color: pgPalette.a, width: 2.4}, {values: eksp, name: 'Prinos iz zbira log-prinosa', color: pgPalette.d, width: 1.2, dash: [5, 4]}],
         hlines: [{y: 0}]}]});
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Period', w.od.split('-').reverse().join('.') + ' do ' + w['do'].split('-').reverse().join('.')],
@@ -321,18 +321,18 @@ stepWidgets.logPrinos = {
       ['Zbir prostih prinosa (pogrešan način)', pgPct(sp, 1)],
       ['Greška sabiranja prostih', pgFix((sp - ukupno) * 100, 1) + ' p.p.'],
       ['Zbir log-prinosa', pgFix(sl, 4)],
-      ['exp(zbir log-prinosa) − 1', pgPct(Math.exp(sl) - 1, 1)],
+      ['e^{zbir log-prinosa} − 1', pgPct(Math.exp(sl) - 1, 1)],
       ['Prosek prostih · 252', pgPct(mp * 252, 1)],
       ['Prosek log-prinosa · 252', pgPct(ml * 252, 1)],
-      ['exp(prosek log · 252) − 1', pgPct(god, 1)],
+      ['e^{prosek log · 252} − 1', pgPct(god, 1)],
       ['Volatilnost, σ · √252', pgPct(sdl * Math.sqrt(252), 1)]
     ]);
-    root.querySelector('[data-f]').textContent = (n < 100
+    root.querySelector('[data-f]').innerHTML = stepen(esc((n < 100
       ? 'Period je kratak, pa su godišnji redovi u tabeli samo vežba formule, a ne procena. Prosek i σ iz 23 dana ne opisuju godinu.'
       : n < 400
         ? 'Godišnji redovi su ovde smisleni, jer period traje oko godinu dana.'
-        : 'Period traje skoro devet godina, pa godišnji redovi pokazuju prosečan godišnji rast. Prosek prostih prinosa precenjuje ga u odnosu na exp(prosek log-prinosa · 252) − 1, koji se poklapa sa stvarnim rastom kapitala.')
-      + ' Zbir prostih prinosa se razlikuje od stvarnog za ' + pgFix(Math.abs(sp - ukupno) * 100, 1) + ' procentnih poena, a exp(zbir log-prinosa) − 1 se slaže sa stvarnim prinosom do zaokruživanja. Razlika je veća što je tržište nemirnije.';
+        : 'Period traje skoro devet godina, pa godišnji redovi pokazuju prosečan godišnji rast. Prosek prostih prinosa precenjuje ga u odnosu na e^{prosek log-prinosa · 252} − 1, koji se poklapa sa stvarnim rastom kapitala.')
+      + ' Zbir prostih prinosa se razlikuje od stvarnog za ' + pgFix(Math.abs(sp - ukupno) * 100, 1) + ' procentnih poena, a e^{zbir log-prinosa} − 1 se slaže sa stvarnim prinosom do zaokruživanja. Razlika je veća što je tržište nemirnije.'));
   })
 };
 
@@ -463,7 +463,7 @@ Object.assign(dopuna, {
 
 Object.assign(academicNotes, {
   'termin-2': [
-    ['Od prostog do logaritamskog prinosa', 'Kada cena poraste sa 100 na 110, a zatim se vrati na 100, dnevni prosti prinosi iznose +10% i približno −9,09%, iako se cena vratila na početnu vrednost. Ukupan prost prinos zato se ne dobija sabiranjem, već množenjem faktora 1 + r, dok se logaritamski prinosi mogu sabirati, a prost prinos iz njihovog zbira dobijamo kao exp(zbir) − 1.'],
+    ['Od prostog do logaritamskog prinosa', 'Kada cena poraste sa 100 na 110, a zatim se vrati na 100, dnevni prosti prinosi iznose +10% i približno −9,09%, iako se cena vratila na početnu vrednost. Ukupan prost prinos zato se ne dobija sabiranjem, već množenjem faktora 1 + r, dok se logaritamski prinosi mogu sabirati, a prost prinos iz njihovog zbira dobijamo kao e^{zbir} − 1.'],
     ['Rasipanje, repovi i zavisnost', 'Pored standardne devijacije pogledajte i kvantile i najgore dane, jer upravo oni opisuju rizik repova raspodele. Pirsonov koeficijent meri linearnu vezu usklađenih prinosa, Spirmanov poredi rangove, a autokorelacija meri vezu serije sa njenim sopstvenim kašnjenjem. U zadatku zato jasno navedite da li računate na cenama, na prinosima ili na apsolutnim prinosima.']
   ]
 });

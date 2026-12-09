@@ -125,12 +125,13 @@ function pgChart(canvas, cfg) {
   const {ctx, w, h} = pgSetup(canvas, cfg.height || 320);
   const left = 54, right = w - 12, n = cfg.n;
   const total = cfg.panels.reduce((a, p) => a + (p.weight || 1), 0);
-  const usable = h - 26 - 8 * (cfg.panels.length - 1) - 6;
+  const dnoX = cfg.xLabel ? 31 : 26;
+  const usable = h - dnoX - 8 * (cfg.panels.length - 1) - 6;
   const xAt = i => left + (right - left) * (i + 0.5) / n;
   let y0 = 6;
   const hoverPanels = [];
   cfg.panels.forEach((p, pi) => {
-    const ph = usable * (p.weight || 1) / total, top = y0, bottom = y0 + ph;
+    const ph = usable * (p.weight || 1) / total, natpis = p.label ? 17 : 0, top = y0 + natpis, bottom = y0 + ph;
     y0 = bottom + 8;
     const vals = [];
     (p.lines || []).forEach(l => l.values.forEach(v => Number.isFinite(v) && vals.push(v)));
@@ -157,14 +158,18 @@ function pgChart(canvas, cfg) {
     });
     ctx.strokeStyle = pgPalette.grid; ctx.lineWidth = 1; ctx.fillStyle = pgPalette.axis;
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    for (let k = 0; k <= 4; k++) {
-      const v = lo + (hi - lo) * k / 4, y = yAt(v);
+    const ose = p.fmt || (v => pgFix(v, 6));
+    const podeoci = osaPodeoci(lo, hi, bottom - top, ose);
+    const sledeci = cfg.panels[pi + 1];
+    podeoci.forEach(v => {
+      const y = yAt(v);
       ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-      // najniža vrednost gornjeg panela bi udarila u najvišu vrednost donjeg
-      if (k === 0 && pi < cfg.panels.length - 1) continue;
-      ctx.fillText(p.fmt ? p.fmt(v) : pgFix(v, Math.abs(hi - lo) < 0.05 ? 4 : Math.abs(hi - lo) < 5 ? 2 : 0), left - 5, y, left - 10);
-    }
-    if (p.label) { ctx.textAlign = 'left'; ctx.fillStyle = '#546b7c'; ctx.fillText(p.label, left + 6, top + 9, right - left - 12); }
+      // bez natpisa donjeg panela bi se oznake dva panela sudarile
+      if (sledeci && !sledeci.label && y > bottom - 5) return;
+      ctx.fillText(ose(v), left - 5, y, left - 10);
+    });
+    if (p.label) { ctx.textAlign = 'left'; ctx.fillStyle = '#546b7c'; ctx.fillText(p.label, 4, top - 10, w - 8); }
+    ctx.textBaseline = 'middle';
     (p.bands || []).forEach(b => {
       ctx.fillStyle = b.color || 'rgba(21,107,140,.10)';
       ctx.beginPath(); let started = false;
@@ -221,7 +226,7 @@ function pgChart(canvas, cfg) {
       if (m.label) {
         ctx.textAlign = 'center';
         const half = Math.min(ctx.measureText(m.label).width, w - 12) / 2;
-        ctx.fillText(m.label, Math.max(half + 6, Math.min(w - half - 6, x)), m.type === 'down' ? y - 17 : y + 20, w - 12);
+        ctx.fillText(m.label, Math.max(half + 6, Math.min(w - half - 6, x)), m.type === 'down' ? Math.max(top + 7, y - 17) : Math.min(bottom - 7, y + 20), w - 12);
       }
     });
     ctx.strokeStyle = '#c8d4de'; ctx.strokeRect(left, top, right - left, bottom - top);
@@ -235,13 +240,13 @@ function pgChart(canvas, cfg) {
     const limit = Math.min(w - 12, (right - left) * step / n - 6);
     if (limit <= 0) continue;
     const half = Math.min(ctx.measureText(label).width, limit) / 2;
-    ctx.fillText(label, Math.max(half + 6, Math.min(w - half - 6, xAt(i))), h - 12, limit);
+    ctx.fillText(label, Math.max(half + 6, Math.min(w - half - 6, xAt(i))), h - (dnoX - 14), limit);
   }
   if (cfg.xLabel) { ctx.textAlign = 'right'; ctx.fillText(cfg.xLabel, right, h - 1); }
   if (window.chartHover && cfg.hover !== false) {
     const nm = (color, fb) => chartLegendName(canvas, color, fb);
     chartHover(canvas, {
-      n, xAt, left, right, top: 6, bottom: h - 26, band: Math.max(2, (right - left) / n),
+      n, xAt, left, right, top: 6, bottom: h - dnoX, band: Math.max(2, (right - left) / n),
       title: i => cfg.hoverTitle ? cfg.hoverTitle(i) : (cfg.xLabel ? cfg.xLabel + ': ' : cfg.panels.some(p => p.candles) ? 'Bar ' : 'Tačka ') + (cfg.xTick ? cfg.xTick(i) : String(i + 1)),
       rows: i => {
         const out = [];
@@ -349,10 +354,10 @@ function pgRead(root) {
   return out;
 }
 function pgReadout(items) {
-  return `<dl>${items.map(([k, v, tone]) => `<div${tone ? ` class="pg-${tone}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  return `<dl>${items.map(([k, v, tone]) => `<div${tone ? ` class="pg-${tone}"` : ''}><dt>${stepen(esc(k))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 }
 function pgLegend(items) {
-  return `<ul class="legend">${items.map(([name, color]) => `<li><span aria-hidden="true" style="background:${color}"></span>${esc(name)}</li>`).join('')}</ul>`;
+  return `<ul class="legend">${items.map(([name, color]) => `<li><span aria-hidden="true" style="background:${color}"></span>${stepen(esc(name))}</li>`).join('')}</ul>`;
 }
 function pgShell(key, title, tag, controls, body) {
   return `<section class="ta-lab pg-lab" id="pg-${key}">
