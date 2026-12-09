@@ -84,7 +84,11 @@ const algoritamskoSections = [
   stepSection('p6-testiranje', 'Testiranje strategije na istorijskim podacima i model izvršenja', null, 'izvrsenje', [
     q('TP i SL su dodirnuti u istom baru, putanja nije poznata. Koja pretpostavka je konzervativna?', ['Prvo TP', 'Prvo SL', 'Nijedan', 'Prosek'], 1, 'Pretpostavka gubitka ne precenjuje strategiju.'),
     q('Model „samo cene otvaranja” je korektan kada…', ['pravilo koristi High tekućeg bara', 'pravilo odlučuje na otvaranju bara i nema unutarbarnih izlaza', 'je spred nula', 'uvek'], 1, 'Tada unutarbarna putanja ne utiče na odluke.')
-  ])
+  ]),
+  stepSection('p6-mql4-osnove', 'MetaTrader 4 i MQL4, nizovi cena, indeksi i Point', null, [], []),
+  stepSection('p6-mql4-indikatori', 'Indikatori u MQL4, visina tela, senke, strelice, doji i marubozu', null, 'mql4Sveca', []),
+  stepSection('p6-mql4-ekspert', 'Ekspert savetnik (Expert Advisor), nalozi i jedna otvorena pozicija', null, [], []),
+  stepSection('p6-mql4-test', 'Strategy Tester i optimizacija parametara u MetaTrader-u', null, [], [])
 ];
 
 /* ===== Candlestick obrasci ===== */
@@ -121,7 +125,8 @@ const sveceSections = [
   stepSection('p7-skener', 'Skener obrazaca i statistička provera', null, 'skener', [
     q('Obrazac ima prosečan ishod od +4 pipsa, n = 16 i s = 20 pipsa. Da li je efekat pouzdan?', ['Da, jer je pozitivan', 'Ne, jer interval od ±2 standardne greške, oko ±10 pipsa, obuhvata nulu', 'Da, jer je n veće od 10', 'Ne može se reći'], 1, 'Standardna greška je 20 / 4 = 5, pa interval 4 ± 10 obuhvata nulu.'),
     q('Šta je osnova u proveri obrasca?', ['Najbolji pronađeni slučaj', 'Prosečan ishod posle svih barova', 'Ishod posle doji sveće', 'Spred'], 1, 'Ishod posle obrasca poredimo sa ishodom posle bilo kog bara.')
-  ])
+  ]),
+  stepSection('p7-vise-sveca', 'Zvezde, tri vojnika i tri vrane, prozori i metode od tri sveće', null, [], [])
 ];
 
 /* ===== Oscilatori i presek proseka ===== */

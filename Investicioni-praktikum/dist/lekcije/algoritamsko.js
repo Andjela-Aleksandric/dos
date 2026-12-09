@@ -263,3 +263,194 @@ Object.assign(praksaTok, {
   ]
 });
 spojiTok();
+
+/* ===== MetaTrader 4 i MQL4, prema vežbama 3 do 6 (fajlovi 01 do 11) ===== */
+Object.assign(koraci, {
+  'p6-mql4-osnove': {
+    theory: [
+      "Indikator (indicator) crta vrednosti na grafikonu ili u posebnom prozoru i ne trguje. Ekspert savetnik (Expert Advisor, EA) trguje, odnosno šalje naloge za otvaranje i zatvaranje pozicija. U MetaTrader-u 4 (MT4) oba se pišu u jeziku MQL4, u uređivaču MetaEditor.",
+      "Cene sveće čitaju se iz nizova Time[], Open[], High[], Low[], Close[] i Volume[]. Indeks 0 je tekući bar koji se još formira, indeks 1 je poslednji završen bar, indeks 2 onaj pre njega i tako unazad. Promenljive Ask i Bid sadrže tekuću cenu kupovine i prodaje, a Bars broj barova u istoriji.",
+      "Point je najmanja promena cene instrumenta. Kod valutnih parova sa četiri decimale iznosi 0,0001 i jednak je jednom pipsu. Kod brokera koji kotiraju pet decimala Point iznosi 0,00001, pa je jedan pip jednak deset Point-ova. Zato svaki prag izražen kao n puta Point treba proveriti na svom brokeru.",
+      "Indikator ima dve funkcije. OnInit se izvršava jednom pri pokretanju i povezuje bafere (buffer) sa nizovima u koje se upisuju vrednosti za crtanje. OnCalculate se poziva pri svakoj novoj ceni i popunjava te nizove. Ekspert ima OnInit, OnTick (poziva se na svaku novu cenu, odnosno tik) i OnDeinit (pri gašenju). Ključna reč input pravi spoljni parametar koji se menja bez izmene koda i koji optimizator može da probira."
+    ],
+    table: {
+      headers: ['Element MQL4', 'Značenje'],
+      rows: [
+        ['Open[i], High[i], Low[i], Close[i]', 'Cene otvaranja, maksimuma, minimuma i zatvaranja bara sa indeksom i'],
+        ['Indeks 0, 1, 2', 'Tekući bar koji se formira, poslednji završen bar, bar pre njega'],
+        ['Ask, Bid', 'Tekuća cena kupovine i prodaje, Ask je veće od Bid za spred'],
+        ['Point', 'Najmanja promena cene, 0,0001 ili 0,00001 zavisno od broja decimala'],
+        ['Bars', 'Broj barova u istoriji grafikona'],
+        ['SetIndexBuffer(k, niz)', 'Povezuje k-ti bafer indikatora sa nizom koji se crta'],
+        ['input int n = 5', 'Spoljni parametar, vidi se u prozoru Inputs i može da se optimizuje']
+      ]
+    },
+    formulas: [
+      ['Visina tela u poenima', 'MathAbs(Open[i] − Close[i]) / Point', 'apsolutna vrednost, jer sveća može biti rastuća ili opadajuća'],
+      ['Ukupna visina sveće u poenima', '(High[i] − Low[i]) / Point'],
+      ['Visina senki u poenima', '(High[i] − Low[i]) / Point − visina tela'],
+      ['Cena n pipsa iznad maksimuma', 'High[i] + n · Point', 'za strelicu iznad sveće']
+    ],
+    exampleIntro: ['Indikator visinaTelaKendlstika (fajl 01) crta visinu tela svake sveće u posebnom prozoru. Sveća ima Open = 1,1020 i Close = 1,1032, a Point je 0,0001.'],
+    guided: [
+      ['Povežite bafer sa nizom.', 'U funkciji OnInit poziv SetIndexBuffer(0, visinaTelaKendlstikaBuffer) povezuje prvi bafer sa nizom u koji upisujete vrednosti za crtanje.'],
+      ['Počnite od najstarijeg bara.', 'U funkciji OnCalculate brojač se postavlja na i = Bars − 1, što je najstariji bar, a petlja while (i >= 0) ide ka tekućem baru.'],
+      ['Izračunajte visinu tela.', 'Za svaki bar upisuje se MathAbs((Open[i] − Close[i]) / Point). Za zadatu sveću to je |1,1020 − 1,1032| / 0,0001 = 12 poena.'],
+      ['Pređite na sledeći bar.', 'Na kraju petlje i se smanjuje za 1, pa se isto računa za sledeći noviji bar, sve do indeksa 0.'],
+      ['Vratite broj obrađenih barova.', 'Funkcija vraća rates_total, čime javlja platformi koliko je barova obrađeno, pa pri sledećem pozivu ne računa sve ispočetka.']
+    ],
+    experiment: [
+      'U MetaEditor-u otvorite fajl 01 visinaTelaKendlstika.mq4, prevedite ga (Compile), zakačite na grafikon EUR/USD i uporedite visinu tela koju crta sa svećom na grafikonu. Zatim ispišite vrednost Point na svom brokeru naredbom Comment(DoubleToString(Point, Digits)) i proverite da li je jedan pip jednak jednom ili deset Point-ova.'
+    ],
+    practice: [
+      'Zamke. Cene tekućeg bara (indeks 0) još nisu konačne, pa se u pravilu koristi bar sa indeksom 1. Petlja koja računa prosek na poslednjih n barova mora da stane n barova pre početka istorije, kao u fajlu 06 gde je i = Bars − 1 − periodDuzi, inače čita van niza. Jednakost cena zapisana kao == retko važi na stvarnim podacima, pa se u praksi koristi tolerancija.'
+    ]
+  },
+  'p6-mql4-indikatori': {
+    theory: [
+      "Fajl 02 (mojPrviIndikator) ima tri bafera. Visina senke crta se kao histogram, visina tela kao linija, a strelica se postavlja iznad bara čije je telo veće od k = 30 poena. Visina senke je ukupna visina sveće umanjena za visinu tela.",
+      "Fajl 03 (mojDrugiIndikator) razlikuje dan u nedelji funkcijom DayOfWeek(). Ponedeljkom traži dva rastuća bara zaredom (barovi 1 i 2, Open < Close), a ostalim danima tri (barovi 1, 2 i 3), pa strelicu postavlja 10 poena iznad maksimuma bara 1. Za opadajući trend simetrično postavlja strelicu ispod minimuma. Ostalim danima dodatno ispisuje poruku funkcijom Alert.",
+      "Fajl 04 (razlicitiDoji) prepoznaje četiri vrste doji sveća. Svaka vrsta ima svoj bafer, a strelica se postavlja 15 poena iznad maksimuma. Uslovi se proveravaju redom (else if), pa sveća dobija prvu vrstu čiji je uslov ispunjen. Uslov High > Low u prva tri slučaja isključuje sveću kod koje su sve četiri cene jednake, a ona se prepoznaje poslednjim uslovom.",
+      "Fajl 05 (MarubozuDoji) traži beli marubozu na baru 2 (rastući, a zbir senki manji od 4 poena) posle koga sledi bar 1 čiji je ceo raspon manji od 2 poena, odnosno gotovo četvorocenovni doji. Ako su oba uslova ispunjena, strelica se postavlja na bar 0. Fajl 06 (mojPeti) računa dva pokretna proseka petljom, kao prosek sredina barova, pri čemu je sredina bara Low + (High − Low) / 2."
+    ],
+    table: {
+      headers: ['Vrsta', 'Uslov u kodu', 'Značenje'],
+      rows: [
+        ['Gravestone doji', 'Open == Close, Close == Low, High > Low', 'Otvaranje i zatvaranje na minimumu, duga gornja senka'],
+        ['Dragonfly doji', 'Open == Close, Close == High, High > Low', 'Otvaranje i zatvaranje na maksimumu, duga donja senka'],
+        ['Long-legged doji', 'Open == Close, High − Open == Open − Low, High > Low', 'Otvaranje i zatvaranje na sredini raspona, obe senke jednake'],
+        ['Four-price doji', 'Open == Close == High == Low', 'Sve četiri cene jednake, nema raspona'],
+        ['Beli marubozu, bar 2', 'Open[2] < Close[2], High[2] − Low[2] − |Open[2] − Close[2]| < 4 · Point', 'Rastuća sveća gotovo bez senki'],
+        ['Mali bar, bar 1', 'High[1] − Low[1] < 2 · Point', 'Raspon manji od dva poena, doji']
+      ]
+    },
+    formulas: [
+      ['Doji bez tolerancije', 'Open == Close'],
+      ['Doji sa tolerancijom x', '|Open − Close| ≤ x · Point', 'primer seminarskog rada „Trend i doji” optimizuje x od 0 do 10'],
+      ['Strelica iznad sveće', 'High[i] + 15 · Point', 'za fajl 04, 10 · Point za fajlove 03 i 05']
+    ],
+    exampleIntro: ['Sveća ima Open = Close = 1,1050 i High = 1,1070, a Low = 1,1050.'],
+    guided: [
+      ['Proverite da li je doji.', 'Open == Close je tačno, pa je sveća doji.'],
+      ['Proverite da li ima raspon.', 'High > Low, jer je 1,1070 veće od 1,1050, pa to nije četvorocenovni doji.'],
+      ['Odredite vrstu redom kao u kodu.', 'Prvi uslov je Close == Low, tačno je, pa je ovo gravestone doji. Ostali uslovi se ne proveravaju jer se koristi else if.'],
+      ['Postavite strelicu.', 'graveStoneBuffer[i] = High[i] + 15 · Point = 1,1070 + 0,0015 = 1,1085.']
+    ],
+    experiment: [
+      'Pomerajte klizače da biste dobili svaku od četiri doji sveća prema uslovima iz koda. Zatim povećajte toleranciju x na 3 poena i uočite koje sveće počinju da se prepoznaju iako Open nije tačno jednak Close.'
+    ],
+    practice: [
+      'Zamke. U fajlu 04 poziv koji ispisuje oznaku „Gravestone Doji” nalazi se u petlji van uslova, pa se tekst ispisuje bez obzira na to koja je vrsta doji prepoznata. Pronađite ga i premestite u odgovarajuću granu. Tačna jednakost cena (==) na stvarnim podacima retko važi, pa se u zadacima koristi tolerancija x.'
+    ]
+  },
+  'p6-mql4-ekspert': {
+    theory: [
+      "Ekspert savetnik zapisuje pravilo iz prethodnih odeljaka kao program koji se izvršava na svaki tik. Funkcija OnTick prvo proverava da li postoji otvorena pozicija. Ako ne postoji, proverava uslove za ulaz, a ako postoji, proverava uslov za izlaz.",
+      "Stanje pozicije čuva se u globalnoj promenljivoj terminala Pozicija. Funkcija GlobalVariableSet(\"Pozicija\", 0) u OnInit postavlja je na nulu pri svakom pokretanju, a GlobalVariableGet(\"Pozicija\") je čita. Broj naloga ticketNumber čuva rezultat funkcije OrderSend i služi da se pozicija kasnije pronađe.",
+      "OrderSend(Symbol(), OP_BUY, lots, Ask, 10, 0, 0, \"\", 27205, 0, CLR_NONE) šalje nalog redom za instrument, smer, količinu u lotovima, cenu, dozvoljeno proklizavanje (10 poena), stop loss, take profit, komentar, magični broj 27205 koji identifikuje naloge ovog eksperta, rok važenja i boju strelice. Stop loss i take profit su ovde 0, pa izlaz proverava sam kod.",
+      "Za izlaz se nalog prvo označi funkcijom OrderSelect(ticketNumber, SELECT_BY_TICKET). Zatim se proverava OrderProfit(), koji vraća profit u valuti depozita, a ne u pipsima. Zato su takeProfit = 100 i stopLoss = −100 novčani iznosi. Za EUR/USD i račun u dolarima jedan pip vredi oko 10 dolara po lotu, pa je prag 100 oko 10 pipsa pri lotu 1, a oko 100 pipsa pri lotu 0,1. BUY pozicija zatvara se po ceni Bid, a SELL po ceni Ask, jer se zatvara suprotnom transakcijom."
+    ],
+    table: {
+      headers: ['Fajl', 'Uslov ulaza', 'Izlaz'],
+      rows: [
+        ['07 prviEkspert', 'Nema pozicije, odmah kupuje 1 lot', 'Na sledećem tiku zatvara poziciju, služi da se pokaže rad naloga'],
+        ['08 drugiEkspert', 'Kupi: Open[1] + 10 · Point ≤ Open[0], Prodaj: Open[1] − 10 · Point ≥ Open[0]', 'OrderProfit() > TakeProfit ili < StopLoss'],
+        ['09 treciEkspert', 'Kupi: Open[1] + 2 · Point ≤ Open[0], doji na baru 1, bearish barovi 2, 3 i 4. Prodaj simetrično uz bullish barove', 'Isto kao u 08']
+      ]
+    },
+    formulas: [
+      ['Ulaz BUY, fajl 09', 'Kupi() ∧ Doji() ∧ SilazniTrend()', 'Open[1] + 2·Point ≤ Open[0], Open[1] == Close[1], Open[k] > Close[k] za k = 2, 3, 4'],
+      ['Ulaz SELL, fajl 09', 'Prodaj() ∧ Doji() ∧ UzlazniTrend()', 'Open[1] − 2·Point ≥ Open[0], Open[1] == Close[1], Open[k] < Close[k] za k = 2, 3, 4'],
+      ['Izlaz', 'OrderProfit() > TakeProfit ∨ OrderProfit() < StopLoss', 'novčani iznosi u valuti depozita']
+    ],
+    exampleIntro: ['Treći ekspert, lots = 1, takeProfit = 100, stopLoss = −100. Barovi 4, 3 i 2 su opadajući, bar 1 je doji, a Open[1] = 1,1000.'],
+    guided: [
+      ['Proverite da li postoji pozicija.', 'GlobalVariableGet("Pozicija") je 0, pa se proveravaju uslovi za ulaz.'],
+      ['Proverite uslov Kupi().', 'Tekući Open[0] = 1,1003, a Open[1] + 2 · Point = 1,1000 + 0,0002 = 1,1002. Pošto je 1,1002 ≤ 1,1003, Kupi() vraća true.'],
+      ['Proverite doji i trend.', 'Open[1] == Close[1] je tačno i barovi 4, 3, 2 su opadajući, pa je ceo uslov Kupi() ∧ Doji() ∧ SilazniTrend() ispunjen.'],
+      ['Pošaljite nalog.', 'OrderSend šalje BUY za 1 lot po ceni Ask, sačuva se ticketNumber, a Pozicija postaje 1.'],
+      ['Pratite poziciju na svakom tiku.', 'OrderSelect pronalazi nalog, a ako je OrderProfit() veći od 100 ili manji od −100, OrderClose zatvara poziciju po ceni Bid.'],
+      ['Vratite stanje.', 'Ako je OrderClose uspeo, Pozicija postaje 0 i ekspert ponovo traži ulaz. Ako nije, GetLastError() vraća broj greške koji se ispisuje funkcijom Print.']
+    ],
+    experiment: [
+      'Prevedite fajl 08 drugiEkspert.mq4, pokrenite ga u Strategy Tester-u na jednom paru i zapišite broj naloga. Zatim u fajlu 09 povećajte prag u funkcijama Kupi i Prodaj sa 2 na 10 poena i uporedite broj naloga, pa objasnite zašto se broj naloga smanjio.'
+    ],
+    practice: [
+      'Zamke. Kod u OnInit vraća Pozicija na 0 pri svakom pokretanju, pa ekspert ne zna za poziciju otvorenu u prethodnoj sesiji. Stop loss i take profit nisu poslati brokeru, već ih proverava kod na svakom tiku, pa ne rade dok ekspert ne radi. Doji kao Open[1] == Close[1] retko je tačno, pa je tolerancija bolji izbor.'
+    ]
+  },
+  'p6-mql4-test': {
+    theory: [
+      "Strategy Tester je deo MetaTrader-a koji ekspert savetnik pušta kroz istorijske podatke. Istorijski podaci se preuzimaju i proveravaju u prozoru History Center (Tools, History Center). U Strategy Tester-u se bira ekspert, instrument, perioda bara (na primer M15 ili H4), model tikova (Every tick, Control points ili Open prices only), datumi početka i kraja i, po želji, opcija Optimization.",
+      "Kod optimizacije za svaki spoljni parametar (input) zadaju se Start, Step i Stop. Tester isproba sve kombinacije i za svaku prikaže Profit, Profit factor, Drawdown u procentima i broj naloga. Za veliki broj kombinacija može se uključiti genetski algoritam koji ne ispituje sve kombinacije. U primeru seminarskog rada „Trend i doji” mreža ima 13 · 13 · 11 · 11 = 20.449 kombinacija, a genetskim algoritmom pronađeno je 253 profitabilne.",
+      "Za fajl 10 (cetvrtiEkspert) parametri za optimizaciju su stopLoss od −500 do −800 sa korakom −100, takeProfit od 500 do 800 sa korakom 100 i kraciMAPeriod od 5 do 8 sa korakom 1, na periodu od 1.1.2019. do 31.12.2020. i periodi bara H4. Svaki parametar ima 4 vrednosti, pa je broj kombinacija 4 · 4 · 4 = 64.",
+      "Fajl 11 (petiEkspert) kombinuje Envelope i stohastički oscilator. Kupi je tačno kada je MA(MAPeriod) u prethodnom baru iznad donje Envelope trake, u tekućem ispod nje i kada je Open[1] == High[1]. Prodaj je tačno kada je Stochastic %K veći od overZona = 80. U kodu ovog eksperta postoji nepodudarnost. Spoljni parametar StochasticPeriod = 10 nije korišćen, jer je u pozivu iStochastic upisano 5 (K period 5, D period 3, usporavanje 3). Takvu nepodudarnost treba pronaći pre optimizacije, jer izmena tog parametra u testeru ne menja rezultat."
+    ],
+    table: {
+      headers: ['Parametar', 'Start', 'Step', 'Stop', 'Broj vrednosti'],
+      rows: [
+        ['stopLoss', '−500', '−100', '−800', '4'],
+        ['takeProfit', '500', '100', '800', '4'],
+        ['kraciMAPeriod', '5', '1', '8', '4'],
+        ['Ukupno kombinacija', '', '', '', '4 · 4 · 4 = 64']
+      ]
+    },
+    formulas: [
+      ['Broj kombinacija', 'N = ∏ (Stop − Start) / Step + 1', 'proizvod broja vrednosti svih parametara'],
+      ['Ulaz BUY, fajl 10', 'SMA kraći(1) < SMA duži(1) ∧ SMA kraći(0) > SMA duži(0)', 'presek naviše, računat nad cenama otvaranja, indeks 1 je prethodni bar'],
+      ['Ulaz SELL, fajl 10', 'SMA kraći(1) > SMA duži(1) ∧ SMA kraći(0) < SMA duži(0)', 'presek naniže']
+    ],
+    exampleIntro: ['Optimizacija četvrtog eksperta na periodu 1.1.2019. do 31.12.2020, perioda bara H4.'],
+    guided: [
+      ['Proverite podatke.', 'U History Center-u proverite da za izabrani par postoje H4 podaci za 2019. i 2020. godinu, bez većih praznina.'],
+      ['Podesite tester.', 'U Strategy Tester-u izaberite ekspert cetvrtiEkspert, instrument, periodu H4 i datume 1.1.2019. do 31.12.2020, pa uključite opciju Optimization.'],
+      ['Zadajte parametre.', 'U Expert properties, na kartici Inputs, uključite stopLoss, takeProfit i kraciMAPeriod i upišite Start, Step i Stop iz tabele.'],
+      ['Izračunajte broj kombinacija.', 'Svaki parametar ima 4 vrednosti, pa tester ispituje 4 · 4 · 4 = 64 kombinacije.'],
+      ['Pročitajte rezultate.', 'Poređajte rezultate po Profit-u, Profit factor-u i Drawdown-u u procentima i za svaku kombinaciju zabeležite broj naloga. Kombinacije sa malo naloga ne biraju se kao pouzdane.'],
+      ['Izaberite parametre sa platoa.', 'Otvorite 2D grafik dva parametra i izaberite vrednosti iz sredine oblasti gde su susedne kombinacije takođe dobre, ne najbolju pojedinačnu.'],
+      ['Testirajte na kasnijem periodu.', 'Izabrane parametre pustite bez izmene na periodu koji počinje posle 31.12.2020, kao što to traži dokumentacija strategije.']
+    ],
+    experiment: [
+      'Izračunajte koliko kombinacija ima mreža iz primera „Trend i doji” (x od 0 do 10, n od 10 do 20, TakeProfit od 400 do 1000 sa korakom 50, StopLoss od −400 do −1000 sa korakom −50) i uporedite sa 20.449. Zatim, u simulatoru optimizacije u lekciji o strategijama, uočite zašto rezultat izabran po najvećem profitu na optimizaciji obično slabije prolazi na testu.'
+    ],
+    practice: [
+      'Zamke. Genetski algoritam daje rezultat brže, ali ne garantuje da je isprobana najbolja kombinacija. Spred i model tikova menjaju rezultat, pa ih zabeležite u dokumentaciji. Optimizacija i test ne smeju da dele period, a broj isprobanih kombinacija mora da stoji u izveštaju, kako je opisano u lekciji o dokumentaciji.'
+    ]
+  }
+});
+
+/* Sveća i uslovi doji iz fajla 04 (razlicitiDoji.mq4), sa tolerancijom x */
+stepWidgets.mql4Sveca = {
+  render: key => pgShell(key, 'Sveća i uslovi iz koda', 'jedinica je Point', [
+    ['range', 'telo', 'Close − Open (poeni)', -30, 30, 1, 0, 'raw'],
+    ['range', 'gore', 'Gornja senka (poeni)', 0, 40, 1, 20, 'raw'],
+    ['range', 'dole', 'Donja senka (poeni)', 0, 40, 1, 0, 'raw'],
+    ['range', 'x', 'Tolerancija x (poeni)', 0, 10, 1, 0, 'raw']
+  ], `<svg class="mql4-sveca" data-svg viewBox="0 0 220 240" role="img" aria-label="Sveća sa izabranim telom i senkama" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto"></svg>
+      <p class="ta-feedback" data-f></p>
+      <div class="ta-readout" data-read></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const O = 0, C = s.telo, H = Math.max(O, C) + s.gore, L = Math.min(O, C) - s.dole, x = s.x;
+    const telo = Math.abs(O - C), ukupno = H - L, gS = H - Math.max(O, C), dS = Math.min(O, C) - L;
+    const doji = telo <= x;
+    let vrsta = 'nije doji';
+    if (doji && C - L <= x && H > L) vrsta = 'Gravestone doji, strelica na High + 15 · Point';
+    else if (doji && H - C <= x && H > L) vrsta = 'Dragonfly doji, strelica na High + 15 · Point';
+    else if (doji && Math.abs((H - O) - (O - L)) <= x && H > L) vrsta = 'Long-legged doji, strelica na High + 15 · Point';
+    else if (doji && H - L <= x) vrsta = 'Four-price doji, strelica na High + 15 · Point';
+    const lo = L - 6, hi = H + 6, y = v => 20 + (hi - v) / Math.max(1, hi - lo) * 200;
+    const rastuca = C > O, bodyTop = y(Math.max(O, C)), bodyH = Math.max(2, Math.abs(y(O) - y(C)));
+    root.querySelector('[data-svg]').innerHTML =
+      `<line x1="110" y1="${y(H)}" x2="110" y2="${y(L)}" stroke="#032943" stroke-width="3"/>` +
+      `<rect x="85" y="${bodyTop}" width="50" height="${bodyH}" fill="${rastuca ? '#ffffff' : '#032943'}" stroke="#032943" stroke-width="3"/>` +
+      `<text x="146" y="${y(H) + 4}" font-size="11" fill="#3d5566">High ${H}</text>` +
+      `<text x="146" y="${y(L) + 4}" font-size="11" fill="#3d5566">Low ${L}</text>` +
+      `<text x="4" y="${y(O) + 4}" font-size="11" fill="#3d5566">Open</text>` +
+      `<text x="4" y="${y(C) + (C === O ? 16 : 4)}" font-size="11" fill="#3d5566">Close</text>`;
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Visina tela', telo + ' poena'], ['Ukupna visina', ukupno + ' poena'],
+      ['Gornja, donja senka', gS + ', ' + dS + ' poena'], ['Doji (|Open − Close| ≤ x)', doji ? 'da' : 'ne'], ['Vrsta po kodu', vrsta]
+    ]);
+    root.querySelector('[data-f]').textContent = x === 0 ? 'Pri x = 0 uslovi su tačne jednakosti kao u fajlu 04, pa se doji prepoznaje samo kada je telo tačno 0.' : 'Pri x veće od 0 jednakosti iz koda postaju provere u okviru x poena, pa se prepoznaju i sveće koje samo liče na doji.';
+  })
+};

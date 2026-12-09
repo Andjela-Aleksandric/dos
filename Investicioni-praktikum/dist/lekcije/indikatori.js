@@ -540,12 +540,13 @@ spojiTok();
   ]);
   pre('2-2/c3', [
     'MACD je razlika dva eksponencijalna proseka, brzog (12 dana) i sporog (26 dana). Zamislite dva čoveka koji hodaju iza cene, jedan brzo, a drugi sporo. Dok cena raste, brzi je bliži ceni, pa je ispred sporog i razlika je pozitivna. Kad rast uspori, brzi se vraća ka sporom i razlika se smanjuje iako cena još raste. Zato MACD pokazuje zamah, a ne cenu.',
-    'Primer. Ako je EMA(12) = 105, a EMA(26) = 103, MACD je 2. Signalna linija je EMA(9) samog MACD-a, a histogram razlika između njih. Histogram se okreće prvi, presek MACD i signala posle njega, a promena znaka MACD linije poslednja, pa je svaka naredna faza pouzdanija, ali i kasnija. Gerald Apel (Appel) je indikator razvio krajem 1970-ih, a histogram je 1986. dodao Tomas Aspreј (Thomas Aspray), što se u izvorima navodi sa manjim neslaganjima u godini.'
+    'Primer. Ako je EMA(12) = 105, a EMA(26) = 103, MACD je 2. Signalna linija je EMA(9) samog MACD-a, a histogram razlika između njih. Histogram se okreće prvi, presek MACD i signala posle njega, a promena znaka MACD linije poslednja, pa je svaka naredna faza pouzdanija, ali i kasnija. Gerald Appel je indikator razvio krajem 1970-ih, a histogram je 1986. dodao Thomas Aspray, što se u izvorima navodi sa manjim neslaganjima u godini.'
   ]);
   pre('2-2/c4', [
     'Bollinger trake dodaju pokretnom proseku meru toga koliko cena obično odstupa od njega, a to je standardna devijacija. Primer sa tri cene 48, 50 i 52. Prosek je 50, odstupanja su −2, 0 i 2, kvadrati 4, 0 i 4, zbir 8, podeljen sa 3 daje 2,67, a koren je 1,63. Trake sa k = 2 su 50 ± 2 · 1,63, odnosno 46,73 i 53,27. Cena 52 daje %B = (52 − 46,73)/(53,27 − 46,73) = 0,81, što znači da je cena na 81% raspona između donje i gornje trake.',
     'Podrazumevane vrednosti su period 20 i k = 2, a Bolindžer je za duže proseke predlagao nešto veće k (2,1 za 50), a za kraće manje (1,9 za 10). U većini izvora se devijacija računa deljenjem sa n, a ne sa n − 1, što pri n = 20 menja trake za oko 2,6%.'
   ]);
+  if (dopuna['2-2/c4']) dopuna['2-2/c4'].teorija.splice(2, 0, 'Isti račun može da se zapiše kao z-skor, z = (C − SMA) / σ. Donja traka odgovara vrednosti z = −2, a gornja z = +2. Ako bi dnevna odstupanja bila normalna, ispod donje trake nalazilo bi se oko 2,3% dana (z < −2 ima verovatnoću 0,0228), ali na stvarnim podacima taj udeo je veći zbog debelih repova.');
   pre('2-2/c5', [
     'Običan dnevni raspon H − L ne vidi jaz između zatvaranja i sledećeg otvaranja. Pravi raspon (true range) uzima najveću od tri vrednosti, H − L, |H − juče zatvaranje| i |L − juče zatvaranje|. Ako je juče zatvaranje bilo 100, a danas cena otvori na 108 i kreće se do 111, običan raspon je 3, a pravi 11.',
     'ATR je izglađeni prosek pravih raspona. Prvi ATR(n) je običan prosek prvih n vrednosti, na primer za pravi raspon 4, 6 i 5 ATR(3) je 5. Posle toga se koristi Vajlderovo izglađivanje, ATR danas = (ATR juče · (n − 1) + pravi raspon danas)/n. ATR je u jedinicama cene, pa se za poređenje različitih instrumenata deli cenom.'
@@ -555,7 +556,6 @@ spojiTok();
   ]);
   if (koraci['p8-oscilatori']) koraci['p8-oscilatori'].theory = [
     'Presek je događaj, a ne stanje. Stanje glasi MA1 > MA2 i traje mnogo dana. Događaj glasi da je juče važilo MA1 ≤ MA2, a danas MA1 > MA2, i javlja se jednom. Primer sa SMA(2) i SMA(3). Ako je juče SMA(2) bio 12,0 a SMA(3) 12,3, a danas je 12,6 prema 12,4, presek naviše je upravo nastao.',
-    'Stochastic %K pokazuje gde je zatvaranje unutar raspona poslednjih n dana, %K = 100 · (C − najniže)/(najviše − najniže). Primer sa najvišim 1,1050, najnižim 1,0900 i zatvaranjem 1,1020 daje 100 · 0,0120/0,0150 = 80. Vrednost 80 znači da je zatvaranje blizu vrha raspona, a ne da je cena skupa. %D je običan prosek tri poslednje vrednosti %K. Standardni period je 14 i potiče od Džordža Lejna (George Lane), a godina nastanka se u izvorima navodi između 1950. i 1957, pa je ne treba navoditi kao činjenicu.',
-    'Envelope je prosek sa trakama na fiksnom procentu, na primer SMA(20) ± 2,5%. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa je u mirnom periodu preširoka, a u burnom preuska.'
+    'Stochastic %K pokazuje gde je zatvaranje unutar raspona poslednjih n dana, %K = 100 · (C − najniže)/(najviše − najniže). Primer sa najvišim 1,1050, najnižim 1,0900 i zatvaranjem 1,1020 daje 100 · 0,0120/0,0150 = 80. Vrednost 80 znači da je zatvaranje blizu vrha raspona, a ne da je cena skupa. %D je običan prosek tri poslednje vrednosti %K. Standardni period je 14 i potiče od Džordža Lejna (George Lane), a godina nastanka se u izvorima navodi između 1950. i 1957, pa je ne treba navoditi kao činjenicu.'
   ].concat(koraci['p8-oscilatori'].theory || []);
 })();

@@ -500,3 +500,19 @@ Object.assign(appliedNotes, {
   ]
 });
 spojiTok();
+
+/* Dopuna prema slajdovima predavanja 3 */
+(function () {
+  const n = koraci['p3-nedostajuci'], o = koraci['p3-outlieri'], pc = koraci['p3-pca'];
+  if (n) n.theory = (n.theory || []).concat([
+    "Identifikator (ID) je vrsta podatka koja ima jedinstvenu vrednost za svaki red, pa nije prediktor i ne ulazi u model. Tabelarni podaci popunjavaju se brisanjem (kada je nedostajanja malo i približno slučajno), medijanom za numeričke i modusom za kategorijske promenljive, medijanom po grupi sličnih redova (uz oprez da se ne iskoriste informacije iz test skupa) i naprednim metodama. Napredne metode su k najbližih suseda, iterativna imputacija, koja svaku kolonu sa nedostajućim vrednostima predviđa regresijom na ostale i ponavlja postupak do stabilizacije, i višestruka imputacija koja pravi više popunjenih skupova.",
+    "Kod vremenskih serija redosled je važan. Prenos poslednje ili sledeće vrednosti (forward fill, backward fill) pogodan je samo kad se vrednost zaista ne menja. Linearna interpolacija spaja susedne poznate tačke pravom, a splajn (spline) glatkom krivom, koja može da prestreli iznad poznatih vrednosti. Sezonsko popunjavanje uzima vrednost iz istog perioda prethodnog ciklusa, kad sezonalnost ima smisla. Svaka interpolacija sme da koristi samo prošlost ako se popunjava serija koja se koristi za predviđanje."
+  ]);
+  if (o) o.theory = (o.theory || []).concat([
+    "Pored histograma i box plot-a, ekstremi se uočavaju dijagramom rasturanja (scatter plot) dve promenljive i pregledom serije po vremenu. Ekstrem koji je stvaran i bitan za problem, na primer pad tržišta u martu 2020, ne sme se ukloniti samo zato što statistički izgleda neobično."
+  ]);
+  if (pc) pc.theory = (pc.theory || []).concat([
+    "Izbor atributa (feature selection) ima tri porodice metoda. Metode filtriranja ocenjuju svaki atribut zasebno, na primer po korelaciji sa izlazom, i jeftine su, ali često slabije. Metode omotača (wrapper) isprobavaju podskupove atributa sa modelom, skuplje su i često bolje. Ugrađene metode (embedded) biraju atribute tokom treniranja, na primer regularizacijom koja koeficijente nevažnih atributa svodi na nulu.",
+    "Kad jedna klasa ima mnogo manje primera od druge, balansiranje klasa radi se dupliranjem ili sintetizovanjem primera retke klase (oversampling) ili izbacivanjem dela primera česte klase (undersampling). Balansiranje se primenjuje samo na trening skup, inače test skup više ne odražava stvarnu učestalost klasa."
+  ]);
+})();

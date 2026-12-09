@@ -293,3 +293,13 @@ Object.assign(praksaTok, {
   ]
 });
 spojiTok();
+
+/* Dopuna prema slajdovima predavanja 1 (agregacija) */
+(function () {
+  const k = koraci['p1-agregacija'];
+  if (k) k.theory = (k.theory || []).concat([
+    "T-norme (t-norm) i t-konorme (t-conorm) su binarni operatori nad vrednostima iz [0, 1] koji se lako uopštavaju na n atributa. T-norma modeluje logičko „i“, a t-konorma „ili“. Neparametarske su minimum i maksimum, algebarski proizvod T(a, b) = a · b sa algebarskom sumom S(a, b) = a + b − a · b i Lukašijevičeva T(a, b) = max(0, a + b − 1). Parametarske porodice su Hamaherova, Jagerova, Sklarova i Frenkova. Za razliku od težinske sume, one mogu da modeluju interakciju atributa, ali neuspešno modeluju negaciju.",
+    "Primer. Neka su normalizovane ocene dva atributa a = 0,6 i b = 0,5. Minimum daje 0,5, algebarski proizvod 0,30, Lukašijevičeva norma 0,10. Maksimum daje 0,6, a algebarska suma 0,8. Strože norme (proizvod, Lukašijevič) kažu da su obe ocene potrebne, a blaže (maksimum, algebarska suma) da je dovoljna jedna.",
+    "Izbor metode agregacije zavisi od pitanja koje postavljate. Težinska suma dopušta da dobra ocena jednog atributa nadoknadi lošu ocenu drugog (kompenzacija), minimum ne dopušta nijednu slabu ocenu, a OWA operator podešava stepen optimizma. Pre svake agregacije vrednosti se moraju svesti na isti interval [0, 1]."
+  ]);
+})();

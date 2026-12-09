@@ -515,3 +515,19 @@ Object.assign(appliedNotes, {
   ]
 });
 spojiTok();
+
+/* Dopuna prema slajdovima predavanja 2 (modus, Kendal, heteroskedastičnost) */
+(function () {
+  const d = koraci['p2-deskriptiva'], c = koraci['p2-korelacija'], p = koraci['p2-pokretni'];
+  if (d) d.theory = (d.theory || []).concat([
+    "Pored sredine i medijane, treća mera centra je modus, odnosno najčešća vrednost. Koristi se za kategorije i diskretne podatke, jer sredina i medijana za njih nemaju smisla. Za tri izmerene ocene 4, 5, 5 modus je 5.",
+    "Asimetrija (skewness) pokazuje da li je jedan rep raspodele duži, a spljoštenost (kurtosis) koliko su repovi debeli u odnosu na normalnu raspodelu. Dnevni prinosi imaju debele repove, pa se ekstremni dani javljaju češće nego što bi normalna raspodela predvidela."
+  ]);
+  if (c) c.theory = (c.theory || []).concat([
+    "Treći koeficijent korelacije je Kendalov τ (Kendall). Poredi parove opažanja. Par je saglasan ako je promenljiva koja je veća po x veća i po y, a nesaglasan ako nije. τ = (broj saglasnih parova − broj nesaglasnih parova) / ukupan broj parova. Kao i Spirmanov koeficijent, zavisi samo od rangova.",
+    "Primer. Rangovi x su 1, 2, 3, 4, a rangovi y su 1, 3, 2, 4. Od 6 parova 5 je saglasnih i 1 nesaglasan, pa je τ = (5 − 1)/6 = 0,67. Spirmanov koeficijent za iste rangove je 1 − 6 · 2 / (4 · 15) = 0,80. Pirsonov koeficijent meri linearnu vezu, a Spirmanov i Kendalov monotonu."
+  ]);
+  if (p) p.theory = (p.theory || []).concat([
+    "Heteroskedastičnost znači da varijansa serije nije konstantna kroz vreme. Kod prinosa se mirni i nemirni periodi grupišu, pa jedan veliki dnevni pomak obično prate drugi veliki pomaci. Zato se rizik pokretnog prozora (na primer standardna devijacija poslednjih 20 dana) menja i ne sme se tretirati kao konstanta."
+  ]);
+})();

@@ -877,4 +877,58 @@ Object.assign(praksaTok, {
     {i: 10, naslov: 'Potvrda preokreta', tekst: 'Zatvaranje na 64,5 nalazi se ispod poslednjeg dna od 65,9, i tek u tom trenutku preokret je potvrđen.'}
   ]
 });
+/* Obrasci od tri i više sveća, prozori i obrasci nastavka (izvor: Nison, Japanese Candlestick Charting Techniques, 2. izdanje, 5., 6. i 7. poglavlje) */
+Object.assign(koraci, {
+  'p7-vise-sveca': {
+    theory: [
+      "Zvezda (star) je sveća sa malim telom koje ne dodiruje telo prethodne duge sveće. Posle duge sveće u smeru trenda ona pokazuje da se snaga trenda malo istrošila, jer kupci i prodavci više nisu jasno podeljeni. Zvezda sama nije signal obrta, već prvi nagoveštaj koji se potvrđuje trećom svećom.",
+      "Morning star je obrt na dnu u tri sveće. Prva je duga crna sveća, druga je zvezda sa malim telom, treća je bela sveća čije telo duboko ulazi u telo prve. Evening star je obrnuta slika na vrhu, a Nison je poredi sa semaforom koji prelazi sa zelenog (duga bela sveća) preko žutog (zvezda) na crveno (crna sveća koja zatvara duboko u telo prve). Ime dolazi od planete Venere koja se pojavljuje pre mraka, odnosno od jutarnje zvezde koja najavljuje izlazak sunca.",
+      "Idealna zvezda ima prazninu (gap) između tela prve i druge sveće, a i između druge i treće. Druga praznina se retko viđa i nije neophodna. Odlučujuće je da druga sveća bude spinning top, a da treća sveća zatvori duboko u telo prve. Pouzdanije su situacije u kojima se tela ne preklapaju, u kojima treća sveća zatvara duboko u prvo telo i u kojima je obim mali na prvoj, a velik na trećoj sveći.",
+      "Ako je druga sveća doji, obrazac se zove morning doji star ili evening doji star. Ako se pritom senke doji sveće ne dodiruju sa senkama prve i treće sveće, nastaje abandoned baby, što je ekvivalent zapadnjačkog ostrvskog vrha ili dna u kome je ostrvo doji. Nison ga opisuje kao veoma redak.",
+      "Three white soldiers su tri duge bele sveće sa sve višim zatvaranjima. Svaka se otvara unutar ili blizu tela prethodne i zatvara na maksimumu ili blizu njega. Posle pada ili mirnog perioda to je znak snage. Ako druga i treća, ili samo treća, pokazuju slabljenje (sve manja tela ili duge gornje senke), to je advance block i znak da se rast zaglavljuje, pa dugu poziciju treba zaštititi. Three black crows su ogledalo, tri duge crne sveće koje zatvaraju na minimumu ili blizu njega posle dužeg rasta.",
+      "Tweezers top i tweezers bottom su dve sveće sa istim maksimumom ili istim minimumom. Na dnevnom grafikonu isti maksimum dva dana sam po sebi ne znači ništa, pa se obrazac uzima u obzir samo uz posebnu kombinaciju, na primer duga sveća pa mala sveća (harami), hanging man, shooting star ili varijacija dark cloud cover. Na nedeljnim i mesečnim grafikonima dva uzastopna ista ekstrema mogu da budu značajna i bez dodatne potvrde.",
+      "Prozor (window) je praznina između dve sveće koja uključuje i senke. U rising window minimum današnje sveće leži iznad maksimuma jučerašnje, u falling window maksimum današnje sveće leži ispod jučerašnjeg minimuma. Prozor određuje trend i služi kao podrška ili otpor. Pad se poništava tek zatvaranjem iznad vrha falling window, a rast zatvaranjem ispod dna rising window. Kad se prozor i drugi obrazac sukobe (na primer hammer unutar falling window), Nison prednost daje prozoru.",
+      "Rising three methods je obrazac nastavka rasta. Počinje dugom belom svećom, zatim sledi grupa malih tela (idealno tri, ali su dva do pet prihvatljiva) koja ostaju unutar raspona prve sveće, uključujući senke, a završava se jakom belom svećom koja zatvara iznad zatvaranja prve. Idealna mala tela su crna. Falling three methods je ogledalo posle duge crne sveće. Obrazac je pauza u trendu, slično zapadnjačkoj zastavi ili zastavici (bull flag, pennant), a zakazuje se tek na trećoj sveći. Zato ulaz na završetku obrasca može imati loš odnos rizika i nagrade."
+    ],
+    table: {
+      headers: ['Obrazac', 'Preduslov', 'Uslovi', 'Signal'],
+      rows: [
+        ['Morning star', 'Silazni trend', 'Duga crna, mala sveća bez dodira tela, bela sveća duboko u prvo telo', 'Obrt naviše'],
+        ['Evening star', 'Uzlazni trend', 'Duga bela, mala sveća bez dodira tela, crna sveća duboko u prvo telo', 'Obrt naniže'],
+        ['Abandoned baby', 'Trend pre doji sveće', 'Doji čije se senke ne dodiruju sa senkama susednih sveća', 'Redak obrt'],
+        ['Three white soldiers', 'Pad ili miran period', 'Tri duge bele sveće, rastuća zatvaranja, zatvaranje blizu maksimuma', 'Snaga rasta'],
+        ['Three black crows', 'Zreo rast', 'Tri duge crne sveće, opadajuća zatvaranja, zatvaranje blizu minimuma', 'Slabost, pad'],
+        ['Tweezers top ili bottom', 'Trend pre dve sveće', 'Isti maksimum ili minimum uz posebnu kombinaciju sveća', 'Mogući obrt'],
+        ['Rising ili falling window', 'Bilo koji', 'Praznina uključujući senke između dve sveće', 'Nastavak trenda, prozor je podrška ili otpor'],
+        ['Rising three methods', 'Uzlazni trend', 'Duga bela, 2 do 5 malih tela unutar njenog raspona, jaka bela iznad prvog zatvaranja', 'Nastavak rasta'],
+        ['Falling three methods', 'Silazni trend', 'Duga crna, 2 do 5 malih tela unutar njenog raspona, jaka crna ispod prvog zatvaranja', 'Nastavak pada']
+      ]
+    },
+    formulas: [
+      ['Telo sveće', 'telo = |C − O|', 'Meri snagu sesije, a malo telo je ono koje je malo u odnosu na raspon H − L'],
+      ['Sredina tela prve sveće', 'S = (O₁ + C₁) / 2', 'Radna konvencija za pojam duboko ulazi, treća sveća zatvara iznad S kod morning star ili ispod S kod evening star'],
+      ['Rising window', 'L(t) > H(t − 1)', 'Zona prozora je od H(t − 1) do L(t), a ona je podrška'],
+      ['Falling window', 'H(t) < L(t − 1)', 'Zona prozora je od H(t) do L(t − 1), a ona je otpor'],
+      ['Rising three methods', 'C₅ > C₁ ∧ max(O₂..₄, C₂..₄) ≤ H₁ ∧ min(O₂..₄, C₂..₄) ≥ L₁', 'Prva sveća je duga bela, tri srednja tela su unutar njenog raspona, peta zatvara iznad prvog zatvaranja']
+    ],
+    exampleIntro: ['Morning star na cenama u kojima je pad trajao nekoliko dana. Sveća 1 ima O = 105, H = 106, L = 97, C = 98. Sveća 2 ima O = 97, H = 98, L = 95, C = 96,5. Sveća 3 ima O = 97,5, H = 103, L = 97, C = 102.'],
+    guided: [
+      ['Proverite trend pre obrasca.', 'Obrazac se traži posle pada, jer je morning star obrt na dnu. Bez prethodnog pada isti niz sveća nema isto značenje.'],
+      ['Proverite prvu sveću.', 'Telo je |98 − 105| = 7, a raspon H − L = 9, pa je sveća duga i crna. Ona dokazuje da su prodavci u kontroli.'],
+      ['Proverite zvezdu.', 'Telo druge sveće je |96,5 − 97| = 0,5, što je malo u odnosu na prvo telo od 7. Njeno telo (96,5 do 97) ne dodiruje telo prve (98 do 105), jer je 97 manje od 98.'],
+      ['Proverite treću sveću.', 'Bela je (97,5 < 102). Sredina prvog tela je S = (105 + 98) / 2 = 101,5, a zatvaranje 102 je iznad nje, pa treća sveća ulazi duboko u prvo telo.'],
+      ['Odredite podršku.', 'Najniži minimum tri sveće je 95 i Nison ga smatra podrškom. Stop se stavlja ispod njega.'],
+      ['Proverite ulaz.', 'Obrazac je gotov tek na zatvaranju treće sveće na 102. Ulaz po toj ceni sa stopom na 94,5 nosi rizik 7,5, a do prvog otpora na 105 ostaje 3. Odnos je loš, pa se razmatra čekanje na povratak ka podršci.']
+    ],
+    experiment: [
+      'Na grafikonu EUR/USD ili SPY pronađite jedan primer morning star ili evening star. Označite pet stvari, trend pre obrasca, telo prve sveće, telo zvezde, sredinu prvog tela i zatvaranje treće sveće. Zatim izračunajte rizik do minimuma obrasca i razmak do prvog otpora ili podrške, pa odlučite da li bi ulaz na zatvaranju treće sveće imao smisla.'
+    ],
+    practice: [
+      'Ograničenje obrazaca od tri sveće. Obrazac je potvrđen tek na zatvaranju poslednje sveće, pa se deo kretanja već dogodio. Nison to izričito navodi za morning star, three black crows i rising three methods, i predlaže da se sačeka korekcija ka podršci obrasca ili da se uporedi mogući profit sa rizikom do minimuma prve sveće.',
+      'Fleksibilnost na tržištima bez zvaničnog otvaranja i zatvaranja. Na deviznom tržištu, na mnogim indeksima i na kratkim intradnevnim grafikonima otvaranje je često blizu prethodnog zatvaranja, pa praznine među telima nisu merilo. Za one slučajeve Nison dozvoljava da se tela dodiruju.',
+      'Šta nije proverljivo ovim izvorom. Nison obrasce opisuje i potkrepljuje primerima sa grafikona, ali ne daje statistiku uspešnosti. Za seminarski rad zato obrazac treba proveriti na sopstvenim podacima, kao u odeljku o skeneru obrazaca.'
+    ]
+  }
+});
+
 spojiTok();

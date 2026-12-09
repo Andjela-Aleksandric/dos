@@ -834,3 +834,13 @@ const serSe = id => ({
   })
 });
 ['s1', 's2', 's3', 's4'].forEach(id => { stepWidgets['pocetnaStvarno_' + id] = serSe(id); });
+
+/* Dopuna prema scenariju termina 12, Bajesova optimizacija */
+(function () {
+  const d = koraci['2-4/c3'];
+  if (d) d.theory = (d.theory || []).concat([
+    "Razlika prema genetskom algoritmu je u pamćenju. Genetski algoritam pamti samo trenutnu populaciju, a Bajesova optimizacija (Bayesian optimization) sve dosadašnje pokušaje, pa iz njih gradi model koji procenjuje gde je rezultat verovatno dobar i gde je neizvesnost velika.",
+    "U biblioteci Optuna podrazumevani postupak je TPE (Tree-structured Parzen Estimator). On pokušaje deli na bolju i goru grupu i bira parametre koji više liče na bolju grupu nego na goru. U vežbi se zadaju 100 pokušaja (n_trials = 100) i seme 0, pa svi dobijaju iste brojeve, a svaki pokušaj se ocenjuje isključivo na treningu.",
+    "Sva tri postupka, mreža, genetski algoritam i Bajesova optimizacija, traže maksimum na istim podacima. Zato svaki od njih prilagođava parametre šumu u treningu, a koliko je prilagođavanje štetno proverava se tek na testu i u četiri provere (pad na testu, mesto izabranog izbora među svim kombinacijama, korelacija rangova na treningu i testu, plato)."
+  ]);
+})();
