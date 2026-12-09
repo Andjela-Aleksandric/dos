@@ -506,6 +506,3 @@ function bindSteps(item, key) {
   return out;
 }
 
-/* ---------- Kvizovi isključeni (čisto edukativni prikaz bez testiranja) ---------- */
-function renderQuiz() { return ''; }
-function bindQuiz() {}

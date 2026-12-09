@@ -544,71 +544,9 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
      Pitanja
      ========================================================= */
   const bs = D.bezShift, g = D.m;
-  const qA = [
-    {q: `U kodu izostavite shift(1) i ponovo pokrenete test na SPY uz trošak 0,1%. MACD > signal tada pokazuje ${pc(bs.macd[0], 1)} godišnje umesto ${pc(get('macd', '0.001', 'ceo').god, 1)}, a RSI(2) bez filtera ${pc(bs.rsi2[0], 1)} umesto ${pc(get('rsi2', '0.001', 'ceo').god, 1)}. Zašto ista greška deluje u suprotnim smerovima?`,
-      concepts: ['shift-lookahead'],
-      options: [
-        {t: 'Bez pomeranja pozicija dobija prinos dana čije je zatvaranje proizvelo signal. MACD ulazi posle rasta pa dobija taj rast, a RSI(2) ulazi posle pada pa dobija taj pad i izlazi na dan oporavka koji onda propušta.', ok: true,
-          why: 'Smer greške zavisi od toga da li pravilo prati trend ili kupuje posle pada. Oba broja bez pomeranja su neostvariva, jer koriste cenu zatvaranja pre nego što je bila poznata.'},
-        {t: 'Bez shift(1) trošak se obračunava dva puta, pa pravila sa više naloga gube više.', ok: false,
-          why: 'Broj promena pozicije ne zavisi od pomeranja, jer se ceo niz samo pomera za jedan dan. MACD i RSI(2) imaju skoro isti broj promena, 21,4 i 21,8 godišnje, pa troškovi ne mogu da objasne suprotan smer.'},
-        {t: 'MACD zaista predviđa cenu, pa mu shift(1) samo smanjuje prednost, dok RSI(2) nema nikakvu informaciju.', ok: false,
-          why: `Sa pomeranjem MACD donosi ${pc(get('macd', '0.001', 'ceo').god, 1)} godišnje, manje od ${pc(get('bh', '0.001', 'ceo').god, 1)} kod Kupi i drži, pa rezultat bez pomeranja ne govori ništa o stvarnoj moći predviđanja.`}
-      ]},
-    {q: `Pri trošku od 0,1% RSI(14) 30/50 menja poziciju ${fx(get('rsi14', '0.001', 'ceo').promene, 1)} puta godišnje, a RSI(2) uz SMA(200) ${fx(get('rsi2t', '0.001', 'ceo').promene, 1)} puta. Koliko otprilike godišnjeg prinosa svako pravilo gubi kada trošak poraste sa 0 na 0,5%?`,
-      concepts: ['troskovi'],
-      options: [
-        {t: `Oko ${fx((get('rsi14', '0', 'ceo').god - get('rsi14', '0.005', 'ceo').god) * 100, 1)} procentnih poena kod RSI(14) i oko ${fx((get('rsi2t', '0', 'ceo').god - get('rsi2t', '0.005', 'ceo').god) * 100, 1)} kod RSI(2) uz SMA(200), jer je gubitak približno broj promena godišnje puta trošak.`, ok: true,
-          why: `Procena ${fx(get('rsi14', '0.001', 'ceo').promene, 1)} · 0,5% i ${fx(get('rsi2t', '0.001', 'ceo').promene, 1)} · 0,5% daje skoro iste brojeve kao test. Kod RSI(2) uz SMA(200) godišnji prinos pada sa ${pc(get('rsi2t', '0', 'ceo').god, 1)} na ${pc(get('rsi2t', '0.005', 'ceo').god, 1)}.`},
-        {t: 'Isto kod oba pravila, jer trošak zavisi samo od veličine pozicije, a ona je kod oba pravila jedna jedinica.', ok: false,
-          why: 'Trošak se plaća na svaku promenu pozicije, pa ukupan gubitak raste sa brojem promena, a ne sa veličinom jedne pozicije.'},
-        {t: 'Više kod RSI(14), jer je to pravilo kraće u tržištu, pa svaki nalog nosi veći deo troška.', ok: false,
-          why: 'Dužina boravka u tržištu ne ulazi u obračun troška. RSI(14) ima najmanje promena od svih pravila, pa gubi najmanje.'}
-      ]},
-    {q: `Pravila RSI(14) 30/50 i RSI(2) uz SMA(200) su u tržištu između ${pc(get('rsi14', '0.001', 'ceo').ulozeno, 0)} i ${pc(get('rsi2t', '0.001', 'ceo').ulozeno, 0)} dana. Koja pretpostavka iz notebook-a najviše potcenjuje njihov rezultat u 2023. i 2024. godini?`,
-      concepts: ['rf-kamata'],
-      options: [
-        {t: 'Novac van tržišta ne donosi kamatu, iako su kratkoročne kamatne stope u SAD tada bile oko 5% godišnje.', ok: true,
-          why: 'Pravilo koje je 90% vremena van tržišta u stvarnosti drži novac u kratkoročnim državnim zapisima. U periodu sa kamatom od oko 5% to bi pravilima koja su retko u tržištu dodalo nekoliko procentnih poena godišnje, a Kupi i drži ništa.'},
-        {t: 'Cene su prilagođene za dividende, pa strategija dobija dividende i dok je van tržišta.', ok: false,
-          why: 'Sa auto_adjust=True dividenda je ugrađena u dnevni prinos, a strategija dobija dnevni prinos samo dok je u poziciji. Dividende zato idu u korist Kupi i drži, a ne pravila.'},
-        {t: 'Trošak od 0,1% obračunava se i u danima kada je pravilo van tržišta.', ok: false,
-          why: 'Izraz trosak · |Δpoz| je različit od nule samo na dan promene pozicije, pa dani van tržišta ne nose nikakav trošak.'}
-      ]}
-  ];
+  const qA = [];
   const rd = D.raspodela, N22 = D.nalozi2022.rsi2t.lista;
-  const qB = [
-    {q: `Često se tvrdi da filter SMA(200) štiti pravilo RSI(2) u godinama pada. U 2022. SPY je bio ispod SMA(200) ${D.ispod200['2022'][0]} od ${D.ispod200['2022'][1]} dana i izgubio je ${pc(-D.godine.bh['2022'], 1)}. Pravilo bez filtera otvorilo je ${D.godine.rsi2_nalozi['2022']} naloga i zaradilo ${pc(D.godine.rsi2['2022'], 1)}, a pravilo sa filterom otvorilo je ${D.godine.rsi2t_nalozi['2022']} naloga i izgubilo ${pc(-D.godine.rsi2t['2022'], 1)}. Šta ovi brojevi pokazuju?`,
-      concepts: ['filter-trenda'],
-      options: [
-        {t: `Filter je smanjio izloženost, ali nije zaštitio rezultat. Isključio je skoro sve ulaze, pa i kratke odskoke posle oštrih padova od kojih pravilo bez filtera živi. Od dva naloga koja je pustio, oba u januaru, jedan je doneo ${pc(N22[0][2], 2)}, a drugi ${pc(N22[1][2], 2)}.`, ok: true,
-          why: `Pravilo bez filtera bilo je u poziciji ${pc(D.udeo2022.rsi2, 1)} dana, a sa filterom ${pc(D.udeo2022.rsi2t, 1)}. Manje dana u tržištu znači manji rizik, ali u 2022. bez filtera je ${D.nalozi2022.rsi2.dobitnih} od ${D.nalozi2022.rsi2.n} naloga bilo dobitno, pa je filter odsekao upravo dobitne kupovine posle padova.`},
-        {t: 'Filter je zaštitio kapital, jer je gubitak sa filterom manji od gubitka SPY.', ok: false,
-          why: `Poređenje sa SPY ovde ne odgovara na pitanje o filteru. Isto pravilo bez filtera završilo je godinu sa dobitkom od ${pc(D.godine.rsi2['2022'], 1)}, pa je filter rezultat pogoršao za ${fx((D.godine.rsi2['2022'] - D.godine.rsi2t['2022']) * 100, 1)} procentnih poena.`},
-        {t: 'Razliku prave troškovi, jer je pravilo sa filterom imalo više promena pozicije.', ok: false,
-          why: `Filter je smanjio broj naloga sa ${D.godine.rsi2_nalozi['2022']} na ${D.godine.rsi2t_nalozi['2022']}, pa su troškovi sa filterom bili manji, a ne veći.`}
-      ]},
-    {q: 'Kako uvođenje filtera SMA(200) menja raspodelu dnevnih prinosa u danima kada je RSI(2) u poziciji?',
-      concepts: ['filter-trenda', 'raspodela-prinosa'],
-      options: [
-        {t: `Repovi postaju tanji. Višak spljoštenosti pada sa ${fx(rd.rsi2.kurt, 1)} na ${fx(rd.rsi2t.kurt, 1)}, a najgori dan sa ${pc(rd.rsi2.min, 1)} na ${pc(rd.rsi2t.min, 1)}, jer filter isključuje ulaze u silaznom trendu, kada su veliki padovi najčešći.`, ok: true,
-          why: `Standardna devijacija dnevnog prinosa u poziciji pada sa ${pc(rd.rsi2.sd, 2)} na ${pc(rd.rsi2t.sd, 2)}, a sa njom i najveći pad celog pravila, sa ${pc(get('rsi2', '0.001', 'ceo').pad, 1)} na ${pc(get('rsi2t', '0.001', 'ceo').pad, 1)}.`},
-        {t: 'Asimetrija postaje pozitivna, pa filter pretvara pravilo u strategiju sa retkim velikim dobicima.', ok: false,
-          why: `Asimetrija ostaje skoro ista, ${fx(rd.rsi2.skew, 2)} bez filtera i ${fx(rd.rsi2t.skew, 2)} sa filterom. Menjaju se repovi, a ne nagib raspodele.`},
-        {t: 'Filter udvostručuje prosečan dnevni prinos, a oblik raspodele ostaje isti.', ok: false,
-          why: `Prosečan dnevni prinos u poziciji raste sa ${pc(rd.rsi2.mu, 3)} na ${pc(rd.rsi2t.mu, 3)}, za oko trećinu, a najveća promena je u repovima.`}
-      ]},
-    {q: `Na testu od 2022. RSI(14) 30/50 ima Šarpov racio ${fx(get('rsi14', '0.001', 'test').sharpe, 2)}, a Kupi i drži ${fx(get('bh', '0.001', 'test').sharpe, 2)}, dok t-test razlike daje p = ${pp(get('rsi14', '0.001', 'test').p)} uz negativnu prosečnu razliku. Šta sledi?`,
-      concepts: ['sharpe', 'ttest'],
-      options: [
-        {t: `Viši Šarpov racio dolazi od male volatilnosti, jer je pravilo u tržištu samo ${pc(get('rsi14', '0.001', 'test').ulozeno, 1)} dana, a t-test o razlici prosečnih prinosa ne može ovu razliku da odvoji od slučaja.`, ok: true,
-          why: `Godišnji prinos pravila je ${pc(get('rsi14', '0.001', 'test').god, 1)}, a Kupi i drži ${pc(get('bh', '0.001', 'test').god, 1)}. Šarpov racio meri prinos po jedinici rizika, a t-test samo prosečnu razliku, pa dva pokazatelja mogu da govore različito.`},
-        {t: 'RSI(14) je dokazano bolji, jer ima viši Šarpov racio na periodu koji nije korišćen za izbor.', ok: false,
-          why: `Na treningu isto pravilo ima Šarpov racio ${fx(get('rsi14', '0.001', 'trening').sharpe, 2)} i najslabije je od pet, pa jedan dobar test period od manje od tri godine ne dokazuje prednost.`},
-        {t: `p = ${pp(get('rsi14', '0.001', 'test').p)} znači da je verovatnoća da je RSI(14) bolji od Kupi i drži oko ${fx(get('rsi14', '0.001', 'test').p * 100, 0)}%.`, ok: false,
-          why: 'p-vrednost je verovatnoća da se pod nultom hipotezom dobije razlika bar ovolika kao izmerena. Ona nije verovatnoća da je neka hipoteza tačna.'}
-      ]}
-  ];
+  const qB = [];
 
   /* =========================================================
      Tekst lekcije

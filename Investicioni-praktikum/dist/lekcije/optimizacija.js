@@ -359,20 +359,21 @@ Object.assign(praksaSlucaj, {
   },
   '2-4/c3': {
     naslov: 'Izveštaj sa samo jednom varijantom',
-    situacija: 'Student je isprobao 64 varijante strategije, a u izveštaju prikazuje samo pobedničku, sa Šarpovim koeficijentom 1,6.',
+    situacija: 'Izvlači se 64 nasumične strategije koje svakog dana nasumično drže ili ne drže SPY, bez ikakvog pravila. Bira se ona sa najvećim Šarpom na treningu (2016. do 2021.) i prikazuje samo ona. Rezultat je prosek 200 ponavljanja.',
     vizual: {
       tip: 'stubovi', jedinica: 'Šarpov koeficijent',
       stavke: [
-        {oznaka: 'Prikazana pobednička varijanta', vrednost: 1.6, uloga: 'greska'},
-        {oznaka: 'Očekivani najbolji od 64 nasumične', vrednost: 1.5, uloga: 'osnova'},
-        {oznaka: 'Isto pravilo na novom periodu', vrednost: 0.2, uloga: 'ispravno'}
+        {oznaka: 'Prikazana pobednička varijanta, trening', vrednost: 1.42, uloga: 'greska'},
+        {oznaka: 'Ista varijanta na novom periodu', vrednost: 0.46, uloga: 'ispravno'},
+        {oznaka: 'Kupi i drži, trening', vrednost: 0.98, uloga: 'osnova'}
       ],
-      opis: 'Najbolji od 64 pokušaja jedva je bolji od onoga što bi dao i čist šum.'
+      opis: 'Najbolja od 64 nasumične strategije prosečno ima Šarp 1,42 na treningu, bolje od kupi i drži, a na novom periodu 0,46.'
     },
-    greska: {naslov: 'Skrivanje broja pokušaja', tekst: 'Čitalac ne zna koliko je varijanti isprobano, pa ne može da proceni koliko je rezultat posledica sreće.'},
+    greska: {naslov: 'Skrivanje broja pokušaja', tekst: 'Čitalac ne zna koliko je varijanti isprobano, pa ne može da proceni koliko je rezultat posledica sreće. Čist šum od 64 pokušaja izgleda bolje od tržišta.'},
     ispravno: {naslov: 'Potpun zapis eksperimenta', tekst: 'Dokumentuju se sve varijante, podaci, parametri i seme, a zaključak se proverava na novom periodu.'},
     pouka: 'Rezultat bez broja pokušaja ne može se pošteno oceniti.'
-  }
+  
+  },
 });
 Object.assign(praksaTok, {
   'p12-trenddoji': [
@@ -390,19 +391,20 @@ Object.assign(praksaTok, {
     {i: 4, naslov: 'Plato', tekst: 'Kombinacija iz sredine platoa ostvaruje 620 pipsa na optimizaciji i 410 na testu, pa birajte oblast u kojoj su dobre i susedne kombinacije.'}
   ],
   '2-4/c3': [
-    {i: 1, naslov: 'Prikazani rezultat', tekst: 'Šarpov koeficijent od 1,6 izgleda odlično.'},
-    {i: 2, naslov: 'Šta daje slučajnost', tekst: 'Najbolja od 64 nasumične strategije na istim podacima u proseku postiže oko 1,5.'},
-    {i: 3, naslov: 'Novi period', tekst: 'Na novim podacima Šarpov koeficijent pada na 0,2, pa u izveštaju uvek navedite koliko je varijanti isprobano.'}
+    {i: 1, naslov: 'Prikazani rezultat', tekst: 'Najbolja od 64 nasumične strategije prosečno ima Šarp 1,42 na treningu, iznad 0,98 za kupi i drži.'},
+    {i: 2, naslov: 'Šta daje slučajnost', tekst: 'Strategije nemaju nikakvo pravilo, pa je ceo rezultat odabir najboljeg od 64 pokušaja.'},
+    {i: 3, naslov: 'Novi period', tekst: 'Na novom periodu ista varijanta ima Šarp 0,46, pa u izveštaju uvek navedite koliko je varijanti isprobano.'}
+  
   ]
 });
 /* ===== Četiri početne strategije za seminarske radove, svaka sa istom strukturom ===== */
 Object.assign(koraci, {
   'p12-s1': {
     theory: [
-      "Indikator. Prost pokretni prosek (SMA, simple moving average) od n dana je aritmetička sredina poslednjih n zatvaranja. Brzi prosek ima kratak prozor i prati nedavne cene. Spori prosek ima dug prozor i prati dugoročni smer.",
-      "Ulaz. Kupite kada brzi prosek pređe iznad sporog (presek naviše, crossover). Izlaz. Izađite u gotovinu kada brzi prosek padne ispod sporog.",
-      "Logika. Brzi prosek iznad sporog znači da su nedavne cene više od dugoročnog proseka, što tumačimo kao uzlazni trend. Isto kao kada je prosek ocena iz poslednjeg meseca veći od proseka cele godine, pa napredujete.",
-      "Slabost. U bočnom tržištu linije se stalno seku, pa nastaju lažni signali, a svaki plaća trošak.",
+      "Prost pokretni prosek (SMA, simple moving average) od n dana je aritmetička sredina poslednjih n zatvaranja, pa brzi prosek sa kratkim prozorom prati nedavne cene, dok spori prosek sa dugim prozorom prati dugoročni smer.",
+      "Pravilo kupuje kada brzi prosek pređe iznad sporog (presek naviše, crossover), a izlazi u gotovinu kada brzi prosek padne ispod sporog.",
+      "Brzi prosek iznad sporog znači da su nedavne cene više od dugoročnog proseka, što tumačimo kao uzlazni trend, slično kao kada je prosek vaših ocena u poslednjem mesecu veći od proseka cele godine, pa znate da napredujete.",
+      "Slabost pravila je bočno tržište, jer se tada linije stalno seku i stvaraju lažne signale, a svaki od njih plaća trošak.",
       "Pravilo potiče iz literature (Brock, Lakonishok i LeBaron 1992, Journal of Finance). Par 20 i 100 je izbor za nastavu i nema izvor."
     ],
     table: {
@@ -435,18 +437,18 @@ Object.assign(koraci, {
       'Pomerajte „Dan t” unapred i pratite kada se brzi prosek (plava) seče sa sporim (narandžasta). Zapišite dan svakog preseka i proverite da li se pozicija menja tek sledećeg dana. Zatim smanjite brzi prosek na 5 i izbrojte koliko se kupovina dobija.'
     ],
     practice: [
-      "Zamke. Kratak brzi prosek (5) seče se često, pa trošak raste. Pokretni prosek sme da se računa nad celim nizom pre podele na trening i test, jer u svakom danu koristi samo prošlost, ali parametri ne smeju da se biraju gledajući test.",
-      "Proširenja za seminar. Eksponencijalni prosek (EMA) umesto prostog. Traka neosetljivosti, ulaz tek kada je brzi 1% iznad sporog. Drugi instrument. Poređenje sa pravilom „cena iznad SMA(200)”.",
-      "Šta pokazuju stvarni podaci. Strategija ima 11 trgovina i 6 je dobitnih. Dve najduže, od novembra 2016. do aprila 2018. (+23,7%) i od juna 2020. do februara 2022. (+50,0%), donose većinu rezultata. U godinama jakog rasta zaostaje za Kupi i drži za 10 do 16 procentnih poena (2016, 2019, 2020 i 2023), jer je deo godine u gotovini. Najveći pad je 22,1% naspram 33,7%. U 2022. je skoro isto kao Kupi i drži (−17,8% naspram −18,2%), jer je izašla tek početkom februara.",
-      "Za seminarski rad. Prikažite grafikon kapitala, tabelu po godinama i tabelu trgovina kao ovde, pa odgovorite na pitanje da li smanjenje najvećeg pada vredi zaostatka u prinosu (na treningu 10,6% naspram 17,3% godišnje). Proverite i da li rezultat ostaje isti kada brzi prosek pomerite sa 20 na 15 ili 25, jer je to provera osetljivosti na parametar."
+      "Kratak brzi prosek (5) seče se često, pa trošak raste. Pokretni prosek sme da se računa nad celim nizom pre podele na trening i test, jer u svakom danu koristi samo prošlost, ali parametri ne smeju da se biraju gledajući test.",
+      "Za seminarski rad možete proširiti pravilo eksponencijalnim prosekom (EMA) umesto prostog, trakom neosetljivosti u kojoj se ulazi tek kada je brzi prosek 1% iznad sporog, drugim instrumentom ili poređenjem sa pravilom „cena iznad SMA(200)”.",
+      "Na stvarnim podacima strategija ima 11 trgovina i 6 je dobitnih. Dve najduže, od novembra 2016. do aprila 2018. (+23,7%) i od juna 2020. do februara 2022. (+50,0%), donose većinu rezultata. U godinama jakog rasta zaostaje za Kupi i drži za 10 do 16 procentnih poena (2016, 2019, 2020 i 2023), jer je deo godine u gotovini. Najveći pad je 22,1% naspram 33,7%. U 2022. je skoro isto kao Kupi i drži (−17,8% naspram −18,2%), jer je izašla tek početkom februara.",
+      "Za seminarski rad prikažite grafikon kapitala, tabelu po godinama i tabelu trgovina kao ovde, pa odgovorite na pitanje da li smanjenje najvećeg pada vredi zaostatka u prinosu (na treningu 10,6% naspram 17,3% godišnje). Proverite i da li rezultat ostaje isti kada brzi prosek pomerite sa 20 na 15 ili 25, jer je to provera osetljivosti na parametar."
     ]
   },
   'p12-s2': {
     theory: [
-      "Indikator. Indeks relativne snage (RSI, Relative Strength Index) od n dana je broj od 0 do 100. Računa se kao RSI = 100 − 100 / (1 + RS), gde je RS prosečan rast podeljen prosečnim padom u poslednjih n dana, izravnat Vilderovim eksponencijalnim prosekom sa α = 1/n. Mala vrednost znači da su skoro svi poslednji dani bili padovi.",
-      "Ulaz. Kupite kada je RSI(2) ispod praga i zatvaranje iznad SMA(200). Izlaz. Izađite kada zatvaranje pređe iznad SMA(5).",
-      "Logika. Ovo je povratak ka sredini (mean reversion), suprotno od praćenja trenda. Posle oštrog pada cena se često delimično vrati, kao gumena traka koja se razvuče pa pusti. Filter SMA(200) sprečava kupovinu pada usred dugog silaznog trenda.",
-      "Izvor. Wilder (1978) uvodi RSI. Connors i Alvarez (2008) opisuju RSI od 2 perioda sa filterom SMA(200). Izvori se razlikuju u pragu (10 ili 5) i izlazu (zatvaranje iznad SMA(5) ili RSI iznad 65 ili 70), pa je ovo definisano pravilo za nastavu, a ne pravilo iz knjige."
+      "Indeks relativne snage (RSI, Relative Strength Index) od n dana je broj od 0 do 100. Računa se kao RSI = 100 − 100 / (1 + RS), gde je RS prosečan rast podeljen prosečnim padom u poslednjih n dana, izravnat Vilderovim eksponencijalnim prosekom sa α = 1/n. Mala vrednost znači da su skoro svi poslednji dani bili padovi.",
+      "Pravilo kupuje kada je RSI(2) ispod praga, ali samo ako je zatvaranje iznad SMA(200), a izlazi kada zatvaranje pređe iznad SMA(5).",
+      "Ovo je povratak ka sredini (mean reversion), suprotno od praćenja trenda, jer se cena posle oštrog pada često delimično vrati, kao gumena traka koja se razvuče pa pusti, dok filter SMA(200) sprečava da kupite pad usred dugog silaznog trenda.",
+      "RSI uvodi Wilder (1978), a Connors i Alvarez (2008) opisuju varijantu od 2 perioda sa filterom SMA(200), pri čemu se izvori razlikuju u pragu (10 ili 5) i u izlazu (zatvaranje iznad SMA(5) ili RSI iznad 65 ili 70), pa je ovo definisano pravilo za nastavu, a ne pravilo iz knjige."
     ],
     table: {
       headers: ['Deo strategije', 'Opis'],
@@ -479,17 +481,17 @@ Object.assign(koraci, {
       'Pomerajte „Dan t” i pratite srednji panel. Kada RSI padne ispod praga, a cena je iznad SMA(200), pojavljuje se ulaz. Zatim povećajte prag sa 10 na 30 i izbrojte koliko se kupovina dobija, pa proverite da li su dobijeni dodatni ulazi kvalitetni.'
     ],
     practice: [
-      "Zamke. Vilderovo izravnavanje počinje od prve vrednosti, pa se RSI na početku niza razlikuje od vrednosti iz biblioteka. Prvih 200 dana nema SMA(200). Na testu ima malo kupovina, pa je rezultat osetljiv na slučaj.",
-      "Proširenja za seminar. Izlaz kada RSI pređe 65. Prag 5 umesto 10. Vremenski stop (izađi posle 5 dana). Kamata na gotovinu. Drugi instrumenti.",
-      "Šta pokazuju stvarni podaci. Strategija ima 72 trgovine i 53 su dobitne (74%). Prosečna trgovina donosi 0,30%, najduža traje 8 dana, a u tržištu je samo 5 do 16% dana po godinama. Trošak od 0,2% po trgovini (0,1% pri ulazu i 0,1% pri izlazu) čini oko 40% prosečnog bruto prinosa od 0,5%, pa je rezultat jako osetljiv na trošak. Najveći pad je 13,9% naspram 33,7%, ali kapital raste samo do 1,23 naspram 3,44. Zato strategija služi kao dopuna, a ne kao zamena za držanje.",
-      "Za seminarski rad. Ponovite izračunavanje sa troškom 0, 0,1% i 0,2% po promeni pozicije i prikažite koliko se rezultat menja, jer je to najvažnija osobina ove strategije. Uporedite i prag 10 sa pragom 5 i 15, i dužinu RSI 2 sa 3 i 4. Navedite da za Vajlderovo izravnavanje i Konorsovo pravilo knjige nisu pročitane, pa se pozovite samo na izvor koji ste stvarno imali."
+      "Treba imati u vidu da Vilderovo izravnavanje počinje od prve vrednosti, pa se RSI na početku niza razlikuje od vrednosti iz biblioteka, da prvih 200 dana nema SMA(200) i da na testu ima malo kupovina, zbog čega je rezultat osetljiv na slučaj.",
+      "Za seminarski rad možete probati izlaz kada RSI pređe 65, prag 5 umesto 10, vremenski stop posle 5 dana, kamatu na gotovinu i druge instrumente.",
+      "Na stvarnim podacima strategija ima 72 trgovine i 53 su dobitne (74%). Prosečna trgovina donosi 0,30%, najduža traje 8 dana, a u tržištu je samo 5 do 16% dana po godinama. Trošak od 0,2% po trgovini (0,1% pri ulazu i 0,1% pri izlazu) čini oko 40% prosečnog bruto prinosa od 0,5%, pa je rezultat jako osetljiv na trošak. Najveći pad je 13,9% naspram 33,7%, ali kapital raste samo do 1,23 naspram 3,44. Zato strategija služi kao dopuna, a ne kao zamena za držanje.",
+      "Za seminarski rad ponovite izračunavanje sa troškom 0, 0,1% i 0,2% po promeni pozicije i prikažite koliko se rezultat menja, jer je to najvažnija osobina ove strategije. Uporedite i prag 10 sa pragom 5 i 15, i dužinu RSI 2 sa 3 i 4. Navedite da za Vajlderovo izravnavanje i Konorsovo pravilo knjige nisu pročitane, pa se pozovite samo na izvor koji ste stvarno imali."
     ]
   },
   'p12-s3': {
     theory: [
-      "Indikator. Donchian kanal od n dana ima gornju granicu (najviše zatvaranje prethodnih n dana) i donju granicu (najniže zatvaranje prethodnih m dana). Pripisuje se Richardu Donchianu.",
-      "Ulaz. Kupite kada zatvaranje pređe gornju granicu (proboj naviše, breakout). Izlaz. Izađite kada zatvaranje padne ispod donje granice.",
-      "Logika. Novi najviši nivo posle n dana znači da kupci preuzimaju. Trkač koji prvi put prestigne sve ostale u poslednjih n krugova verovatno je u dobroj formi. Izlazni prozor je kraći od ulaznog, pa je ulaz strog, a izlaz blaži i dobit se brzo štiti.",
+      "Donchian kanal od n dana ima gornju granicu (najviše zatvaranje prethodnih n dana) i donju granicu (najniže zatvaranje prethodnih m dana). Pripisuje se Richardu Donchianu.",
+      "Pravilo kupuje kada zatvaranje pređe gornju granicu (proboj naviše, breakout), a izlazi kada zatvaranje padne ispod donje granice.",
+      "Novi najviši nivo posle n dana znači da kupci preuzimaju, kao trkač koji prvi put prestigne sve ostale u poslednjih n krugova pa je verovatno u dobroj formi, a pošto je izlazni prozor kraći od ulaznog, ulaz je strog, izlaz je blaži i dobit se brzo štiti.",
       "Granice se pomeraju za jedan dan, jer cena ne sme biti deo sopstvenog maksimuma, tada nikada ne bi mogla da ga probije.",
       "Par 55 i 20 odgovara drugom sistemu „kornjača” (turtle trading) prema sekundarnim izvorima i treba ga potvrditi u knjizi pre navođenja. Kornjače su koristile dnevne maksimume i minimume, a ovde se koriste zatvaranja radi jednostavnosti."
     ],
@@ -522,18 +524,18 @@ Object.assign(koraci, {
       'Pomerajte „Dan t” i pratite plavu (gornja granica) i narandžastu (donja granica) liniju. Zapišite dan svakog proboja. Zatim smanjite n na 20 i izbrojte lažne proboje, kada cena prođe nivo pa se vrati ispod.'
     ],
     practice: [
-      "Zamke. Spor izlaz vraća dobit tržištu. Prebrz izlaz povećava trošak i lažne signale. Na testu je malo kupovina, pa zaključak ne gradite na jednom testu.",
-      "Proširenja za seminar. Dnevni maksimumi i minimumi umesto zatvaranja. Filter volatilnosti. Veličina pozicije prema ATR-u (average true range, prosečan pravi raspon). Prvi sistem „kornjača”, ulaz 20 i izlaz 10.",
-      "Šta pokazuju stvarni podaci. Strategija ima 26 trgovina i 16 je dobitnih (62%). Prosečna trgovina donosi 2,2%, najbolja 12,8%, najgora −6,3%, a prosečno traje 47 dana. U tržištu je 74 do 80% dana u 2017, 2021. i 2024, a svega 14% u 2022. Najveći pad je 18,8% naspram 33,7%. U 2022. gubi 13% naspram 18% za Kupi i drži.",
-      "Za seminarski rad. Pošto su trgovine retke, prikažite celu tabelu trgovina i izdvojite koliko ih je izgubilo i koliko su tada izgubile. Promenite ulazni prozor sa 55 na 40 i 70 i izlazni sa 20 na 15 i 25, pa pokažite da li rezultat ostaje sličan. Navedite da su pravila 20/10 i 55/20 preuzeta iz sekundarnih izvora koje niste proverili u originalu."
+      "Spor izlaz vraća dobit tržištu, prebrz izlaz povećava trošak i broj lažnih signala, a pošto na testu ima malo kupovina, zaključak ne treba graditi na jednom testu.",
+      "Za seminarski rad možete koristiti dnevne maksimume i minimume umesto zatvaranja, filter volatilnosti, veličinu pozicije prema ATR-u (average true range, prosečan pravi raspon) ili prvi sistem „kornjača” sa ulazom 20 i izlazom 10.",
+      "Na stvarnim podacima strategija ima 26 trgovina i 16 je dobitnih (62%). Prosečna trgovina donosi 2,2%, najbolja 12,8%, najgora −6,3%, a prosečno traje 47 dana. U tržištu je 74 do 80% dana u 2017, 2021. i 2024, a svega 14% u 2022. Najveći pad je 18,8% naspram 33,7%. U 2022. gubi 13% naspram 18% za Kupi i drži.",
+      "Za seminarski rad pošto su trgovine retke, prikažite celu tabelu trgovina i izdvojite koliko ih je izgubilo i koliko su tada izgubile. Promenite ulazni prozor sa 55 na 40 i 70 i izlazni sa 20 na 15 i 25, pa pokažite da li rezultat ostaje sličan. Navedite da su pravila 20/10 i 55/20 preuzeta iz sekundarnih izvora koje niste proverili u originalu."
     ]
   },
   'p12-s4': {
     theory: [
-      "Indikator. Prinos u poslednjih n dana, C(t) / C(t − n) − 1, poredi današnju cenu sa cenom od pre n dana. To je momentum vremenske serije (time series momentum), jer se imovina poredi sa samom sobom, a ne sa drugim hartijama.",
-      "Ulaz. Kupite kada je taj prinos veći od nule. Izlaz. Izađite kada postane manji ili jednak nuli.",
-      "Logika. Ako je tržište raslo u poslednjih n dana, verovatno će još neko vreme rasti. Putnik gleda u kom smeru voz ide, a ne u kojoj je stanici.",
-      "Izvor. Moskowitz, Ooi i Pedersen (2012), Journal of Financial Economics 104(2), 228–250. Prinos u prethodnih 12 meseci je pozitivan prediktor narednog prinosa na 58 likvidnih instrumenata. Naši rezultati se odnose samo na SPY i ne ponavljaju njihov rad."
+      "Prinos u poslednjih n dana, C(t) / C(t − n) − 1, poredi današnju cenu sa cenom od pre n dana. To je momentum vremenske serije (time series momentum), jer se imovina poredi sa samom sobom, a ne sa drugim hartijama.",
+      "Pravilo kupuje kada je taj prinos veći od nule, a izlazi kada postane manji ili jednak nuli.",
+      "Ako je tržište raslo u poslednjih n dana, verovatno će još neko vreme rasti, jer putnik gleda u kom smeru voz ide, a ne u kojoj je stanici.",
+      "Moskowitz, Ooi i Pedersen (2012, Journal of Financial Economics 104(2), 228–250) pokazuju da je prinos u prethodnih 12 meseci pozitivan prediktor narednog prinosa na 58 likvidnih instrumenata, dok se naši rezultati odnose samo na SPY i ne ponavljaju njihov rad."
     ],
     table: {
       headers: ['Deo strategije', 'Opis'],
@@ -562,17 +564,17 @@ Object.assign(koraci, {
       'Pomerajte „Dan t” i pratite srednji panel sa prinosom R(t). Pozicija je 1 samo kada je R(t) iznad nule. Zatim smanjite n na 21 i izbrojte promene pozicije. Zapišite zašto kratak prozor trguje češće.'
     ],
     practice: [
-      "Zamke. Kratki prozori (21, 42) prave mnogo lažnih signala u bočnom tržištu. Prozor od 252 dana reaguje kasno na krah. Strategija se oslanja na to da trendovi postoje, što nije zakon.",
-      "Proširenja za seminar. Više instrumenata (akcije, obveznice, zlato). Apsolutni naspram relativnog momentuma. Ponderisanje pozicije prema volatilnosti. Ansambl više prozora (63, 126, 252).",
-      "Šta pokazuju stvarni podaci. Strategija ima 21 trgovinu i samo 6 je dobitnih (29%), ali prosečna trgovina donosi 4,8%, najbolja 48,9%, a najgora −7,6%. Najduža pozicija traje 621 dan. Nekoliko velikih dobitaka pokriva mnogo malih gubitaka, što je uobičajen oblik praćenja trenda. Najveći pad je 31,6% naspram 33,7%, jer je strategija izašla 13. marta 2020. uz gubitak od 7,6%, a vratila se tek 7. maja posle dva kratka gubitka u aprilu i početkom maja. Zato je 2020. završila sa −3% naspram +18% za Kupi i drži.",
-      "Za seminarski rad. Pokažite da je izbor prozora važan tako što ćete uporediti 126, 189, 252 i 315 dana na istom grafikonu kapitala. Objasnite zašto je udeo dobitnih trgovina nizak, a prosek visok, i zašto to ne znači da je strategija loša. Uporedite je sa presekom proseka iz prvog odeljka, jer obe prate trend, pa se rezultati ne smeju tretirati kao nezavisne potvrde."
+      "Kratki prozori (21, 42) prave mnogo lažnih signala u bočnom tržištu, prozor od 252 dana reaguje kasno na krah, a cela strategija se oslanja na to da trendovi postoje, što nije zakon.",
+      "Za seminarski rad možete dodati više instrumenata (akcije, obveznice, zlato), uporediti apsolutni i relativni momentum, ponderisati poziciju prema volatilnosti ili napraviti ansambl više prozora (63, 126, 252).",
+      "Na stvarnim podacima strategija ima 21 trgovinu i samo 6 je dobitnih (29%), ali prosečna trgovina donosi 4,8%, najbolja 48,9%, a najgora −7,6%. Najduža pozicija traje 621 dan. Nekoliko velikih dobitaka pokriva mnogo malih gubitaka, što je uobičajen oblik praćenja trenda. Najveći pad je 31,6% naspram 33,7%, jer je strategija izašla 13. marta 2020. uz gubitak od 7,6%, a vratila se tek 7. maja posle dva kratka gubitka u aprilu i početkom maja. Zato je 2020. završila sa −3% naspram +18% za Kupi i drži.",
+      "Za seminarski rad pokažite da je izbor prozora važan tako što ćete uporediti 126, 189, 252 i 315 dana na istom grafikonu kapitala. Objasnite zašto je udeo dobitnih trgovina nizak, a prosek visok, i zašto to ne znači da je strategija loša. Uporedite je sa presekom proseka iz prvog odeljka, jer obe prate trend, pa se rezultati ne smeju tretirati kao nezavisne potvrde."
     ]
   },
   'p12-s5': {
     theory: [
-      "Mapa parametara. Svako polje je jedna kombinacija parametara, a boja je Šarpov racio. Prvo pogledajte mapu na treningu i izaberite plato, oblast u kojoj su i susedna polja dobra. Zatim zamrznite izbor. Tek tada pogledajte test.",
+      "Svako polje mape je jedna kombinacija parametara, a boja je Šarpov racio, pa prvo pogledajte mapu na treningu i izaberite plato, to jest oblast u kojoj su i susedna polja dobra, zatim zamrznite izbor i tek tada pogledajte test.",
       "Šta rezultati pokazuju. Nijedna strategija ne nadmašuje Kupi i drži po godišnjem prinosu, a sve četiri imaju manji najveći pad. Polje koje je trening izabrao daje na testu manje od 40% svog Šarpa sa treninga.",
-      "Šta ne sme. Menjati mrežu posle otvaranja testa. Prijaviti samo najbolje polje bez broja isprobanih kombinacija. Koristiti cene iz budućnosti. Izostaviti trošak. Zaključiti na osnovu jednog perioda ili jedne imovine."
+      "Ne smete da menjate mrežu posle otvaranja testa, da prijavite samo najbolje polje bez broja isprobanih kombinacija, da koristite cene iz budućnosti, da izostavite trošak niti da zaključak zasnujete na jednom periodu ili jednoj imovini."
     ],
     table: {
       headers: ['Pojam na engleskom', 'Na sajtu', 'Napomena'],
@@ -609,7 +611,7 @@ Object.assign(koraci, {
       'Za svaku od četiri strategije zapišite najbolje polje na treningu, njegov Šarp na testu i korelaciju rangova. Zatim zapišite koja strategija ima najmanji najveći pad i koja najmanji prinos.'
     ],
     practice: [
-      "Šablon seminarskog rada. Prvo pravilo jednom rečenicom i crtež. Zatim uslov ulaska i izlaska. Zatim pseudokod i kod. Zatim rezultati sa početnim parametrima na sva tri perioda. Zatim mapa parametara, izbor sa platoa i zamrznut izbor. Zatim test, broj isprobanih kombinacija i degradacija. Na kraju jedno proširenje i ograničenja. Pun opis, kod i pitanja za studente nalaze se u dokumentu 14_pocetne_strategije u materijalima."
+      "Rad počnite pravilom opisanim jednom rečenicom uz crtež, nastavite uslovom ulaska i izlaska, pseudokodom i kodom, pa prikažite rezultate sa početnim parametrima na sva tri perioda, mapu parametara sa izborom sa platoa i zamrznutim izborom, zatim test sa brojem isprobanih kombinacija i degradacijom, a završite jednim proširenjem i ograničenjima. Pun opis, kod i pitanja za studente nalaze se u dokumentu 14_pocetne_strategije u materijalima."
     ]
   }
 });
@@ -844,3 +846,43 @@ const serSe = id => ({
     "Sva tri postupka, mreža, genetski algoritam i Bajesova optimizacija, traže maksimum na istim podacima. Zato svaki od njih prilagođava parametre šumu u treningu, a koliko je prilagođavanje štetno proverava se tek na testu i u četiri provere (pad na testu, mesto izabranog izbora među svim kombinacijama, korelacija rangova na treningu i testu, plato)."
   ]);
 })();
+
+/* Zaključak vežbe, termin 12 */
+Object.assign(koraci, {
+  'p12-zakljucak': {
+    theory: [
+      'Izbor parametara je učenje. U trgovini se trening zove in-sample, a test out-of-sample. Ako parametre biramo gledajući ceo period, rezultat na tom periodu je lažno dobar, jer su parametri prilagođeni baš tim podacima. Vremenska serija se deli po vremenu, a ne nasumično, jer test mora da bude posle treninga. Test je obično 20% do 35% podataka i poželjno je da sadrži drugačije tržište od treninga. U vežbi je trening 2016. do 2021, a test 2022. do novembra 2024, pa su u testu i pad iz 2022. i rast 2023. i 2024.',
+      'Funkcija cilja je broj koji optimizacija povećava. U vežbi je to Šarp posle troškova, prinos po jedinici rizika. Kada bi se povećavao samo prinos, optimizacija bi birala najrizičnije strategije. Na treningu se bira sve, i parametri i to koju strategiju uopšte koristimo.',
+      'Redosled rada je podela na trening i test, optimizacija samo na treningu i tek na kraju provera. Izbor postupka zavisi od problema. Pretraga po mreži koristi se kada su 1 do 2 parametra i želimo da vidimo celu mapu. Genetski algoritam koristi se kada ima više parametara i prostor je prevelik za pun grid, jer MACD sa brzim prosekom od 2 do 30, sporim od 10 do 100 i signalnim od 2 do 30 ima 29 · 91 · 29 = 76.531 kombinaciju. Bajesova optimizacija koristi se kada je svako pokretanje skupo i želimo što manje pokušaja.',
+      'Optimizacija ima smisla samo ako prođe provere. Prva provera je pad Šarpa na testu, koji mora biti mali, a optimizovana strategija na testu mora biti bolja od one sa parametrima iz knjige. Druga provera je mesto izabrane kombinacije među svima na testu, koje mora biti među boljima. Treća je Spirmanov koeficijent između ranga na treningu i ranga na testu, koji mora biti jasno pozitivan. Četvrta proverava da li je izbor na platou ili je usamljena ćelija. Walk-forward mora biti bolji od fiksnih parametara.',
+      'Ako provere kažu da optimizacija nema smisla, to je takođe rezultat. Tada se koriste parametri iz knjige i ne troši se vreme na traženje šuma. Isti postupci i iste provere važe za hiperparametre bilo kog modela mašinskog učenja.'
+    ],
+    table: {
+      headers: ['Provera', 'Ima smisla', 'Nema smisla'],
+      rows: [
+        ['1. pad na testu', 'mali, a na testu bolja od knjige', 'veliki, ili lošija od knjige'],
+        ['2. mesto na testu', 'među boljim kombinacijama', 'oko sredine ili ispod'],
+        ['3. Spirman trening i test', 'jasno pozitivan', 'blizu nule ili negativan'],
+        ['4. plato ili šiljak', 'izbor je na platou', 'usamljena ćelija'],
+        ['walk-forward', 'bolji od fiksnih parametara', 'nije bolji']
+      ]
+    },
+    formulas: [
+      ['Broj kombinacija punog grida', 'K = k₁ · k₂ · … · kₘ', 'MACD 12/26/9 raspon daje 76.531'],
+      ['Izbor i pošten test', 'θ* = argmax Ŝ(θ; trening),  ocena = Ŝ(θ*; test)']
+    ],
+    exampleIntro: ['Optimizacija prozora Bolindžerovih traka daje najbolji prozor na treningu, a drugi na celom periodu.'],
+    guided: [
+      ['Izaberite prozor pošteno.', 'Bira se prozor sa najvećim Šarpom na treningu, pa se njegov rezultat čita na testu. To je rezultat koji bismo zaista dobili.'],
+      ['Izaberite prozor sa curenjem.', 'Bira se prozor sa najvećim Šarpom na celom periodu, koji uključuje test. Na testu izgleda jednako dobro ili bolje, ali samo zato što je izbor video test.'],
+      ['Uporedite sa parametrima iz knjige.', 'Knjiga je pošten konkurent, jer njene parametre nismo birali gledajući naše podatke. Ako optimizovana strategija na testu nije bolja, koristi se knjiga.'],
+      ['Proverite sve četiri provere.', 'Pad na testu, mesto na testu, Spirman i plato daju zajedno sliku da li je prednost stvarna ili je sreća od mnogo pokušaja.']
+    ],
+    experiment: [
+      'Na mapi iz drugog poglavlja izaberite izolovanu ćeliju i ćeliju na platou. Zapišite rezultat obe na testu i objasnite koja je pouzdanija.'
+    ],
+    practice: [
+      'U radu navedite funkciju cilja, trening i test periode, broj isprobanih kombinacija i sve četiri provere. Rezultat na testu iznesite jednom, a pri tom uvek uporedite sa parametrima iz knjige i sa kupi i drži.'
+    ]
+  }
+});

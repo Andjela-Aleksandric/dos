@@ -20,7 +20,7 @@ const uvodSections = [
 
 /* ===== Statistička analiza ===== */
 const statistikaSections = [
-  stepSection('p2-prinosi', 'Vremenska serija, prost i log-prinos', null, 'prinosi', [
+  stepSection('p2-prinosi', 'Vremenska serija, prost i log-prinos', null, ['logPrinos', 'prinosi'], [
     q('Cena ide 100 → 120 → 96. Koliki je ukupni prinos?', ['0%', '−4%', '+4%', '−20%'], 1, '96/100 − 1 = −4%; zbir prostih prinosa (20% − 20%) bi pogrešno dao 0%.'),
     q('Šta je ključna prednost log-prinosa?', ['Uvek su pozitivni', 'Sabiraju se kroz vreme', 'Jednaki su prostim za sve promene', 'Ne zahtevaju cene'], 1, 'ln(P₂/P₀) = ln(P₂/P₁) + ln(P₁/P₀).')
   ]),
@@ -37,17 +37,22 @@ const statistikaSections = [
     q('Spirmanov koeficijent meri…', ['samo linearnu vezu', 'monotonu vezu na osnovu rangova', 'uzročnost', 'autokorelaciju'], 1, 'Spirman je Pirson na rangovima, pa hvata svaku monotonu vezu.'),
     q('ACF ima izražene vrhove na kašnjenjima 12, 24, 36. Na šta to ukazuje?', ['Na šum', 'Na sezonalnost sa periodom 12', 'Na outlier', 'Na negativnu korelaciju'], 1, 'Ponavljanje na višekratnicima istog kašnjenja je znak sezonalnosti.'),
     q('Zašto korelaciju dve akcije računamo na prinosima, a ne na cenama?', ['Prinosi su veći', 'Nivoi sa trendom daju lažno visoku korelaciju', 'Cene nisu dostupne', 'Tako zahteva Pirson'], 1, 'Dva nezavisna rastuća trenda imaju visoku korelaciju nivoa.')
-  ])
+  ]),
+  stepSection('p2-python', 'Python osnove i preuzimanje podataka za analizu', null, 'nvdaPet', []),
+  stepSection('p2-hipoteze', 'Testiranje hipoteza, p-vrednost i t-test', null, ['novcic', 'tTest'], []),
+  stepSection('p2-regresija', 'Linearna regresija, beta i mere greške modela', null, 'regresija5', []),
+  stepSection('p2-rizik', 'Pad od vrha, VaR i statistički profil', null, 'padVaR', [])
 ];
 
 /* ===== Pretprocesiranje ===== */
 const pretprocesiranjeSections = [
-  stepSection('p3-nedostajuci', 'Tipovi podataka, kodiranje kategorija i nedostajuće vrednosti', null, 'nedostajuci', [
+  stepSection('p3-tipovi', 'Tipovi podataka i kodiranje kategorija', null, 'kodiranje', []),
+  stepSection('p3-nedostajuci', 'Nedostajuće vrednosti i popunjavanje', null, ['nedostajuci', 'popuneSpy'], [
     q('Nedostaju cene upravo u danima velikih padova (npr. prekid trgovanja). Koji je mehanizam?', ['MCAR', 'MAR', 'MNAR', 'Nije nedostajanje'], 2, 'Nedostajanje zavisi od same (neopažene) vrednosti.'),
     q('Koja metoda popunjavanja je dozvoljena u istorijskoj simulaciji odluka?', ['Linearna interpolacija', 'Backward fill', 'Forward fill', 'Prosek cele serije'], 2, 'Samo forward fill koristi isključivo informacije dostupne do trenutka t.'),
     q('Sektor kompanije (IT, energija, banke) treba kodirati…', ['label encoding 1, 2, 3', 'one-hot kolonama 0/1', 'min-maks normalizacijom', 'nije potrebno'], 1, 'Nominalna promenljiva nema redosled.')
   ]),
-  stepSection('p3-outlieri', 'Detekcija i tretman ekstremnih vrednosti', null, 'outlieri', [
+  stepSection('p3-outlieri', 'Detekcija i tretman ekstremnih vrednosti', null, ['outlieri', 'outlieriSpy'], [
     q('Zašto z-skor može da propusti outlier u malom uzorku?', ['Jer koristi medijanu', 'Jer ekstrem povećava s i sam sebe „maskira”', 'Jer ne radi sa negativnim brojevima', 'Jer zahteva n > 1000'], 1, 'Sredina i s su pod uticajem ekstrema.'),
     q('Šta je winsorizacija?', ['Brisanje outliera', 'Ograničavanje repova na unapred zadate granice', 'Log transformacija', 'Standardizacija'], 1, 'Vrednosti izvan granica zamenjuju se samim granicama.')
   ]),
@@ -55,10 +60,12 @@ const pretprocesiranjeSections = [
     q('Na kom skupu se računaju μ i σ za standardizaciju?', ['Na celom skupu', 'Samo na treningu', 'Samo na testu', 'Na validaciji'], 1, 'Parametri transformacije su deo modela i uče se samo na treningu.'),
     q('Min-maks skalirana test vrednost iznosi 1,25. Šta to znači?', ['Greška u kodu', 'Vrednost je iznad maksimuma iz treninga', 'Vrednost je negativna', 'Treba ponovo skalirati na celom skupu'], 1, 'Nova vrednost je izvan opsega na kome je transformacija naučena.')
   ]),
-  stepSection('p3-pca', 'Korelisani atributi i redukcija dimenzionalnosti (PCA)', null, 'pca', [
+  stepSection('p3-agregacija', 'Agregacija podataka u vremenu i agregacija atributa', null, ['resampleSpy', 'kriterijumi4'], []),
+  stepSection('p3-pca', 'Korelisani atributi i redukcija dimenzionalnosti (PCA)', null, ['pca', 'pcaOhlcv'], [
     q('Šta je prva glavna komponenta?', ['Atribut sa najvećom sredinom', 'Pravac najveće varijanse podataka', 'Najkorelisaniji atribut sa izlazom', 'Prvi atribut u tabeli'], 1, 'PC1 maksimizuje varijansu projekcije.'),
     q('Zašto se atributi standardizuju pre PCA?', ['Da budu normalni', 'Da atribut u većim jedinicama ne dominira komponentama', 'Da se ukloni korelacija', 'Nije potrebno'], 1, 'PCA nad kovarijansom zavisi od skale.')
-  ])
+  ]),
+  stepSection('p3-redosled', 'Redosled koraka pretprocesiranja', null, [], [])
 ];
 
 /* ===== FOREX i platforme ===== */
@@ -159,7 +166,8 @@ const backtestSections = [
   stepSection('termin-11', 'Od indikatora do pozicije uz funkciju drzi', null, ['btDrzi', 'btPravilo'], [], [],
     () => lk.questions('bt-a', window.lekcijaBacktest.qA)),
   stepSection('p11-merila', 'Merenje performansi i poređenje sa Kupi i drži', null, ['btSpy', 'btGodine', 'btNalozi'], [], [],
-    () => lk.questions('bt-b', window.lekcijaBacktest.qB) + renderSveska(11))
+    () => lk.questions('bt-b', window.lekcijaBacktest.qB) + renderSveska(11)),
+  stepSection('v4-statistika', 'Strategije zasnovane na statistici, devet pravila iz vežbi', null, 'statStrategije', [])
 ];
 
 /* ===== Strategija i optimizacija ===== */
@@ -180,7 +188,8 @@ const optimizacijaSections = [
   stepSection('p12-s2', 'Indeks relativne snage RSI(2) sa filterom trenda', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
   stepSection('p12-s3', 'Proboj kanala (Donchian channel breakout)', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
   stepSection('p12-s4', 'Apsolutni momentum (time series momentum)', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),
-  stepSection('p12-s5', 'Mape parametara i poređenje četiri strategije', null, 'pocetneStrategije', [])
+  stepSection('p12-s5', 'Mape parametara i poređenje četiri strategije', null, 'pocetneStrategije', []),
+  stepSection('p12-zakljucak', 'Zaključak optimizacije, trening, test i četiri provere', null, [], [])
 ];
 
 /* ===== Dokumentacija ===== */

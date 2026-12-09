@@ -453,72 +453,10 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
      Analitička pitanja
      ========================================================= */
   const nj = D.uporedi.najbolji, pl = D.uporedi.plato, kb = D.knjiga.bb;
-  const qA = [
-    {q: `Kombinacija ${par(...D.najbolji)} ima najveći Šarpov racio na treningu, ${f2(nj.trening)}, a Kupi i drži na istom periodu ${f2(D.bh.trening)}. Da li izbor ${par(...D.najbolji)} pokazuje da Bollinger pravilo ima prednost na SPY?`,
-      concepts: ['trening-test', 'pristrasnost-izbora'],
-      options: [
-        {t: 'Ne, jer je to najveća od 77 procena izmerenih na istim podacima, a i ona je ispod Kupi i drži.', ok: true,
-          why: 'Najveća od mnogo procena sadrži i najveći deo šuma. Na šest godina treninga standardna greška Šarpovog racija je oko 0,4, pa razlika od nekoliko desetih između polja ne razlikuje pravila.'},
-        {t: 'Da, jer je izbor napravljen samo na treningu, pa nema curenja podataka.', ok: false,
-          why: 'Odsustvo curenja čini izbor poštenim, ali ne i dobrim. Pošten izbor i dalje bira najveću od slučajnih procena, a prednost se meri tek na podacima koji nisu korišćeni za izbor.'},
-        {t: `Da, jer je ${f2(nj.trening)} skoro dvostruko više od ${f2(kb.trening)}, koliko na treningu ima 20/2 iz knjige.`, ok: false,
-          why: 'Poređenje sa jednim poljem iste mape pokazuje samo da je izabrano polje najveće, što je tačno po konstrukciji. Pitanje je da li se razlika ponavlja na drugom periodu.'}
-      ]},
-    {q: `Na testu ${par(...D.najbolji)} daje ${f2(nj.test)}, 20/2 iz knjige ${f2(kb.test)}, a Kupi i drži ${f2(D.bh.test)}. Izabrana kombinacija je na testu bolja od ${procenat(D.boljaOd)} kombinacija, a Spirmanova korelacija ranga je ${f2(D.spirman)}. Kako zajedno tumačite ove brojeve?`,
-      concepts: ['spirman', 'trening-test'],
-      options: [
-        {t: 'Izabrana kombinacija je ovaj put prošla dobro, ali slaba korelacija ranga pokazuje da se poredak sa treninga uglavnom ne prenosi, pa jedan dobar ishod ne potvrđuje postupak.', ok: true,
-          why: `Mesto jedne kombinacije je jedan ishod. Korelacija ${f2(D.spirman)} za svih 77 polja kaže da bi drugo najbolje polje sa treninga moglo da prođe znatno lošije.`},
-        {t: 'Optimizacija je dokazano uspela, jer je izabrana kombinacija bolja i od knjige i od Kupi i drži na testu.', ok: false,
-          why: 'Test od 732 dana je jedan period. Provera kroz vreme u nastavku lekcije ponavlja izbor šest puta i daje drugačiju sliku.'},
-        {t: 'Spirmanova korelacija je pozitivna, pa je svako bolje polje na treningu bolje i na testu.', ok: false,
-          why: 'Korelacija ranga od 0,2 znači slabo slaganje poretka. Mnogi parovi polja menjaju redosled između treninga i testa.'}
-      ]},
-    {q: `Na uglačanoj mapi plato je u polju ${par(...D.plato)}, sa Šarpovim raciom ${f2(pl.trening)} na treningu i ${f2(pl.test)} na testu, dok najbolje polje ${par(...D.najbolji)} na testu daje ${f2(nj.test)}. Šta sledi za pravilo „birajte plato“?`,
-      concepts: ['plato'],
-      options: [
-        {t: 'Pravilo smanjuje osetljivost izbora na šum, ali ne garantuje bolji test u svakom pojedinačnom slučaju, a ovde je usamljeni vrh slučajno prošao bolje.', ok: true,
-          why: 'Plato je izbor koji manje zavisi od jedne ćelije. Prednost se vidi u proseku preko mnogo podela i tržišta, a ne u jednom poređenju.'},
-        {t: 'Pravilo je pogrešno, jer je ovde najbolje polje bolje na testu.', ok: false,
-          why: 'Jedan ishod ne može da obori pravilo koje govori o varijansi izbora. Isti zaključak u suprotnom smeru bio bi jednako neosnovan.'},
-        {t: 'Plato je uvek bolji na testu, pa je ovde u podacima greška.', ok: false,
-          why: 'Plato nije uvek bolji. Brojevi su izračunati iz iste mreže kao u svesci, a pravilo o platou ne daje garanciju za pojedinačan slučaj.'}
-      ]}
-  ];
+  const qA = [];
 
   const wf3 = D.wf['uzi-3'], wk = D.wfRef.knjiga;
-  const qB = [
-    {q: `Genetski algoritam za MACD na SPY nalazi ${D.ga.jedinka.brzi}/${D.ga.jedinka.spori}/${D.ga.jedinka.sig} sa Šarpovim raciom ${f2(D.ga.trening)} na treningu i ${f2(D.ga.test)} na testu, a 12/26/9 iz knjige ima ${f2(D.knjiga.macd.trening)} i ${f2(D.knjiga.macd.test)}. Koja tvrdnja je opravdana?`,
-      concepts: ['genetski', 'pristrasnost-izbora'],
-      options: [
-        {t: 'Za MACD je prva provera prošla, jer se prednost nad knjigom sa treninga zadržala i na testu, ali to je jedna kombinacija na jednoj podeli, pa zaključak čeka i ostale provere.', ok: true,
-          why: `Na treningu je optimizovana kombinacija bolja od knjige za ${f2(D.ga.trening - D.knjiga.macd.trening)}, a na testu za ${f2(D.ga.test - D.knjiga.macd.test)}. Oba pravila gube između 40% i 60% Šarpovog racija između treninga i testa, što je delom promena tržišta, a ne samo posledica izbora.`},
-        {t: 'Genetski algoritam je pronašao najbolju moguću kombinaciju od 76.531.', ok: false,
-          why: 'Algoritam je isprobao oko 300 kombinacija. On nalazi dobru kombinaciju brzo, ali bez garancije da je ona najbolja u celom prostoru.'},
-        {t: `Spori prosek od ${D.ga.jedinka.spori} dana je bolji od 26, jer je to pokazao test.`, ok: false,
-          why: 'Test meri jednu kombinaciju na jednom periodu. Za tvrdnju o jednom parametru bilo bi potrebno da susedne vrednosti i drugi periodi pokažu isto.'}
-      ]},
-    {q: `Walk-forward sa 33 kandidata i tri godine za izbor daje Šarpov racio ${f2(wf3.metrike.sharpe)} od 2019, a pravilo koje sve vreme koristi 20/2 daje ${f2(wk.metrike.sharpe)}. Izbori su ${YW.map(y => wf3.izbori[y]).join(', ')}. Šta ovo govori o optimizaciji Bollinger traka na SPY?`,
-      concepts: ['walk-forward'],
-      options: [
-        {t: 'Optimizacija ovde ne donosi ništa, jer izbor na prošlim godinama ne najavljuje dobru sledeću godinu, a skokovi izbora pokazuju da najbolji parametar nije stabilna osobina tržišta.', ok: true,
-          why: 'Svaki dan walk-forward rezultata trgovan je parametrima izabranim bez znanja o tom danu, pa je to najstroža od provera u lekciji.'},
-        {t: 'Walk-forward je loš postupak, jer daje gori rezultat od jednostavnog pravila.', ok: false,
-          why: 'Walk-forward je merilo, a ne strategija. Loš rezultat znači da postupak izbora parametara ne prenosi prednost na nove podatke.'},
-        {t: 'Treba izabrati dužinu prozora za izbor koja daje najbolji walk-forward rezultat.', ok: false,
-          why: 'Biranjem dužine prozora prema rezultatu walk-forward provere ona postaje još jedan parametar optimizacije, pa i taj rezultat gubi značenje testa.'}
-      ]},
-    {q: 'Genetski algoritam u svesci za termin 12 prolazi kroz 15 generacija po 20 MACD kombinacija, a izveštaj prikazuje samo najbolju, sa Šarpovim raciom 1,11 na šest godina treninga. Šta je potrebno da bi čitalac mogao da proceni rezultat?',
-      concepts: ['pristrasnost-izbora'],
-      options: [
-        {t: 'Broj isprobanih varijanti, mreža i merilo izbora, rezultat na periodu koji nije korišćen za izbor i poređenje sa jednostavnom referentnom strategijom.', ok: true,
-          why: 'Bez broja pokušaja čitalac ne zna koliki deo rezultata očekuje i od slučajnih pravila. Na šest godina najveća od nekoliko stotina nezavisnih slučajnih procena često prelazi 1.'},
-        {t: 'Dovoljna je p-vrednost za Šarpov racio najbolje varijante.', ok: false,
-          why: 'Jedna p-vrednost ne uzima u obzir sve pokušaje. Uz Bonferonijevu korekciju prag za pojedinačnu varijantu je α podeljeno brojem isprobanih varijanti.'},
-        {t: 'Dovoljno je ponoviti isti test na istim podacima sa drugim semenom.', ok: false,
-          why: 'Isti podaci daju istu meru sreće. Seme menja samo put pretrage, a ne podatke na kojima je izbor napravljen.'}
-      ]}
-  ];
+  const qB = [];
 
   /* =========================================================
      Tekst lekcije

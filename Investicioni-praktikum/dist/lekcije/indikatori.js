@@ -303,19 +303,20 @@ Object.assign(praksaSlucaj, {
     pouka: 'Oscilator meri zamah, a ne vrednost, pa njegove pragove čitajte u kontekstu trenda.'
   },
   '2-2/c3': {
-    naslov: 'MACD u bočnom kretanju',
-    situacija: 'Strategija trguje svaki presek MACD i signalne linije, bez obzira na to da li tržište ima trend.',
+    naslov: 'MACD signal bez poređenja sa osnovom',
+    situacija: 'Na SPY od 2016. do novembra 2024. MACD (12, 26, 9) 93 puta prelazi iznad signalne linije. Trgovac vidi da je 20 dana posle skoro svakog preseka cena viša, pa zaključuje da je signal pouzdan.',
     vizual: {
-      tip: 'stubovi', jedinica: '% uspešnih signala',
+      tip: 'stubovi', jedinica: '% slučajeva sa višom cenom posle 20 dana',
       stavke: [
-        {oznaka: 'Preseci u bočnom kretanju', vrednost: 34, uloga: 'greska'},
-        {oznaka: 'Preseci u trendu', vrednost: 58, uloga: 'ispravno'}
+        {oznaka: 'Posle preseka MACD', vrednost: 72.0, uloga: 'greska'},
+        {oznaka: 'Posle bilo kog dana', vrednost: 70.8, uloga: 'osnova'}
       ],
-      opis: 'Isti indikator ima vrlo različitu pouzdanost u zavisnosti od režima tržišta.'
+      opis: 'Razlika od 1,2 procentna poena nije statistički značajna (p = 0,73).'
     },
-    greska: {naslov: 'Indikator trenda bez trenda', tekst: 'U bočnom kretanju proseci se stalno prepliću, pa preseci dolaze jedan za drugim i uglavnom donose gubitke.'},
-    ispravno: {naslov: 'Filter režima', tekst: 'Signal se prihvata samo kada postoji trend, na primer kada je cena iznad SMA(200) ili kada je ADX iznad praga.'},
-    pouka: 'Svaki indikator ima tržište za koje je napravljen, pa uz signal proverite i režim.'
+    greska: {naslov: 'Uspešnost bez osnove', tekst: 'SPY je u ovom periodu rastao, pa je cena posle 20 dana viša u 70,8% svih dana. Signal koji pogađa u 72% slučajeva ne dodaje gotovo ništa.'},
+    ispravno: {naslov: 'Poređenje signala sa prosekom svih dana', tekst: 'Prosečan 20-dnevni prinos posle preseka je 1,41%, a posle bilo kog dana 1,26%. Signal se ocenjuje po razlici od osnove i po neto rezultatu strategije posle troškova.'},
+    pouka: 'Visok procenat pogodaka ništa ne znači dok se ne uporedi sa učestalošću rasta bez signala.'
+  
   },
   '2-2/c4': {
     naslov: 'Prodaja na gornjoj traci u trendu',
@@ -335,33 +336,37 @@ Object.assign(praksaSlucaj, {
   },
   '2-2/c5': {
     naslov: 'Isti stop za mirne i burne dane',
-    situacija: 'Trgovac uvek postavlja stop na 20 pipsa od ulaza, bez obzira na to da li je tržište mirno ili nemirno.',
+    situacija: 'Trgovac na SPY uvek postavlja stop 1% ispod ulaza. Posmatra se koliko često je najniža cena u narednih 10 dana ispod stopa, kada se ulazi svakog dana, posebno u mirnoj 2017. i burnoj 2022. godini. Poredi se sa stopom na 2 × ATR(14).',
     vizual: {
-      tip: 'stubovi', jedinica: 'Udeo aktiviranih stopova (%)',
+      tip: 'stubovi', jedinica: '% ulaza sa aktiviranim stopom u 10 dana',
       stavke: [
-        {oznaka: 'Fiksni stop 20 pipsa', vrednost: 62, uloga: 'greska'},
-        {oznaka: 'Stop 2 × ATR', vrednost: 18, uloga: 'ispravno'}
+        {oznaka: 'Fiksni 1% · 2017', vrednost: 27, uloga: 'ispravno'},
+        {oznaka: 'Fiksni 1% · 2022', vrednost: 85, uloga: 'greska'},
+        {oznaka: '2 × ATR · 2017', vrednost: 20, uloga: 'ispravno'},
+        {oznaka: '2 × ATR · 2022', vrednost: 44, uloga: 'ispravno'}
       ],
-      opis: 'U burnim periodima fiksni stop je unutar uobičajenog dnevnog kretanja.'
+      opis: 'Fiksni stop se u burnoj godini aktivira u 85% ulaza, a stop prema ATR-u u 44%.'
     },
-    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'Kada ATR iznosi 40 pipsa, stop od 20 pipsa udaljen je samo pola uobičajenog raspona. Na grafikonu su ilustrativni udeli aktiviranja, koji sami po sebi ne govore koji bi stop dao bolji neto rezultat.'},
-    ispravno: {naslov: 'Stop i veličina prema ATR-u', tekst: 'Stop se postavlja na nekoliko ATR-a od ulaza, a veličina pozicije smanjuje se tako da planirani gubitak do stopa ostane isti procenat kapitala. Proverite i kako bi jaz ili proklizavanje promenili stvarni gubitak.'},
+    greska: {naslov: 'Stop nezavisan od volatilnosti', tekst: 'U 2017. je prosečan ATR oko 0,6% cene, pa je stop od 1% dovoljno daleko. U 2022. je ATR oko 2,0%, pa je stop od 1% unutar uobičajenog dnevnog kretanja.'},
+    ispravno: {naslov: 'Stop i veličina prema ATR-u', tekst: 'Stop se postavlja na nekoliko ATR-a od ulaza, a veličina pozicije se smanjuje tako da planirani gubitak do stopa ostane isti procenat kapitala. Proverite i kako bi jaz ili proklizavanje promenili stvarni gubitak.'},
     pouka: 'Rastojanje do stopa treba da odražava uobičajeno kretanje tržišta, a rizik se kontroliše veličinom pozicije.'
+  
   },
   '2-5/c2': {
     naslov: 'Dve potvrde koje su zapravo jedna',
-    situacija: 'Trgovac kupuje jer su i RSI i Stochastic u zoni preprodatosti, pa smatra da ima dve nezavisne potvrde.',
+    situacija: 'Trgovac kupuje jer su i RSI i Stochastic u zoni preprodatosti, pa smatra da ima dve nezavisne potvrde. Na SPY od 2016. do 2024. izmerena je korelacija dnevnih vrednosti RSI(14) sa Stochastic %K(14) i sa relativnim obimom (obim podeljen prosekom 20 dana).',
     vizual: {
-      tip: 'stubovi', jedinica: 'korelacija',
+      tip: 'stubovi', jedinica: 'korelacija sa RSI(14)',
       stavke: [
-        {oznaka: 'RSI i Stochastic', vrednost: 0.88, uloga: 'greska'},
-        {oznaka: 'RSI i relativni obim', vrednost: 0.12, uloga: 'ispravno'}
+        {oznaka: 'Stochastic %K(14)', vrednost: 0.85, uloga: 'greska'},
+        {oznaka: 'Relativni obim', vrednost: -0.33, uloga: 'ispravno'}
       ],
-      opis: 'Oscilatori zamaha mere gotovo istu stvar, pa njihova saglasnost ne donosi novu informaciju.'
+      opis: 'Dva oscilatora zamaha mere gotovo istu stvar, a obim je druga vrsta informacije.'
     },
-    greska: {naslov: 'Brojanje sličnih indikatora', tekst: 'Dva oscilatora iste vrste skoro uvek se slažu, pa „dvostruka potvrda“ daje lažni osećaj sigurnosti.'},
-    ispravno: {naslov: 'Potvrda iz druge grupe', tekst: 'Signal zamaha potvrđuje se informacijom druge vrste, na primer probojem nivoa na cenovnom grafikonu ili povećanim obimom.'},
+    greska: {naslov: 'Brojanje sličnih indikatora', tekst: 'Korelacija RSI i Stochastic od 0,85 znači da se skoro uvek slažu, pa „dvostruka potvrda“ daje lažni osećaj sigurnosti.'},
+    ispravno: {naslov: 'Potvrda iz druge grupe', tekst: 'Signal zamaha potvrđuje se informacijom druge vrste, na primer probojem nivoa na cenovnom grafikonu ili obimom. Korelacija obima sa RSI je −0,33, pa donosi drugačiju informaciju.'},
     pouka: 'Potvrda vredi samo ako nosi informaciju koju prvi indikator nema.'
+  
   },
   'p8-oscilatori': {
     naslov: 'Stochastic ispod 20 u padu',
@@ -434,8 +439,9 @@ Object.assign(praksaTok, {
     {i: 12, naslov: 'Šta raditi umesto toga', tekst: 'Pre prodaje sačekajte divergenciju, odnosno niži vrh RSI-a uz viši vrh cene, a zatim i probijanje poslednjeg dna cene.'}
   ],
   '2-2/c3': [
-    {i: 1, naslov: 'Bočno kretanje', tekst: 'U bočnom tržištu samo 34% preseka donosi dobitak, jer se proseci stalno prepliću.'},
-    {i: 2, naslov: 'Trend', tekst: 'U trendu uspešnost raste na 58%, pa strategiji dodajte filter režima tržišta, na primer uslov da je cena iznad SMA(200).'}
+    {i: 1, naslov: 'Posle preseka', tekst: 'Posle 93 preseka cena je 20 dana kasnije viša u 72,0% slučajeva, uz prosečan prinos 1,41%.'},
+    {i: 2, naslov: 'Osnova', tekst: 'Posle bilo kog dana cena je viša u 70,8% slučajeva, uz prosečan prinos 1,26%. Razlika nije značajna (p = 0,73), pa MACD ovde ne dodaje informaciju o 20-dnevnom kretanju.'}
+  
   ],
   '2-2/c4': [
     {i: 3, naslov: 'Dodir gornje trake', tekst: 'Cena dodiruje gornju Bollinger traku i trgovac prodaje, očekujući povratak ka sredini.'},
@@ -443,12 +449,14 @@ Object.assign(praksaTok, {
     {i: 9, naslov: 'Šta raditi', tekst: 'U trendu koristite srednju traku kao pomični stop, a prodaju protiv trenda razmatrajte tek kada se trake suze i tržište pređe u bočno kretanje.'}
   ],
   '2-2/c5': [
-    {i: 1, naslov: 'Fiksni stop', tekst: 'Kada ATR poraste na 40 pipsa, stop od 20 pipsa nalazi se unutar uobičajenog dnevnog kretanja i aktivira se u 62% slučajeva.'},
-    {i: 2, naslov: 'Stop prema ATR-u', tekst: 'Stop na udaljenosti od 2 · ATR aktivira se zbog šuma u 18% slučajeva, a manja pozicija čuva isti rizik izražen u novcu.'}
+    {i: 1, naslov: 'Fiksni stop', tekst: 'Stop 1% ispod ulaza aktivira se u 27% ulaza u mirnoj 2017. i u 85% u burnoj 2022. godini.'},
+    {i: 3, naslov: 'Stop prema ATR-u', tekst: 'Stop na 2 · ATR aktivira se u 20% ulaza u 2017. i u 44% u 2022. godini, a manja pozicija čuva isti rizik izražen u novcu.'}
+  
   ],
   '2-5/c2': [
-    {i: 1, naslov: 'Dve iste potvrde', tekst: 'Korelacija od 0,88 pokazuje da RSI i Stochastic gotovo uvek daju isti signal, pa druga potvrda ne donosi novu informaciju.'},
-    {i: 2, naslov: 'Prava dopuna', tekst: 'Relativni obim ima korelaciju od samo 0,12 sa RSI-jem, pa donosi novu informaciju o snazi kretanja.'}
+    {i: 1, naslov: 'Dve iste potvrde', tekst: 'Korelacija od 0,85 pokazuje da RSI i Stochastic skoro uvek daju isti signal, pa druga potvrda ne donosi novu informaciju.'},
+    {i: 2, naslov: 'Prava dopuna', tekst: 'Relativni obim ima korelaciju −0,33 sa RSI-jem, pa donosi drugačiju informaciju o snazi kretanja.'}
+  
   ],
   'p8-oscilatori': [
     {i: 2, naslov: 'Prva kupovina', tekst: 'Stochastic pada ispod 20 i trgovac kupuje, smatrajući da je tržište preprodato.'},
@@ -540,7 +548,7 @@ spojiTok();
   ]);
   pre('2-2/c3', [
     'MACD je razlika dva eksponencijalna proseka, brzog (12 dana) i sporog (26 dana). Zamislite dva čoveka koji hodaju iza cene, jedan brzo, a drugi sporo. Dok cena raste, brzi je bliži ceni, pa je ispred sporog i razlika je pozitivna. Kad rast uspori, brzi se vraća ka sporom i razlika se smanjuje iako cena još raste. Zato MACD pokazuje zamah, a ne cenu.',
-    'Primer. Ako je EMA(12) = 105, a EMA(26) = 103, MACD je 2. Signalna linija je EMA(9) samog MACD-a, a histogram razlika između njih. Histogram se okreće prvi, presek MACD i signala posle njega, a promena znaka MACD linije poslednja, pa je svaka naredna faza pouzdanija, ali i kasnija. Gerald Appel je indikator razvio krajem 1970-ih, a histogram je 1986. dodao Thomas Aspray, što se u izvorima navodi sa manjim neslaganjima u godini.'
+    'Ako je EMA(12) = 105, a EMA(26) = 103, MACD je 2, dok je signalna linija EMA(9) samog MACD-a, a histogram razlika između njih. Histogram se okreće prvi, presek MACD i signala posle njega, a promena znaka MACD linije poslednja, pa je svaka naredna faza pouzdanija, ali i kasnija. Gerald Appel je indikator razvio krajem 1970-ih, a histogram je 1986. dodao Thomas Aspray, što se u izvorima navodi sa manjim neslaganjima u godini.'
   ]);
   pre('2-2/c4', [
     'Bollinger trake dodaju pokretnom proseku meru toga koliko cena obično odstupa od njega, a to je standardna devijacija. Primer sa tri cene 48, 50 i 52. Prosek je 50, odstupanja su −2, 0 i 2, kvadrati 4, 0 i 4, zbir 8, podeljen sa 3 daje 2,67, a koren je 1,63. Trake sa k = 2 su 50 ± 2 · 1,63, odnosno 46,73 i 53,27. Cena 52 daje %B = (52 − 46,73)/(53,27 − 46,73) = 0,81, što znači da je cena na 81% raspona između donje i gornje trake.',

@@ -11,11 +11,11 @@
   const PLAN = [
     ['P1', 'Uvodni čas', ['uvod/c1', 'uvod/c2']],
     ['P2', 'Statistička analiza', ['statistika/c1', 'statistika/c2', 'statistika/c3', 'statistika/c4']],
-    ['V2', 'Python, uvod i statistika', ['statistika/c5']],
-    ['P3', 'Pretprocesiranje podataka', ['pretprocesiranje/c1', 'pretprocesiranje/c2', 'pretprocesiranje/c3', 'pretprocesiranje/c4']],
-    ['V3', 'Python, pretprocesiranje', ['pretprocesiranje/c5']],
+    ['V2', 'Python, uvod i statistika', ['statistika/c5', 'statistika/c6', 'statistika/c7', 'statistika/c8', 'statistika/c9']],
+    ['P3', 'Pretprocesiranje podataka', ['pretprocesiranje/c1', 'pretprocesiranje/c2', 'pretprocesiranje/c3', 'pretprocesiranje/c4', 'pretprocesiranje/c5', 'pretprocesiranje/c6', 'pretprocesiranje/c7']],
+    ['V3', 'Python, pretprocesiranje', ['pretprocesiranje/c8']],
     ['P4', 'Finansijska tržišta, novac i berza', ['trzista/c1', 'trzista/c2']],
-    ['V4', 'Strategija zasnovana na statistici', ['backtest/c1', 'backtest/c2']],
+    ['V4', 'Strategija zasnovana na statistici', ['backtest/c1', 'backtest/c2', 'backtest/c5']],
     ['P5', 'Učesnici i monetarni sistem', ['trzista/c3', 'trzista/c4']],
     ['V5', 'FOREX i vrste naloga', ['trzista/c5', 'trzista/c6']],
     ['P6', 'Algoritamsko trgovanje', ['algoritamsko/c1']],
@@ -35,7 +35,7 @@
     ['P11', 'Merenje performansi', ['backtest/c4']],
     ['V11', 'Python, strategije', ['backtest/c3']],
     ['P12', 'Strategije', ['optimizacija/c4']],
-    ['V12', 'Python, optimizacija', ['optimizacija/c2']],
+    ['V12', 'Python, optimizacija', ['optimizacija/c2', 'optimizacija/c10']],
     ['P13', 'Dokumentacija', ['dokumentacija/c1']],
     ['V13', 'Dokumentacija', ['dokumentacija/c1']]
   ];

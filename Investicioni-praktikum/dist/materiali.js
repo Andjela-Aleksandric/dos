@@ -36,7 +36,7 @@ function topicForMaterial(hash) {
 const interactiveFormulas = {
   return:{name:'Dnevni prinos', expression:'r = (Pₜ − Pₜ₋₁) / Pₜ₋₁', fixed:'Prethodna cena Pₜ₋₁ = 100',
     label:'Današnja cena Pₜ', min:80,max:120,initial:107,
-    work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunajte prinos u Pythonu','#statistika/c5/vezba-return']},
+    work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunajte prinos u Pythonu','#statistika/c9/vezba-return']},
   rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:'RS = prosečan dobitak / prosečan gubitak',
     label:'Odnos RS',min:0,max:6,step:0.1,initial:3,
     work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Pratite RSI na grafikonu','#svece/c6']},

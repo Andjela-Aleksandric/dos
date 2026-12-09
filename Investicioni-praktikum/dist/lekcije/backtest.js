@@ -390,18 +390,19 @@ Object.assign(praksaSlucaj, {
   },
   '2-5/c3': {
     naslov: 'Strategija koja zaostaje po prinosu',
-    situacija: 'MACD strategija donosi 15%, a kupi i drži 24%, pa student zaključuje da strategija nema smisla.',
+    situacija: 'Pravilo „cena iznad proseka 200 dana“ na SPY donosi 11,5% godišnje posle troškova, a kupi i drži 14,9%, pa student zaključuje da pravilo nema smisla.',
     vizual: {
-      tip: 'linije', jedinica: 'kapital', xIme: 'Mesec', x: ['0', '1', '2', '3', '4', '5', '6', '7'],
-      serije: [
-        {ime: 'Kupi i drži, pad do 18%', uloga: 'greska', vrednosti: [100, 108, 115, 103, 94.3, 104, 116, 124]},
-        {ime: 'Strategija, pad do 8%', uloga: 'ispravno', vrednosti: [100, 104, 109, 105, 100.3, 104, 110, 115]}
+      tip: 'stubovi', jedinica: 'godišnji prinos podeljen najvećim padom',
+      stavke: [
+        {oznaka: 'Kupi i drži · 14,9% i pad 33,7%', vrednost: 0.44, uloga: 'greska'},
+        {oznaka: 'Prosek 200 · 11,5% i pad 21,6%', vrednost: 0.53, uloga: 'ispravno'}
       ],
-      opis: 'Strategija ima manji prinos, ali i mnogo manji pad, a polovinu vremena kapital nije izložen tržištu.'
+      opis: 'Pravilo ima manji prinos, ali je po odnosu prinosa i najvećeg pada bolje, a uloženo je 82% dana.'
     },
     greska: {naslov: 'Poređenje samo po prinosu', tekst: 'Zanemaruju se najveći pad i izloženost, pa se rizik dve alternative ne uzima u obzir.'},
-    ispravno: {naslov: 'Prinos po jedinici rizika', tekst: 'Porede se odnos prinosa i najvećeg pada, izloženost i stabilnost kapitala. Ovde je odnos 15 / 8 ≈ 1,88 za strategiju i 24 / 18 ≈ 1,33 za kupi i drži.'},
+    ispravno: {naslov: 'Prinos po jedinici rizika', tekst: 'Porede se prinos, volatilnost (11,9% naspram 17,9%), najveći pad i Šarp (0,98 naspram 0,87). Odnos 11,5 / 21,6 ≈ 0,53 za pravilo i 14,9 / 33,7 ≈ 0,44 za kupi i drži.'},
     pouka: 'Strategija se ocenjuje po tome koliko prinosa donosi za rizik koji preuzima.'
+  
   },
   'termin-11': {
     naslov: 'Isti bruto rezultat, različit neto',
@@ -494,9 +495,8 @@ Object.assign(praksaTok, {
     {i: 3, naslov: 'Pravilo sa troškom', tekst: 'Uz trošak od 0,1% po promeni i 1.136 promena Šarpov racio pada na −0,224.'}
   ],
   '2-5/c3': [
-    {i: 3, naslov: 'Rast', tekst: 'Kupi i drži dostiže 115, a strategija 109.'},
-    {i: 5, naslov: 'Pad tržišta', tekst: 'Kupi i drži pada na 94,3, oko 18% ispod vrha, a strategija na 100,3, oko 8% ispod svog vrha.'},
-    {i: 8, naslov: 'Kraj', tekst: 'Kupi i drži završava na 124, a strategija na 115. Strategija ima manji prinos, ali bolji odnos prinosa i najvećeg pada.'}
+    {i: 1, naslov: 'Prinos i rizik kupi i drži', tekst: 'Kupi i drži donosi 14,9% godišnje uz najveći pad −33,7% i volatilnost 17,9%, pa je odnos prinosa i pada 0,44.'},
+    {i: 2, naslov: 'Prinos i rizik pravila', tekst: 'Pravilo donosi 11,5% uz pad −21,6% i volatilnost 11,9%, pa je odnos 0,53, a Šarp 0,98 naspram 0,87.'}
   ],
   'termin-11': [
     {i: 1, naslov: 'Bruto rezultat', tekst: 'Strategija B pre troškova ostvaruje 30%.'},
@@ -510,3 +510,99 @@ Object.assign(praksaTok, {
   ]
 });
 spojiTok();
+
+/* ===== Strategije zasnovane na statistici (vežbe, termin 3), šest pravila na SPY ===== */
+stepWidgets.statStrategije = {
+  render: key => pgShell(key, 'Šest pravila iz vežbi na SPY, 2016. do 2024.', 'strategije i troškovi', [
+    ['select', 'st', 'Pravilo', [['ma', 'Cena iznad proseka 200 dana'], ['krst', 'Ukrštanje proseka 50 i 200'], ['cv', 'Ciljana volatilnost 15%'], ['z', 'Z-score, cena daleko ispod proseka'], ['pad', 'Kupovina posle dana pada'], ['mom', 'Momentum 12 meseci']], 'ma'],
+    ['range', 'trosak', 'Trošak po promeni pozicije', 0, 0.005, 0.0005, 0.001, 'pct2']
+  ], `<canvas class="ta-canvas" data-c aria-label="Vrednost jednog dolara, pravilo i kupi i drži"></canvas>
+     ${pgLegend([['Kupi i drži', pgPalette.b], ['Pravilo posle troškova', pgPalette.a]])}
+     <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const D = window.ohlcvSpy;
+    if (!D) { root.querySelector('[data-read]').innerHTML = '<p>Podaci se učitavaju, osvežite stranicu.</p>'; return; }
+    const c = D.c, n = c.length, t0 = D.d.findIndex(d => d >= 20160101);
+    const roll = (len, f) => c.map((_, i) => i + 1 < len ? NaN : f(c.slice(i + 1 - len, i + 1)));
+    const ma = (len) => roll(len, pgMean), sd = (len) => roll(len, pgStd);
+    const pr = c.map((v, i) => i ? v / c[i - 1] - 1 : NaN);
+    const shift = a => a.map((_, i) => i ? (Number.isFinite(a[i - 1]) ? a[i - 1] : 0) : 0);
+    let sig;
+    if (s.st === 'ma') { const m = ma(200); sig = c.map((v, i) => v > m[i] ? 1 : 0); }
+    else if (s.st === 'krst') { const a = ma(50), b = ma(200); sig = c.map((_, i) => a[i] > b[i] ? 1 : 0); }
+    else if (s.st === 'cv') { const vol = pr.map((_, i) => i < 21 ? NaN : pgStd(pr.slice(i - 20, i + 1)) * Math.sqrt(252)); sig = vol.map(v => Number.isFinite(v) ? Math.min(1, 0.15 / v) : NaN); }
+    else if (s.st === 'z') { const m = ma(20), q = sd(20); sig = c.map((v, i) => (v - m[i]) / q[i] < -2 ? 1 : 0); }
+    else if (s.st === 'pad') sig = pr.map(v => v < 0 ? 1 : 0);
+    else sig = c.map((v, i) => i >= 252 && v / c[i - 252] - 1 > 0 ? 1 : 0);
+    const pos = shift(sig), run = (tr, p) => { const out = []; for (let i = t0; i < n; i++) out.push(p[i] * pr[i] - (i === t0 ? 0 : tr * Math.abs(p[i] - p[i - 1]))); return out; };
+    const bh = pr.slice(t0), rs = run(s.trosak, pos), rs0 = run(0, pos), L = rs.length;
+    const met = a => { let v = 1, pk = 1, dd = 0; const path = a.map(x => (v *= 1 + x)); path.forEach(x => { pk = Math.max(pk, x); dd = Math.min(dd, x / pk - 1); }); return {g: Math.pow(v, 252 / a.length) - 1, vol: pgStd(a) * Math.sqrt(252), sh: pgMean(a) / pgStd(a) * Math.sqrt(252), dd, path}; };
+    const m = met(rs), b = met(bh), m0 = met(rs0);
+    const udeo = pgMean(pos.slice(t0)), prom = pgSum(pos.slice(t0 + 1).map((p, i) => Math.abs(p - pos[t0 + i])));
+    pgChart(root.querySelector('[data-c]'), {height: 290, n: L, xTick: i => String(D.d[t0 + i]).slice(0, 4), hoverTitle: i => String(D.d[t0 + i]),
+      panels: [{fmt: v => pgFix(v, 2), label: 'Vrednost 1 dolara', lines: [{values: b.path, color: pgPalette.b, dash: [5, 4], name: 'Kupi i drži'}, {values: m.path, color: pgPalette.a, name: 'Pravilo posle troškova'}]}]});
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Godišnji prinos', pgPct(m.g, 1), m.g < b.g ? 'neg' : 'pos'], ['Kupi i drži', pgPct(b.g, 1)],
+      ['Volatilnost', pgPct(m.vol, 1)], ['Kupi i drži', pgPct(b.vol, 1)],
+      ['Šarp posle troškova', pgFix(m.sh, 2), m.sh < b.sh ? 'neg' : 'pos'], ['Šarp bez troškova', pgFix(m0.sh, 2)], ['Šarp kupi i drži', pgFix(b.sh, 2)],
+      ['Najveći pad', pgPct(m.dd, 1)], ['Kupi i drži', pgPct(b.dd, 1)],
+      ['Uloženo u proseku', pgPct(udeo, 0)], ['Promena pozicije', pgFix(prom, 0)]
+    ]);
+    const tekst = {
+      ma: 'Pravilo izlazi iz tržišta kada cena padne ispod proseka 200 dana. Prinos je niži od kupi i drži, ali su volatilnost i najveći pad znatno manji, pa je Šarp veći. Strategija kupuje sigurnost, a ne veći prinos.',
+      krst: 'Presek proseka 50 i 200 menja poziciju retko (osam puta), pa troškovi skoro ne smetaju. Ipak kasni, pa je najveći pad isti kao kod kupi i drži.',
+      cv: 'Pozicija je deo novca u tržištu, 15% podeljeno sa volatilnošću poslednjih mesec dana, najviše 100%. Kada tržište postane nemirno, ulog se smanjuje, pa je najveći pad je za oko 14 procentnih poena manji, a Šarp iznad kupi i drži.',
+      z: 'Kupuje samo kada je cena više od dve standardne devijacije ispod proseka 20 dana, što je oko 4% dana. Šarp je nizak, a prinos mali, jer pravilo je gotovo uvek van tržišta. Mala izloženost daje mali rizik, ali i mali prinos.',
+      pad: 'Pravilo menja poziciju više od hiljadu puta. Bez troškova ima solidan Šarp, a sa troškom od 0,1% po promeni postaje negativno. Pomerite trošak na 0 i uporedite.',
+      mom: 'Pozicija je 1 kada je prinos poslednjih 252 dana pozitivan. Pravilo ostaje u tržištu oko 83% dana, pa se najviše razlikuje samo u godinama dugog pada.'
+    }[s.st];
+    root.querySelector('[data-f]').textContent = tekst + ' Svaka pozicija se računa iz signala prethodnog dana (shift), pa nema curenja informacija.';
+  })
+};
+
+Object.assign(koraci, {
+  'v4-statistika': {
+    theory: [
+      'Vežba iz statistike meri devet pravila na istim podacima. To su dnevne cene zatvaranja SPY, NVIDIA, Bitcoina i evra od januara 2015. do novembra 2024., samo za dane kada se trguje svim sredstvima, a prinosi se mere od 2016. godine (2240 dana). Svako pravilo daje poziciju, to jest deo novca u sredstvu za svaki dan, a prinos strategije je pozicija puta prinos sredstva umanjen za trošak od 0,1% po promeni pozicije.',
+      'Signal izračunat na zatvaranju dana t određuje poziciju za dan t + 1, što se u pandas-u piše shift(1). Bez toga bi pravilo koristilo cenu koju još ne zna. Sve strategije se mere istim četirima merilima. Godišnji prinos je v^(252 / n) − 1, gde je v vrednost jednog uloženog dolara, a n broj dana. Volatilnost je dnevna standardna devijacija puta √252. Šarpov koeficijent je prosečan dnevni prinos podeljen standardnom devijacijom puta √252, bez bezrizične stope. Najveći pad je najgori pad od prethodnog vrha vrednosti.',
+      'Kupi i drži je osnova sa kojom se poredi sve ostalo. U sveski SPY ima godišnji prinos 14,9%, volatilnost 17,9%, Šarp 0,87 i najveći pad −33,7%. NVIDIA ima 78,4%, 50,1%, 1,41 i −66,3%, Bitcoin 84,0%, 69,3%, 1,23 i −83,0%, a evro −0,4%, 7,4%, −0,02 i −23,3%.',
+      'Strategija 1 drži sredstvo kada je cena iznad proseka poslednjih 200 dana, a inače je u gotovini. Strategija 2 drži sredstvo kada je prosek 50 dana iznad proseka 200 dana. Strategija 4, ciljana volatilnost, drži deo novca jednak 15% podeljeno sa godišnjom volatilnošću poslednjih 21 dana, najviše 100%, pa se ulog smanjuje kada tržište postane nemirno. Strategija 5 kupuje kada je cena više od dve standardne devijacije ispod proseka poslednjih 20 dana (z < −2). Strategija 6 drži sredstvo dan posle dana pada. Strategija 7 drži sredstvo kada je prinos poslednjih 252 dana pozitivan.',
+      'Tri strategije koriste više sredstava odjednom. Strategija 3 svakog dana drži samo sredstvo sa najvećim Šarpovim koeficijentom poslednjih 126 dana. U sveski daje 74,0% godišnje uz volatilnost 56,8%, Šarp 1,26 i najveći pad −63,7%, a novac je bio 47% dana u NVIDIA, 27% u Bitcoinu, 23% u SPY i 3% u evru. Strategija 8 drži po 25% u svakom sredstvu i daje 48,2%, 26,0%, Šarp 1,64 i pad −46,3%, a korelacije dnevnih prinosa su 0,64 za SPY i NVIDIA, oko 0,2 za Bitcoin sa akcijama i oko 0 za evro. Strategija 9 daje svakom sredstvu težinu srazmernu 1 / volatilnost poslednjih 63 dana. Prosečne težine su SPY 0,29, NVIDIA 0,09, Bitcoin 0,07 i evro 0,56, a rezultat je 16,1%, 10,7%, Šarp 1,45 i pad −26,8%.',
+      'Rezultate treba čitati sa oprezom. NVIDIA i Bitcoin su u ovom periodu imali kupi i drži prinose od oko 78% i 84% godišnje, a sredstva su izabrana znajući to unapred, pa visoki prinosi rotacije i jednakih težina odražavaju izbor sredstava, a ne samo pravilo. Pravila sa jednim sredstvom imaju smisla samo u poređenju sa kupi i drži na istom sredstvu. U tabeli ispod, na SPY, nijedno pravilo ne nadmašuje kupi i drži po prinosu, ali nekoliko ima viši Šarp ili manji pad.'
+    ],
+    table: {
+      headers: ['Pravilo na SPY, posle troškova', 'Godišnji prinos', 'Volatilnost', 'Šarp', 'Najveći pad', 'Uloženo'],
+      rows: [
+        ['kupi i drži', '14,9%', '17,9%', '0,87', '−33,7%', '100%'],
+        ['cena iznad proseka 200', '11,5%', '11,9%', '0,98', '−21,6%', '82%'],
+        ['ukrštanje 50 i 200', '10,5%', '14,7%', '0,75', '−33,7%', '81%'],
+        ['ciljana volatilnost 15%', '13,0%', '12,7%', '1,03', '−19,0%', '89%'],
+        ['z-score ispod −2', '2,9%', '6,1%', '0,51', '−8,6%', '4%'],
+        ['posle dana pada', 'oko −4%', '13,6%', '−0,23', '−39,6%', '44%'],
+        ['momentum 12 meseci', '9,2%', '13,7%', '0,71', '−31,6%', '83%']
+      ]
+    },
+    formulas: [
+      ['Pozicija', 'pₜ = sₜ₋₁', 'signal sa kašnjenjem od jednog dana'],
+      ['Neto prinos', 'rᴾₜ = pₜ · rₜ − c · |pₜ − pₜ₋₁|', 'c = 0,001'],
+      ['Šarp', 'S = prosek(r) / std(r) · √252'],
+      ['Ciljana volatilnost', 'pₜ = min(1, 15% / σ̂ₜ₋₁)', 'σ̂ je godišnja volatilnost poslednjih 21 dana'],
+      ['Z-vrednost', 'z = (P − prosek₂₀) / std₂₀', 'kupovina kada je z < −2'],
+      ['Inverzna volatilnost', 'wᵢ = (1 / σᵢ) / Σⱼ (1 / σⱼ)', 'težine sabiraju na 1']
+    ],
+    exampleIntro: ['Primeri sa malim brojevima za tri računa iz vežbe.'],
+    guided: [
+      ['Izračunajte ulog kod ciljane volatilnosti.', 'Ako je volatilnost poslednjih mesec dana 30%, ulog je 15% / 30% = 0,5. Ako je 10%, računa se 1,5, ali clip(upper=1) ograničava ulog na 1, bez pozajmljenog novca.'],
+      ['Izračunajte z-vrednost.', 'Cena je 95, prosek poslednjih 20 dana je 100, a standardna devijacija 2. Dobija se z = (95 − 100) / 2 = −2,5, što je ispod −2, pa pravilo kupuje sledećeg dana.'],
+      ['Izračunajte težine inverzne volatilnosti.', 'Sredstvo A ima volatilnost 10%, a B 40%. Dobija se 1 / 0,10 = 10 i 1 / 0,40 = 2,5, pa su težine 10 / 12,5 = 0,8 i 2,5 / 12,5 = 0,2. Mirnije sredstvo dobija veću težinu.'],
+      ['Izračunajte trošak promena.', 'Pravilo koje menja poziciju 47 puta uz 0,1% po promeni gubi oko 47 · 0,1% = 4,7% ukupno za devet godina, odnosno oko 0,5 procentnih poena godišnje. Pravilo koje menja poziciju 1140 puta gubi zbirno oko 114% uloga na troškovima, što je mnogo više od svake zarade koju pravilo ostvari.'],
+      ['Poredite pravilo sa kupi i drži.', 'Ne gledajte samo prinos. Pravilo sa nižim prinosom i mnogo manjim padom može imati viši Šarp, ali ga morate porediti i sa kupi i drži na istom sredstvu.']
+    ],
+    experiment: [
+      'U simulaciji izaberite pravilo i povećavajte trošak sa 0 na 0,5%. Zapišite za koje pravilo Šarp posle troškova prvo postane manji od Šarpa kupi i drži. Zatim vratite trošak na 0,1% i za svako pravilo uporedite najveći pad sa kupi i drži.'
+    ],
+    practice: [
+      'U seminarskom radu za svako pravilo navedite uloženi deo, broj promena, Šarp sa troškovima i bez njih i najveći pad, a ne samo prinos. Pravilo koje je retko u tržištu ili koje često menja poziciju mora se meriti uz troškove. Za strategije sa više sredstava objasnite zašto je izabran upravo taj skup sredstava, jer izbor unapred poznatih pobednika preuveličava rezultat.'
+    ]
+  }
+});
