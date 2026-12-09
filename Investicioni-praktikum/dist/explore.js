@@ -111,7 +111,7 @@
     canvas.dataset.raw = '1';
     const ctx = canvas.getContext('2d');
     ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, w, h);
-    ctx.font = '11px "IBM Plex Sans", sans-serif';
+    ctx.font = '11px "Jost", sans-serif';
     const left = cfg.left ?? 56, right = w - 10, n = cfg.n;
     const panels = cfg.panels, total = panels.reduce((a, p) => a + (p.weight || 1), 0);
     // cat: kategorije (stubići) zauzimaju jednake ćelije, inače tačke idu od ivice do ivice

@@ -56,11 +56,11 @@
     });
     poPolju.forEach((tekst, klj) => {
       const [i, j] = klj.split('/').map(Number);
-      ctx.fillStyle = C.ink; ctx.font = 'bold 9px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = C.ink; ctx.font = 'bold 9px "Jost", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       ctx.fillText(tekst, L + j * cw + 2, T + i * ch + 1);
     });
     ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.strokeRect(L + sel[1] * cw + 1.5, T + sel[0] * ch + 1.5, cw - 3, ch - 3);
-    ctx.fillStyle = C.muted; ctx.font = '11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.muted; ctx.font = '11px "Jost", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     P.forEach((p, i) => ctx.fillText(String(p), L - 6, T + i * ch + ch / 2));
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     K.forEach((k, j) => ctx.fillText(kf(k), L + j * cw + cw / 2, h - 18));

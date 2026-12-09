@@ -30,7 +30,7 @@
   const fontDesc = Object.getOwnPropertyDescriptor(proto, 'font');
   Object.defineProperty(proto, 'font', {
     get() { return fontDesc.get.call(this); },
-    set(v) { fontDesc.set.call(this, String(v).replace(/system-ui,?\s*(sans-serif)?|Inter,?/g, '"IBM Plex Sans",').replace(/,\s*$/, '').replace(/,,/g, ',')); },
+    set(v) { fontDesc.set.call(this, String(v).replace(/system-ui,?\s*(sans-serif)?|Inter,?/g, '"Jost",').replace(/,\s*$/, '').replace(/,,/g, ',')); },
     configurable: true
   });
   const addStop = CanvasGradient.prototype.addColorStop;
