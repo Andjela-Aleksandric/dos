@@ -170,7 +170,12 @@ const optimizacijaSections = [
     q('Kada je dozvoljeno pogledati rezultat na test periodu?', ['Pre izbora parametara', 'Tokom pretrage mreže', 'Tek posle zamrzavanja izabranih parametara', 'Nikada'], 2, 'Ako test utiče na izbor, prestaje da bude nezavisna provera.')
   ]),
   stepSection('2-4/c3', 'Pretraga parametara i provere izbora', null, ['opGenetski', 'opWf'], [], [],
-    () => lk.questions('op-b', window.lekcijaOptimizacija.qB))
+    () => lk.questions('op-b', window.lekcijaOptimizacija.qB)),
+  stepSection('p12-s1', 'Presek pokretnih proseka (moving average crossover)', null, 'pocetnaSim_s1', []),
+  stepSection('p12-s2', 'Indeks relativne snage RSI(2) sa filterom trenda', null, 'pocetnaSim_s2', []),
+  stepSection('p12-s3', 'Proboj kanala (Donchian channel breakout)', null, 'pocetnaSim_s3', []),
+  stepSection('p12-s4', 'Apsolutni momentum (time series momentum)', null, 'pocetnaSim_s4', []),
+  stepSection('p12-s5', 'Mape parametara i poređenje četiri strategije', null, 'pocetneStrategije', [])
 ];
 
 /* ===== Dokumentacija ===== */

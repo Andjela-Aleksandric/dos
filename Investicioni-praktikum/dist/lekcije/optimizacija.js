@@ -395,4 +395,387 @@ Object.assign(praksaTok, {
     {i: 3, naslov: 'Novi period', tekst: 'Na novim podacima Šarpov koeficijent pada na 0,2, pa u izveštaju uvek navedite koliko je varijanti isprobano.'}
   ]
 });
+/* ===== Četiri početne strategije za seminarske radove, svaka sa istom strukturom ===== */
+Object.assign(koraci, {
+  'p12-s1': {
+    theory: [
+      "Indikator. Prost pokretni prosek (SMA, simple moving average) od n dana je aritmetička sredina poslednjih n zatvaranja. Brzi prosek ima kratak prozor i prati nedavne cene. Spori prosek ima dug prozor i prati dugoročni smer.",
+      "Ulaz. Kupite kada brzi prosek pređe iznad sporog (presek naviše, crossover). Izlaz. Izađite u gotovinu kada brzi prosek padne ispod sporog.",
+      "Logika. Brzi prosek iznad sporog znači da su nedavne cene više od dugoročnog proseka, što tumačimo kao uzlazni trend. Isto kao kada je prosek ocena iz poslednjeg meseca veći od proseka cele godine, pa napredujete.",
+      "Slabost. U bočnom tržištu linije se stalno seku, pa nastaju lažni signali, a svaki plaća trošak.",
+      "Pravilo potiče iz literature (Brock, Lakonishok i LeBaron 1992, Journal of Finance). Par 20 i 100 je izbor za nastavu i nema izvor."
+    ],
+    table: {
+      headers: ['Deo strategije', 'Opis'],
+      rows: [
+        ['Indikator', 'Prost pokretni prosek (SMA) zatvaranja, brzi SMA(b) i spori SMA(s), b < s'],
+        ['Ulaz', 'SMA(b) > SMA(s) na zatvaranju dana t, kupovina dana t + 1'],
+        ['Izlaz', 'SMA(b) ≤ SMA(s) na zatvaranju dana t, izlazak dana t + 1'],
+        ['Pozicija', '1 (držite SPY) ili 0 (gotovina), bez kratke prodaje i poluge'],
+        ['Početni parametri', 'b = 20, s = 100'],
+        ['Parametri za optimizaciju', 'b od 5 do 50 sa korakom 5, s od 50 do 200 sa korakom 25']
+      ]
+    },
+    formulas: [
+      ['Prost pokretni prosek', 'SMA(n) na t = (C(t) + C(t − 1) + … + C(t − n + 1)) / n'],
+      ['Signal', 'signal(t) = 1 ako SMA(b) na t > SMA(s) na t, inače 0'],
+      ['Pozicija', 'poz(t) = signal(t − 1)', 'pomeranje za jedan dan']
+    ],
+    exampleIntro: ["Presek proseka SMA(20) i SMA(100) na SPY."],
+    guided: [
+      ['Izračunajte SMA(20) zatvaranja.', 'Za svaki dan uzmite poslednjih 20 zatvaranja i podelite zbir sa 20.'],
+      ['Izračunajte SMA(100) zatvaranja.', 'Isto sa 100 zatvaranja. Prvih 99 dana nema sporog proseka, pa nema signala.'],
+      ['Odredite signal.', 'Signal je 1 kada je SMA(20) veći od SMA(100), a 0 inače.'],
+      ['Pomerite signal za jedan dan.', 'Na zatvaranju dana t znate samo cene do tog dana, pa se pozicija menja tek dana t + 1.'],
+      ['Obračunajte neto prinos.', 'Pozicija puta dnevni prinos SPY, uz oduzimanje 0,1% pri svakoj promeni pozicije.'],
+      ['Uporedite sa Kupi i drži.', 'Pogledajte tabelu ispod simulacije. Prinos je manji, ali je najveći pad blaži.'],
+      ['Napravite mapu parametara na treningu.', 'Najbolje polje na treningu je (5, 175), a na testu daje mnogo manje. Birajte plato, brzi 30 do 50 i spori 150 do 200.']
+    ],
+    experiment: [
+      'Pomerajte „Dan t” unapred i pratite kada se brzi prosek (plava) seče sa sporim (narandžasta). Zapišite dan svakog preseka i proverite da li se pozicija menja tek sledećeg dana. Zatim smanjite brzi prosek na 5 i izbrojte koliko se kupovina dobija.'
+    ],
+    practice: [
+      "Zamke. Kratak brzi prosek (5) seče se često, pa trošak raste. Pokretni prosek sme da se računa nad celim nizom pre podele na trening i test, jer u svakom danu koristi samo prošlost, ali parametri ne smeju da se biraju gledajući test.",
+      "Proširenja za seminar. Eksponencijalni prosek (EMA) umesto prostog. Traka neosetljivosti, ulaz tek kada je brzi 1% iznad sporog. Drugi instrument. Poređenje sa pravilom „cena iznad SMA(200)”."
+    ]
+  },
+  'p12-s2': {
+    theory: [
+      "Indikator. Indeks relativne snage (RSI, Relative Strength Index) od n dana je broj od 0 do 100. Računa se kao RSI = 100 − 100 / (1 + RS), gde je RS prosečan rast podeljen prosečnim padom u poslednjih n dana, izravnat Vilderovim eksponencijalnim prosekom sa α = 1/n. Mala vrednost znači da su skoro svi poslednji dani bili padovi.",
+      "Ulaz. Kupite kada je RSI(2) ispod praga i zatvaranje iznad SMA(200). Izlaz. Izađite kada zatvaranje pređe iznad SMA(5).",
+      "Logika. Ovo je povratak ka sredini (mean reversion), suprotno od praćenja trenda. Posle oštrog pada cena se često delimično vrati, kao gumena traka koja se razvuče pa pusti. Filter SMA(200) sprečava kupovinu pada usred dugog silaznog trenda.",
+      "Izvor. Wilder (1978) uvodi RSI. Connors i Alvarez (2008) opisuju RSI od 2 perioda sa filterom SMA(200). Izvori se razlikuju u pragu (10 ili 5) i izlazu (zatvaranje iznad SMA(5) ili RSI iznad 65 ili 70), pa je ovo definisano pravilo za nastavu, a ne pravilo iz knjige."
+    ],
+    table: {
+      headers: ['Deo strategije', 'Opis'],
+      rows: [
+        ['Indikatori', 'RSI(n) sa Vilderovim izravnavanjem, SMA(200) i SMA(5) zatvaranja'],
+        ['Ulaz', 'RSI(n) < prag i C > SMA(200) na zatvaranju dana t, kupovina dana t + 1'],
+        ['Izlaz', 'C > SMA(5) na zatvaranju dana t, izlazak dana t + 1'],
+        ['Pozicija', 'Između ulaza i izlaza zadržava se prethodno stanje'],
+        ['Početni parametri', 'n = 2, prag = 10'],
+        ['Parametri za optimizaciju', 'n iz skupa 2, 3, 4, 5, 7, 10, 14 i prag od 10 do 35 sa korakom 5']
+      ]
+    },
+    formulas: [
+      ['RS', 'RS = prosečan rast / prosečan pad', 'oba izravnata sa α = 1/n'],
+      ['RSI', 'RSI = 100 − 100 / (1 + RS)'],
+      ['Ulaz', 'RSI(n) < prag  ∧  C > SMA(200)'],
+      ['Izlaz', 'C > SMA(5)']
+    ],
+    exampleIntro: ["RSI(2) sa pragom 10 na SPY."],
+    guided: [
+      ['Izračunajte dnevne promene zatvaranja.', 'Promena = C(t) − C(t − 1).'],
+      ['Odvojite rastove i padove.', 'Rast je promena ako je pozitivna, inače 0. Pad je apsolutna vrednost promene ako je negativna, inače 0.'],
+      ['Izravnajte oba niza.', 'Vilderov eksponencijalni prosek sa α = 1/n. Za n = 2 to je α = 0,5.'],
+      ['Izračunajte RSI.', 'RS je prosečan rast podeljen prosečnim padom, pa RSI = 100 − 100 / (1 + RS).'],
+      ['Izračunajte SMA(200) i SMA(5).', 'Prvih 199 dana nema filtera trenda, pa nema signala.'],
+      ['Odredite ulaz i izlaz.', 'Ulaz je dan kada je RSI(2) < 10 i C > SMA(200). Izlaz je dan kada je C > SMA(5). Između njih zadržite stanje.'],
+      ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Isto kao kod preseka proseka.']
+    ],
+    experiment: [
+      'Pomerajte „Dan t” i pratite srednji panel. Kada RSI padne ispod praga, a cena je iznad SMA(200), pojavljuje se ulaz. Zatim povećajte prag sa 10 na 30 i izbrojte koliko se kupovina dobija, pa proverite da li su dobijeni dodatni ulazi kvalitetni.'
+    ],
+    practice: [
+      "Zamke. Vilderovo izravnavanje počinje od prve vrednosti, pa se RSI na početku niza razlikuje od vrednosti iz biblioteka. Prvih 200 dana nema SMA(200). Na testu ima malo kupovina, pa je rezultat osetljiv na slučaj.",
+      "Proširenja za seminar. Izlaz kada RSI pređe 65. Prag 5 umesto 10. Vremenski stop (izađi posle 5 dana). Kamata na gotovinu. Drugi instrumenti."
+    ]
+  },
+  'p12-s3': {
+    theory: [
+      "Indikator. Donchian kanal od n dana ima gornju granicu (najviše zatvaranje prethodnih n dana) i donju granicu (najniže zatvaranje prethodnih m dana). Pripisuje se Richardu Donchianu.",
+      "Ulaz. Kupite kada zatvaranje pređe gornju granicu (proboj naviše, breakout). Izlaz. Izađite kada zatvaranje padne ispod donje granice.",
+      "Logika. Novi najviši nivo posle n dana znači da kupci preuzimaju. Trkač koji prvi put prestigne sve ostale u poslednjih n krugova verovatno je u dobroj formi. Izlazni prozor je kraći od ulaznog, pa je ulaz strog, a izlaz blaži i dobit se brzo štiti.",
+      "Granice se pomeraju za jedan dan, jer cena ne sme biti deo sopstvenog maksimuma, tada nikada ne bi mogla da ga probije.",
+      "Par 55 i 20 odgovara drugom sistemu „kornjača” (turtle trading) prema sekundarnim izvorima i treba ga potvrditi u knjizi pre navođenja. Kornjače su koristile dnevne maksimume i minimume, a ovde se koriste zatvaranja radi jednostavnosti."
+    ],
+    table: {
+      headers: ['Deo strategije', 'Opis'],
+      rows: [
+        ['Indikator', 'Donchian kanal zatvaranja, gornja granica na n dana i donja granica na m dana, obe pomerene za jedan dan'],
+        ['Ulaz', 'C(t) > najviše zatvaranje prethodnih n dana, kupovina dana t + 1'],
+        ['Izlaz', 'C(t) < najniže zatvaranje prethodnih m dana, izlazak dana t + 1'],
+        ['Pozicija', 'Između ulaza i izlaza zadržava se prethodno stanje'],
+        ['Početni parametri', 'n = 55, m = 20'],
+        ['Parametri za optimizaciju', 'n iz skupa 10, 20, 30, 40, 55, 70, 85, 100 i m od 5 do 50 sa korakom 5']
+      ]
+    },
+    formulas: [
+      ['Gornja granica', 'G(t) = max C(t − n … t − 1)'],
+      ['Donja granica', 'D(t) = min C(t − m … t − 1)'],
+      ['Ulaz i izlaz', 'ulaz kada C(t) > G(t),  izlaz kada C(t) < D(t)']
+    ],
+    exampleIntro: ["Proboj kanala 55 i 20 na SPY."],
+    guided: [
+      ['Izračunajte najviše zatvaranje poslednjih 55 dana.', 'Pomerite ga za jedan dan, tako da se danas poredi sa prethodnih 55 dana.'],
+      ['Izračunajte najniže zatvaranje poslednjih 20 dana.', 'Takođe pomereno za jedan dan.'],
+      ['Odredite ulaz.', 'Ulaz je dan kada je zatvaranje iznad gornje granice.'],
+      ['Odredite izlaz.', 'Izlaz je dan kada je zatvaranje ispod donje granice.'],
+      ['Zadržite stanje između ta dva događaja.', 'Funkcija drzi iz termina 11 prenosi prethodno stanje.'],
+      ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Isto kao kod ostalih strategija.']
+    ],
+    experiment: [
+      'Pomerajte „Dan t” i pratite plavu (gornja granica) i narandžastu (donja granica) liniju. Zapišite dan svakog proboja. Zatim smanjite n na 20 i izbrojte lažne proboje, kada cena prođe nivo pa se vrati ispod.'
+    ],
+    practice: [
+      "Zamke. Spor izlaz vraća dobit tržištu. Prebrz izlaz povećava trošak i lažne signale. Na testu je malo kupovina, pa zaključak ne gradite na jednom testu.",
+      "Proširenja za seminar. Dnevni maksimumi i minimumi umesto zatvaranja. Filter volatilnosti. Veličina pozicije prema ATR-u (average true range, prosečan pravi raspon). Prvi sistem „kornjača”, ulaz 20 i izlaz 10."
+    ]
+  },
+  'p12-s4': {
+    theory: [
+      "Indikator. Prinos u poslednjih n dana, C(t) / C(t − n) − 1, poredi današnju cenu sa cenom od pre n dana. To je momentum vremenske serije (time series momentum), jer se imovina poredi sa samom sobom, a ne sa drugim hartijama.",
+      "Ulaz. Kupite kada je taj prinos veći od nule. Izlaz. Izađite kada postane manji ili jednak nuli.",
+      "Logika. Ako je tržište raslo u poslednjih n dana, verovatno će još neko vreme rasti. Putnik gleda u kom smeru voz ide, a ne u kojoj je stanici.",
+      "Izvor. Moskowitz, Ooi i Pedersen (2012), Journal of Financial Economics 104(2), 228–250. Prinos u prethodnih 12 meseci je pozitivan prediktor narednog prinosa na 58 likvidnih instrumenata. Naši rezultati se odnose samo na SPY i ne ponavljaju njihov rad."
+    ],
+    table: {
+      headers: ['Deo strategije', 'Opis'],
+      rows: [
+        ['Indikator', 'Prinos u poslednjih n dana, C(t) / C(t − n) − 1'],
+        ['Ulaz', 'Prinos > 0 na zatvaranju dana t, kupovina dana t + 1'],
+        ['Izlaz', 'Prinos ≤ 0 na zatvaranju dana t, izlazak dana t + 1'],
+        ['Pozicija', '1 (držite SPY) ili 0 (gotovina)'],
+        ['Početni parametar', 'n = 252 dana, oko 12 meseci'],
+        ['Parametar za optimizaciju', 'n od 21 do 252 sa korakom 21, ukupno 12 vrednosti']
+      ]
+    },
+    formulas: [
+      ['Prinos unazad', 'R(t) = C(t) / C(t − n) − 1'],
+      ['Signal', 'signal(t) = 1 ako R(t) > 0, inače 0'],
+      ['Pozicija', 'poz(t) = signal(t − 1)']
+    ],
+    exampleIntro: ["Apsolutni momentum sa n = 252 na SPY."],
+    guided: [
+      ['Za svaki dan izračunajte prinos u poslednjih n dana.', 'R(t) = C(t) / C(t − n) − 1. Prvih n dana nema signala.'],
+      ['Odredite signal.', 'Signal je 1 ako je R(t) > 0, a 0 inače.'],
+      ['Pomerite signal za jedan dan.', 'Isto kao kod ostalih strategija.'],
+      ['Obračunajte neto prinos sa troškom od 0,1%.', 'Pozicija puta dnevni prinos SPY, minus trošak pri promeni pozicije.']
+    ],
+    experiment: [
+      'Pomerajte „Dan t” i pratite srednji panel sa prinosom R(t). Pozicija je 1 samo kada je R(t) iznad nule. Zatim smanjite n na 21 i izbrojte promene pozicije. Zapišite zašto kratak prozor trguje češće.'
+    ],
+    practice: [
+      "Zamke. Kratki prozori (21, 42) prave mnogo lažnih signala u bočnom tržištu. Prozor od 252 dana reaguje kasno na krah. Strategija se oslanja na to da trendovi postoje, što nije zakon.",
+      "Proširenja za seminar. Više instrumenata (akcije, obveznice, zlato). Apsolutni naspram relativnog momentuma. Ponderisanje pozicije prema volatilnosti. Ansambl više prozora (63, 126, 252)."
+    ]
+  },
+  'p12-s5': {
+    theory: [
+      "Mapa parametara. Svako polje je jedna kombinacija parametara, a boja je Šarpov racio. Prvo pogledajte mapu na treningu i izaberite plato, oblast u kojoj su i susedna polja dobra. Zatim zamrznite izbor. Tek tada pogledajte test.",
+      "Šta rezultati pokazuju. Nijedna strategija ne nadmašuje Kupi i drži po godišnjem prinosu, a sve četiri imaju manji najveći pad. Polje koje je trening izabrao daje na testu manje od 40% svog Šarpa sa treninga.",
+      "Šta ne sme. Menjati mrežu posle otvaranja testa. Prijaviti samo najbolje polje bez broja isprobanih kombinacija. Koristiti cene iz budućnosti. Izostaviti trošak. Zaključiti na osnovu jednog perioda ili jedne imovine."
+    ],
+    table: {
+      headers: ['Pojam na engleskom', 'Na sajtu', 'Napomena'],
+      rows: [
+        ['moving average', 'pokretni prosek', 'SMA je prost (simple), EMA je eksponencijalni'],
+        ['crossover', 'presek', 'dve linije se seku'],
+        ['Relative Strength Index (RSI)', 'indeks relativne snage', 'skraćenica RSI se ne prevodi'],
+        ['Donchian channel', 'Donchian kanal', 'ime autora se ne prevodi'],
+        ['breakout', 'proboj', 'cena prolazi granicu kanala'],
+        ['momentum', 'momentum', 'ne prevodi se'],
+        ['time series momentum', 'momentum vremenske serije', 'isto što i apsolutni momentum'],
+        ['mean reversion', 'povratak ka sredini', 'suprotno od praćenja trenda'],
+        ['lookback window', 'prozor unazad', 'broj dana koji se posmatra'],
+        ['drawdown', 'pad od prethodnog vrha', 'najveći pad je najgori takav pad'],
+        ['Sharpe ratio', 'Šarpov racio', 'prosečan prinos podeljen standardnom devijacijom'],
+        ['plateau', 'plato', 'oblast dobrih suseda na mapi'],
+        ['walk-forward', 'walk-forward', 'ne prevodi se'],
+        ['backtest', 'backtest', 'ne prevodi se']
+      ]
+    },
+    formulas: [
+      ['Degradacija', '1 − Šarp na testu / Šarp na treningu'],
+      ['Bonferonijev prag', 'α / K', 'K je broj isprobanih kombinacija']
+    ],
+    exampleIntro: ["Izaberite strategiju i prikaz, pa zapišite najbolje polje na treningu i njegov Šarp na testu."],
+    guided: [
+      ['Izaberite strategiju.', 'Pogledajte mapu na treningu.'],
+      ['Nađite najbolje polje.', 'Označeno je žutim okvirom.'],
+      ['Proverite susede.', 'Ako su susedna polja mnogo slabija, najbolje polje je izolovan vrh.'],
+      ['Prebacite prikaz na test.', 'Zapišite Šarp istog polja.'],
+      ['Prebacite prikaz na razliku.', 'Tamnija polja gube više od treninga ka testu.']
+    ],
+    experiment: [
+      'Za svaku od četiri strategije zapišite najbolje polje na treningu, njegov Šarp na testu i korelaciju rangova. Zatim zapišite koja strategija ima najmanji najveći pad i koja najmanji prinos.'
+    ],
+    practice: [
+      "Šablon seminarskog rada. Prvo pravilo jednom rečenicom i crtež. Zatim uslov ulaska i izlaska. Zatim pseudokod i kod. Zatim rezultati sa početnim parametrima na sva tri perioda. Zatim mapa parametara, izbor sa platoa i zamrznut izbor. Zatim test, broj isprobanih kombinacija i degradacija. Na kraju jedno proširenje i ograničenja. Pun opis, kod i pitanja za studente nalaze se u dokumentu 14_pocetne_strategije u materijalima."
+    ]
+  }
+});
+
+/* Pomoćna boja za mapu, jedna plava skala */
+const pocetneBoja = (t) => {
+  t = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0));
+  const a = [228, 238, 247], b = [9, 103, 160], c = a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  return {bg: `rgb(${c.join(',')})`, fg: t > 0.5 ? '#fff' : '#032943'};
+};
+stepWidgets.pocetneStrategije = {
+  render: key => pgShell(key, 'Mapa parametara četiri početne strategije', 'SPY, trening 2016 do 2021, test 2022 do 2024', [
+    ['select', 'st', 'Strategija', [['s1', 'Presek pokretnih proseka'], ['s2', 'RSI(2) sa filterom trenda'], ['s3', 'Proboj kanala (Donchian)'], ['s4', 'Apsolutni momentum']], 's1'],
+    ['select', 'pr', 'Prikaz', [['trening', 'Šarp na treningu'], ['test', 'Šarp na testu'], ['razlika', 'Pad Šarpa, trening minus test']], 'trening']
+  ], `<div class="pg-heatwrap"><div class="pg-heat" data-heat role="grid" aria-label="Šarpov racio po kombinacijama parametara"></div></div>
+     <p class="micro" data-mikro></p>
+     <div class="table-wrap" data-t></div>
+     <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
+  bind: key => pgWire(key, (root, s) => {
+    const D = window.strategijeSeminar; if (!D) return;
+    const S = D[s.st], A = S.osi[0], B = S.osi[1] || [null];
+    const val = (a, b) => { if (s.st === 's1' && a >= b) return NaN; const g = S.g[b === null ? String(a) : a + ',' + b]; if (!g) return NaN; return s.pr === 'trening' ? g[0] : s.pr === 'test' ? g[1] : g[0] - g[1]; };
+    const vals = []; A.forEach(a => B.forEach(b => vals.push(val(a, b)))); const f = vals.filter(Number.isFinite);
+    const mn = Math.min(...f), mx = Math.max(...f);
+    const nm = x => String(x).replace('.', ',');
+    const fmt = x => Number.isFinite(x) ? x.toFixed(2).replace('.', ',') : '';
+    const kol = B.length;
+    const najb = S.najbolji.join(',');
+    root.querySelector('[data-heat]').style.gridTemplateColumns = `96px repeat(${kol},minmax(42px,1fr))`;
+    root.querySelector('[data-heat]').innerHTML = `<div class="pg-heat-corner">${esc(S.imena[0])}${S.osi[1] ? ' ↓ / ' + esc(S.imena[1]) + ' →' : ''}</div>` +
+      B.map(b => `<div class="pg-heat-h">${b === null ? 'Šarp' : b}</div>`).join('') +
+      A.map(a => `<div class="pg-heat-h">${a}</div>` + B.map(b => {
+        const v = val(a, b), c = pocetneBoja((v - mn) / ((mx - mn) || 1));
+        const key2 = b === null ? String(a) : a + ',' + b;
+        const jeNajb = key2 === najb, jePocetni = key2 === S.pocetni.join(',');
+        return `<div class="pg-cell" style="background:${c.bg};color:${c.fg};${jeNajb ? 'outline:3px solid #e0a23a;outline-offset:-3px;' : jePocetni ? 'outline:2px dashed #032943;outline-offset:-3px;' : ''}" title="${esc(key2)}">${fmt(v)}</div>`;
+      }).join('')).join('');
+    root.querySelector('[data-mikro]').textContent = 'Žuti okvir označava najbolje polje na treningu, a isprekidani okvir početne parametre. Što je polje tamnije, to je veća vrednost.';
+    const re = (n, m) => `<tr><th scope="row">${n}</th><td>${(m[0] * 100).toFixed(1).replace('.', ',')}%</td><td>${fmt(m[1])}</td><td>${(m[2] * 100).toFixed(1).replace('.', ',')}%</td><td>${Math.round(m[3] * 100)}%</td><td>${m[4]}</td></tr>`;
+    root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th scope="col">Period, početni parametri</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening', S.res.trening)}${re('Test', S.res.test)}${re('Ranije 2005 do 2015', S.res.ranije)}${re('Kupi i drži · test', D.bh.test)}</tbody></table>`;
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Najbolje na treningu', S.najbolji.join(' i ') + ', Šarp ' + fmt(S.najboljiTrening)],
+      ['Isto polje na testu', fmt(S.najboljiTest)],
+      ['Korelacija rangova', fmt(S.rho)],
+      ['Prosek Šarpa na testu, cela mreža', fmt(S.prosekTest)],
+      ['Walk-forward Šarp', fmt(S.wf[1]) + ' naspram ' + fmt(D.wfBh[1]) + ' za Kupi i drži']
+    ]);
+    root.querySelector('[data-f]').textContent = `Mreža ima ${S.nKomb} kombinacija. Polje koje je trening izabrao na testu daje ${fmt(S.najboljiTest)}, a prosek cele mreže je ${fmt(S.prosekTest)}. Korelacija rangova između treninga i testa iznosi ${fmt(S.rho)}, pa trening ${S.rho < 0.2 ? 'slabo ili nikako' : 'donekle'} najavljuje test.`;
+  })
+};
+
+/* ===== Simulacija korak po korak za četiri početne strategije, na simuliranim cenama ===== */
+const pocN = 700;
+const pocCene = (() => {
+  const rng = pgRng(6); let c = 100, drift = 0; const out = [c];
+  for (let i = 1; i < pocN; i++) {
+    if (i % 80 === 1) drift = (rng() - 0.5) * 0.0036;
+    c *= 1 + drift + pgNormal(rng) * 0.0095; out.push(c);
+  }
+  return out;
+})();
+const pocSh = (a, k = 1) => [...new Array(k).fill(NaN), ...a.slice(0, a.length - k)];
+const pocMax = (a, n) => a.map((_, i) => i + 1 < n ? NaN : Math.max(...a.slice(i - n + 1, i + 1)));
+const pocMin = (a, n) => a.map((_, i) => i + 1 < n ? NaN : Math.min(...a.slice(i - n + 1, i + 1)));
+const pocF = (v, d = 2) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '–';
+
+const pocDef = {
+  s1: {
+    kontrole: [['range', 'b', 'Brzi prosek SMA(b)', 5, 50, 5, 20, 'raw'], ['range', 's', 'Spori prosek SMA(s)', 50, 200, 25, 100, 'raw']],
+    racun(c, s) {
+      const f = ipStrat.sma(c, s.b), sp = ipStrat.sma(c, s.s);
+      const sig = c.map((_, i) => f[i] > sp[i] ? 1 : 0);
+      return {sig, ind: {f, sp}};
+    },
+    paneli(c, s, k, ind, cut) {
+      return [{weight: 3, label: 'Cena i pokretni proseci', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.f), color: pgPalette.a, name: `SMA(${s.b})`}, {values: cut(ind.sp), color: pgPalette.b, name: `SMA(${s.s})`}]}];
+    },
+    tekst(c, s, t, ind, sig) {
+      const f = ind.f[t], sp = ind.sp[t];
+      if (!Number.isFinite(sp)) return `Dan ${t + 1}. Spori prosek SMA(${s.s}) još nema dovoljno dana, pa nema signala i ostajete u gotovini.`;
+      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, SMA(${s.b}) ${pocF(f)}, SMA(${s.s}) ${pocF(sp)}. SMA(${s.b}) je ${f > sp ? 'iznad' : 'ispod ili jednak'} SMA(${s.s}), pa je signal ${sig[t]}.`;
+    }
+  },
+  s2: {
+    kontrole: [['range', 'n', 'Dužina RSI(n)', 2, 14, 1, 2, 'raw'], ['range', 'prag', 'Prag RSI', 5, 35, 5, 10, 'raw']],
+    racun(c, s) {
+      const r = ipStrat.rsi(c, s.n), s200 = ipStrat.sma(c, 200), s5 = ipStrat.sma(c, 5);
+      const ulaz = c.map((x, i) => r[i] < s.prag && x > s200[i]), izlaz = c.map((x, i) => x > s5[i]);
+      return {sig: ipStrat.drzi(ulaz, izlaz), ind: {r, s200, s5, ulaz, izlaz}};
+    },
+    paneli(c, s, k, ind, cut) {
+      return [
+        {weight: 3, label: 'Cena, SMA(200) i SMA(5)', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.s200), color: pgPalette.b, name: 'SMA(200)'}, {values: cut(ind.s5), color: pgPalette.a, width: 1.2, name: 'SMA(5)'}]},
+        {weight: 1.6, label: `RSI(${s.n})`, min: 0, max: 100, lines: [{values: cut(ind.r), color: pgPalette.c, name: `RSI(${s.n})`}], hlines: [{y: s.prag, color: pgPalette.down, label: 'prag ' + s.prag}]}
+      ];
+    },
+    tekst(c, s, t, ind, sig) {
+      if (!Number.isFinite(ind.s200[t])) return `Dan ${t + 1}. SMA(200) još nema dovoljno dana, pa nema signala i ostajete u gotovini.`;
+      return `Dan ${t + 1}. RSI(${s.n}) ${pocF(ind.r[t], 1)} ${ind.r[t] < s.prag ? 'je ispod' : 'nije ispod'} praga ${s.prag}, zatvaranje ${pocF(c[t])} ${c[t] > ind.s200[t] ? 'je iznad' : 'nije iznad'} SMA(200) ${pocF(ind.s200[t])}, pa ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen. Zatvaranje ${c[t] > ind.s5[t] ? 'je iznad' : 'nije iznad'} SMA(5) ${pocF(ind.s5[t])}, pa izlaz ${ind.izlaz[t] ? 'je' : 'nije'} ispunjen. Signal je ${sig[t]}.`;
+    }
+  },
+  s3: {
+    kontrole: [['range', 'n', 'Ulazni prozor n', 10, 100, 5, 55, 'raw'], ['range', 'm', 'Izlazni prozor m', 5, 50, 5, 20, 'raw']],
+    racun(c, s) {
+      const gore = pocSh(pocMax(c, s.n)), dole = pocSh(pocMin(c, s.m));
+      const ulaz = c.map((x, i) => x > gore[i]), izlaz = c.map((x, i) => x < dole[i]);
+      return {sig: ipStrat.drzi(ulaz, izlaz), ind: {gore, dole, ulaz, izlaz}};
+    },
+    paneli(c, s, k, ind, cut) {
+      return [{weight: 3, label: 'Cena i Donchian kanal', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.gore), color: pgPalette.a, name: `Gornja granica (${s.n})`}, {values: cut(ind.dole), color: pgPalette.b, name: `Donja granica (${s.m})`}]}];
+    },
+    tekst(c, s, t, ind, sig) {
+      if (!Number.isFinite(ind.gore[t]) || !Number.isFinite(ind.dole[t])) return `Dan ${t + 1}. Kanal još nema dovoljno dana, pa nema signala i ostajete u gotovini.`;
+      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, gornja granica ${pocF(ind.gore[t])}, donja granica ${pocF(ind.dole[t])}. Zatvaranje ${ind.ulaz[t] ? 'je iznad' : 'nije iznad'} gornje granice, a ${ind.izlaz[t] ? 'je ispod' : 'nije ispod'} donje. Signal je ${sig[t]}.`;
+    }
+  },
+  s4: {
+    kontrole: [['range', 'n', 'Prozor unazad n (dana)', 21, 252, 21, 252, 'raw']],
+    racun(c, s) {
+      const mom = c.map((x, i) => i >= s.n ? x / c[i - s.n] - 1 : NaN);
+      return {sig: mom.map(x => x > 0 ? 1 : 0), ind: {mom, staro: pocSh(c, s.n)}};
+    },
+    paneli(c, s, k, ind, cut) {
+      return [
+        {weight: 3, label: 'Cena i cena pre n dana', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C(t)'}, {values: cut(ind.staro), color: pgPalette.b, dash: [4, 3], name: `Cena pre ${s.n} dana`}]},
+        {weight: 1.6, label: `Prinos unazad R(t) u %`, lines: [{values: cut(ind.mom.map(x => x * 100)), color: pgPalette.a, name: 'R(t), %'}], hlines: [{y: 0, color: pgPalette.down, label: '0'}]}
+      ];
+    },
+    tekst(c, s, t, ind, sig) {
+      if (!Number.isFinite(ind.mom[t])) return `Dan ${t + 1}. Nema još ${s.n} dana istorije, pa nema signala i ostajete u gotovini.`;
+      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, pre ${s.n} dana ${pocF(ind.staro[t])}, prinos unazad R = ${pocF(ind.mom[t] * 100, 1)}%. R je ${ind.mom[t] > 0 ? 'veći' : 'manji ili jednak'} od nule, pa je signal ${sig[t]}.`;
+    }
+  }
+};
+
+const pocSim = id => ({
+  render: key => pgShell(key, 'Strategija korak po korak', 'simulirane cene, ne SPY', [
+    ...pocDef[id].kontrole, ['range', 't', 'Prikaži do dana t', 1, pocN, 1, pocN, 'raw']
+  ], `<canvas class="ta-canvas" data-c aria-label="Cena, indikator i pozicija strategije"></canvas>
+     ${pgLegend([['Kupovina (signal 0 u 1)', pgPalette.a], ['Prodaja (signal 1 u 0)', pgPalette.b], ['Izabrani dan t', pgPalette.gold]])}
+     <p class="ta-feedback" data-f></p>
+     <div class="ta-readout" data-read></div>
+     <p class="micro">Cene su simulirane, pa rezultati nemaju veze sa pravim tržištem. Pravi rezultati na SPY nalaze se u tabeli ispod.</p>
+     <div class="table-wrap" data-t></div>`),
+  bind: key => pgWire(key, (root, s) => {
+    const def = pocDef[id], c = pocCene, N = pocN, t = Math.min(N, Math.max(1, s.t)) - 1;
+    const {sig, ind} = def.racun(c, s);
+    const cut = a => a.map((v, i) => i <= t ? v : NaN);
+    const pos = [0, ...sig.slice(0, N - 1)];
+    let cap = 1, bh = 1, buys = 0, sells = 0;
+    for (let i = 1; i <= t; i++) {
+      const r = c[i] / c[i - 1] - 1;
+      cap *= 1 + pos[i] * r - 0.001 * Math.abs(pos[i] - pos[i - 1]); bh *= 1 + r;
+      if (pos[i] > pos[i - 1]) buys++; if (pos[i] < pos[i - 1]) sells++;
+    }
+    const buyM = [], sellM = [];
+    for (let i = 1; i <= t; i++) { if (sig[i] === 1 && sig[i - 1] === 0) buyM.push({i, y: c[i], type: 'up', color: pgPalette.a}); if (sig[i] === 0 && sig[i - 1] === 1) sellM.push({i, y: c[i], type: 'down', color: pgPalette.b}); }
+    const paneli = def.paneli(c, s, id, ind, cut);
+    paneli[0].markers = [...buyM, ...sellM, {i: t, y: c[t], type: 'circle', r: 5, color: pgPalette.gold}];
+    paneli.push({weight: 0.9, label: 'Signal na zatvaranju (1 držite, 0 gotovina)', min: -0.2, max: 1.2, lines: [{values: cut(sig.map(x => x)), color: pgPalette.d, width: 2, name: 'Signal'}]});
+    pgChart(root.querySelector('[data-c]'), {height: window.innerWidth < 600 ? 360 : 420, n: N, panels: paneli, xLabel: 'Dan', xTick: i => String(i + 1)});
+    const prom = sig[t] !== (t ? sig[t - 1] : 0) ? `Signal se promenio sa ${t ? sig[t - 1] : 0} na ${sig[t]}, pa se dana ${t + 2} ${sig[t] ? 'kupuje' : 'prodaje'}, uz trošak 0,1%.` : `Signal je isti kao prethodnog dana, pa se pozicija ne menja.`;
+    root.querySelector('[data-f]').textContent = def.tekst(c, s, t, ind, sig) + ' ' + prom;
+    root.querySelector('[data-read]').innerHTML = pgReadout([
+      ['Pozicija na dan t', pos[t] ? '1, držite' : '0, gotovina'], ['Pozicija sutra', sig[t] ? '1, držite' : '0, gotovina'],
+      ['Kupovina do dana t', String(buys)], ['Kapital strategije', pocF(cap * 100, 1)], ['Kapital kupi i drži', pocF(bh * 100, 1)]
+    ]);
+    const D = window.strategijeSeminar;
+    if (D && D[id]) {
+      const S = D[id], re = (n, m) => `<tr><th scope="row">${n}</th><td>${pocF(m[0] * 100, 1)}%</td><td>${pocF(m[1])}</td><td>${pocF(m[2] * 100, 1)}%</td><td>${Math.round(m[3] * 100)}%</td><td>${m[4]}</td></tr>`;
+      root.querySelector('[data-t]').innerHTML = `<table><caption>Rezultati na SPY, početni parametri ${esc(S.pocetni.join(' i '))}</caption><thead><tr><th scope="col">Period</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening 2016–2021', S.res.trening)}${re('Test 2022–2024', S.res.test)}${re('Ranije 2005–2015', S.res.ranije)}${re('Kupi i drži, test', D.bh.test)}</tbody></table>`;
+    }
+  })
+});
+['s1', 's2', 's3', 's4'].forEach(id => { stepWidgets['pocetnaSim_' + id] = pocSim(id); });
+
 spojiTok();
