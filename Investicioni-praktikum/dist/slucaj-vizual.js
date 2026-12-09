@@ -11,7 +11,7 @@ const praksaPrimeri = {};
 function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksaSlucaj[k]) praksaSlucaj[k].tok = v; }); }
 
 (function () {
-  const BOJE = {greska: '#d64545', ispravno: '#0a9e7c', osnova: '#6f8394'};
+  const BOJE = {greska: '#d64545', ispravno: '#2f86c4', osnova: '#6f8394'};
   let W = 560, H = 240, LIM = Infinity;
   const L = 52, R = 18, T = 18, B = 34;
   const e = v => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -79,7 +79,7 @@ function spojiTok() { Object.entries(praksaTok).forEach(([k, v]) => { if (praksa
     });
     v.svece.forEach(([o, h, l, c], i) => {
       if (i >= LIM) { s += `<text class="t" x="${x(i)}" y="${H - B + 16}" text-anchor="middle" opacity=".35">${i + 1}</text><rect class="future-c" x="${x(i) - step * 0.3}" y="${T + 4}" width="${step * 0.6}" height="${H - T - B - 8}" rx="6"/>`; return; }
-      const up = c >= o, col = up ? '#0a9e7c' : '#d64545', bw = Math.min(34, step * 0.6);
+      const up = c >= o, col = up ? '#2f86c4' : '#d64545', bw = Math.min(34, step * 0.6);
       const top = y(Math.max(o, c)), bot = y(Math.min(o, c));
       s += `<g class="cd" data-tip="Sveća ${i + 1}|O ${e(fmt(o))} · H ${e(fmt(h))}|L ${e(fmt(l))} · C ${e(fmt(c))}"><line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="2.2"/><rect x="${x(i) - bw / 2}" y="${top}" width="${bw}" height="${Math.max(1.5, bot - top)}" fill="${up ? '#e8f8f2' : col}" stroke="${col}" stroke-width="2.2" rx="2.5"/><text class="t" x="${x(i)}" y="${H - B + 16}" text-anchor="middle">${i + 1}</text><rect class="hit" x="${x(i) - step / 2}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent"/></g>`;
     });

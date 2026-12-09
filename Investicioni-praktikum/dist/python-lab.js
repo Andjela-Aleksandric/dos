@@ -517,7 +517,7 @@ function renderPythonLab(term) {
 }
 
 function drawPythonLab(canvas,result) {
-  const colors=['#126452','#934f2f','#315e8b'];
+  const colors=['#0967a0','#934f2f','#315e8b'];
   const values=result.series.flatMap(s=>s.values).filter(Number.isFinite);
   if (!values.length) return;
   const min=Math.min(...values),max=Math.max(...values),margin=Math.max((max-min)*0.1,0.05);

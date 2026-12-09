@@ -79,7 +79,7 @@ stepWidgets.oscilatori = {
         if (st.k[i] < st.d[i] && st.k[i - 1] >= st.d[i - 1] && st.k[i] > 80) marks.push({i, y: st.k[i], type: 'down'});
       }
       panels.push({min: 0, max: 100, weight: 0.7, label: 'Stochastic', lines: [{values: st.k, color: pgPalette.a}, {values: st.d, color: pgPalette.b, dash: [4, 3]}],
-        hlines: [{y: 80, label: '80'}, {y: 20, label: '20'}], zones: [{from: 80, to: 100, color: 'rgba(168,62,45,.07)'}, {from: 0, to: 20, color: 'rgba(32,99,66,.07)'}], markers: marks});
+        hlines: [{y: 80, label: '80'}, {y: 20, label: '20'}], zones: [{from: 80, to: 100, color: 'rgba(168,62,45,.07)'}, {from: 0, to: 20, color: 'rgba(47,134,196,.07)'}], markers: marks});
       legend = [['%K (usporeni, 3)', pgPalette.a], ['%D = SMA(' + s.dN + ') od %K', pgPalette.b], ['%K preseca %D naviše ispod 20', pgPalette.up], ['%K preseca %D naniže iznad 80', pgPalette.down]];
       const inOB = st.k.filter(v => v !== null && v > 80).length, inOS = st.k.filter(v => v !== null && v < 20).length;
       read = [['%K poslednji', pgFix(st.k.at(-1), 1)], ['%D poslednji', pgFix(st.d.at(-1), 1)], ['Barova iznad 80', String(inOB)], ['Barova ispod 20', String(inOS)], ['Signala', String(marks.length)]];

@@ -125,7 +125,7 @@ const retainedChapters = new Map(course.flatMap(lesson=>lesson.sections.map((sec
   [section.sourceKey,lesson.id+'/c'+(i+1)])));
 
 function coursePath(hash) {
-  if (hash==='modul-programiranje') return 'prinosi';
+  if (hash==='modul-programiranje') return 'statistika';
   if (hash==='modul-analiza') return 'trzista';
   if (hash==='modul-strategije') return 'backtest';
   const previousModule=materialTopics.find(topic=>hash==='modul-'+topic.id);

@@ -88,7 +88,7 @@
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(cx, m.top ?? 0); ctx.lineTo(cx, m.bottom ?? rect.height); ctx.stroke();
       if (m.band) {
-        ctx.fillStyle = 'rgba(14,219,172,.12)';
+        ctx.fillStyle = 'rgba(47,134,196,.12)';
         ctx.fillRect(cx - m.band / 2, m.top ?? 0, m.band, (m.bottom ?? rect.height) - (m.top ?? 0));
       }
       ctx.restore();

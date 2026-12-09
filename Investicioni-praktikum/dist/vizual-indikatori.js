@@ -43,7 +43,7 @@
         chart(cv, {n: r.W, height: 360, xTick: i => r.dates[i].slice(0, 7), xTicks: [0, 40, 80, 120, 159],
           panels: [
             {weight: 1.2, label: 'Cena i dva EMA', fmt: v => fx(v, 0), lines: [{values: r.c, color: C.ink, width: 1.4}, {values: r.ef, color: C.green, width: 1.8}, {values: r.es, color: C.gold, width: 1.8}]},
-            {weight: 1, label: 'MACD, signal i histogram', fmt: v => fx(v, 1), bars: [{values: r.h, color: v => v >= 0 ? 'rgba(31,107,71,.45)' : 'rgba(168,64,47,.45)'}],
+            {weight: 1, label: 'MACD, signal i histogram', fmt: v => fx(v, 1), bars: [{values: r.h, color: v => v >= 0 ? 'rgba(47,134,196,.45)' : 'rgba(168,64,47,.45)'}],
               lines: [{values: r.m, color: C.ink, width: 1.6}, {values: r.sg, color: C.gold, width: 1.6}], hlines: [{y: 0, color: C.muted}]}
           ],
           hover: {title: i => r.dates[i], rows: i => [{label: 'Cena', value: fx(r.c[i], 2), color: C.ink}, {label: 'MACD', value: fx(r.m[i], 3), color: C.ink}, {label: 'Signal', value: fx(r.sg[i], 3), color: C.gold}, {label: 'Histogram', value: fx(r.h[i], 3), color: C.green}]}});

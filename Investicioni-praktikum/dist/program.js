@@ -149,7 +149,7 @@ function pgChart(canvas, cfg) {
     hoverPanels.push({p, yAt, top, bottom, fv});
     ctx.fillStyle = '#fff'; ctx.fillRect(left, top, right - left, bottom - top);
     if (cfg.shade) {
-      ctx.fillStyle = 'rgba(14,219,172,.10)';
+      ctx.fillStyle = 'rgba(47,134,196,.10)';
       ctx.fillRect(xAt(cfg.shade.from) - (right - left) / n / 2, top, xAt(cfg.shade.to) - xAt(cfg.shade.from) + (right - left) / n, bottom - top);
     }
     (p.zones || []).forEach(z => {

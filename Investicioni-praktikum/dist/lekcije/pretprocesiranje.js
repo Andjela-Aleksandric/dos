@@ -171,7 +171,7 @@ stepWidgets.skaliranje = {
     ['range', 'split', 'Kraj trening perioda (dan)', 60, 160, 5, 120, 'raw'],
     ['check', 'leak', 'Parametri izračunati na celoj seriji (pogrešno)', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Skalirana serija"></canvas>
-     ${pgLegend([['Skalirana serija', pgPalette.a], ['Trening period (osenčeno)', 'rgba(14,219,172,.35)']])}<div class="ta-readout" data-read></div>`),
+     ${pgLegend([['Skalirana serija', pgPalette.a], ['Trening period (osenčeno)', 'rgba(47,134,196,.35)']])}<div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const rng = pgRng(41), n = 200; let p = 80;
     const xs = Array.from({length: n}, (_, t) => (p = p * (1 + 0.004 + 0.015 * pgNormal(rng)) + (t > 150 ? 0.25 : 0)));

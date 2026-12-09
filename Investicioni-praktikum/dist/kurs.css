@@ -101,6 +101,7 @@ body[data-modul] .lesson-header .lead,body[data-modul] .lesson-header p:not(.les
 body{font-family:var(--sans);font-feature-settings:"kern"}
 h1,h2,.lesson-header h2,.lesson-chapter>h2{font-family:var(--serif);letter-spacing:-.01em}
 code,pre,kbd,.mono{font-family:var(--mono)}
+:not(pre)>code{overflow-wrap:anywhere}
 .num{font-variant-numeric:tabular-nums}
 table,.ta-readout dd,.pg-lab dd,output,.num{font-variant-numeric:tabular-nums}
 .lesson-chapter p,.lesson-header .lead,.lk p,.lk li{max-width:70ch}

@@ -214,7 +214,7 @@ function drawMarket(canvas, rows, indicators, index, settings) {
     const candleWidth = Math.max(2,step*0.56);
     visible.forEach((r,i)=>{
       const cx=x(i), green=r.c>=r.o;
-      ctx.strokeStyle = ctx.fillStyle = green?'#177452':'#a63e34';
+      ctx.strokeStyle = ctx.fillStyle = green?'#0967a0':'#a63e34';
       ctx.lineWidth = 1;
       ctx.beginPath();ctx.moveTo(cx,y(r.h));ctx.lineTo(cx,y(r.l));ctx.stroke();
       ctx.fillRect(cx-candleWidth/2,Math.min(y(r.o),y(r.c)),candleWidth,Math.max(1.5,Math.abs(y(r.o)-y(r.c))));
@@ -232,11 +232,11 @@ function drawMarket(canvas, rows, indicators, index, settings) {
     if (panel==='macd' || panel==='volume') {
       const values=panel==='macd'?ind.map(r=>r.hist):visible.map(r=>r.v);
       values.forEach((value,i)=>{
-        ctx.fillStyle=value<0?'#d19083':'#8ab9a4';
+        ctx.fillStyle=value<0?'#d19083':'#8fbbe0';
         ctx.fillRect(x(i)-candleWidth/2,Math.min(py(0),py(value)),candleWidth,Math.max(1,Math.abs(py(value)-py(0))));
       });
     }
-    const lines=panel==='macd'?[['m','#166d50'],['signal','#935827']]:panel==='rsi'?[['rsi14','#166d50'],['rsi2','#935827']]:panel==='atr'?[['atr','#166d50']]:[];
+    const lines=panel==='macd'?[['m','#0967a0'],['signal','#935827']]:panel==='rsi'?[['rsi14','#0967a0'],['rsi2','#935827']]:panel==='atr'?[['atr','#0967a0']]:[];
     lines.forEach(([k,color])=>taLine(ctx,ind.map(r=>r[k]),x,py,color));
     if (panel==='rsi') [30,50,70].forEach(v=>taLine(ctx,[v,v],i=>i?right:left,py,'#8b9a76',[3,3]));
     if (panel==='macd') taLine(ctx,[0,0],i=>i?right:left,py,'#748679',[3,3]);
@@ -249,11 +249,11 @@ function drawMarket(canvas, rows, indicators, index, settings) {
       chartHover(canvas,{n:visible.length,xAt:x,left,right,top:20,bottom:335,band:step,
         title:i=>'Sveća '+(start+i+1),
         rows:i=>{
-          const r=visible[i], d=ind[i]||{}, col=r.c>=r.o?'#177452':'#a63e34';
+          const r=visible[i], d=ind[i]||{}, col=r.c>=r.o?'#0967a0':'#a63e34';
           const out=[['Otvaranje',r.o],['Maksimum',r.h],['Minimum',r.l],['Zatvaranje',r.c]].map(([label,value])=>({label,value,color:col}));
           layers.forEach(([key,color])=>out.push({label:names[key],value:d[key],color:priceColors[color]}));
-          if (panel==='volume') out.push({label:'Obim',value:r.v,color:'#8ab9a4'});
-          else Object.keys(panelNames).filter(k=>(panel==='macd'&&['m','signal','hist'].includes(k))||(panel==='rsi'&&k.startsWith('rsi'))||(panel==='atr'&&k==='atr')).forEach(k=>out.push({label:panelNames[k],value:d[k],color:'#166d50'}));
+          if (panel==='volume') out.push({label:'Obim',value:r.v,color:'#8fbbe0'});
+          else Object.keys(panelNames).filter(k=>(panel==='macd'&&['m','signal','hist'].includes(k))||(panel==='rsi'&&k.startsWith('rsi'))||(panel==='atr'&&k==='atr')).forEach(k=>out.push({label:panelNames[k],value:d[k],color:'#0967a0'}));
           return out;
         },
         points:i=>layers.map(([key,color])=>({x:x(i),y:y(ind[i]?.[key]),color:priceColors[color]})).concat([{x:x(i),y:y(visible[i].c),color:'#032943',r:3.5}])
@@ -312,7 +312,7 @@ function bindMarketLab() {
     get('legend').textContent=[
       settings.bands?'Sive · Bollinger trake':null,settings.ema?'Narandžasta i ljubičasta · EMA 12 / 26':null,
       settings.ma?'Plava i smeđa · SMA 50 / 200':null,
-      {macd:'Donji panel · MACD zeleno, signal narandžasto, histogram stubići',rsi:'Donji panel · RSI 14 zeleno, RSI 2 narandžasto',volume:'Donji panel · obim',atr:'Donji panel · ATR 14'}[settings.panel]
+      {macd:'Donji panel · MACD plavo, signal narandžasto, histogram stubići',rsi:'Donji panel · RSI 14 plavo, RSI 2 narandžasto',volume:'Donji panel · obim',atr:'Donji panel · ATR 14'}[settings.panel]
     ].filter(Boolean).join('  /  ');
     drawMarket(get('chart'),rows,indicators,index,settings);
     root.querySelector('[data-step="-1"]').disabled=index===207;
@@ -426,7 +426,7 @@ function drawStrategyChart(canvas,data,start) {
   taPlot(canvas,174,(ctx,w)=>{
     const x=i=>44+i/(data.equity.length-1)*(w-56);
     const y=taAxis(ctx,44,w-12,13,147,Math.min(...values)-1,Math.max(...values)+1);
-    taLine(ctx,data.equity,x,y,'#177452');
+    taLine(ctx,data.equity,x,y,'#0967a0');
     taLine(ctx,data.benchmark,x,y,'#925728',[5,3]);
     ctx.textAlign='center';
     ctx.fillStyle='#405e52';
@@ -436,8 +436,8 @@ function drawStrategyChart(canvas,data,start) {
     });
     if (window.chartHover) chartHover(canvas,{n:data.equity.length,xAt:x,left:44,right:w-12,top:13,bottom:147,
       title:i=>'Dan '+(start+i),
-      rows:i=>[{label:'Strategija',value:data.equity[i],color:'#177452'},{label:'Kupi i drži',value:data.benchmark[i],color:'#925728'},{label:'Razlika',value:data.equity[i]-data.benchmark[i],color:'#032943'}],
-      points:i=>[{x:x(i),y:y(data.equity[i]),color:'#177452'},{x:x(i),y:y(data.benchmark[i]),color:'#925728'}]});
+      rows:i=>[{label:'Strategija',value:data.equity[i],color:'#0967a0'},{label:'Kupi i drži',value:data.benchmark[i],color:'#925728'},{label:'Razlika',value:data.equity[i]-data.benchmark[i],color:'#032943'}],
+      points:i=>[{x:x(i),y:y(data.equity[i]),color:'#0967a0'},{x:x(i),y:y(data.benchmark[i]),color:'#925728'}]});
   });
 }
 
@@ -450,7 +450,7 @@ function renderStrategyResult(title,data) {
       ['Najveći pad',taPercent(data.maxDraw)],['Nalozi',data.count],['U tržištu',taPercent(data.exposure)]
     ].map(([label,value])=>taMetric(label,value)).join('')}</dl></div>
     <canvas class="ta-canvas" aria-label="Poređenje vrednosti strategije i kupi i drži"></canvas>
-    <p class="ta-legend">Puna zelena · strategija / isprekidana smeđa · kupi i drži</p>
+    <p class="ta-legend">Puna plava · strategija / isprekidana smeđa · kupi i drži</p>
     <details><summary>Nalozi i datum izvršenja</summary>${orders?`<div class="table-wrap"><table><thead><tr><th>Sesija odluke</th><th>Sesija naloga</th><th>Nalog</th><th>Otvaranje</th></tr></thead><tbody>${orders}</tbody></table></div>`:'<p>U ovom prozoru nema izvršenih naloga.</p>'}</details>
   </section>`;
 }

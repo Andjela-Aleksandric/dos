@@ -143,7 +143,7 @@ stepWidgets.trenddoji = {
     ['range', 'spread', 'Spred, pips', 0, 3, 0.1, 1.3, 'raw'],
     ['range', 'split', 'Kraj optimizacionog perioda (bar)', 600, 1300, 50, 1000, 'raw']
   ], `<canvas class="ta-canvas" data-c aria-label="Kumulativni rezultat strategije na optimizacionom i test periodu"></canvas>
-     ${pgLegend([['Kumulativni rezultat, pips', pgPalette.a], ['Optimizacioni period (osenčeno)', 'rgba(14,219,172,.35)'], ['Cena u pozadini (skalirano)', '#cfdbe4']])}
+     ${pgLegend([['Kumulativni rezultat, pips', pgPalette.a], ['Optimizacioni period (osenčeno)', 'rgba(47,134,196,.35)'], ['Cena u pozadini (skalirano)', '#cfdbe4']])}
      <div class="table-wrap" data-t></div><p class="ta-feedback" data-f></p>`),
   bind: key => pgWire(key, (root, s) => {
     const cfg = {rule: 'trenddoji', n: s.n, x: s.x, tp: s.tp, sl: s.sl, spread: s.spread};

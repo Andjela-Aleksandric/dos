@@ -1,6 +1,6 @@
 const storageKey = 'investicioni-praktikum-course-v2';
 const format = new Intl.NumberFormat('sr-Latn-RS',{maximumFractionDigits:3});
-const chartColors = ['#206342','#644b8a','#156b8c','#993c38'];
+const chartColors = ['#0967a0','#644b8a','#156b8c','#993c38'];
 let observer;
 let navigationInitialized = false;
 
@@ -103,7 +103,7 @@ function renderChart(chart,key) {
     : {headers:['Sveća','Otvaranje','Maksimum','Minimum','Zatvaranje'],rows:chart.rows.map((row,i)=>[i+1,...row.map(num)])};
   const legend = isLine
     ? chart.series.map((x,i)=>[x.name,chartColors[i]]).concat(chart.guides.map(x=>[x.name+' '+num(x.value),'#59666e']))
-    : [['C ≥ O','#206342'],['C < O','#a83e2d']];
+    : [['C ≥ O','#0967a0'],['C < O','#a83e2d']];
   return `<figure class="visual"><figcaption>${esc(chart.label)}</figcaption>
     <canvas id="chart-${key}" aria-hidden="true"></canvas>
     <ul class="legend">${legend.map(([name,color])=>`<li><span aria-hidden="true" style="background:${color}"></span>${esc(name)}</li>`).join('')}</ul>
@@ -340,7 +340,7 @@ function drawChart(canvas, chart) {
     chart.rows.forEach(([open,high,low,close],i)=>{
       const x = xAt(i);
       const bodyWidth = Math.min(25,(right-left)/n*0.4);
-      ctx.fillStyle = ctx.strokeStyle = close>=open?'#206342':'#a83e2d';
+      ctx.fillStyle = ctx.strokeStyle = close>=open?'#0967a0':'#a83e2d';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(x,yAt(high));
@@ -352,7 +352,7 @@ function drawChart(canvas, chart) {
   if (window.chartHover) chartHover(canvas,{n,xAt,left,right,top,bottom,band:(right-left)/n,
     title:i=>(isLine?chart.x:'Sveća')+' '+(i+1),
     rows:i=>isLine?series.map((s,k)=>({label:s.name,value:s.values[i],color:chartColors[k]})).concat(guides.map(g=>({label:g.name,value:g.value,color:'#59666e'})))
-      :(()=>{const [o,h,l,c]=chart.rows[i],col=c>=o?'#206342':'#a83e2d';return [['Otvaranje',o],['Maksimum',h],['Minimum',l],['Zatvaranje',c],['Telo |C - O|',Math.abs(c-o)]].map(([label,value])=>({label,value,color:col}));})(),
+      :(()=>{const [o,h,l,c]=chart.rows[i],col=c>=o?'#0967a0':'#a83e2d';return [['Otvaranje',o],['Maksimum',h],['Minimum',l],['Zatvaranje',c],['Telo |C - O|',Math.abs(c-o)]].map(([label,value])=>({label,value,color:col}));})(),
     points:i=>isLine?series.map((s,k)=>({x:xAt(i),y:yAt(s.values[i]),color:chartColors[k]})):[]});
 }
 
