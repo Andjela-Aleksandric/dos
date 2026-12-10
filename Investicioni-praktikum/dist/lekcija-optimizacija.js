@@ -269,7 +269,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     readout: (p, r) => [['Standardna greška na treningu', f2(r.sd)], ['Prosečan najbolji na treningu', f2(r.tr)], ['Isto pravilo na testu', f2(r.te)],
       ['Izabrano je pravo pravilo', p.s > 0 ? procenat(r.pravo) : 'nema ga'], ['Test ispod nule', procenat(r.ispod)]],
     explain(p, r) {
-      const out = [`Svako od ${p.K} ${nal(p.K, 'pravila', 'pravila', 'pravila')} na ${p.Y} ${nal(p.Y, 'godini', 'godine', 'godina')} treninga daje procenu Šarpovog racija sa standardnom greškom oko ${f2(r.sd)}. Najveća od tih procena u proseku iznosi ${f2(r.tr)}, a isto pravilo na testu od ${fx(TEST_GOD, 1)} godina daje u proseku ${f2(r.te)}.`];
+      const out = [`${p.K === 1 ? 'Jedino pravilo' : `Svako od ${p.K} pravila`} na ${p.Y} ${nal(p.Y, 'godini', 'godine', 'godina')} treninga daje procenu Šarpovog racija sa standardnom greškom oko ${f2(r.sd)}. ${p.K === 1 ? 'Ta procena' : 'Najveća od tih procena'} u proseku iznosi ${f2(r.tr)}, a isto pravilo na testu od ${fx(TEST_GOD, 1)} godina daje u proseku ${f2(r.te)}.`];
       if (p.s === 0) out.push('Nijedno pravilo nema stvarnu prednost, pa je ceo rezultat na treningu posledica izbora najveće od slučajnih procena. Na testu se izbor vraća na nulu.');
       else out.push(`Jedno pravilo ima pravi Šarpov racio ${fx(p.s, 1)}, a izbor ga pronalazi u ${procenat(r.pravo)} ponavljanja. U ostalim ponavljanjima pobeđuje pravilo bez prednosti koje je na treningu imalo više sreće.`);
       if (p.K >= 50 && p.Y <= 3) out.push('Sa mnogo pravila i kratkim treningom razlika između treninga i testa je najveća, jer je šum procene velik, a izbor uzima njegov najveći deo.');
@@ -351,7 +351,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     readout: (p, r) => [['Najbolja jedinka', `${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig}`], ['Šarpov racio na treningu', f2(r.tr)],
       ['Šarpov racio na testu', f2(r.te)], ['Isprobanih kombinacija', `${r.pokretanja} od 76 531`], ['Knjiga 12/26/9, trening · test', `${f2(r.knjiga.tr)} · ${f2(r.knjiga.te)}`]],
     explain(p, r) {
-      const out = [`Algoritam je isprobao ${r.pokretanja} različitih kombinacija, ${fx(r.pokretanja / 76531 * 100, 2)}% punog prostora, i našao MACD ${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig} sa Šarpovim raciom ${f2(r.tr)} na treningu, prema ${f2(r.knjiga.tr)} za 12/26/9.`];
+      const out = [`Algoritam je isprobao ${r.pokretanja} ${nal(r.pokretanja, 'različitu kombinaciju', 'različite kombinacije', 'različitih kombinacija')}, ${fx(r.pokretanja / 76531 * 100, 2)}% punog prostora, i našao MACD ${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig} sa Šarpovim raciom ${f2(r.tr)} na treningu, prema ${f2(r.knjiga.tr)} za 12/26/9.`];
       let promena = 0, boljiTest = 0;
       for (let g = 1; g < r.najbolji.length; g++) if (r.najbolji[g] > r.najbolji[g - 1]) { promena++; if (r.prosek[g] > r.prosek[g - 1]) boljiTest++; }
       out.push(r.knjiga.te > r.knjiga.tr

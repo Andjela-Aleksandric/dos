@@ -1,5 +1,6 @@
 /* Interaktivni MACD i Bollinger trake na sintetičkoj seriji. Zamenjuju ranije statične slike. */
 (function () {
+  const put = n => n % 10 === 1 && n % 100 !== 11 ? 'put' : 'puta';
   const {fx, pc, figure} = lk;
   const S = ipStrat;
   let base = null;
@@ -52,7 +53,7 @@
       readout: (p, r) => [['Preseka MACD i signala', String(r.cross)], ['Promena znaka MACD', String(r.zero)], ['Dana sa pozitivnim histogramom', `${r.pos} od ${r.W}`], ['Promena cene u isečku', pc(r.ret, 1)]],
       explain(p, r) {
         if (!r.valid) return [`Brzi EMA (${p.fast}) nije kraći od sporog (${p.slow}), pa MACD gubi smisao. Kada je brzi prosek sporiji, znak MACD-a se obrće i pravilo kupuje posle pada umesto posle rasta. Zato i funkcija u notebook-u za takvu kombinaciju vraća None.`];
-        const out = [`U ovih ${r.W} dana MACD menja znak ${r.zero} puta, a sa signalnom linijom se seče ${r.cross} puta. Signal je EMA same MACD linije, pa kasni za njom i svaki presek dolazi tek pošto se MACD već okrenuo.`];
+        const out = [`U ovih ${r.W} dana MACD menja znak ${r.zero} ${put(r.zero)}, a sa signalnom linijom se seče ${r.cross} ${put(r.cross)}. Signal je EMA same MACD linije, pa kasni za njom i svaki presek dolazi tek pošto se MACD već okrenuo.`];
         out.push(`Sa signalnim prosekom od ${p.sig} dana histogram je pozitivan ${r.pos} od ${r.W} dana. Kraći signalni prosek brže prati MACD i daje više preseka, a svaki presek je u pravilu MACD > signal jedna promena pozicije i jedan trošak.`);
         if (p.win === 'bocno') out.push('U bočnom kretanju razmak između dva EMA je mali, pa MACD osciluje oko nule i preseci su najčešći, a najmanje informativni.');
         return out;

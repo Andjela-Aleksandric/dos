@@ -30,6 +30,7 @@ void OnTick()
    {
       // postoji pozicija, proveravamo uslov za izlaz
       if(!OrderSelect(ticket, SELECT_BY_TICKET)) { ticket = -1; return; }
+      if(OrderCloseTime() > 0) { ticket = -1; return; } // nalog je već zatvoren, na primer ručno
 
       double profit = OrderProfit();
       if(profit > takeProfit || profit < stopLoss)

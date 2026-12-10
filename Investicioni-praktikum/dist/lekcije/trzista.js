@@ -55,7 +55,7 @@ Object.assign(koraci, {
       ['Uračunajte rizik jaza.', 'Ako posle vesti tržište otvori sa jazom na Bid 1.0840, stop nalog se izvršava po prvoj dostupnoj ceni, pa gubitak iznosi 40 umesto 25 pipsa.']
     ],
     experiment: [
-      'U simulaciji naloga ostavite Buy Stop i spred 2 pipsa bez jaza, pa spustite nivo naloga na +10 pipsa i zapišite bar aktivacije i proklizavanje. Zatim na istom nivou (+10 pipsa) promenite tip naloga na Buy Limit i proverite polje o ispravnom položaju nivoa. Na kraju izaberite Sell Stop na −58 pipsa i uporedite aktivaciju bez jaza i sa uključenim jazom od 25 pipsa naniže na baru 30.'
+      'U simulaciji naloga ostavite Buy Stop i spred 2 pipsa bez jaza, pa spustite nivo naloga na +10 pipsa i zapišite bar aktivacije i proklizavanje. Zatim na istom nivou (+10 pipsa) promenite tip naloga na Buy Limit i proverite polje o ispravnom položaju nivoa. Na kraju izaberite Sell Stop na −58 pipsa i uporedite aktivaciju bez jaza i sa uključenim jazom od 35 pipsa naniže na baru 30.'
     ],
     practice: [
       '**Automatizovana strategija** prati cenu, otvara nalog po zadatom pravilu i zatvara ga na nivou TP ili SL. Prednost automatizacije su disciplina i doslednost, ali stop nalog nikada nije apsolutna garancija cene izvršenja kada nastupi jaz ili kada spred naglo poraste.'
@@ -103,11 +103,11 @@ stepWidgets.nalozi = {
     ['select', 'type', 'Tip naloga', [['bl', 'Buy Limit'], ['bs', 'Buy Stop'], ['sl', 'Sell Limit'], ['ss', 'Sell Stop']], 'bs'],
     ['range', 'level', 'Nivo naloga, pips od početne Bid cene', -60, 60, 2, 20, 'raw'],
     ['range', 'spread', 'Spred, pips', 0.5, 5, 0.5, 2, 'raw'],
-    ['check', 'gap', 'Ubacite jaz od 25 pipsa naniže na baru 30', false]
+    ['check', 'gap', 'Ubacite jaz od 35 pipsa naniže na baru 30', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Putanja cene i nivo naloga"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const rows = pgForexSeries(17, 60, {vol: 0.0007}), pip = 0.0001, base = rows[0][0];
-    if (s.gap) for (let i = 29; i < rows.length; i++) rows[i] = rows[i].map(v => v - 25 * pip);
+    if (s.gap) for (let i = 29; i < rows.length; i++) rows[i] = rows[i].map(v => v - 35 * pip);
     const lvl = base + s.level * pip, sp = s.spread * pip;
     const buy = s.type[0] === 'b', isLimit = s.type[1] === 'l';
     const valid = buy ? (isLimit ? lvl < base + sp : lvl > base + sp) : (isLimit ? lvl > base : lvl < base);
@@ -126,7 +126,7 @@ stepWidgets.nalozi = {
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Početni Bid / Ask', base.toFixed(5) + ' / ' + (base + sp).toFixed(5)], ['Nivo naloga', lvl.toFixed(5)],
       ['Ispravan položaj nivoa?', valid ? 'Da' : 'Ne, izvršio bi se odmah kao tržišni', valid ? 'pos' : 'neg'],
-      ['Aktiviran na baru', at !== null ? String(at + 1) : 'nije aktiviran'], ['Cena izvršenja', fill !== null ? pgFix(fill, 5) : '-'],
+      ['Aktiviran na baru', at !== null ? String(at + 1) : 'nije aktiviran'], ['Cena izvršenja', fill !== null ? fill.toFixed(5) : '-'],
       ['Proklizavanje', fill !== null ? pgFix(slip, 1) + ' pips' : '-', slip > 0.05 ? 'neg' : '']
     ]) + `<p class="ta-feedback">Nalozi za kupovinu porede se sa Ask cenom (Bid + spred), a nalozi za prodaju sa Bid cenom. Ako bar otvori preko zadatog nivoa, odnosno sa jazom, nalog se izvršava po ceni otvaranja, a ne po zadatom nivou, a razlika između te dve cene naziva se proklizavanje.</p>`;
   })

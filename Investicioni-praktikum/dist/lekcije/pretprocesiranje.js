@@ -479,7 +479,7 @@ stepWidgets.outlieriSpy = {
       ['Posle winsorizacije', p ? pgFix(Math.min(...xw), 2) + '% / ' + pgFix(Math.max(...xw), 2) + '%' : 'bez izmene'],
       ['Std pre / posle', pgFix(sd, 2) + '% / ' + pgFix(pgStd(xw), 2) + '%'],
       ['Spljoštenost pre / posle', pgFix(kurt(x), 1) + ' / ' + pgFix(kurt(xw), 1)]
-    ]) + `<p class="ta-feedback">${s.w === 'sve' ? 'Na celom periodu obična standardna devijacija je znatno veća od otporne, jer su ekstremni dani povećali sami sebi granicu. Zato obični z-skor označi najmanje dana, otporni mnogo više, a IQR pravilo najviše.' : s.w === 'krah' ? 'U kraju od 23 dana nema prave sredine i skoro svi dani su veliki, pa ekstremi više nisu retki. Prag izveden iz samog uzorka označava gotovo nijedan dan, jer su svi dani veliki, pa pravilo koje pretpostavlja mirnu većinu ovde nema smisla.' : 'Pravila koja računaju prag iz samog uzorka drugačije se ponašaju u svakom režimu, pa isti prag na mirnoj godini i na krizi označava različite dane.'} Winsorizacija smanjuje spljoštenost i volatilnost, ali briše upravo informaciju o najvećim gubicima, pa se ne primenjuje kada se meri rizik.</p>`;
+    ]) + `<p class="ta-feedback">${s.w === 'sve' ? 'Na celom periodu obična standardna devijacija je znatno veća od otporne, jer su ekstremni dani povećali sami sebi granicu. Zato obični z-skor označi najmanje dana, otporni mnogo više, a IQR pravilo najviše.' : s.w === 'krah' ? 'U krahu od 23 dana nema prave sredine i skoro svi dani su veliki, pa ekstremi više nisu retki. Prag izveden iz samog uzorka označava gotovo nijedan dan, jer su svi dani veliki, pa pravilo koje pretpostavlja mirnu većinu ovde nema smisla.' : 'Pravila koja računaju prag iz samog uzorka drugačije se ponašaju u svakom režimu, pa isti prag na mirnoj godini i na krizi označava različite dane.'} Winsorizacija smanjuje spljoštenost i volatilnost, ali briše upravo informaciju o najvećim gubicima, pa se ne primenjuje kada se meri rizik.</p>`;
   })
 };
 
@@ -762,7 +762,7 @@ stepWidgets.pcaOhlcv = {
     ]);
     dodaj('p3-outlieri', 'guided', [
       ['Primenite tri metode na SPY.', 'Na celom periodu običan z-skor označi 32 dana, otporni 129, a IQR pravilo 160, od 2242 dana. Otporna standardna devijacija 0.70% manja je od obične 1.13%.'],
-      ['Pogledajte mirnu i krizu godinu.', 'U mirnoj 2017. standardna devijacija je 0.42%, a ekstremni dani su relativno retki. U kraju od 23 dana 2020. standardna devijacija je 4.83%, jer su gotovo svi dani veliki, pa pravilo sa pragom iz uzorka skoro ništa ne označava.'],
+      ['Pogledajte mirnu i kriznu godinu.', 'U mirnoj 2017. standardna devijacija je 0.42%, a ekstremni dani su relativno retki. U krahu od 23 dana 2020. standardna devijacija je 4.83%, jer su gotovo svi dani veliki, pa pravilo sa pragom iz uzorka skoro ništa ne označava.'],
       ['Winsorizujte i uporedite.', 'Posle 1. i 99. percentila najgori dan SPY pada sa −10.94% na −3.28%, a spljoštenost sa 13.4 na 1.7. Za model prinosa to može da pomogne, a za VaR bi bilo pogrešno.']
     ]);
     ot.experiment.push('U drugoj simulaciji izaberite ceo period i uporedite broj označenih dana za tri metode. Pređite na krizu 2020. i primetite da se broj označenih dana ruši. Zatim promenite winsorizaciju na 5. i 95. percentil i pratite spljoštenost.');

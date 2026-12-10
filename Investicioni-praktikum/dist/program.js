@@ -80,7 +80,7 @@ function pgAcf(xs, maxLag) {
     return s / d;
   });
 }
-const pgFix = (v, d = 2) => Number.isFinite(v) ? num(Math.round(v * 10 ** d) / 10 ** d) : '-';
+const pgFix = (v, d = 2) => Number.isFinite(v) ? num(Math.round(v * 10 ** d) / 10 ** d + 0) : '-';
 const pgPct = (v, d = 2) => Number.isFinite(v) ? pgFix(v * 100, d) + '%' : '-';
 
 /* Simulirana serija sveća sličnih valutnom paru (cena oko 1,10, pip = 0,0001). */

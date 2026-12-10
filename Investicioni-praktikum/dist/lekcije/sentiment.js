@@ -34,7 +34,7 @@ stepWidgets.sentiment = {
   render: key => pgShell(key, 'Anketa sentimenta i kontrarijansko tumačenje', 'analiza sentimenta', [
     ['range', 'bull', 'Optimisti (bull), %', 10, 70, 1, 52, 'raw'],
     ['range', 'bear', 'Pesimisti (bear), %', 10, 70, 1, 22, 'raw'],
-    ['range', 'pc', 'Put/call odnos', 0.4, 1.6, 0.05, 0.62, 'raw'],
+    ['range', 'pc', 'Put/call odnos', 0.4, 1.6, 0.01, 0.62, 'raw'],
     ['range', 'vol', 'Indeks implicitne volatilnosti', 10, 60, 1, 13, 'raw']
   ], `<canvas class="ta-canvas" data-c aria-label="Z-skorovi pokazatelja sentimenta"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {

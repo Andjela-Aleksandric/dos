@@ -1,4 +1,5 @@
 /* Sadržaj lekcije koji se učitava tek kad se ona otvori: dopune, slučajevi iz prakse, primeri i beleške. */
+const oblikBroja = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && ![12, 13, 14].includes(n % 100) ? b : c;
 Object.assign(koraci, {
   'p7-anatomija': {
     theory: [
@@ -422,7 +423,7 @@ stepWidgets.swing = {
     const kandidat = Array.from({length: k}, (_, j) => t - j).find(i => i > 0 && c[i] === Math.max(...c.slice(Math.max(0, i - k), t + 1)));
     root.querySelector('[data-f]').textContent = (kandidat !== undefined
       ? `Sveća ${kandidat + 1} je za sada najviša, ali još nije vrh, jer pravilo traži ${k} ${k === 1 ? 'nižu sveću' : 'niže sveće'} posle nje. `
-      : '') + `Sa k = ${k} pravilo je pronašlo ${vrhovi.length} vrhova i ${dna.length} dna. Manje k pronalazi i sitna kolebanja, a veće k vidi samo glavne talase, ali ih potvrđuje kasnije.`;
+      : '') + `Sa k = ${k} pravilo je pronašlo ${vrhovi.length} ${oblikBroja(vrhovi.length, 'vrh', 'vrha', 'vrhova')} i ${dna.length} ${oblikBroja(dna.length, 'dno', 'dna', 'dna')}. Manje k pronalazi i sitna kolebanja, a veće k vidi samo glavne talase, ali ih potvrđuje kasnije.`;
   })
 };
 

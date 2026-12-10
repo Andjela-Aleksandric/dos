@@ -1,5 +1,14 @@
 /* Formule zapisane kao na papiru (KaTeX), ključ je običan zapis formule iz lekcije */
 window.formuleTex = {
+"ulaz kada RSI < 30,  izlaz kada RSI > 70": "\\begin{gathered}\\text{ulaz kada RSI}<30\\\\ \\text{izlaz kada RSI}>70\\end{gathered}",
+"S = EMA₉(MACD)": "S=\\text{EMA}_9(\\text{MACD})",
+"signal(t) = 1 ako MACD > S, inače 0": "\\begin{gathered}\\text{signal}(t)=1\\ \\text{ako MACD}>S\\\\ \\text{inače}\\ 0\\end{gathered}",
+"D = SMAₙ(C) − k · σₙ(C)": "D=\\text{SMA}_n(C)-k\\cdot\\sigma_n(C)",
+"ulaz kada C < D,  izlaz kada C > SMAₙ(C)": "\\begin{gathered}\\text{ulaz kada }C<D\\\\ \\text{izlaz kada }C>\\text{SMA}_n(C)\\end{gathered}",
+"σ = s₂₀(r) · √252": "\\sigma=s_{20}(r)\\cdot\\sqrt{252}",
+"C > SMA₂₀₀  ∧  RSI < 45  ∧  σ < 25%": "C>\\text{SMA}_{200}\\;\\wedge\\;\\text{RSI}<45\\;\\wedge\\;\\sigma<25\\%",
+"RSI > 65  ∨  σ > 25%": "\\text{RSI}>65\\;\\vee\\;\\sigma>25\\%",
+"θ* = argmax Ŝ(θ; trening)": "\\theta^*=\\arg\\max_\\theta\\hat S(\\theta;\\text{trening})",
 "S ∈ {RAVNO, KUPOVINA, PRODAJA}": "\\begin{gathered}S\\in\\{\\text{RAVNO},\\\\ \\text{KUPOVINA},\\ \\text{PRODAJA}\\}\\end{gathered}",
 "BUY ⇔ Open₀ ≥ Open₁ + d·pip,  SELL ⇔ Open₀ ≤ Open₁ − d·pip": "\\text{BUY}\\Leftrightarrow \\text{Open}_0\\ge \\text{Open}_1+d\\cdot\\text{pip},\\quad \\text{SELL}\\Leftrightarrow \\text{Open}_0\\le \\text{Open}_1-d\\cdot\\text{pip}",
 "BUY ⇔ doji(bar 1) ∧ silazni(barovi 2, 3, 4) ∧ Open₀ ≥ Open₁ + d·pip": "\\text{BUY}\\Leftrightarrow \\text{doji(bar 1)}\\wedge \\text{silazni(barovi 2, 3, 4)}\\wedge \\text{Open}_0\\ge\\text{Open}_1+d\\cdot\\text{pip}",

@@ -83,7 +83,7 @@ stepWidgets.optimizacija2d = {
       const profitable = grid.flat().filter(c => c.train.net > 0).length;
       r.querySelector('[data-f]').textContent = revealed
         ? 'Test je otkriven za unapred zamrznutu kombinaciju. Ako je pad rezultata sa optimizacionog na test period veliki, izbor je verovatno prilagođen šumu. Za novi izbor promenite n ili x, imajući na umu da je ovaj test period time već iskorišćen.'
-        : `${profitable} od 81 kombinacija je profitabilno na optimizacionom periodu. Kada isprobamo mnogo kombinacija, najbolja će izgledati dobro i slučajno. Birajte polje okruženo dobrim susedima (stabilan plato), a ne izolovan vrh.`;
+        : `Na optimizacionom periodu profitabilno je ${profitable} od 81 kombinacije. Kada isprobamo mnogo kombinacija, najbolja će izgledati dobro i slučajno. Birajte polje okruženo dobrim susedima, a ne izolovan vrh.`;
     });
     root.querySelector('[data-reveal]').addEventListener('click', e => {
       revealed = !revealed; e.currentTarget.textContent = revealed ? 'Novi izbor (sakrijte test)' : 'Zamrznite izbor i pokrenite test';
@@ -388,7 +388,7 @@ stepWidgets.pocetneStrategije = {
       ['Prosek Šarpa na testu, cela mreža', fmt(S.prosekTest)],
       ['Walk-forward Šarp', fmt(S.wf[1]) + ' naspram ' + fmt(D.wfBh[1]) + ' za Kupi i drži']
     ]);
-    root.querySelector('[data-f]').textContent = `Mreža ima ${S.nKomb} kombinacija. Polje koje je trening izabrao na testu daje ${fmt(S.najboljiTest)}, a prosek cele mreže je ${fmt(S.prosekTest)}. Korelacija rangova između treninga i testa iznosi ${fmt(S.rho)}, pa trening ${S.rho < 0.2 ? 'slabo ili nikako' : 'donekle'} najavljuje test.`;
+    root.querySelector('[data-f]').textContent = `Mreža ima ${S.nKomb} ${S.nKomb % 10 >= 2 && S.nKomb % 10 <= 4 && ![12, 13, 14].includes(S.nKomb % 100) ? 'kombinacije' : 'kombinacija'}. Polje koje je trening izabrao na testu daje ${fmt(S.najboljiTest)}, a prosek cele mreže je ${fmt(S.prosekTest)}. Korelacija rangova između treninga i testa iznosi ${fmt(S.rho)}, pa trening ${S.rho < 0.2 ? 'slabo ili nikako' : 'donekle'} najavljuje test.`;
   })
 };
 
@@ -440,7 +440,7 @@ const pocDef = {
       ];
     },
     tekst(c, s, t, ind, sig) {
-      return `Dan ${t + 1}. MACD ${pocF(ind.macd[t])}, signalna linija ${pocF(ind.lin[t])}. MACD je ${ind.macd[t] > ind.lin[t] ? 'iznad' : 'ispod ili jednak'} signalne linije, pa je signal ${sig[t]}.`;
+      return `Dan ${t + 1}. MACD ${pocF(ind.macd[t])}, signalna linija ${pocF(ind.lin[t])}. MACD ${ind.macd[t] > ind.lin[t] ? 'je iznad signalne linije' : 'nije iznad signalne linije'}, pa je signal ${sig[t]}.`;
     }
   },
   s4: {
