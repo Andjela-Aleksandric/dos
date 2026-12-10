@@ -1017,3 +1017,16 @@ html{scroll-padding-top:92px}
   .pr-red{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin:10px 0}
   .pr-ime{grid-column:1}.pr-broj{grid-column:2;grid-row:1}.pr-traka{grid-column:1/-1;grid-row:2;height:14px}
 }
+
+/* Isticanje koraka pri prelasku mišem */
+.pr-koraci>li{padding-bottom:16px;margin-bottom:8px;border-radius:8px;transition:background-color .18s,box-shadow .18s}
+.pr-koraci>li:not(:last-child)::after{bottom:-4px}
+.pr-koraci>li::before{transition:background-color .18s,color .18s,transform .18s}
+.pr-graf{transition:border-color .18s}
+.pg-guided li{border-radius:6px;transition:background-color .18s,box-shadow .18s}
+@media (hover:hover){
+  .pr-koraci>li:hover,.pg-guided li:hover{background:var(--povrsina);box-shadow:0 0 0 8px var(--povrsina)}
+  .pr-koraci>li:hover::before{background:var(--zelena-2);border-color:var(--zelena-2);color:var(--list);transform:scale(1.12)}
+  .pr-koraci>li:hover .pr-graf{border-color:var(--zelena-2);background:var(--list)}
+}
+@media (prefers-reduced-motion:reduce){.pr-koraci>li,.pr-koraci>li::before,.pr-graf,.pg-guided li{transition:none}.pr-koraci>li:hover::before{transform:none}}

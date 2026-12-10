@@ -13,8 +13,8 @@ const lazyLk = (part, ime = 'lekcijaBacktest') => ({render: key => window[ime][p
 
 function combinedLesson(id,title,intro,sections,project) {
   const references = {
-    svece:[nisonReading,kdReading],indikatori:[nisonReading,kdReading],
-    backtest:[kdReading],optimizacija:[kdReading],rizik:[kdReading]
+    svece:[SUPPORT,HEADSHOULDERS],
+    backtest:[OVERFIT,SNOOP],optimizacija:[DEFLATED,OVERFIT]
   };
   const refs=[...new Map([...sections.flatMap(item=>item.refs),...(references[id]||[])].map(ref=>[ref[1],ref])).values()];
   return {id,title,intro,sections,refs,project};
@@ -69,7 +69,7 @@ const course = [
 
   combinedLesson('sentiment','Sentiment i ponašanje investitora',
     'Kako se meri raspoloženje tržišta, kada ga tumačimo suprotno („kontrarijanski“) i koje nas kognitivne pristrasnosti same navode na loše odluke.',[
-    sentimentStep, {...sentimentChapter,sourceKey:'sentiment',refs:[['Sentiment',kdPreview+'ch07.html']]},
+    sentimentStep, {...sentimentChapter,sourceKey:'sentiment',refs:[]},
     originalChapter('3-3/c1'), originalChapter('3-3/c3')
   ], 'Sastavite indeks sentimenta od tri pokazatelja i opišite kako biste ga koristili kao filter za trgovanje, uz dnevnik odluka u kome beležite sopstvene pristrasnosti.'),
 
