@@ -807,3 +807,63 @@ Object.assign(koraci, {
   };
 })();
 
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  '2-1/c1': [
+    ['Swing vrh i swing dno', 'p0', 'f0'],
+    ['Kada tačka postaje poznata', 'p1', 'f1'],
+    ['Struktura trenda', 'p2', 'f2 f3'],
+    ['Vremenski okvir', 'p3'],
+    ['Logaritamska osa', 'p4'],
+    ['Primena', 'p5']
+  ],
+  '2-1/c2': [
+    ['Podrška i otpor', 'p0 p1'],
+    ['Proboj i lažni proboj', 'p2', 'f0 f1'],
+    ['Obim kao dodatna provera', 'p3', 'f2'],
+    ['Zamena uloga nivoa', 'p4 p5']
+  ],
+  'p7-anatomija': [
+    ['Četiri cene jedne sveće', 'p0'],
+    ['Telo, senke i raspon', 'p1', 'f0 f1 f2', 'p2'],
+    ['Doji', 'p3', 'f3', 'o0'],
+    ['Marubozu', 'p4'],
+    ['Hammer i srodni oblici', 'p5', 'f4'],
+    ['Sveća nije gotov signal', 'p6']
+  ],
+  '2-3/c2': [
+    ['Engulfing', 'p0', 'f0'],
+    ['Srodni obrasci', 'p1', 'f1 f2', 'p2'],
+    ['Potvrda i njena cena', 'p3', 'f3 f4'],
+    ['Obrasci na deviznom tržištu', 'p4 p5']
+  ],
+  '2-3/c3': [
+    ['Dvostruki vrh i dvostruko dno', 'p0 p1', 'f1'],
+    ['Glava i ramena', 'p2'],
+    ['Zadata sličnost vrhova', 'p3', 'f0'],
+    ['Plan iz formacije', 'p4', 'f2 f3'],
+    ['Srodne figure i provera', 'p5 p6']
+  ],
+  '2-5/c1': [
+    ['Tri faze preokreta', 'p0', 'f0'],
+    ['Pravila za prepoznavanje sveća', 'p1', 'f1'],
+    ['Potvrda i poništenje', 'p2', 'f2 f3'],
+    ['Beleženje ishoda', 'p3 p4']
+  ],
+  'p7-skener': [
+    ['Šta radi skener', 'p0', 'p1', 'f0'],
+    ['Ishod i osnova za poređenje', 'p2', 'f1'],
+    ['Koliko je prosek pouzdan', 'p3', 'f2 f3'],
+    ['Zamke pri proveri', 'p4 p5']
+  ],
+  'p7-vise-sveca': [
+    ['Zvezda', 'p0', 'f0'],
+    ['Morning star i evening star', 'p1 p2', 'f1', 'p3'],
+    ['Tri vojnika i tri vrane', 'p4'],
+    ['Tweezers', 'p5'],
+    ['Prozor', 'p6', 'f2 f3'],
+    ['Metode od tri sveće', 'p7', 'f4'],
+    ['Pregled obrazaca', 'o0', 'p8 p9']
+  ]
+});

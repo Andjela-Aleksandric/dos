@@ -467,3 +467,43 @@ Object.assign(koraci, {
     ]
   }
 });
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  'termin-4': [
+    ['Hipoteza i strategija', 'p0'],
+    ['Signal i ishod', 'p1', 'f0 f1'],
+    ['Koliko je razlika pouzdana', 'p2', 'f2'],
+    ['Od signala do pozicije', 'p3'],
+    ['Trošak čestih promena', 'p4', 'f3 f4', 'p5']
+  ],
+  '2-5/c3': [
+    ['Zapisano pravilo', 'p0'],
+    ['Stanje i događaj', 'p1'],
+    ['Pet pitanja koja pravilo mora da reši', 'p2', 'f0 f1 f2'],
+    ['Filteri', 'p3'],
+    ['Razvojni i test period', 'p4'],
+    ['Poređenje sa strategijom kupi i drži', 'p5', 'f3 f4']
+  ],
+  'termin-11': [
+    ['Stanje pozicije', 'p0', 'f0', 'p1'],
+    ['Pomeranje za jedan dan i trošak', 'p2', 'f1 f2'],
+    ['Četiri pravila koja poredimo', 'p3', 'f3 f4'],
+    ['Pretpostavke testa', 'p4']
+  ],
+  'p11-merila': [
+    ['Prinos, volatilnost i Šarpov racio', 'p0', 'f0 f1'],
+    ['Najveći pad', 'p1', 'f2 f3'],
+    ['Pokazatelji po nalozima', 'p2', 'f4 f5', 'p3'],
+    ['Da li je razlika stvarna', 'p4', 'f6', 'p5'],
+    ['Šta se navodi uz rezultat', 'p6']
+  ],
+  'v4-statistika': [
+    ['Podaci i pozicija', 'p0', 'f0 f1'],
+    ['Merila', 'p1', 'f2'],
+    ['Osnova za poređenje', 'p2'],
+    ['Pravila na jednom sredstvu', 'p3', 'f3 f4'],
+    ['Pravila na više sredstava', 'p4', 'f5'],
+    ['Kako čitati rezultate', 'p5', 'o0', 'p6']
+  ]
+});

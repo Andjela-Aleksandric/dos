@@ -30,14 +30,14 @@ Object.assign(koraci, {
   'p3-outlieri': {
     theory: [
       "Ekstremna vrednost može biti **greška unosa** (cena 1085 umesto 1.085), retka tržišna pojava ili stvarna promena režima. U finansijama je ekstremni dan često najvažniji podatak za procenu rizika, pa je slepo brisanje svih outliera ozbiljna metodološka greška.",
-      "Univarijantne metode posmatraju svaki atribut zasebno. Po **IQR pravilu** ekstremom se označavaju vrednosti izvan ograda Q₁ − k·IQR i Q₃ + k·IQR (najčešće k = 1.5). Klasični z-skor poredi |z| sa pragom poput 3, ali je osetljiv na nenormalnost i na efekat maskiranja, jer više ekstremnih tačaka povećava standardnu devijaciju s i skriva jedna drugu. Robusni z-skor zasnovan na medijani i MAD ostaje znatno stabilniji.",
+      "Univarijantne metode posmatraju svaki atribut zasebno. Po **IQR pravilu** ekstremom se označavaju vrednosti izvan ograda Q₁ − k·IQR i Q₃ + k·IQR (najčešće k = 1.5). Klasični z-skor poredi |z| sa pragom poput 3, ali je osetljiv na nenormalnost i na efekat maskiranja, jer više ekstremnih tačaka povećava standardnu devijaciju s i skriva jedna drugu. Otporni z-skor zasnovan na medijani i MAD ostaje znatno stabilniji.",
       "Postupak rada sa ekstremima ima **četiri koraka**, najpre detekcija pomoću IQR pravila, z-skora i grafikona, zatim provera u izvoru podataka i kontekstu, potom odluka da li vrednost ispraviti, zadržati ili transformisati, i na kraju dokumentovanje pravila i njegovog uticaja.",
       "**Potvrđenu grešku ispravljamo iz izvora**, stvaran događaj zadržavamo u proceni rizika, a kod modela osetljivih na repove možemo primeniti winsorizaciju kojom vrednosti izvan granica spuštamo na same granice bez smanjenja veličine uzorka."
     ],
     formulas: [
       ['IQR ograde', '[Q₁ − 1.5 · IQR,  Q₃ + 1.5 · IQR]'],
       ['Z-skor', 'z = (x − x̄) / s'],
-      ['Robusni z (MAD)', 'z* = 0.6745 · (x − medijana) / MAD,  |z*| > 3.5', 'MAD = medijana |xᵢ − medijana|'],
+      ['Otporni z (MAD)', 'z* = 0.6745 · (x − medijana) / MAD,  |z*| > 3.5', 'MAD = medijana |xᵢ − medijana|'],
       ['Winsorizacija', 'x̃ᵢ = min(max(xᵢ, donja), gornja)', 'granice se uvek uče na trening skupu']
     ],
     exampleIntro: [
@@ -46,11 +46,11 @@ Object.assign(koraci, {
     guided: [
       ['Proverite IQR ograde.', 'Kvartili iznose Q₁ = 21 i Q₃ = 24, pa je IQR = 3, a gornja ograda 24 + 4.5 = 28.5, čime je vrednost 52 jasno označena.'],
       ['Izračunajte klasični z-skor.', 'Sredina iznosi x̄ = 27.2, a s ≈ 14.0, pa z-skor za 52 iznosi svega 1.77 jer je sam ekstrem naduvao standardnu devijaciju (maskiranje).'],
-      ['Primenite robusni z-skor.', 'Medijana iznosi 21, a MAD = 3, pa z* = 0.6745 · 31 / 3 ≈ 6.97 nedvosmisleno izdvaja vrednost 52.'],
+      ['Primenite otporni z-skor.', 'Medijana iznosi 21, a MAD = 3, pa z* = 0.6745 · 31 / 3 ≈ 6.97 nedvosmisleno izdvaja vrednost 52.'],
       ['Proverite izvor pre odluke.', 'Detekcija daje samo signal za proveru izvora, a tek potom se odlučuje o ispravci, zadržavanju ili winsorizaciji.']
     ],
     experiment: [
-      'Ostavite k = 1.5 i prag |z| = 3, pa povećajte broj ekstremnih tačaka sa 3 na 6 i zapišite koliko tačaka označava IQR, koliko z-skor, a koliko robusni z (eng. Median Absolute Deviation, MAD). Zatim pri 6 ekstremnih tačaka promenite tretman u Winsorizacija na ograde IQR i zabeležite promenu sredine i standardne devijacije s.'
+      'Ostavite k = 1.5 i prag |z| = 3, pa povećajte broj ekstremnih tačaka sa 3 na 6 i zapišite koliko tačaka označava IQR, koliko z-skor, a koliko otporni z (eng. Median Absolute Deviation, MAD). Zatim pri 6 ekstremnih tačaka promenite tretman u Winsorizacija na ograde IQR i zabeležite promenu sredine i standardne devijacije s.'
     ],
     practice: [
       'Kod cenovnih serija svaki nagli skok prvo uporedite sa kalendarom **podela akcija (split)**, isplata dividendi i promena kotacije. Za modele prinosa winsorizacija na trening granicama može ublažiti šum, dok se za procenu rizika (VaR i najveći pad) stvarni ekstremni dani obavezno zadržavaju.'
@@ -59,14 +59,14 @@ Object.assign(koraci, {
   'p3-skaliranje': {
     theory: [
       "Metode osetljive na skalu, kao što su k-NN, SVM, PCA, neuronske mreže i agregacija atributa, zahtevaju da atributi budu na **uporedivoj skali**.",
-      "**Min-maks normalizacija** preslikava vrednosti na [0,1] i čuva relativni raspored, ali je osetljiva na ekstreme. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da trening skup dobija sredinu 0 i standardnu devijaciju 1, dok robusno skaliranje koristi medijanu i IQR.",
+      "**Min-maks normalizacija** preslikava vrednosti na [0,1] i čuva relativni raspored, ali je osetljiva na ekstreme. Standardizacija (z-skor) oduzima sredinu i deli standardnom devijacijom, tako da trening skup dobija sredinu 0 i standardnu devijaciju 1, dok otporno skaliranje koristi medijanu i IQR.",
       "Osnovno metodološko pravilo glasi da se svi parametri transformacije (min, max, μ, σ, medijana, IQR) računaju **isključivo na trening skupu** i nepromenjeni primenjuju na validacioni i test skup. Zbog toga test vrednosti mogu izaći iznad 1 ili ispod 0, što nije greška, već vredna informacija da je nova cena izašla iz istorijskog opsega.",
       "Standardizacija **ne pretvara raspodelu u normalnu**, već samo menja centar i razmeru. Isti princip učenja parametara isključivo na treningu važi i za izbor atributa, popunjavanje medijanom i svaku drugu pripremu podataka."
     ],
     formulas: [
       ['Min-maks', 'x′ = (x − xₘᵢₙ) / (xₘₐₓ − xₘᵢₙ)', 'xₘᵢₙ i xₘₐₓ samo iz treninga'],
       ['Standardizacija', 'z = (x − μ) / σ', 'μ i σ samo iz treninga'],
-      ['Robusno skaliranje', 'x′ = (x − medijana) / IQR', 'otpornije na ekstremne vrednosti']
+      ['Otporno skaliranje', 'x′ = (x − medijana) / IQR', 'otpornije na ekstremne vrednosti']
     ],
     note: 'Tvrdnja da skalirane vrednosti imaju sredinu 0 i devijaciju 1 važi samo na trening skupu na kome su μ i σ izračunati. Na test skupu te veličine po pravilu odstupaju.',
     exampleIntro: ['Raspon cena na trening skupu je od 80 do 120, a u test periodu pojavljuje se cena 130.'],
@@ -167,7 +167,7 @@ stepWidgets.nedostajuci = {
 /* P3 · Skaliranje bez curenja */
 stepWidgets.skaliranje = {
   render: key => pgShell(key, 'Normalizacija i standardizacija na treningu i testu', 'skaliranje', [
-    ['select', 'method', 'Transformacija', [['mm', 'Min-maks na [0,1]'], ['mm19', 'Min-maks na [0.1; 0.9]'], ['z', 'Z-skor (standardizacija)'], ['robust', 'Robusno (medijana i IQR)'], ['max', 'Deljenje maksimumom']], 'mm'],
+    ['select', 'method', 'Transformacija', [['mm', 'Min-maks na [0,1]'], ['mm19', 'Min-maks na [0.1,0.9]'], ['z', 'Z-skor (standardizacija)'], ['robust', 'Medijana i IQR'], ['max', 'Deljenje maksimumom']], 'mm'],
     ['range', 'split', 'Kraj trening perioda (dan)', 60, 160, 5, 120, 'raw'],
     ['check', 'leak', 'Parametri izračunati na celoj seriji (pogrešno)', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Skalirana serija"></canvas>
@@ -186,14 +186,14 @@ stepWidgets.skaliranje = {
       ['Parametri iz', s.leak ? 'cele serije (curenje!)' : 'samo treninga', s.leak ? 'neg' : 'pos'],
       ['min / max', pgFix(mn, 1) + ' / ' + pgFix(mx, 1)], ['μ / σ', pgFix(m, 1) + ' / ' + pgFix(sd, 1)],
       ['Max skalirano u testu', pgFix(Math.max(...test), 2)],
-      [s.method === 'z' || s.method === 'robust' ? 'Test tačaka |z| > 3' : s.method === 'mm19' ? 'Test tačaka izvan [0.1; 0.9]' : 'Test tačaka izvan [0,1]', String(outside)]
+      [s.method === 'z' || s.method === 'robust' ? 'Test tačaka |z| > 3' : s.method === 'mm19' ? 'Test tačaka izvan [0.1,0.9]' : 'Test tačaka izvan [0,1]', String(outside)]
     ]) + `<p class="ta-feedback">${s.leak ? 'Kada min, max, μ i σ računamo na celoj seriji, trening unapred poznaje buduće ekstreme, pa test izgleda uredno ograničen, a model dobija informaciju koju u realnom vremenu ne bi imao.' : 'Parametre učimo samo na treningu i istu formulu primenjujemo na test. Ako cena u testu nadmaši raniji maksimum, skalirana vrednost prelazi 1, što je ispravan signal da smo izvan iskustva modela, a ne greška.'} Kod rastućih serija cena bolje je skalirati prinose nego nivoe.</p>`;
   })
 };
 
 /* P3 · Detekcija i tretman outliera */
 stepWidgets.outlieri = {
-  render: key => pgShell(key, 'IQR, z-skor i robusni z (MAD)', 'ekstremne vrednosti', [
+  render: key => pgShell(key, 'IQR, z-skor i otporni z (MAD)', 'ekstremne vrednosti', [
     ['range', 'k', 'IQR množilac k', 1, 3, 0.25, 1.5, 'raw'],
     ['range', 'zt', 'Prag |z|', 2, 4, 0.25, 3, 'raw'],
     ['range', 'ext', 'Broj ekstremnih tačaka', 0, 8, 1, 3, 'raw'],
@@ -210,7 +210,7 @@ stepWidgets.outlieri = {
     pgChart(root.querySelector('[data-c]'), {height: 260, n: xs.length, panels: [{label: 'Vrednost', hlines: [{y: lo, color: pgPalette.a}, {y: hi, color: pgPalette.a}],
       markers: xs.map((x, i) => ({i, y: x, type: 'dot', color: fI[i] ? pgPalette.down : '#9cc3de', r: fI[i] ? 5 : 3.5}))}]});
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['IQR označava', String(fI.filter(Boolean).length)], ['z-skor označava', String(fZ.filter(Boolean).length)], ['Robusni z (MAD) označava', String(fM.filter(Boolean).length)],
+      ['IQR označava', String(fI.filter(Boolean).length)], ['z-skor označava', String(fZ.filter(Boolean).length)], ['Otporni z (MAD) označava', String(fM.filter(Boolean).length)],
       ['Sredina pre / posle', pgFix(m, 2) + ' / ' + pgFix(pgMean(treated), 2)], ['s pre / posle', pgFix(sd, 2) + ' / ' + pgFix(pgStd(treated), 2)]
     ]) + `<p class="ta-feedback">Z-skor koristi sredinu i standardnu devijaciju koje su i same pod uticajem ekstrema, pa dolazi do efekta maskiranja kod koga s raste sa brojem outliera, a z-skor ih sve teže otkriva. Medijana i MAD, nasuprot tome, ostaju stabilni. Označena vrednost je signal da treba proveriti izvor podataka, a ne dokaz greške.</p>`;
   })
@@ -277,12 +277,12 @@ Object.assign(dopuna, {
         'Sredina je zbog ekstrema pomerena na oko 13, a standardna devijacija naduvana na oko 9.',
         'Z-skor za 40 iznosi (40 − 13) / 9 ≈ 3, pa je jedva na granici, dok za 42 iznosi oko 3.2.',
         'Da je postojala samo jedna ekstremna vrednost, njen z-skor bio bi veći od 4, pa druga ekstremna tačka delimično maskira prvu.',
-        'Medijana iznosi 10, a MAD oko 1, pa robusni z-skor za 40 iznosi približno 20 i jasno izdvaja obe tačke.'
+        'Medijana iznosi 10, a MAD oko 1, pa otporni z-skor za 40 iznosi približno 20 i jasno izdvaja obe tačke.'
       ],
-      zakljucak: 'Kada postoji više ekstremnih vrednosti, oslonite se na IQR pravilo ili robusni z-skor zasnovan na medijani i MAD.'
+      zakljucak: 'Kada postoji više ekstremnih vrednosti, oslonite se na IQR pravilo ili otporni z-skor zasnovan na medijani i MAD.'
     },
     citanje: [
-      'Grafikon prikazuje tačke uzorka, označene ekstreme po IQR pravilu i gornju i donju ogradu, dok brojači ispod porede IQR, z-skor i robusni z (MAD).',
+      'Grafikon prikazuje tačke uzorka, označene ekstreme po IQR pravilu i gornju i donju ogradu, dok brojači ispod porede IQR, z-skor i otporni z (MAD).',
       'Povećavajte broj ekstremnih tačaka i pratite kako klasični z-skor usled maskiranja otkriva sve manji udeo ekstrema.',
       'Promenite tretman u winsorizaciju i uporedite promenu sredine i standardne devijacije bez brisanja opažanja.'
     ]
@@ -451,10 +451,10 @@ stepWidgets.popuneSpy = {
 /* P3 · Ekstremni dani SPY, tri metode detekcije i winsorizacija */
 stepWidgets.outlieriSpy = {
   render: key => pgShell(key, 'Tri metode detekcije na dnevnim prinosima SPY', 'ekstremne vrednosti', [
-    ['select', 'w', 'Period', [['sve', 'Ceo period, 2016 do 2024'], ['mirno', 'Mirna 2017. godina'], ['krah', 'Krah, 19. februar do 23. marta 2020'], ['medved', 'Medvedje tržište 2022']], 'sve'],
+    ['select', 'w', 'Period', [['sve', 'Ceo period, 2016 do 2024'], ['mirno', 'Mirna 2017. godina'], ['krah', 'Krah, 19. februar do 23. marta 2020'], ['medved', 'Pad tržišta 2022']], 'sve'],
     ['select', 'wins', 'Winsorizacija', [[0.01, 'Na 1. i 99. percentil'], [0.05, 'Na 5. i 95. percentil'], [0, 'Bez winsorizacije']], 0.01]
   ], `<canvas class="ta-canvas" data-c aria-label="Dnevni prinosi SPY i označeni ekstremi"></canvas>
-     ${pgLegend([['Označio i obični z-skor', pgPalette.down], ['Samo robusni z ili IQR', pgPalette.b], ['Ostali dani', '#9cc3de']])}<div class="ta-readout" data-read></div>`),
+     ${pgLegend([['Označio i obični z-skor', pgPalette.down], ['Samo otporni z ili IQR', pgPalette.b], ['Ostali dani', '#9cc3de']])}<div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const W = (window.prinosiSpy || {}).prozori;
     const w = W && W.find(x => x.id === s.w);
@@ -473,13 +473,13 @@ stepWidgets.outlieriSpy = {
       panels: [{label: 'Dnevni prinos, %', fmt: v => pgFix(v, 1), lines: [{values: x, color: '#9cc3de', width: 1}], markers,
         hlines: [{y: m + 3 * sd, color: pgPalette.down}, {y: m - 3 * sd, color: pgPalette.down}, {y: hi, color: pgPalette.a}, {y: lo, color: pgPalette.a}]}]});
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Dana u uzorku', String(n)], ['Std, običan', pgFix(sd, 2) + '%'], ['Robusna std, 1.4826 · MAD', pgFix(rsd, 2) + '%'],
-      ['|z| > 3', String(cnt(fz))], ['|robusni z| > 3', String(cnt(fr))], ['IQR pravilo', String(cnt(fi))],
+      ['Dana u uzorku', String(n)], ['Std, običan', pgFix(sd, 2) + '%'], ['Otporna std, 1.4826 · MAD', pgFix(rsd, 2) + '%'],
+      ['|z| > 3', String(cnt(fz))], ['|otporni z| > 3', String(cnt(fr))], ['IQR pravilo', String(cnt(fi))],
       ['Najmanji / najveći dan', pgFix(Math.min(...x), 2) + '% / ' + pgFix(Math.max(...x), 2) + '%'],
       ['Posle winsorizacije', p ? pgFix(Math.min(...xw), 2) + '% / ' + pgFix(Math.max(...xw), 2) + '%' : 'bez izmene'],
       ['Std pre / posle', pgFix(sd, 2) + '% / ' + pgFix(pgStd(xw), 2) + '%'],
       ['Spljoštenost pre / posle', pgFix(kurt(x), 1) + ' / ' + pgFix(kurt(xw), 1)]
-    ]) + `<p class="ta-feedback">${s.w === 'sve' ? 'Na celom periodu obična standardna devijacija je znatno veća od robusne, jer su ekstremni dani povećali sami sebi granicu. Zato obični z-skor označi najmanje dana, robusni mnogo više, a IQR pravilo najviše.' : s.w === 'krah' ? 'U kraju od 23 dana nema prave sredine i skoro svi dani su veliki, pa ekstremi više nisu retki. Prag izveden iz samog uzorka označava gotovo nijedan dan, jer su svi dani veliki, pa pravilo koje pretpostavlja mirnu većinu ovde nema smisla.' : 'Pravila koja računaju prag iz samog uzorka drugačije se ponašaju u svakom režimu, pa isti prag na mirnoj godini i na krizi označava različite dane.'} Winsorizacija smanjuje spljoštenost i volatilnost, ali briše upravo informaciju o najvećim gubicima, pa se ne primenjuje kada se meri rizik.</p>`;
+    ]) + `<p class="ta-feedback">${s.w === 'sve' ? 'Na celom periodu obična standardna devijacija je znatno veća od otporne, jer su ekstremni dani povećali sami sebi granicu. Zato obični z-skor označi najmanje dana, otporni mnogo više, a IQR pravilo najviše.' : s.w === 'krah' ? 'U kraju od 23 dana nema prave sredine i skoro svi dani su veliki, pa ekstremi više nisu retki. Prag izveden iz samog uzorka označava gotovo nijedan dan, jer su svi dani veliki, pa pravilo koje pretpostavlja mirnu većinu ovde nema smisla.' : 'Pravila koja računaju prag iz samog uzorka drugačije se ponašaju u svakom režimu, pa isti prag na mirnoj godini i na krizi označava različite dane.'} Winsorizacija smanjuje spljoštenost i volatilnost, ali briše upravo informaciju o najvećim gubicima, pa se ne primenjuje kada se meri rizik.</p>`;
   })
 };
 
@@ -730,9 +730,9 @@ stepWidgets.pcaOhlcv = {
     };
     dodaj('p3-nedostajuci', 'theory', [
       '**Prvo prebrojimo prazna polja** metodom isna().sum(). Tabela ima 3621 red. S&P 500 i NVIDIA imaju po 1126 praznih dana, evro 1037, a Bitcoin nijedan. Berza ne radi vikendom i praznicima, a Bitcoin radi. Matrica nedostajanja prikazuje gde su prazna polja, a na prvih 21 dan crne kolone se ponavljaju na svakih sedam dana, što su vikendi. Prazna polja su kod tri sredstva u istim danima, a Bitcoin je ceo beo.',
-      '**Tri mehanizma nedostajanja** se prepoznaju na primerima iz finansija. Kod MCAR prekid veze pri preuzimanju izgubi nasumične dane. Kod MAR cena akcije nedostaje subotom, što zavisi od dana u nedelji koji znamo, pa su vikendi u našim podacima MAR. Kod MNAR fond prestane da prijavljuje prinose kada posluje loše, jer nedostajanje zavisi od same nedostajuće vrednosti. Ako izbacimo fondove koji su prestali da prijavljuju, ostaju samo uspešni i prosečan prinos izgleda bolje nego što jeste (engl. survivorship bias). Obrazac nedostajanja može biti informativan, pa redove ne uklanjamo automatski.',
+      '**Tri mehanizma nedostajanja** se prepoznaju na primerima iz finansija. Kod MCAR prekid veze pri preuzimanju izgubi nasumične dane. Kod MAR cena akcije nedostaje subotom, što zavisi od dana u nedelji koji znamo, pa su vikendi u našim podacima MAR. Kod MNAR fond prestane da prijavljuje prinose kada posluje loše, jer nedostajanje zavisi od same nedostajuće vrednosti. Ako izbacimo fondove koji su prestali da prijavljuju, ostaju samo uspešni i prosečan prinos izgleda bolje nego što jeste (eng. survivorship bias). Obrazac nedostajanja može biti informativan, pa redove ne uklanjamo automatski.',
       'Za podatke **bez vremenskog redosleda**, na primer ankete i podatke o klijentima, koriste se brisanje (kada nedostaje malo i približno slučajno, uz proveru koliko uzorka gubimo), medijana za brojeve i modus za kategorije, medijana po grupi sličnih (na primer po sektoru, uz oprez od curenja podataka) i napredne metode kao što su k najbližih suseda, iterativna i višestruka imputacija. Kod vremenskih serija moramo da uvažimo redosled, pa za njih važi tabela strategija.',
-      'Kod finansijskih podataka **standard je ffill**. Kada berza ne radi, važi cena sa poslednjeg zatvaranja. Prenos naredne vrednosti i interpolacija koriste buduću cenu, odnosno podatak koji tog dana nismo znali. U modelu koji predviđa to daje lažno dobre rezultate, a to je curenje podataka (engl. data leakage). Model tokom učenja dobije informaciju koju u stvarnoj upotrebi ne bi imao.',
+      'Kod finansijskih podataka **standard je ffill**. Kada berza ne radi, važi cena sa poslednjeg zatvaranja. Prenos naredne vrednosti i interpolacija koriste buduću cenu, odnosno podatak koji tog dana nismo znali. U modelu koji predviđa to daje lažno dobre rezultate, a to je curenje podataka (eng. data leakage). Model tokom učenja dobije informaciju koju u stvarnoj upotrebi ne bi imao.',
       '**Pet načina popunjavanja** poredi se tako što se cene NVIDIA bez praznih dana uzmu, namerno obriše 5% slučajnih dana (eng. Missing Completely At Random, MCAR), prazna mesta se popune i izmeri prosečna greška samo na obrisanim danima. Prosek cele serije greši 22.23 dolara, medijana 19.64, ffill 0.60, bfill 0.48 i interpolacija 0.45. Prosek i medijana greše za desetine dolara, jer je cena 2015. bila ispod 1 dolara, a 2024. preko 100. Tri načina koja koriste susedne dane greše manje od jednog dolara, jer je susedni dan najbolja procena nedostajućeg dana. bfill i interpolacija su malo bolji, ali koriste sledeći dan, pa se za predviđanje ne smeju koristiti. Isti postupak je ovde izveden na SPY.',
       'Kada se četiri sredstva spajaju u jednu tabelu, a Bitcoin trguje svaki dan, postoje **dve mogućnosti**. Dropna izbaci dane kada neko sredstvo ne radi i ostavi 2492 reda. Ffill popuni vikende akcija poslednjom cenom i ostavi svih 3621 red. Dnevna standardna devijacija prinosa S&P 500 posle dropna iznosi 1.125%, a posle ffill 0.934%, i čak 31% dana posle ffill nema promenu. Ffill unosi veštačke dane sa prinosom 0 i zato smanjuje volatilnost. Dropna gubi redove, ali je svaki prinos stvaran. To je razlika od slučaja jednog sredstva koje trguje samo radnim danima, gde vikendi nisu praznine i ne popunjavaju se.'
     ]);
@@ -754,17 +754,17 @@ stepWidgets.pcaOhlcv = {
         ['ispraviti', 'potvrđena greška unosa ili merenja, korigovati iz izvora'],
         ['zadržati', 'vrednost je stvarna i važna za problem, na primer krah tržišta kod analize rizika'],
         ['winsorizacija, ograničavanje', 'ograničiti repove po unapred definisanom pravilu'],
-        ['robusni modeli', 'robusne metrike (medijana, MAE), transformacije (logaritam) ili modeli manje osetljivi na ekstreme']
+        ['modeli otporni na ekstreme', 'otporne metrike (medijana, MAE), transformacije (logaritam) ili modeli manje osetljivi na ekstreme']
       ]
     };
     dodaj('p3-outlieri', 'theory', [
-      '**Robusni z-skor** računa se kao (x − medijana) / (1.4826 · MAD). Faktor 1.4826 čini da 1.4826 · MAD za normalnu raspodelu bude uporediv sa standardnom devijacijom, a isto je i 0.6745 · (x − medijana) / MAD, jer je 1 / 1.4826 ≈ 0.6745. Kao prag se koristi 3, a često i 3.5. Medijana i MAD ne reaguju na ekstremne vrednosti.',
-      'Tri metode proveravamo na dnevnim prinosima S&P 500. Obična standardna devijacija je oko 1.12%, a **robusna (1.4826 · MAD) samo oko 0.70%**. Ekstremni dani povećali su standardnu devijaciju, pa su proširili granicu |z| > 3 i delimično sakrili sami sebe, a to je maskiranje. Zato obični z-skor označi oko 36 dana, robusni z-skor oko 137, a IQR pravilo oko 173. Na SPY od 2016. do novembra 2024. (2242 dana) dobija se isti obrazac, 32, 129 i 160 dana, uz običnu devijaciju 1.13% i robusnu 0.70%.',
+      '**Otporni z-skor** računa se kao (x − medijana) / (1.4826 · MAD). Faktor 1.4826 čini da 1.4826 · MAD za normalnu raspodelu bude uporediv sa standardnom devijacijom, a isto je i 0.6745 · (x − medijana) / MAD, jer je 1 / 1.4826 ≈ 0.6745. Kao prag se koristi 3, a često i 3.5. Medijana i MAD ne reaguju na ekstremne vrednosti.',
+      'Tri metode proveravamo na dnevnim prinosima S&P 500. Obična standardna devijacija je oko 1.12%, a **otporna (1.4826 · MAD) samo oko 0.70%**. Ekstremni dani povećali su standardnu devijaciju, pa su proširili granicu |z| > 3 i delimično sakrili sami sebe, a to je maskiranje. Zato obični z-skor označi oko 36 dana, otporni z-skor oko 137, a IQR pravilo oko 173. Na SPY od 2016. do novembra 2024. (2242 dana) dobija se isti obrazac, 32, 129 i 160 dana, uz običnu devijaciju 1.13% i otpornu 0.70%.',
       '**Winsorizacija** za 1. i 99. percentil svaku vrednost ispod 1. percentila postavlja na 1. percentil, a svaku iznad 99. na 99. percentil. U pandas-u to radi clip(lower, upper). Za dnevne prinose Bitcoina granice su −10.2% i 10.7%, najgori dan se spušta sa −37.2% na −10.2%, najbolji sa 25.2% na 10.7%, standardna devijacija sa 3.64% na 3.35%, a spljoštenost sa oko 7.6 na oko 1.9. Na SPY granice su −3.28% i 2.66%, najgori dan se spušta sa −10.94% na −3.28%, standardna devijacija sa 1.13% na 0.98%, a spljoštenost sa 13.4 na 1.7.',
       'Podaci posle winsorizacije postaju lepši za model, ali **gubi se informacija o najvećim gubicima**. Winsorizacija se koristi kada model treba da nauči tipično ponašanje i ekstremi mu smetaju. Za merenje rizika (VaR, najveći pad) ekstremne dane ne diramo.'
     ]);
     dodaj('p3-outlieri', 'guided', [
-      ['Primenite tri metode na SPY.', 'Na celom periodu običan z-skor označi 32 dana, robusni 129, a IQR pravilo 160, od 2242 dana. Robusna standardna devijacija 0.70% manja je od obične 1.13%.'],
+      ['Primenite tri metode na SPY.', 'Na celom periodu običan z-skor označi 32 dana, otporni 129, a IQR pravilo 160, od 2242 dana. Otporna standardna devijacija 0.70% manja je od obične 1.13%.'],
       ['Pogledajte mirnu i krizu godinu.', 'U mirnoj 2017. standardna devijacija je 0.42%, a ekstremni dani su relativno retki. U kraju od 23 dana 2020. standardna devijacija je 4.83%, jer su gotovo svi dani veliki, pa pravilo sa pragom iz uzorka skoro ništa ne označava.'],
       ['Winsorizujte i uporedite.', 'Posle 1. i 99. percentila najgori dan SPY pada sa −10.94% na −3.28%, a spljoštenost sa 13.4 na 1.7. Za model prinosa to može da pomogne, a za VaR bi bilo pogrešno.']
     ]);
@@ -779,23 +779,23 @@ stepWidgets.pcaOhlcv = {
       headers: ['Metoda', 'Formula', 'Rezultat'],
       rows: [
         ['min-maks normalizacija', '(x − min) / (max − min)', 'vrednosti na [0,1]'],
-        ['min-maks na [0.1; 0.9]', '(x − min) · 0.8 / (max − min) + 0.1', 'vrednosti na [0.1; 0.9]'],
+        ['min-maks na [0.1,0.9]', '(x − min) · 0.8 / (max − min) + 0.1', 'vrednosti na [0.1,0.9]'],
         ['normalizacija maksimumom', 'x / max', 'samo za pozitivne vrednosti'],
         ['standardizacija', '(x − μ) / σ', 'sredina 0, standardna devijacija 1']
       ]
     };
     dodaj('p3-skaliranje', 'theory', [
       'S&P 500 je oko 6 000, a evro oko 1.05. Mnoge metode, kao što su PCA, k-NN, SVM, neuronske mreže i metode zasnovane na rastojanju, tretiraju **veći broj** kao važniji, pa kolona sa velikim brojevima pregazi ostale. Zato kolone svodimo na uporedivu skalu. Standardizacija je ista z-vrednost koja se koristi za ekstremne vrednosti.',
-      'Min-maks je jednostavna i čuva relativni raspored vrednosti, ali je **osetljiva na ekstreme**, jer jedna ogromna vrednost postaje 1, a sve ostale se stisnu blizu 0. Standardizacija je takođe osetljiva na ekstreme, a robusna alternativa koristi medijanu i MAD, ili IQR, umesto proseka i standardne devijacije. Normalizacija na [0.1; 0.9] koristi se kada operator, kao što je proizvod, ne sme da dobije čistu nulu.',
+      'Min-maks je jednostavna i čuva relativni raspored vrednosti, ali je **osetljiva na ekstreme**, jer jedna ogromna vrednost postaje 1, a sve ostale se stisnu blizu 0. Standardizacija je takođe osetljiva na ekstreme, a otpornija alternativa koristi medijanu i MAD, ili IQR, umesto proseka i standardne devijacije. Normalizacija na [0.1,0.9] koristi se kada operator, kao što je proizvod, ne sme da dobije čistu nulu.',
       'Kada pravimo model, podatke delimo na **trening, na kome model uči, i test**, na kome ga proveravamo kao da je budućnost. Trening su godine 2015. do 2022, a test 2023. do 2024. Parametre skaliranja računamo samo na treningu. U sklearn-u se to radi alatima MinMaxScaler i StandardScaler. Metoda fit pamti min i max, odnosno sredinu i devijaciju iz treninga, a transform ih primenjuje na test.',
       'Najveće normalizovane vrednosti u test skupu su 4.52 za NVIDIA, 1.42 za S&P 500, 1.47 za Bitcoin i 0.56 za evro. Vrednosti **izlaze iz opsega [0,1]** jer su cene 2024. bile više od svega iz perioda 2015. do 2022. To je očekivano i ispravno, jer model u stvarnosti ne zna buduće cene. Da je fit urađen na svim podacima, test bi bio tačno između 0 i 1, ali bi model tokom učenja znao najvišu cenu iz budućnosti.',
       '**Isto važi za standardizaciju**. Kada se StandardScaler nauči na dnevnim prinosima za 2015. do 2022, trening ima sredinu 0 i standardnu devijaciju 1. Na testu sredine iznose 0.05, 0.10, 0.03 i 0.01, a devijacije 0.68, 1.06, 0.72 i 0.82, jer je 2023. i 2024. bilo drugačije od 2015. do 2022. Standardizacija daje sredinu 0 i devijaciju 1 samo na skupu na kome je naučena.'
     ]);
     dodaj('p3-skaliranje', 'guided', [
-      ['Primenite min-maks na [0.1; 0.9].', 'Uz min 80 i max 120 cena 100 daje (100 − 80) · 0.8 / 40 + 0.1 = 0.5. Cena 80 daje 0.1, cena 120 daje 0.9, a test cena 130 daje 0.1 + 0.8 · 50 / 40 = 1.1, pa je izvan opsega.'],
+      ['Primenite min-maks na [0.1,0.9].', 'Uz min 80 i max 120 cena 100 daje (100 − 80) · 0.8 / 40 + 0.1 = 0.5. Cena 80 daje 0.1, cena 120 daje 0.9, a test cena 130 daje 0.1 + 0.8 · 50 / 40 = 1.1, pa je izvan opsega.'],
       ['Primenite deljenje maksimumom.', 'Cena 100 uz max 120 daje 100 / 120 ≈ 0.83. Ova metoda je ispravna samo za pozitivne vrednosti.']
     ]);
-    sk.experiment.push('Promenite transformaciju na min-maks na [0.1; 0.9] i zapišite koliko test tačaka izlazi izvan opsega. Zatim izaberite deljenje maksimumom i proverite da li se broj menja.');
+    sk.experiment.push('Promenite transformaciju na min-maks na [0.1,0.9] i zapišite koliko test tačaka izlazi izvan opsega. Zatim izaberite deljenje maksimumom i proverite da li se broj menja.');
   }
 
   /* PCA i izbor atributa */
@@ -825,3 +825,64 @@ stepWidgets.pcaOhlcv = {
   }
 
 })();
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  'p3-tipovi': [
+    ['Zašto priprema podataka', 'p0'],
+    ['Podaci na kojima radimo', 'p1'],
+    ['Tipovi atributa', 'p3', 'o0', 'p5'],
+    ['Identifikatori', 'p4'],
+    ['Kodiranje kategorija', 'p6', 'f0 f1', 'p7', '-p2']
+  ],
+  'p3-nedostajuci': [
+    ['Zašto podatak nedostaje', 'Pre popunjavanja treba razumeti zašto vrednost nedostaje, jer od toga zavisi šta se time menja u rezultatima. Razlikujemo tri mehanizma.', 'p5', 'Kada nedostaju cene upravo u danima velikih padova, svako jednostavno brisanje ili popunjavanje sistematski potcenjuje rizik.', '-p0'],
+    ['Šta nije nedostajuća vrednost', 'p1'],
+    ['Pregled praznina', 'p4'],
+    ['Popunjavanje vremenskih serija', 'p3', 'f0 f1', 'p7', 'o0'],
+    ['Poređenje načina popunjavanja', 'Koliko je koji način tačan može se izmeriti ako se poznate vrednosti namerno obrišu, popune i uporede sa pravima.', 'p8', 'f2'],
+    ['Podaci bez vremenskog redosleda', 'p6', 'Iterativna imputacija pritom svaku kolonu sa prazninama predviđa regresijom na ostale i ponavlja postupak dok se vrednosti ne ustale, a višestruka imputacija pravi više popunjenih skupova.', '-p2'],
+    ['Kalendari različitih sredstava', 'p9'],
+    ['Šta zapisati', 'p10 p11']
+  ],
+  'p3-outlieri': [
+    ['Šta je ekstremna vrednost', 'p0'],
+    ['Postupak', 'p2', 'p4'],
+    ['IQR ograde i z-skor', 'p1', 'f0 f1'],
+    ['Otporni z-skor', 'Obični z-skor koristi prosek i standardnu devijaciju, koje i sam ekstrem pomera, pa se zato računa i varijanta zasnovana na medijani i medijani apsolutnih odstupanja (MAD).', 'p5', 'f2', 'p6'],
+    ['Šta raditi sa ekstremom', 'p3', 'o0'],
+    ['Winsorizacija', 'p7', 'f3', 'p8'],
+    ['Šta zapisati', 'p9', '-p10']
+  ],
+  'p3-skaliranje': [
+    ['Zašto se skalira', 'p4'],
+    ['Min-maks normalizacija', 'p1', 'f0', 'Pošto jedna ogromna vrednost postaje 1, a sve ostale se stisnu blizu 0, ova normalizacija je osetljiva na ekstreme. Interval [0.1,0.9] koristi se kada operator, kao što je proizvod, ne sme da dobije čistu nulu.', '-p5'],
+    ['Standardizacija i otporno skaliranje', 'f1 f2', 'Standardizacija ne pretvara raspodelu u normalnu, već pomera sredinu na nulu i menja razmeru tako da standardna devijacija postane 1. Na ekstreme je i ona osetljiva, pa tada bolje služe medijana i IQR.', 'o0', '-p3'],
+    ['Parametri se uče na treningu', 'p6', 'p2', 'p7', 'p8', 'o1'],
+    ['Skaliranje cena sa trendom', 'p9', '-p0']
+  ],
+  'p3-agregacija': [
+    ['Dva oblika agregacije', 'p0'],
+    ['Agregacija u vremenu', 'p1', 'o0', 'p2', 'f3', 'p3'],
+    ['Agregacija atributa', 'p4', 'p5', 'f0 f1'],
+    ['Izbor operatora', 'p6', 'f2', 'p7', 'p8']
+  ],
+  'p3-pca': [
+    ['Zašto smanjiti broj atributa', 'p0', 'p6'],
+    ['Izbor atributa', 'p4', 'p7', 'p8'],
+    ['Ekstrakcija atributa i PCA', 'p1', 'o0', 'p9', 'f0'],
+    ['Glavne komponente', 'p2', 'f1 f2', 'p3'],
+    ['Primer na tržišnim podacima', 'p10 p11 p12'],
+    ['Balansiranje klasa', 'p5']
+  ],
+  'p3-redosled': [
+    ['Redosled je deo metode', 'p0'],
+    ['Koraci po redu', 'p1', 'o0'],
+    ['Podela na trening i test', 'f0 f1', 'p2']
+  ],
+  'termin-3': [
+    ['Šta tabela zaista sadrži', 'p0', 'n0'],
+    ['Hronološka podela', 'p1', 'f0'],
+    ['Transformacije na testu', 'n1', 'f1', 'p2', '-n2']
+  ]
+});

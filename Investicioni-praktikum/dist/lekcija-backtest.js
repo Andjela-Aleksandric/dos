@@ -618,7 +618,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <h4>Da li je razlika stvarna</h4>
       <p>Za svaki dan posmatramo razliku ${tex(R`d_t = r^{s}_t - r_t`)} i testiramo nultu hipotezu da je njena očekivana vrednost nula. Funkcija <code>stats.ttest_1samp(d, 0)</code> računa</p>
       ${tex(R`t = \frac{\bar d}{s_d / \sqrt{n}}, \qquad df = n - 1`, true)}
-      <p>Test pretpostavlja da su dnevne razlike približno nezavisne i iz iste raspodele. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a robusnije varijante su Newey-West standardna greška ili blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.</p>
+      <p>Test pretpostavlja da su dnevne razlike približno nezavisne i iz iste raspodele. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška ili blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.</p>
       <p>Kada isto pitanje postavimo za ${tex('m')} pravila, verovatnoća bar jednog lažnog nalaza na nivou ${tex(R`\alpha`)} raste na ${tex(R`1 - (1-\alpha)^m`)}, što je za pet pravila i ${tex(R`\alpha = 0.05`)} oko 22.6%. Bonferonijeva korekcija zato traži ${tex(R`p < \alpha / m`)}, odnosno 0.01.</p>
 
       <h3>Šest pravila na SPY</h3>

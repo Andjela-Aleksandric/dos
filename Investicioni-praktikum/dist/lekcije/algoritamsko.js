@@ -385,3 +385,41 @@ stepWidgets.mql4Sveca = {
     root.querySelector('[data-f]').textContent = x === 0 ? 'Pri x = 0 uslovi su tačne jednakosti kao u osnovnom pravilu, pa se doji prepoznaje samo kada je telo tačno 0.' : 'Pri x veće od 0 jednakosti postaju provere u okviru x poena, pa se prepoznaju i sveće koje samo liče na doji.';
   })
 };
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  'p6-automat': [
+    ['Šta je algoritamsko trgovanje', 'p0', 'p2'],
+    ['Strategija kao automat stanja', 'p1', 'f0'],
+    ['Pravila prelaza', 'p3', 'f1 f2 f3'],
+    ['Od opisa do dijagrama toka', 'p4', 'o0'],
+    ['Numerisanje barova', 'o1']
+  ],
+  'p6-testiranje': [
+    ['Šta je testiranje na istorijskim podacima', 'p0 p1'],
+    ['Curenje budućnosti', 'p3', 'f0'],
+    ['Model izvršenja', 'p2', 'f1 f2'],
+    ['Trošak spreda', 'p4', 'f3']
+  ],
+  'p6-mql4-osnove': [
+    ['Platforma i jezik', 'p0'],
+    ['Nizovi cena i indeksi', 'p1', 'o0'],
+    ['Point i pip', 'p2', 'f0 f1'],
+    ['Česte greške', 'p3']
+  ],
+  'p6-mql4-indikatori': [
+    ['Građa indikatora', 'p0'],
+    ['Doji sa tolerancijom', 'p1', 'f0 f1'],
+    ['Vrste doji sveća', 'p2', 'o0']
+  ],
+  'p6-mql4-ekspert': [
+    ['Tok eksperta', 'p0', 'f0'],
+    ['Slanje naloga', 'p1'],
+    ['Izlaz iz pozicije', 'p2', 'f1', 'p3']
+  ],
+  'p6-mql4-test': [
+    ['Strategy Tester', 'p0'],
+    ['Optimizacija parametara', 'p1', 'f0', 'o0'],
+    ['Kako birati rezultat', 'p2 p3']
+  ]
+});

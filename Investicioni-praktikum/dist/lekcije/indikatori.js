@@ -347,3 +347,58 @@ Object.assign(appliedNotes, {
     'Stochastic %K pokazuje gde je zatvaranje **unutar raspona poslednjih n dana**, %K = 100 · (C − najniže)/(najviše − najniže). Primer sa najvišim 1.1050, najnižim 1.0900 i zatvaranjem 1.1020 daje 100 · 0.0120/0.0150 = 80. Vrednost 80 znači da je zatvaranje blizu vrha raspona, a ne da je cena skupa. %D je običan prosek tri poslednje vrednosti %K. Standardni period je 14.'
   ].concat(koraci['p8-oscilatori'].theory || []);
 })();
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  '2-2/c1': [
+    ['Čemu služi pokretni prosek', 'p6'],
+    ['Prosti pokretni prosek (SMA)', 'p2', 'f0', 'p3'],
+    ['Kašnjenje proseka', 'p4'],
+    ['Eksponencijalni prosek (EMA)', 'p5', 'f1 f2 f3', 'p7', '-p0 n0'],
+    ['Izbor perioda', 'p1'],
+    ['Šta brži prosek menja', 'n2', 'n1']
+  ],
+  '2-2/c2': [
+    ['Šta meri RSI', 'p5'],
+    ['Računanje RSI', 'p2', 'f0 f1', 'p3'],
+    ['Izglađivanje i period', 'p4', 'f2', 'p0', 'n0'],
+    ['Divergencija', 'p1', 'f3', '-p6'],
+    ['Signal, potvrda i izlaz', 'n1', '-n2'],
+    ['', 'o0']
+  ],
+  '2-2/c3': [
+    ['Šta meri MACD', 'p4', 'p2'],
+    ['MACD linija, signal i histogram', 'f0 f1 f2', 'p3', '-p0'],
+    ['Tri nivoa čitanja', 'p5', 'p1'],
+    ['Dva različita preseka', 'n0', 'n1']
+  ],
+  '2-2/c4': [
+    ['Trake oko proseka', 'p6', 'f0 f1'],
+    ['Primer računanja', 'p3', 'f2 f3', '-p0'],
+    ['Period i širina', 'p4'],
+    ['Trake kao z-skor', 'p5', 'n0'],
+    ['Sužavanje i širenje', 'p7', '-p1 p2 n1 n2'],
+    ['', 'o0']
+  ],
+  '2-2/c5': [
+    ['Šta meri ATR', 'p4'],
+    ['Pravi raspon', 'p2', 'f0'],
+    ['Prosečni pravi raspon', 'p3', 'f1', '-p0'],
+    ['ATR u upravljanju rizikom', 'p5', 'f2 f3', 'p1']
+  ],
+  '2-5/c2': [
+    ['Koje pitanje indikator postavlja', 'p5'],
+    ['Redosled reakcije', 'p6', 'f0'],
+    ['Pokretni proseci i MACD', 'p0 p1'],
+    ['RSI i Bollinger trake', 'p2 p3'],
+    ['Raspon i obim', 'p4'],
+    ['Niz upozorenja i potvrda', 'p7', 'f1']
+  ],
+  'p8-oscilatori': [
+    ['Tri alata u automatskim strategijama', 'p2'],
+    ['Presek pokretnih proseka', 'p3', 'f0', 'p0'],
+    ['Envelope', 'p4', 'f1'],
+    ['Stohastički oscilator', 'p5', 'f2 f3', 'p1', 'o0'],
+    ['Režim tržišta', 'p6']
+  ]
+});

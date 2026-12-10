@@ -153,3 +153,28 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  'p10-sentiment': [
+    ['Šta je sentiment', 'p0'],
+    ['Odakle dolaze podaci', 'p1', 'f0'],
+    ['Složeni indeks', 'p3', 'f1 f2'],
+    ['Kontrarijansko tumačenje', 'p2', 'f3'],
+    ['Veza sa ponašanjem investitora', 'p4']
+  ],
+  'sentiment': [
+    ['Vest, očekivanje i reakcija', 'p2', 'f0', 'p0'],
+    ['Abnormalni prinos', 'p3', 'p1', 'f1 f2'],
+    ['Od naslova do podataka', 'n0']
+  ],
+  '3-3/c1': [
+    ['Strah od propuštanja prilike (FOMO)', 'p2', 'p0'],
+    ['Najviša prihvatljiva cena', 'p3', 'p1', 'f0 f1']
+  ],
+  '3-3/c3': [
+    ['Averzija prema gubitku', 'p2', 'f0'],
+    ['Efekat dispozicije', 'p0', 'f1 f2 f3'],
+    ['Dnevnik odluka', 'p3', 'p1']
+  ]
+});

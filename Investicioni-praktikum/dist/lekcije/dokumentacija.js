@@ -182,3 +182,13 @@ Object.assign(dopuna, {
 });
 
 /* ===== Slučajevi iz prakse ===== */
+
+Object.assign(raspored, {
+  'p13-dokumentacija': [
+    ['Zašto se strategija dokumentuje', 'p0 p6', 'o0'],
+    ['Teorijske osnove i model', 'p1'],
+    ['Optimizacija', 'p2', 'f2'],
+    ['Testiranje', 'p3', 'f0 f1'],
+    ['Kod, literatura i ponovljivost', 'p4', 'f3', 'p5']
+  ]
+});

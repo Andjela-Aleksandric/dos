@@ -166,6 +166,7 @@ function renderLesson(lesson,topic) {
       <a class="cta" href="${next?'#'+next:'#materijali'}">${next?esc(course.find(l=>l.id===next).title)+' →':'Svi moduli'}</a>
     </nav>`;
 
+  lesson.sections.forEach((item,i)=>slozi(byId('section-'+sectionKey(lesson,i)), item.sourceKey));
   if (CSS.supports('appearance: base-select') && CSS.supports('selector(::picker(select))')) {
     byId('sadrzaj').querySelectorAll('select').forEach(select => {
       const button = document.createElement('button');

@@ -69,7 +69,7 @@ Object.assign(koraci, {
       "Dvodimenzionalna **toplotna mapa** prikazuje svaku kombinaciju kao jedno polje, pa se odmah vidi da li je dobar rezultat okružen dobrim susedima ili stoji sam.",
       "Optimizacija **sistematski pretražuje** zadate intervale i korake dva parametra. Za 9 vrednosti cilja TP i 9 vrednosti stopa SL, od 20 do 100 pipsa sa korakom 10, dobija se 9 · 9 = 81 backtest na optimizacionom periodu. Kriterijum izbora bira se unapred, a može biti profit, profitni faktor, najveći pad ili broj naloga.",
       "Dobra kombinacija je ona čiji su i susedi dobri, takozvani **plato**, a ne izolovan vrh okružen lošim rezultatima. Izolovan vrh je najčešće posledica šuma, jer će i mala promena volatilnosti na novim podacima pomeriti tržište iz te jedne ćelije.",
-      "Jednostavna **mera robusnosti** je prosek rezultata u 3 × 3 okolini izabranog polja. Uz robusnost obavezno proveravate i broj naloga, jer visok profitni faktor na desetak naloga nosi veliku nesigurnost.",
+      "Jednostavna **mera stabilnosti** je prosek rezultata u 3 × 3 okolini izabranog polja. Uz stabilnost obavezno proveravate i broj naloga, jer visok profitni faktor na desetak naloga nosi veliku nesigurnost.",
       "Različiti kriterijumi nagrađuju **različite osobine**. Kriterijum profita može izabrati oblast sa velikim padovima, kriterijum najmanjeg pada oblast sa veoma malo naloga, a kriterijum broja naloga uske nivoe TP i SL koji gomilaju troškove spreda."
     ],
     formulas: [
@@ -790,4 +790,66 @@ Object.assign(koraci, {
       'U radu navedite funkciju cilja, trening i test periode, broj isprobanih kombinacija i sve četiri provere. Rezultat na testu iznesite jednom, a pri tom uvek uporedite sa parametrima iz knjige i sa kupi i drži.'
     ]
   }
+});
+
+Object.assign(raspored, {
+  'p12-trenddoji': [
+    ['Strategija Trend i doji', 'p0'],
+    ['Pravilo za ulaz', 'p2', 'f0 f1'],
+    ['Izlaz iz pozicije', 'p3', 'f2'],
+    ['Parametri i pretraga', 'p1 p4'],
+    ['Zašto najbolji rezultat nije dovoljan', 'p5 p6', 'f3']
+  ],
+  'termin-12': [
+    ['Parametri i funkcija cilja', 'p0', 'f1'],
+    ['Pretraga po mreži', 'p1', 'f0 f2'],
+    ['Šta sme da se zna o budućnosti', 'p2 p4'],
+    ['Koliko je procena nesigurna', 'p3', 'f3']
+  ],
+  'v10-optimizacija2d': [
+    ['Toplotna mapa dva parametra', 'p0 p1', 'f0'],
+    ['Plato i usamljeni vrh', 'p2 p3', 'f1'],
+    ['Izbor kriterijuma', 'p4', 'f2', 'p5']
+  ],
+  '2-4/c3': [
+    ['Genetski algoritam', 'p0'],
+    ['Bajesova optimizacija', 'p1 p5 p6'],
+    ['Provere da li optimizacija pomaže', 'p7 p2', 'f0', 'o0'],
+    ['Walk-forward provera', 'p3', 'f1'],
+    ['Broj isprobanih varijanti i ponovljivost', 'p4', 'f2', 'p8']
+  ],
+  'p12-s1': [
+    ['Prost pokretni prosek', 'p0', 'f0'],
+    ['Signal za kupovinu', 'p1', 'f1'],
+    ['Pozicija koju držite', 'p2', 'f2'],
+    ['Slabosti i parametri', 'p3 p4', 'o0']
+  ],
+  'p12-s2': [
+    ['Indeks relativne snage', 'p0', 'f0 f1'],
+    ['Ulaz i izlaz', 'p1', 'f2 f3'],
+    ['Zašto pravilo ima smisla', 'p2 p3', 'o0']
+  ],
+  'p12-s3': [
+    ['Donchian kanal', 'p0', 'f0 f1'],
+    ['Proboj kao signal', 'p1', 'f2'],
+    ['Zašto pravilo ima smisla', 'p2 p3 p4', 'o0']
+  ],
+  'p12-s4': [
+    ['Prinos unazad', 'p0', 'f0'],
+    ['Signal i pozicija', 'p1', 'f1 f2'],
+    ['Zašto pravilo ima smisla', 'p2 p3', 'o0']
+  ],
+  'p12-s5': [
+    ['Čitanje mape parametara', 'p0'],
+    ['Šta rezultati pokazuju', 'Nijedna strategija ne nadmašuje Kupi i drži po godišnjem prinosu, a sve četiri imaju manji najveći pad. Polje koje je trening izabrao daje na testu manje od 40% svog Šarpa sa treninga, što se meri degradacijom i poredi sa pragom koji uzima u obzir broj isprobanih kombinacija.', '-p1', 'f0 f1'],
+    ['Šta ne smete da radite', 'p2'],
+    ['Kako da predstavite svoj rad', 'Rad počnite pravilom opisanim jednom rečenicom uz crtež, nastavite uslovom ulaska i izlaska, pseudokodom i kodom, pa prikažite rezultate sa početnim parametrima na sva tri perioda i mapu parametara sa izborom sa platoa. Na kraju prikažite test sa brojem isprobanih kombinacija i degradacijom i završite jednim proširenjem i ograničenjima.', '-p3'],
+    ['Nazivi na engleskom', 'o0']
+  ],
+  'p12-zakljucak': [
+    ['Trening i test', 'p0', 'f1'],
+    ['Funkcija cilja i izbor postupka', 'p1 p2', 'f0'],
+    ['Četiri provere', 'p3', 'o0'],
+    ['Kada optimizacija nema smisla', 'p4 p5']
+  ]
 });

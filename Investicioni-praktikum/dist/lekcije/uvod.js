@@ -128,3 +128,25 @@ Object.assign(dopuna, {
     ]
   }
 });
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  'p1-sistem': [
+    ['Organizacioni sistem', 'p0'],
+    ['Stanje, ulaz i izlaz', 'p1', 'f0 f1'],
+    ['Povratna sprega', 'p2'],
+    ['Šta znamo u trenutku odluke', 'p3', 'f2'],
+    ['Jedno ili više merila', 'p4', 'o0']
+  ],
+  'p1-agregacija': [
+    ['Više atributa, jedna ocena', 'p0'],
+    ['Normalizacija atributa', 'p1', 'f0 f1 f2'],
+    ['Operator agregacije', 'p2'],
+    ['Kompenzacija između kriterijuma', 'Kada su atributi svedeni na isti interval, ostaje pitanje kako ih spojiti, a izbor operatora izražava stav prema kompenzaciji, odnosno da li loš kriterijum sme da se nadoknadi dobrim. Težinska suma je potpuno kompenzatorna, pa visok prinos može da nadoknadi visok rizik u odnosu koji određuju težine.', 'f3',
+      'Težinska geometrijska sredina kompenzaciju dopušta samo delimično, jer snažno kažnjava slabe ocene.', 'f4',
+      'Na krajevima te skale su minimum i maksimum. Minimum nije kompenzatoran i modeluje neophodan uslov, jer je alternativa dobra onoliko koliko je dobar njen najslabiji kriterijum, dok maksimum modeluje dovoljan uslov.', '-p3'],
+    ['Uređeno težinsko usrednjavanje (OWA)', 'Između minimuma i maksimuma može se kretati i postepeno. Kod uređenog težinskog usrednjavanja (eng. Ordered Weighted Averaging, OWA) težine ne pripadaju kriterijumima, već mestu u opadajuće poređanom nizu ocena, pa stepen optimizma neprekidno pomera operator od minimuma ka maksimumu.', 'f5'],
+    ['T-norme i t-konorme', 'Isto pitanje strogosti postavlja i fazi logika, u kojoj t-norma modeluje logičko i, a t-konorma logičko ili. To su operatori nad dve vrednosti iz [0,1] koji se lako uopštavaju na n atributa. Najjednostavnije su minimum i maksimum, zatim algebarski proizvod T(a, b) = a · b sa algebarskom sumom S(a, b) = a + b − a · b i Lukašijevičeva norma T(a, b) = max(0, a + b − 1).', 'f6',
+      'Za ocene a = 0.6 i b = 0.5 minimum daje 0.5, proizvod 0.30 i Lukašijevičeva norma 0.10, dok maksimum daje 0.6, a algebarska suma 0.8, pa strože norme zahtevaju da su obe ocene visoke, a blažima je dovoljna jedna. Parametarske porodice, Hamaherova, Jagerova, Švajcer–Sklarova i Frenkova, imaju dodatni parametar kojim se strogost podešava, a fazi integrali, poput Šokeovog, uzimaju u obzir i to da se kriterijumi dopunjuju ili preklapaju.', '-p4']
+  ]
+});

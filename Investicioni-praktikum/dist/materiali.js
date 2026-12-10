@@ -19,6 +19,64 @@ function brojevi(opcije) {
   const f = new Intl.NumberFormat('en-US', opcije);
   return {format: v => f.format(v).replace(/,/g, '\u00a0')};
 }
+/* Raspored po pojmovima: pojam, njegovo objašnjenje i odmah zatim formula koja mu pripada.
+   Svaka lekcija dopunjuje ovaj objekat. Stavka je [podnaslov, ...delovi], a deo je ili spisak oznaka
+   postojećih celina (p pasus, f formula, n objašnjenje, o tabela i ostalo), ili nova rečenica,
+   ili spisak izostavljenih celina sa crticom na početku. */
+const raspored = {};
+const OZNAKE = /^-?([pfno]\d+)( [pfno]\d+)*$/;
+function celineLekcije(poglavlje) {
+  const koraci = [...poglavlje.querySelectorAll('.pg-step')].filter(s => ['Ideja', 'Pojmovi i formule'].includes(s.querySelector('h3')?.textContent));
+  const celine = {}, broj = {p: 0, f: 0, n: 0, o: 0};
+  const dodaj = (vrsta, el) => { celine[vrsta + broj[vrsta]++] = el; };
+  koraci.forEach(k => [...k.children].forEach(el => {
+    if (el.matches('h3')) return;
+    if (el.matches('p:not(.callout):not(.paper-line)')) dodaj('p', el);
+    else if (el.matches('.pg-formulas')) [...el.children].forEach(f => dodaj('f', f));
+    else if (el.matches('.academic-notes')) [...el.children].forEach(n => dodaj('n', n));
+    else dodaj('o', el);
+  }));
+  return {koraci, celine};
+}
+function slozi(poglavlje, kljuc) {
+  const plan = raspored[kljuc];
+  if (!poglavlje || !plan) return;
+  const {koraci, celine} = celineLekcije(poglavlje);
+  if (!koraci.length) return;
+  const iskorisceno = new Set(), delovi = document.createDocumentFragment();
+  let okvir = null;
+  const stavi = (cilj, oznaka) => {
+    const el = celine[oznaka];
+    if (!el) return;
+    iskorisceno.add(oznaka);
+    if (oznaka[0] === 'f') {
+      if (!okvir || cilj.lastChild !== okvir) { okvir = document.createElement('div'); okvir.className = 'pg-formulas'; cilj.append(okvir); }
+      okvir.append(el);
+    } else if (oznaka[0] === 'n') { el.querySelector('h3')?.remove(); cilj.append(...el.children); }
+    else cilj.append(el);
+  };
+  plan.forEach(([naslov, ...stavke]) => {
+    const pojam = document.createElement('div');
+    pojam.className = 'pg-pojam';
+    if (naslov) { const h = document.createElement('h4'); h.textContent = naslov; pojam.append(h); }
+    stavke.forEach(s => {
+      if (!OZNAKE.test(s)) pojam.insertAdjacentHTML('beforeend', '<p>' + akcent(s) + '</p>');
+      else if (s[0] === '-') s.slice(1).split(' ').forEach(o => iskorisceno.add(o));
+      else s.split(' ').forEach(o => stavi(pojam, o));
+    });
+    delovi.append(pojam);
+  });
+  // celina koju raspored ne pominje ne sme da nestane
+  const ostalo = document.createElement('div');
+  ostalo.className = 'pg-pojam';
+  Object.keys(celine).filter(o => !iskorisceno.has(o)).forEach(o => stavi(ostalo, o));
+  if (ostalo.children.length) delovi.append(ostalo);
+  const [prvi, ...suvisni] = koraci;
+  const naslov = prvi.querySelector('h3');
+  naslov.textContent = 'Pojmovi i formule';
+  prvi.replaceChildren(naslov, delovi);
+  suvisni.forEach(s => s.remove());
+}
 /* Podeoci y ose na okruglim vrednostima, bez ponovljenih natpisa */
 function osaPodeoci(lo, hi, visina, natpis) {
   const cilj = Math.max(2, Math.min(5, Math.floor(visina / 30)));

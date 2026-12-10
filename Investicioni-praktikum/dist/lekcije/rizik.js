@@ -99,3 +99,22 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
+
+Object.assign(raspored, {
+  '3-2/c1': [
+    ['Odnos nagrade i rizika', 'p2', 'f2'],
+    ['Očekivana vrednost', 'p0', 'f0', 'n1'],
+    ['Prag uspešnosti', 'p3 p1', 'f1', 'n0']
+  ],
+  '3-2/c2': [
+    ['Budžet rizika i količina', 'p2 p0', 'f0'],
+    ['Gubitak u stresu', 'p3 p1', 'f1', 'n1', '-n0'],
+    ['Niz uzastopnih gubitaka', 'Pravilo fiksnog rizika vredi i kroz više trgovina, jer se svaki sledeći gubitak računa na već umanjen kapital.', 'f2']
+  ],
+  '3-3/c4': [
+    ['Tri pitanja jedne odluke', 'p3'],
+    ['Slučaj koji rešavate', 'p0 p1', 'f0 f1 f2'],
+    ['Dokaz protiv sopstvene teze', 'p2 p4', 'n0'],
+    ['Završni zadatak', 'n1']
+  ]
+});

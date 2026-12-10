@@ -210,3 +210,45 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  '1-1/c2': [
+    ['Tri finansijska izveštaja', 'p2'],
+    ['Neto dobit i operativni novčani tok', 'p3', 'f0 f3'],
+    ['Indirektna metoda', 'p0', 'p4', 'f1 f2'],
+    ['Primer od fakture do gotovine', 'n2', 'n0'],
+    ['Kako proveriti izveštaj', 'p1', 'n1']
+  ],
+  '1-1/c3': [
+    ['Slobodni novčani tok', 'p2', 'p0', 'f0 f1 f2'],
+    ['Ulaganja u održavanje i u rast', 'p3', 'f3', 'p1']
+  ],
+  '1-1/c4': [
+    ['Pitanje ko je finansirao rast', 'p3', 'p0', 'f0'],
+    ['Studija slučaja', 'p1', 'n2'],
+    ['Dug i njegovo pokriće', 'p4', 'f1 f2', 'n1'],
+    ['Vreme objave i vrednost novca', 'p2', 'n0']
+  ],
+  '1-2/c1': [
+    ['P/E i prinos zarade', 'p2', 'p0', 'f0 f3'],
+    ['Forward P/E', 'p3', 'f1', '-p1'],
+    ['PEG', 'f2', 'Pošto istu stopu rasta mogu imati kompanije sa vrlo različitim rizikom, potrebom za reinvestiranjem i trajanjem rasta, PEG je gruba prečica. Za rast EPS-a od 15% u imenilac se unosi 15, a uz rezultat se uvek navode horizont i verzija P/E.'],
+    ['Osetljivost procene', 'n0', 'n1']
+  ],
+  '1-2/c3': [
+    ['Prinos na kapital (ROE)', 'p0', 'f0 f1'],
+    ['Prinos na uloženi kapital (ROIC)', 'p2', 'p1', 'f2'],
+    ['Cena kapitala i stvaranje vrednosti', 'p3', 'f3 f4']
+  ],
+  '1-4/c1': [
+    ['Kvalitet prihoda', 'p2', 'p0', 'f0 f2'],
+    ['Zalihe', 'p3', 'f1'],
+    ['Kapitalizacija rashoda', 'p1']
+  ],
+  '3-1/c2': [
+    ['Šta je zamka vrednosti', 'p2', 'p0'],
+    ['Da li je zarada održiva', 'p3', 'f0 f1 f2'],
+    ['Plan pre odluke', 'p1']
+  ]
+});

@@ -376,7 +376,7 @@ Object.assign(dopuna, {
     citanje: [
       'Histogram prikazuje broj dana u svakom intervalu prinosa, a glatka kriva pokazuje normalnu gustinu sa istom sredinom i devijacijom. Box plot na vrhu označava kvartile, medijanu i ograde za ekstremne vrednosti.',
       'Izaberite raspodelu sa debelim repovima i uočite dane daleko od centra koje normalna kriva gotovo ne predviđa.',
-      'Uključite jedan ekstremni dan i uporedite pomeraj sredine i medijane kako biste neposredno videli robusnost medijane.'
+      'Uključite jedan ekstremni dan i uporedite pomeraj sredine i medijane kako biste neposredno videli koliko je medijana otporna na ekstreme.'
     ]
   },
   'p2-pokretni': {
@@ -467,7 +467,7 @@ Object.assign(appliedNotes, {
 (function () {
   const d = koraci['p2-deskriptiva'], c = koraci['p2-korelacija'], p = koraci['p2-pokretni'];
   if (d) d.theory = (d.theory || []).concat([
-    "Pored sredine i medijane, treća mera centra je **modus**, odnosno najčešća vrednost. Koristi se za kategorije i diskretne podatke, jer sredina i medijana za njih nemaju smisla. Za tri izmerene ocene 4, 5, 5 modus je 5.",
+    "Pored sredine i medijane, tipičnu vrednost opisuje i **modus**, odnosno najčešća vrednost. Koristi se za kategorije i diskretne podatke, jer sredina i medijana za njih nemaju smisla. Za tri izmerene ocene 4, 5, 5 modus je 5.",
     "Asimetrija pokazuje da li je jedan rep raspodele duži, a spljoštenost koliko su **repovi debeli** u odnosu na normalnu raspodelu. Dnevni prinosi imaju debele repove, pa se ekstremni dani javljaju češće nego što bi normalna raspodela predvidela."
   ]);
   if (c) c.theory = (c.theory || []).concat([
@@ -610,7 +610,7 @@ Object.assign(koraci, {
         ['Ceo period 2016 do 2024', '2242', '+0.062%', '2.61', '0.0091', 'Prosek je različit od nule'],
         ['Mirna 2017', '250', '+0.076%', '2.86', '0.0047', 'Prosek je različit od nule'],
         ['Krah 2020, 19.2 do 23.3', '23', '−1.66%', '−1.65', '0.1135', 'Nema dokaza'],
-        ['Medvedje tržište 2022', '250', '−0.071%', '−0.73', '0.4646', 'Nema dokaza']
+        ['Pad tržišta 2022', '250', '−0.071%', '−0.73', '0.4646', 'Nema dokaza']
       ]
     },
     exampleIntro: ['Proverite da li je SPY u 2022. godini u proseku padao dnevno. Prosek dnevnih prinosa je −0.071%, standardna devijacija 1.53%, a n = 250.'],
@@ -684,7 +684,7 @@ Object.assign(koraci, {
         ['Ceo period 2016 do 2024', '−33.7%', '23.03.2020', '3.28%', '2.56%'],
         ['Mirna 2017', '−2.6%', '13.04.2017', '1.35%', '0.91%'],
         ['Krah 2020', '−33.7%', '23.03.2020', '10.64%', '12.89%'],
-        ['Medvedje tržište 2022', '−24.5%', '12.10.2022', '3.75%', '3.63%']
+        ['Pad tržišta 2022', '−24.5%', '12.10.2022', '3.75%', '3.63%']
       ]
     },
     exampleIntro: ['SPY u celom periodu 2016 do novembra 2024, 2242 dnevna prinosa.'],
@@ -814,3 +814,75 @@ Object.assign(koraci, {
     })
   };
 })();
+
+/* Raspored po pojmovima: pojam, objašnjenje, formula, veza sa sledećim */
+Object.assign(raspored, {
+  'p2-prinosi': [
+    ['Vremenska serija', 'p0'],
+    ['Zašto prinos, a ne promena cene', 'p3'],
+    ['Prost prinos', 'p1', 'f0 f1', 'p4', 'f3', 'Ista osobina prostog prinosa korisna je kada se posmatra više hartija u istom danu, jer je prinos portfolija ponderisani zbir prinosa pojedinačnih hartija.', 'f4'],
+    ['Logaritamski prinos', 'Množenje faktora rasta je nezgodno za statistiku, pa se zato uvodi logaritam, koji množenje pretvara u sabiranje.', 'p2', 'f2'],
+    ['Zašto se koriste log-prinosi', 'p5 p6 p7 p8 p9'],
+    ['Kada koji prinos', 'p10', 'o0', 'p11 o1']
+  ],
+  'p2-deskriptiva': [
+    ['Aritmetička sredina i medijana', 'Opis niza prinosa počinje pitanjem koja je vrednost tipična. Aritmetička sredina uzima u obzir svaki podatak, pa je osetljiva na ekstreme, dok medijana, odnosno srednja vrednost sortiranog niza, na njih skoro ne reaguje.', 'f0', 'p6 p7', '-p1'],
+    ['Modus i geometrijska sredina', 'p8 p9', '-p4'],
+    ['Rasipanje', 'Dva niza mogu imati istu sredinu, a sasvim različit rizik, pa se uz tipičnu vrednost uvek meri i koliko se podaci rasipaju oko nje.', 'p10 p11', 'f1', 'p12'],
+    ['Percentili i kvartili', 'Standardna devijacija sažima rasipanje u jedan broj, a percentili pokazuju gde se tačno u nizu nalaze pojedine vrednosti.', 'p13', 'f2', 'p17'],
+    ['Oblik raspodele', 'p14', 'p16', 'f3', '-p2 p5'],
+    ['Grafički prikaz', 'p15'],
+    ['Testovi normalnosti', 'Grafikoni pokazuju da prinosi odstupaju od normalne raspodele, a test to proverava brojem.', 'p3', 'f4'],
+    ['Rizik repova', 'p0', 'p18', 'f5']
+  ],
+  'p2-pokretni': [
+    ['Pokretni prosek', 'p4', 'f0', 'p0', 'f1', '-p4'],
+    ['Pokretna medijana', 'Pošto prosek prenosi svaki skok na sve prozore u kojima se on nalazi, za podatke sa greškama bolje služi medijana istog prozora.', 'p5', 'f2', '-p1'],
+    ['Eksponencijalni pokretni prosek', 'p2', 'f3'],
+    ['Volatilnost se menja kroz vreme', 'Isti postupak sa prozorom koji se pomera može se primeniti i na rasipanje, a ne samo na nivo serije.', 'p6', '-p3'],
+    ['Primena', 'p7']
+  ],
+  'p2-korelacija': [
+    ['Pirsonov koeficijent', 'p5', 'f0', 'p8', '-p0'],
+    ['Primer sa tri niza', 'p6'],
+    ['Veze preko rangova', 'Pirsonov koeficijent meri samo linearnu vezu i osetljiv je na ekstreme, pa se uz njega koriste dva koeficijenta koja gledaju samo redosled vrednosti. Spirmanov koeficijent ρ je Pirsonov koeficijent izračunat nad rangovima.', 'f1', 'p3 p4'],
+    ['Korelaciona matrica', 'p7', 'f3'],
+    ['Korelacija nije uzročnost', 'p2'],
+    ['Autokorelacija', 'Do sada smo poredili dve serije, a isto se može pitati i za jednu seriju i njenu sopstvenu prošlost.', 'p9', 'f2', 'p10', '-p1']
+  ],
+  'p2-python': [
+    ['Promenljive i operacije', 'p0 p1', 'p2'],
+    ['Decimalni brojevi', 'p3 p11'],
+    ['Liste, uslovi i petlje', 'p4 p5'],
+    ['Funkcije i rečnici', 'p6'],
+    ['Biblioteke', 'p7', 'o0'],
+    ['Preuzimanje podataka', 'p8'],
+    ['Od cena do prinosa', 'p9', 'f0 f1 f2 f3', 'p10']
+  ],
+  'p2-hipoteze': [
+    ['Hipoteza i p-vrednost', 'p0', 'f1'],
+    ['Primer sa novčićem', 'p1', 'f2'],
+    ['T-test za prosečan prinos', 'Isti postupak primenjuje se na pitanje da li je prosečan prinos različit od nule.', 'p3', 'f0', 'p4', 'o0'],
+    ['Testovi normalnosti', 'p2'],
+    ['Kako se zapisuje zaključak', 'p5 p6']
+  ],
+  'p2-regresija': [
+    ['Regresiona prava', 'p0', 'f0'],
+    ['Metoda najmanjih kvadrata', 'p1', 'f1'],
+    ['Beta i alfa', 'p2 p3'],
+    ['Mere greške', 'p4', 'f2 f3 f4', 'p5'],
+    ['Šta regresija ne kaže', 'p6 p7']
+  ],
+  'p2-rizik': [
+    ['Najveći pad od vrha', 'p0', 'f0'],
+    ['Oporavak posle pada', 'p1', 'f1'],
+    ['Vrednost pod rizikom (VaR)', 'Pad od vrha opisuje najgore što se desilo tokom dužeg perioda, a za gubitak u jednom danu koristi se druga mera.', 'p2', 'f2 f3', 'o0'],
+    ['Statistički profil sredstva', 'p3 p4 p5']
+  ],
+  'termin-2': [
+    ['Od cena do prinosa', 'p0', 'p1', 'n0'],
+    ['Ukupan rast', 'f2'],
+    ['Pokretna volatilnost', 'p2', 'f0 f1'],
+    ['Šta proveriti pre računanja', 'n1', '-n2']
+  ]
+});

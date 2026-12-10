@@ -973,3 +973,8 @@ html{scroll-padding-top:92px}
 .tex-blok .katex-display>.katex>.katex-html{display:inline-block;padding:.12em .5em}
 /* objašnjenje ispod grafikona ide celom širinom, poravnato sa poljima iznad njega */
 .lesson-chapter p.ta-feedback,.lk p.ta-feedback,.ta-feedback{max-width:none;width:100%;box-sizing:border-box}
+/* jedan pojam: podnaslov, objašnjenje i formula */
+.pg-pojam+.pg-pojam{margin-top:26px}
+.pg-pojam>h4{margin:0 0 8px;font-size:1.08rem;color:var(--ink)}
+.pg-pojam>p{margin:0 0 12px}
+.pg-pojam>.pg-formulas{margin:12px 0}

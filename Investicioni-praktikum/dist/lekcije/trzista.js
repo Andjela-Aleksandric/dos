@@ -310,3 +310,52 @@ Object.assign(appliedNotes, {
   ]]
  ]
 });
+
+/* Raspored po pojmovima */
+Object.assign(raspored, {
+  'trzista-vreme': [
+    ['Kako preduzeće dolazi do novca', 'p0'],
+    ['Čemu služi tržište', 'p1'],
+    ['Vremenska vrednost novca', 'p3', 'Najjednostavniji račun povezuje današnji i budući iznos preko stope po periodu r i broja perioda n. Uz prostu kamatu važi FV = PV · (1 + nr), a uz složenu se kamata obračunava i na već dobijenu kamatu.', 'f0 f1 f2', '-p2'],
+    ['Diskontna stopa', 'p4'],
+    ['Realna stopa', 'Diskontovanje uzima u obzir prinos i rizik, a kupovnu moć novca menja i inflacija, pa se nominalna stopa prevodi u realnu.', 'f3'],
+    ['Od kamate do odluke', 'n0']
+  ],
+  'trzista-nalozi': [
+    ['Primarno i sekundarno tržište', 'p0'],
+    ['Berza i vanberzansko trgovanje', 'p1'],
+    ['Knjiga naloga i spred', 'p2', 'f0 f1', '-p4'],
+    ['Vrste izvršenja', 'p5', 'f2 f3'],
+    ['Aukcija otvaranja', 'p3'],
+    ['Podaci koje analiziramo', 'n0']
+  ],
+  'trzista-ucesnici': [
+    ['Učesnici na tržištu', 'p0', '-p5'],
+    ['Tržište kapitala u Srbiji', 'p1 p2'],
+    ['Devizno tržište', 'p3 p4'],
+    ['Prinos ulaganja u stranu hartiju', 'p6', 'f0 f1 f2'],
+    ['Indeks kao merilo i valutna zaštita', 'n0']
+  ],
+  'trzista-monetarno': [
+    ['Centralna banka i kamatne stope', 'p0', 'p5'],
+    ['Devizne intervencije', 'p1'],
+    ['Cena obveznice i trajanje', 'Najneposredniji efekat promene stope vidi se na obveznicama, čija je cena zbir diskontovanih kupona i nominalne vrednosti.', 'f0', 'p6', 'f1 f2 f3'],
+    ['Monetarni sistem', 'p2'],
+    ['Fiat novac i inflacija', 'p3'],
+    ['Evro i kursni rizik', 'p4'],
+    ['Kako analizirati monetarnu odluku', 'n0']
+  ],
+  'p5-forex': [
+    ['Finansijska tržišta', 'p0 p1'],
+    ['Valutni par, Bid, Ask i spred', 'p2', 'f0'],
+    ['Pip i lot', 'p3', 'f1 f3'],
+    ['Leveridž i margina', 'p4', 'f2 f4'],
+    ['Uslovi trgovanja na platformi', 'p5']
+  ],
+  'p5-nalozi': [
+    ['Šta sadrži nalog', 'p0', 'o0'],
+    ['Na kojoj strani spreda se nalog izvršava', 'p1', 'f0 f1 f2'],
+    ['Zaštitni nivoi i proklizavanje', 'p2', 'f3'],
+    ['Automatizovano izvršenje', 'p3']
+  ]
+});
