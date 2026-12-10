@@ -74,7 +74,7 @@
      Prikaz 1. Mapa Šarpovih racija za Bollinger trake na SPY
      ========================================================= */
   const fig1 = {
-    id: 'op-mapa', title: 'Šarpov racio za 77 kombinacija Bollinger traka', tag: 'izvedeni rezultati za SPY, trošak 0,1%', height: 330, strip: [1, 2, 3],
+    id: 'op-mapa', title: 'Šarpov racio za 77 kombinacija Bollinger traka', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 330, strip: [1, 2, 3],
     dataSwitch: () => `<button type="button" class="lk-btn" data-zamrzni>Zamrznite izbor i otključajte test</button><p class="drzi-help" data-zamrznuto>Test i ceo period se prikazuju tek kada zamrznete izabranu kombinaciju.</p>`,
     bindExtra(st) {
       st.root.querySelector('[data-zamrzni]').addEventListener('click', () => {
@@ -156,7 +156,7 @@
         ['    tabela.index.name, tabela.columns.name = ime1, ime2', ''],
         ['    return tabela', ''],
         ['', ''],
-        ['k_vrednosti = np.arange(1, 2.75, 0.25)', 'Sedam vrednosti, od 1 do 2,5.'],
+        ['k_vrednosti = np.arange(1, 2.75, 0.25)', 'Sedam vrednosti, od 1 do 2.5.'],
         ['bb_trening = mreza(pozicija_bb, "prozor", prozori, "k", k_vrednosti)', 'Mapa na treningu, na kojoj se bira.'],
         ['bb_test = mreza(pozicija_bb, "prozor", prozori, "k", k_vrednosti, period=TEST)', 'Mapa na testu, koja se gleda tek posle izbora.'],
         ['najbolji_bb = bb_trening.stack().idxmax()', 'stack() pretvara tabelu u jednu kolonu sa indeksom (prozor, k), pa idxmax() vraća par.'],
@@ -175,7 +175,7 @@ plato (prozor, k): (${D.plato[0]}, ${D.plato[1].toFixed(1)})   Sharpe na trening
      Prikaz 2. Izbor prozora sa podelom i bez nje
      ========================================================= */
   const fig2 = {
-    id: 'op-prozor', title: 'Trening, test i ceo period za svaki prozor', tag: 'izvedeni rezultati za SPY, trošak 0,1%', height: 280, strip: [0, 1, 2],
+    id: 'op-prozor', title: 'Trening, test i ceo period za svaki prozor', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 280, strip: [0, 1, 2],
     params: [{k: 'kk', label: 'k', type: 'range', min: 1, max: 2.5, step: 0.25, value: 2, fmt: v => kf(v)}],
     compute(p) {
       const j = K.indexOf(p.kk), col = per => P.map((_, i) => D.mreza[per][i][j]);
@@ -349,7 +349,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     },
     legend: (p, r, C) => [['najbolja jedinka na treningu', C.green], ['ista jedinka na testu', C.red], ['MACD 12/26/9 na treningu', C.gold]],
     readout: (p, r) => [['Najbolja jedinka', `${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig}`], ['Šarpov racio na treningu', f2(r.tr)],
-      ['Šarpov racio na testu', f2(r.te)], ['Isprobanih kombinacija', `${r.pokretanja} od 76.531`], ['Knjiga 12/26/9, trening · test', `${f2(r.knjiga.tr)} · ${f2(r.knjiga.te)}`]],
+      ['Šarpov racio na testu', f2(r.te)], ['Isprobanih kombinacija', `${r.pokretanja} od 76 531`], ['Knjiga 12/26/9, trening · test', `${f2(r.knjiga.tr)} · ${f2(r.knjiga.te)}`]],
     explain(p, r) {
       const out = [`Algoritam je isprobao ${r.pokretanja} različitih kombinacija, ${fx(r.pokretanja / 76531 * 100, 2)}% punog prostora, i našao MACD ${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig} sa Šarpovim raciom ${f2(r.tr)} na treningu, prema ${f2(r.knjiga.tr)} za 12/26/9.`];
       let promena = 0, boljiTest = 0;
@@ -376,7 +376,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
         ['    deca = []', ''],
         ['    while len(deca) < 10:', ''],
         ['        m, t = rng.choice(10, size=2, replace=False)', 'Dva različita roditelja iz elite.'],
-        ['        deca.append(mutacija(ukrstanje(elita[m], elita[t])))', 'Svaki parametar od jednog roditelja, pa mutacija sa verovatnoćom 0,2.'],
+        ['        deca.append(mutacija(ukrstanje(elita[m], elita[t])))', 'Svaki parametar od jednog roditelja, pa mutacija sa verovatnoćom 0.2.'],
         ['    populacija = elita + deca', '']
       ],
       todo: {line: 5, placeholder: '    elita = ____  # TODO(ti): selekcija, 10 najboljih jedinki',
@@ -392,7 +392,7 @@ pokretanja strategije: 300  umesto 76531`
      ========================================================= */
   const YW = ['2019', '2020', '2021', '2022', '2023', '2024'];
   const fig5 = {
-    id: 'op-wf', title: 'Walk-forward za Bollinger trake, 2019-2024', tag: 'izvedeni rezultati za SPY, trošak 0,1%', height: 300, strip: [0, 1, 3],
+    id: 'op-wf', title: 'Walk-forward za Bollinger trake, 2019-2024', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 300, strip: [0, 1, 3],
     params: [
       {k: 'skup', label: 'Kandidati', type: 'seg', value: 'uzi', options: [['uzi', '33'], ['siri', 'svih 77']]},
       {k: 'L', label: 'Godina za izbor', type: 'seg', value: 3, options: [[1, '1'], [2, '2'], [3, '3']]}
@@ -469,7 +469,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <h3>Funkcija cilja i izbor</h3>
       <p>Neka je ${tex(R`\theta`)} vektor parametara, za Bollinger trake ${tex(R`\theta = (n, k)`)}, a ${tex(R`r^{s}_t(\theta)`)} dnevni prinos strategije posle troškova. Funkcija cilja (objective function) je Šarpov racio na skupu dana ${tex('T')}.</p>
       ${tex(R`\hat S(\theta; T) = \sqrt{252}\,\frac{\bar r^{s}(\theta; T)}{s(\theta; T)}`, true)}
-      <p>Pretraga po mreži (grid search) računa ${tex(R`\hat S`)} za svaku kombinaciju iz konačnog skupa ${tex(R`\Theta`)} i bira najveću vrednost. Za prozor od 10 do 60 dana sa korakom 5 i ${tex('k')} od 1 do 2,5 sa korakom 0,25 to je ${tex(R`|\Theta| = 11 \cdot 7 = 77`)} pokretanja.</p>
+      <p>Pretraga po mreži (grid search) računa ${tex(R`\hat S`)} za svaku kombinaciju iz konačnog skupa ${tex(R`\Theta`)} i bira najveću vrednost. Za prozor od 10 do 60 dana sa korakom 5 i ${tex('k')} od 1 do 2.5 sa korakom 0.25 to je ${tex(R`|\Theta| = 11 \cdot 7 = 77`)} pokretanja.</p>
       ${tex(R`\theta^{*} = \arg\max_{\theta \in \Theta} \hat S(\theta; T_{\text{trening}}), \qquad \text{ocena izbora} = \hat S(\theta^{*}; T_{\text{test}})`, true)}
       <p>Indikatori se računaju na celoj seriji, a uspeh se meri posebno na treningu i posebno na testu. To nije curenje, jer indikator u svakom danu koristi samo prošle cene. Prvi dani testa koriste kraj treninga za prosek od 20 dana, a ti dani bi u januaru 2022. već bili poznati.</p>
       ${figure(fig1)}
@@ -481,7 +481,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <h3>Koliko sreće donosi izbor najboljeg</h3>
       <p>Procena Šarpovog racija na ${tex('Y')} godina dnevnih podataka je slučajna veličina. Kada su prinosi nezavisni, njena standardna greška je približno</p>
       ${tex(R`\sigma(\hat S) \approx \sqrt{\frac{1 + S^{2}/2}{Y}}`, true)}
-      <p>pa je na šest godina treninga oko 0,4. Ako se bira najveća od ${tex('K')} procena pravila bez prednosti, izabrana vrednost je pozitivna čak i kada je pravi Šarpov racio svih pravila nula. Za ${tex('K')} nezavisnih standardnih normalnih promenljivih važi ${tex(R`\mathbb{E}[\max_j Z_j] \le \sqrt{2 \ln K}`)}, pa očekivani maksimum raste sporo, ali stalno. Polja jedne mape nisu nezavisna, jer se susedni parametri malo razlikuju, pa je efektivan broj pokušaja manji od 77, ali veći od jedan.</p>
+      <p>pa je na šest godina treninga oko 0.4. Ako se bira najveća od ${tex('K')} procena pravila bez prednosti, izabrana vrednost je pozitivna čak i kada je pravi Šarpov racio svih pravila nula. Za ${tex('K')} nezavisnih standardnih normalnih promenljivih važi ${tex(R`\mathbb{E}[\max_j Z_j] \le \sqrt{2 \ln K}`)}, pa očekivani maksimum raste sporo, ali stalno. Polja jedne mape nisu nezavisna, jer se susedni parametri malo razlikuju, pa je efektivan broj pokušaja manji od 77, ali veći od jedan.</p>
       ${figure(fig3)}
 
       <h3>Tumačenje i zamke</h3>
@@ -507,10 +507,10 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <p>U prethodnom delu izbor je napravljen jednom, na jednoj podeli i na mreži od 77 polja. Ovde se pretraga širi na prostor koji je prevelik za punu mrežu, a zatim se izbor proverava na više načina, od kojih poslednji ponavlja podelu kroz vreme.</p>
 
       <h3>Genetski algoritam</h3>
-      <p>MACD ima tri parametra. Za brzi prosek od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima ${tex(R`29 \cdot 91 \cdot 29 = 76.531`)} kombinaciju. Genetski algoritam pretražuje taj prostor populacijom od ${tex('N')} jedinki. U svakoj generaciji računa fitnes ${tex(R`\hat S(\theta_i; T_{\text{trening}})`)}, zadržava bolju polovinu, a drugu polovinu popunjava decom. Dete svaki parametar uzima od jednog od dva roditelja sa verovatnoćom 1/2 i zatim ga sa verovatnoćom ${tex(R`p_m`)} zamenjuje nasumičnom vrednošću. Posle ${tex('G')} generacija broj pokretanja je najviše ${tex(R`N \cdot G`)}, na primer ${tex(R`20 \cdot 15 = 300`)}.</p>
+      <p>MACD ima tri parametra. Za brzi prosek od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima ${tex(R`29 \cdot 91 \cdot 29 = 76 531`)} kombinaciju. Genetski algoritam pretražuje taj prostor populacijom od ${tex('N')} jedinki. U svakoj generaciji računa fitnes ${tex(R`\hat S(\theta_i; T_{\text{trening}})`)}, zadržava bolju polovinu, a drugu polovinu popunjava decom. Dete svaki parametar uzima od jednog od dva roditelja sa verovatnoćom 1/2 i zatim ga sa verovatnoćom ${tex(R`p_m`)} zamenjuje nasumičnom vrednošću. Posle ${tex('G')} generacija broj pokretanja je najviše ${tex(R`N \cdot G`)}, na primer ${tex(R`20 \cdot 15 = 300`)}.</p>
       <p>Bajesova optimizacija, na primer biblioteka Optuna, pamti sve dosadašnje pokušaje i sledeći postavlja tamo gde očekuje dobar rezultat ili gde još malo zna. Svi postupci pretrage rade samo na treningu i zato svi nose istu pristrasnost izbora, koja raste sa brojem isprobanih kombinacija.</p>
       ${figure(fig4)}
-      <p>Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi 19/60/16, 26/36/30 i 24/89/24, sa Šarpovim raciom na treningu od 0,80 u sva tri slučaja. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.</p>
+      <p>Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi 19/60/16, 26/36/30 i 24/89/24, sa Šarpovim raciom na treningu od 0.80 u sva tri slučaja. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.</p>
       <p>Na SPY isti postupak sa semenom 0 nalazi MACD ${D.ga.jedinka.brzi}/${D.ga.jedinka.spori}/${D.ga.jedinka.sig} sa Šarpovim raciom ${f2(D.ga.trening)} na treningu i ${f2(D.ga.test)} na testu, dok 12/26/9 ima ${f2(D.knjiga.macd.trening)} i ${f2(D.knjiga.macd.test)}.</p>
 
       <h3>Četiri provere i provera kroz vreme</h3>
@@ -538,7 +538,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <p>Zapis koji kolega može da ponovi za Bollinger pravilo iz ove lekcije izgleda ovako.</p>
       <ul>
         <li><strong>Podaci.</strong> SPY, dnevne cene zatvaranja prilagođene za dividende i podele (auto_adjust), preuzete paketom yfinance, sa datumom preuzimanja i kontrolnim zbirom fajla.</li>
-        <li><strong>Pravilo.</strong> Ulaz kada je zatvaranje ispod donje Bollinger trake, izlaz kada pređe srednju traku, pozicija od narednog dana, trošak 0,1% po promeni pozicije.</li>
+        <li><strong>Pravilo.</strong> Ulaz kada je zatvaranje ispod donje Bollinger trake, izlaz kada pređe srednju traku, pozicija od narednog dana, trošak 0.1% po promeni pozicije.</li>
         <li><strong>Periodi.</strong> Trening od 2016. do 2021, test od 2022. do 29. novembra 2024, bez ikakve izmene parametara posle otvaranja testa.</li>
         <li><strong>Isprobano.</strong> Mreža od 77 kombinacija, merilo izbora Šarpov racio na treningu, rezultati svih 77 kombinacija u prilogu, seme 0 za genetski algoritam.</li>
       </ul>

@@ -146,7 +146,7 @@ function pgChart(canvas, cfg) {
     const lo = min - pad, hi = max + pad;
     const yAt = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
     const span = hi - lo, dig = span < 0.05 ? 5 : span < 0.5 ? 4 : span < 5 ? 3 : 2;
-    const fv = v => Number.isFinite(v) ? (p.fmt && span >= 0.05 ? p.fmt(v) : new Intl.NumberFormat('sr-Latn-RS', {minimumFractionDigits: span < 0.5 ? dig : 0, maximumFractionDigits: dig}).format(v)) : v;
+    const fv = v => Number.isFinite(v) ? (p.fmt && span >= 0.05 ? p.fmt(v) : brojevi({minimumFractionDigits: span < 0.5 ? dig : 0, maximumFractionDigits: dig}).format(v)) : v;
     hoverPanels.push({p, yAt, top, bottom, fv});
     ctx.fillStyle = '#fff'; ctx.fillRect(left, top, right - left, bottom - top);
     if (cfg.shade) {
@@ -486,11 +486,6 @@ function dopunaTeorija(k) {
 }
 /* Dodatni primeri su uklonjeni, jer su ponavljali ono što teorija i simulacija već pokazuju. */
 function dopunaPrimer() { return ''; }
-function dopunaCitanje(k) {
-  const c = dopunaDeo(k).citanje;
-  if (!c?.length) return '';
-  return `<div class="pg-reading"><h4>Kako da čitate rezultat</h4><ul>${c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-}
 /* Postupak po koracima ima smisla samo tamo gde se pravilo ili strategija zaista gradi korak po korak. */
 const postupakKljucevi = new Set(['termin-4', '2-5/c3', 'termin-11', 'termin-12', 'p12-trenddoji', 'p12-s1', 'p12-s2', 'p12-s3', 'p12-s4']);
 function renderSteps(item, key) {
@@ -504,7 +499,7 @@ function renderSteps(item, key) {
   const praksa = !postupak ? paras(st.practice) : '';
   return pgStepList([
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
-    ['Primena i ilustracija', (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + dopunaCitanje(item.sourceKey) + (postupak ? paras(st.practice) : '')],
+    ['Primena i ilustracija', (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
     ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);
 }

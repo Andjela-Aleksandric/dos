@@ -14,6 +14,11 @@ function formulaHtml(value) {
 /* e^{…} u tekstu se ispisuje kao stepen broja e, onako kako se piše na papiru */
 function stepen(html) { return html.replace(/e\^\{([^{}]*)\}/g, '<span class="stepen"><i>e</i><sup>$1</sup></span>'); }
 function fmt(value) { return stepen(esc(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')); }
+/* Brojevi se svuda pišu sa decimalnom tačkom, a hiljade se razdvajaju razmakom */
+function brojevi(opcije) {
+  const f = new Intl.NumberFormat('en-US', opcije);
+  return {format: v => f.format(v).replace(/,/g, '\u00a0')};
+}
 /* Podeoci y ose na okruglim vrednostima, bez ponovljenih natpisa */
 function osaPodeoci(lo, hi, visina, natpis) {
   const cilj = Math.max(2, Math.min(5, Math.floor(visina / 30)));

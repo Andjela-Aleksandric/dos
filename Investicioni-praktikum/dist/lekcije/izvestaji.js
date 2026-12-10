@@ -44,9 +44,9 @@ Object.assign(dopuna, {
       uvod: 'Kompanija ima tržišnu kapitalizaciju od 2 milijarde evra, CFO od 180 miliona i CapEx od 60 miliona.',
       koraci: [
         'FCF iznosi 180 − 60 = 120 miliona evra.',
-        'FCF prinos je 120 / 2.000 = 6%.',
-        'Ako je amortizacija 90 miliona, odnos CapEx / amortizacija iznosi 0,67, pa kompanija ulaže manje nego što se imovina troši.',
-        'Održivi FCF, sa CapEx-om jednakim amortizaciji, iznosio bi 180 − 90 = 90 miliona, pa održivi FCF prinos iznosi 4,5%.'
+        'FCF prinos je 120 / 2 000 = 6%.',
+        'Ako je amortizacija 90 miliona, odnos CapEx / amortizacija iznosi 0.67, pa kompanija ulaže manje nego što se imovina troši.',
+        'Održivi FCF, sa CapEx-om jednakim amortizaciji, iznosio bi 180 − 90 = 90 miliona, pa održivi FCF prinos iznosi 4.5%.'
       ],
       zakljucak: 'Visok FCF koji se postiže smanjivanjem ulaganja nije održiv, pa ga pre vrednovanja korigujte za realan trošak održavanja.'
     },
@@ -146,7 +146,7 @@ Object.assign(dopuna, {
       koraci: [
         'Prethodne godine prihodi su 300, a završna potraživanja 45. Pošto nemamo kreditnu prodaju ni prosečna potraživanja, koristimo približnu meru naplate 45/300 · 365 ≈ 55 dana.',
         'Ove godine prihodi su 330 (rast 10%), a potraživanja 75 (rast 67%), pa ista približna mera iznosi 75/330 · 365 ≈ 83 dana.',
-        'Indeks potraživanja iznosi (75/330)/(45/300) ≈ 1,52.',
+        'Indeks potraživanja iznosi (75/330)/(45/300) ≈ 1.52.',
         'Kupci u proseku plaćaju četiri nedelje kasnije, pa je potrebno proveriti promene ugovornih rokova i strukturu kupaca.'
       ],
       zakljucak: 'Rast prihoda koji ne prati naplata treba tumačiti oprezno, čak i kada je neto dobit rekordna.'
@@ -170,9 +170,9 @@ Object.assign(dopuna, {
       naslov: 'Koliki pad je već u ceni',
       uvod: 'Akcija vredi 50, očekivani slobodni novčani tok vlasnicima kapitala (eng. Free Cash Flow to Equity, FCFE) po akciji naredne godine iznosi 6, a zahtevani prinos na akciju 10%.',
       koraci: [
-        'P/FCF iznosi oko 8,3, što izgleda vrlo jeftino.',
+        'P/FCF iznosi oko 8.3, što izgleda vrlo jeftino.',
         'Implicirani rast je g = 10% − 6/50 = −2%, što je trajni pad FCFE-a od 2% godišnje koji opravdava cenu od 50 uz pretpostavke modela.',
-        'Ako je kompanija u grani koja nestaje, pa FCFE po pretpostavci opada 8% godišnje, vrednost je 6/(0,10 + 0,08) ≈ 33.',
+        'Ako je kompanija u grani koja nestaje, pa FCFE po pretpostavci opada 8% godišnje, vrednost je 6/(0.10 + 0.08) ≈ 33.',
         'Akcija koja izgleda jeftino po ceni od 50 je u tom scenariju precenjena za oko 50%.'
       ],
       zakljucak: 'Pitanje nije da li je racio nizak, već da li tržište potcenjuje ili ispravno procenjuje budući pad.'

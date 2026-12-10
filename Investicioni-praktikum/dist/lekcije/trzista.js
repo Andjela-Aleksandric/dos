@@ -4,26 +4,26 @@ Object.assign(koraci, {
     theory: [
       "Finansijska tržišta su organizovana mesta na kojima se susreću **ponuda i tražnja** za finansijskim instrumentima. Na berzama poput NYSE, NASDAQ, LSE i Beogradske berze trguje se akcijama, drugim hartijama od vrednosti i robom, na deviznom tržištu (eng. Foreign Exchange, FOREX) valutnim parovima, a postoje i tržišta kriptovaluta.",
       "**FOREX** je globalno decentralizovano tržište koje radi približno 24 sata, pet dana u nedelji, od otvaranja azijsko-pacifičkih tržišta do zatvaranja njujorške sesije u petak.",
-      "**Valutni par** izražava cenu bazne valute u kotiranoj, pa EUR/USD = 1,0850 znači da jedan evro košta 1,0850 dolara. Kupovina para (BUY) znači kupovinu bazne i istovremenu prodaju kotirane valute, dok prodaja (SELL) deluje obrnuto. Broker kotira dve cene. Bid je cena po kojoj prodajete, a Ask cena po kojoj kupujete, uz Ask > Bid. Njihova razlika čini spred, koji predstavlja neposredni trošak otvaranja pozicije.",
-      "Dobit ili gubitak realizuje se **tek zatvaranjem pozicije**, dok je tokom trajanja pozicije samo nerealizovana. Pip je osnovna jedinica promene kursa i za većinu parova iznosi četvrtu decimalu (0,0001), dok za parove sa japanskim jenom iznosi drugu decimalu (0,01). Standardni lot obuhvata 100.000 jedinica bazne valute (mini 10.000, mikro 1.000).",
+      "**Valutni par** izražava cenu bazne valute u kotiranoj, pa EUR/USD = 1.0850 znači da jedan evro košta 1.0850 dolara. Kupovina para (BUY) znači kupovinu bazne i istovremenu prodaju kotirane valute, dok prodaja (SELL) deluje obrnuto. Broker kotira dve cene. Bid je cena po kojoj prodajete, a Ask cena po kojoj kupujete, uz Ask > Bid. Njihova razlika čini spred, koji predstavlja neposredni trošak otvaranja pozicije.",
+      "Dobit ili gubitak realizuje se **tek zatvaranjem pozicije**, dok je tokom trajanja pozicije samo nerealizovana. Pip je osnovna jedinica promene kursa i za većinu parova iznosi četvrtu decimalu (0.0001), dok za parove sa japanskim jenom iznosi drugu decimalu (0.01). Standardni lot obuhvata 100 000 jedinica bazne valute (mini 10 000, mikro 1 000).",
       "**Leveridž** (odnos 1:X) omogućava otvaranje velike nominalne vrednosti uz manju uloženu marginu, ali time ne menja vrednost pipa ni novčani rizik za isti lot, već uvećava relativni efekat svake promene kursa u odnosu na uloženu marginu. Kada gubitak obori nivo margine ispod praga brokera, dolazi do poziva za doplatu ili prinudnog zatvaranja pozicije."
     ],
     formulas: [
       ['Spred', 'spred = Ask − Bid', 'u pipsima (Ask − Bid) / pip'],
-      ['Vrednost pipa (kotaciona USD)', 'Vₚᵢₚ = lot · 100.000 · pip', 'za 1 lot EUR/USD iznosi 10 USD'],
+      ['Vrednost pipa (kotaciona USD)', 'Vₚᵢₚ = lot · 100 000 · pip', 'za 1 lot EUR/USD iznosi 10 USD'],
       ['Potrebna margina', 'margina = nominalna vrednost / X', 'X je koeficijent leveridža'],
       ['P/L BUY pozicije', 'P/L = (Bid izlaza − Ask ulaza) / pip · Vₚᵢₚ', 'odmah po otvaranju jednak je minus spredu'],
       ['Nivo margine', 'nivo = (kapital / iskorišćena margina) · 100%']
     ],
-    exampleIntro: ['Kupujete 1 lot EUR/USD po kotaciji Bid 1,0850 i Ask 1,0852 (spred 2 pipsa) uz leveridž 1:30.'],
+    exampleIntro: ['Kupujete 1 lot EUR/USD po kotaciji Bid 1.0850 i Ask 1.0852 (spred 2 pipsa) uz leveridž 1:30.'],
     guided: [
-      ['Izračunajte nominalnu vrednost i marginu.', 'Nominalna vrednost je 100.000 EUR · 1,0852 = 108.520 USD, pa potrebna margina uz leveridž 1:30 iznosi 108.520 / 30 ≈ 3.617 USD.'],
-      ['Odredite vrednost pipa i početni trošak.', 'Jedan pip vredi 100.000 · 0,0001 = 10 USD, pa je pozicija odmah po otvaranju u minusu 2 pipsa, odnosno −20 USD zbog spreda.'],
-      ['Izračunajte rezultat posle pomeraja.', 'Ako Bid poraste na 1,0890 (+40 pipsa), P/L iznosi (1,0890 − 1,0852) / 0,0001 · 10 = 38 · 10 = 380 USD.'],
-      ['Uporedite novčani i relativni efekat.', 'Dobitak od 380 USD predstavlja oko 10,5% margine iako je kurs porastao svega 0,37%. Viši leveridž ne menja tih 380 USD, već samo smanjuje potrebnu marginu.']
+      ['Izračunajte nominalnu vrednost i marginu.', 'Nominalna vrednost je 100 000 EUR · 1.0852 = 108 520 USD, pa potrebna margina uz leveridž 1:30 iznosi 108 520 / 30 ≈ 3 617 USD.'],
+      ['Odredite vrednost pipa i početni trošak.', 'Jedan pip vredi 100 000 · 0.0001 = 10 USD, pa je pozicija odmah po otvaranju u minusu 2 pipsa, odnosno −20 USD zbog spreda.'],
+      ['Izračunajte rezultat posle pomeraja.', 'Ako Bid poraste na 1.0890 (+40 pipsa), P/L iznosi (1.0890 − 1.0852) / 0.0001 · 10 = 38 · 10 = 380 USD.'],
+      ['Uporedite novčani i relativni efekat.', 'Dobitak od 380 USD predstavlja oko 10.5% margine iako je kurs porastao svega 0.37%. Viši leveridž ne menja tih 380 USD, već samo smanjuje potrebnu marginu.']
     ],
     experiment: [
-      'U FOREX kalkulatoru ostavite EUR/USD, smer BUY, 1 lot, spred 1,3 pipsa i pomeraj +40 pipsa, pa uporedite vrednost 1 pipa, potrebnu marginu i P/L pri leveridžu 1:30 i pri leveridžu 1:100. Zatim promenite par na USD/JPY, smer na SELL, 0,5 lota, spred 1,5 pipsa i pomeraj −30 pipsa, pa zapišite vrednost 1 pipa i ostvareni P/L.'
+      'U FOREX kalkulatoru ostavite EUR/USD, smer BUY, 1 lot, spred 1.3 pipsa i pomeraj +40 pipsa, pa uporedite vrednost 1 pipa, potrebnu marginu i P/L pri leveridžu 1:30 i pri leveridžu 1:100. Zatim promenite par na USD/JPY, smer na SELL, 0.5 lota, spred 1.5 pipsa i pomeraj −30 pipsa, pa zapišite vrednost 1 pipa i ostvareni P/L.'
     ],
     practice: [
       'Platforme se razlikuju po **uslovima trgovanja** koji uključuju marginu, leveridž, rolover za držanje pozicije preko noći, spred i proviziju. U istorijskoj simulaciji model izvršenja mora poštovati razliku Bid i Ask cena, jer strategija sa malim ciljem u pipsima može izgledati profitabilno bez spreda, a biti gubitna kada se spred uračuna.'
@@ -47,12 +47,12 @@ Object.assign(koraci, {
       ['Sell Limit', 'iznad tekuće Bid', 'prodaj skuplje, očekuje odbijanje od otpora', 'Bid ≥ nivo'],
       ['Sell Stop', 'ispod tekuće Bid', 'prodaj na proboju podrške', 'Bid ≤ nivo']
     ]},
-    exampleIntro: ['Na paru EUR/USD kotacija je Bid 1,0850 / Ask 1,0852, a očekujete proboj otpora na 1,0880.'],
+    exampleIntro: ['Na paru EUR/USD kotacija je Bid 1.0850 / Ask 1.0852, a očekujete proboj otpora na 1.0880.'],
     guided: [
-      ['Postavite čekajući nalog i zaštite.', 'Zadajete Buy Stop na 1,0880, SL na 1,0855 (25 pipsa ispod) i TP na 1,0930 (50 pipsa iznad), uz odnos rizika i dobiti 1 prema 2.'],
-      ['Pratite aktivaciju po Ask ceni.', 'Kada Ask dostigne 1,0880, nalog postaje tržišni BUY nalog.'],
-      ['Uporedite ishode bez jaza.', 'Rast Bid cene do 1,0930 donosi +50 pipsa, dok pad do 1,0855 zatvara poziciju sa −25 pipsa.'],
-      ['Uračunajte rizik jaza.', 'Ako posle vesti tržište otvori sa jazom na Bid 1,0840, stop nalog se izvršava po prvoj dostupnoj ceni, pa gubitak iznosi 40 umesto 25 pipsa.']
+      ['Postavite čekajući nalog i zaštite.', 'Zadajete Buy Stop na 1.0880, SL na 1.0855 (25 pipsa ispod) i TP na 1.0930 (50 pipsa iznad), uz odnos rizika i dobiti 1 prema 2.'],
+      ['Pratite aktivaciju po Ask ceni.', 'Kada Ask dostigne 1.0880, nalog postaje tržišni BUY nalog.'],
+      ['Uporedite ishode bez jaza.', 'Rast Bid cene do 1.0930 donosi +50 pipsa, dok pad do 1.0855 zatvara poziciju sa −25 pipsa.'],
+      ['Uračunajte rizik jaza.', 'Ako posle vesti tržište otvori sa jazom na Bid 1.0840, stop nalog se izvršava po prvoj dostupnoj ceni, pa gubitak iznosi 40 umesto 25 pipsa.']
     ],
     experiment: [
       'U simulaciji naloga ostavite Buy Stop i spred 2 pipsa bez jaza, pa spustite nivo naloga na +10 pipsa i zapišite bar aktivacije i proklizavanje. Zatim na istom nivou (+10 pipsa) promenite tip naloga na Buy Limit i proverite polje o ispravnom položaju nivoa. Na kraju izaberite Sell Stop na −58 pipsa i uporedite aktivaciju bez jaza i sa uključenim jazom od 25 pipsa naniže na baru 30.'
@@ -66,7 +66,7 @@ Object.assign(koraci, {
 /* P5 · FOREX kalkulator: pip, lot, spred, leveridž, margina */
 stepWidgets.forex = {
   render: key => pgShell(key, 'Kalkulator FOREX pozicije', 'valutni par, pip, lot, leveridž', [
-    ['select', 'pair', 'Valutni par', [['eurusd', 'EUR/USD (pip = 0,0001)'], ['usdjpy', 'USD/JPY (pip = 0,01)']], 'eurusd'],
+    ['select', 'pair', 'Valutni par', [['eurusd', 'EUR/USD (pip = 0.0001)'], ['usdjpy', 'USD/JPY (pip = 0.01)']], 'eurusd'],
     ['select', 'dir', 'Smer', [['buy', 'BUY (kupujem baznu valutu)'], ['sell', 'SELL (prodajem baznu valutu)']], 'buy'],
     ['range', 'lot', 'Veličina u lotovima', 0.01, 3, 0.01, 1, 'raw'],
     ['range', 'spread', 'Spred, pips', 0.2, 5, 0.1, 1.3, 'raw'],
@@ -145,17 +145,17 @@ Object.assign(dopuna, {
     ],
     primer: {
       naslov: 'Ponuda sa isplatom za dve godine',
-      uvod: 'Nudi vam se 120.000 dinara za dve godine ili 100.000 dinara danas, a zahtevani prinos iznosi 8% godišnje.',
+      uvod: 'Nudi vam se 120 000 dinara za dve godine ili 100 000 dinara danas, a zahtevani prinos iznosi 8% godišnje.',
       koraci: [
-        'Sadašnja vrednost buduće isplate iznosi 120.000 / 1,08² = 120.000 / 1,1664 ≈ 102.881 dinar.',
-        'Pošto je 102.881 veće od 100.000, odložena isplata je bolja pri stopi od 8%.',
-        'Pri stopi od 10% sadašnja vrednost pada na 120.000 / 1,21 ≈ 99.174 dinara, pa bolja postaje današnja isplata.',
-        'Prelomna stopa za koju su ponude jednake iznosi √1,2 − 1 ≈ 9,54% godišnje.'
+        'Sadašnja vrednost buduće isplate iznosi 120 000 / 1.08² = 120 000 / 1.1664 ≈ 102 881 dinar.',
+        'Pošto je 102 881 veće od 100 000, odložena isplata je bolja pri stopi od 8%.',
+        'Pri stopi od 10% sadašnja vrednost pada na 120 000 / 1.21 ≈ 99 174 dinara, pa bolja postaje današnja isplata.',
+        'Prelomna stopa za koju su ponude jednake iznosi √1.2 − 1 ≈ 9.54% godišnje.'
       ],
       zakljucak: 'Odluka ne zavisi samo od iznosa, već i od zahtevanog prinosa, pa je izbor diskontne stope jednako važan kao i sami novčani tokovi.'
     },
     citanje: [
-      'Sadašnja vrednost pokazuje koliko je buduća isplata vredna danas. Ako je veća od 100.000, odložena isplata je povoljnija.',
+      'Sadašnja vrednost pokazuje koliko je buduća isplata vredna danas. Ako je veća od 100 000, odložena isplata je povoljnija.',
       'Pomerite diskontnu stopu i uočite da sadašnja vrednost opada nelinearno, jer stopa ulazi u imenilac.',
       'Razlika u odnosu na današnju isplatu menja znak upravo pri prelomnoj stopi, a ta stopa je interna stopa prinosa ponude.'
     ]
@@ -173,12 +173,12 @@ Object.assign(dopuna, {
     ],
     primer: {
       naslov: 'Kupovina 500 akcija',
-      uvod: 'Na strani prodaje knjiga ima 200 akcija po 1.000, 200 po 1.005 i 400 po 1.015 dinara.',
+      uvod: 'Na strani prodaje knjiga ima 200 akcija po 1 000, 200 po 1 005 i 400 po 1 015 dinara.',
       koraci: [
-        'Prvih 200 akcija kupuje se po 1.000, sledećih 200 po 1.005, a poslednjih 100 po 1.015 dinara.',
-        'Ukupan iznos je 200.000 + 201.000 + 101.500 = 502.500 dinara.',
-        'Prosečna cena izvršenja je 502.500 / 500 = 1.005 dinara, što je 5 dinara ili 0,5% iznad najbolje ponude.',
-        'Limitirani nalog po 1.000 dinara izbegao bi proklizavanje, ali bi bio izvršen samo za 200 akcija, a ostatak bi čekao u knjizi.'
+        'Prvih 200 akcija kupuje se po 1 000, sledećih 200 po 1 005, a poslednjih 100 po 1 015 dinara.',
+        'Ukupan iznos je 200 000 + 201 000 + 101 500 = 502 500 dinara.',
+        'Prosečna cena izvršenja je 502 500 / 500 = 1 005 dinara, što je 5 dinara ili 0.5% iznad najbolje ponude.',
+        'Limitirani nalog po 1 000 dinara izbegao bi proklizavanje, ali bi bio izvršen samo za 200 akcija, a ostatak bi čekao u knjizi.'
       ],
       zakljucak: 'Izbor vrste naloga je izbor između izvesnosti izvršenja i kontrole cene.'
     },
@@ -203,9 +203,9 @@ Object.assign(dopuna, {
       naslov: 'Američka akcija u dinarima',
       uvod: 'Akcija na američkoj berzi poraste 12% u dolarima, a dolar u istom periodu oslabi prema dinaru za 8%.',
       koraci: [
-        'Prinos u dinarima iznosi 1,12 · 0,92 − 1 = 3,04%.',
-        'Približna formula daje 12% − 8% = 4%, pa je unakrsni član −0,96 procentnih poena.',
-        'Ako bi dolar ojačao za 8%, prinos bi bio 1,12 · 1,08 − 1 = 20,96%.',
+        'Prinos u dinarima iznosi 1.12 · 0.92 − 1 = 3.04%.',
+        'Približna formula daje 12% − 8% = 4%, pa je unakrsni član −0.96 procentnih poena.',
+        'Ako bi dolar ojačao za 8%, prinos bi bio 1.12 · 1.08 − 1 = 20.96%.',
         'Ista akcija, sa istim rezultatom kompanije, daje domaćem ulagaču prinos između 3% i 21%, u zavisnosti od kursa.'
       ],
       zakljucak: 'Devizni rizik je zaseban izvor rizika koji se može zaštititi, ali ga ne smete zanemariti pri poređenju ulaganja.'
@@ -229,30 +229,30 @@ Object.assign(dopuna, {
     ],
     primer: {
       naslov: 'Dvogodišnja obveznica',
-      uvod: 'Obveznica nominalne vrednosti 1.000 isplaćuje kupon od 50 na kraju svake godine i dospeva za dve godine.',
+      uvod: 'Obveznica nominalne vrednosti 1 000 isplaćuje kupon od 50 na kraju svake godine i dospeva za dve godine.',
       koraci: [
-        'Pri prinosu od 5% cena iznosi 50/1,05 + 1.050/1,05² = 47,62 + 952,38 = 1.000.',
-        'Pri prinosu od 6% cena iznosi 50/1,06 + 1.050/1,06² = 47,17 + 934,50 = 981,67.',
-        'Trajanje pri 5% iznosi (1 · 47,62 + 2 · 952,38)/1.000 ≈ 1,95 godina, a modifikovano trajanje 1,86.',
-        'Formula predviđa promenu cene od −1,86 · 1% = −1,86%, što je blizu stvarnih −1,83%.'
+        'Pri prinosu od 5% cena iznosi 50/1.05 + 1 050/1.05² = 47.62 + 952.38 = 1 000.',
+        'Pri prinosu od 6% cena iznosi 50/1.06 + 1 050/1.06² = 47.17 + 934.50 = 981.67.',
+        'Trajanje pri 5% iznosi (1 · 47.62 + 2 · 952.38)/1 000 ≈ 1.95 godina, a modifikovano trajanje 1.86.',
+        'Formula predviđa promenu cene od −1.86 · 1% = −1.86%, što je blizu stvarnih −1.83%.'
       ],
       zakljucak: 'Trajanje omogućava brzu procenu kamatnog rizika bez ponovnog računanja cene, a mala razlika potiče od konveksnosti.'
     },
     citanje: [
       'Sadašnje vrednosti kupona i glavnice pokazuju koliko svaki novčani tok doprinosi ceni, a njihov zbir je cena obveznice.',
       'Povećajte zahtevani prinos i uočite da isplata u drugoj godini gubi vrednost brže od kupona u prvoj, jer se diskontuje dva puta.',
-      'Kada je zahtevani prinos jednak kuponskoj stopi od 5%, obveznica vredi tačno 1.000, odnosno trguje se po nominalnoj vrednosti.'
+      'Kada je zahtevani prinos jednak kuponskoj stopi od 5%, obveznica vredi tačno 1 000, odnosno trguje se po nominalnoj vrednosti.'
     ]
   },
   'p5-forex': {
     primer: {
-      naslov: 'Pozicija od 0,5 lota',
-      uvod: 'Kupujete 0,5 lota EUR/USD po ceni Ask 1,0852, uz spred od 2 pipsa, leveridž 1:30 i račun od 5.000 USD.',
+      naslov: 'Pozicija od 0.5 lota',
+      uvod: 'Kupujete 0.5 lota EUR/USD po ceni Ask 1.0852, uz spred od 2 pipsa, leveridž 1:30 i račun od 5 000 USD.',
       koraci: [
-        'Nominalna vrednost je 0,5 · 100.000 · 1,0852 = 54.260 USD.',
-        'Potrebna margina je 54.260 / 30 ≈ 1.809 USD.',
-        'Vrednost jednog pipa je 0,5 · 100.000 · 0,0001 = 5 USD, pa trošak spreda iznosi 10 USD.',
-        'Ako Bid poraste za 40 pipsa, rezultat je (40 − 2) · 5 = 190 USD, odnosno 3,8% računa.',
+        'Nominalna vrednost je 0.5 · 100 000 · 1.0852 = 54 260 USD.',
+        'Potrebna margina je 54 260 / 30 ≈ 1 809 USD.',
+        'Vrednost jednog pipa je 0.5 · 100 000 · 0.0001 = 5 USD, pa trošak spreda iznosi 10 USD.',
+        'Ako Bid poraste za 40 pipsa, rezultat je (40 − 2) · 5 = 190 USD, odnosno 3.8% računa.',
         'Ako Bid padne za 100 pipsa, gubitak iznosi (100 + 2) · 5 = 510 USD, odnosno više od 10% računa, iako se kurs promenio manje od 1%.'
       ],
       zakljucak: 'Leveridž pretvara male promene kursa u velike promene vrednosti računa, pa veličinu pozicije treba određivati prema riziku, a ne prema raspoloživoj margini.'
@@ -267,12 +267,12 @@ Object.assign(dopuna, {
   'p5-nalozi': {
     primer: {
       naslov: 'Stop gubitka i vikend',
-      uvod: 'Imate kupljenu poziciju i Sell Stop na 1,0800, a tržište se u petak zatvara na 1,0830.',
+      uvod: 'Imate kupljenu poziciju i Sell Stop na 1.0800, a tržište se u petak zatvara na 1.0830.',
       koraci: [
-        'Tokom vikenda objavi se loša vest, pa se tržište u ponedeljak otvara na 1,0770.',
+        'Tokom vikenda objavi se loša vest, pa se tržište u ponedeljak otvara na 1.0770.',
         'Bid je već ispod nivoa naloga, pa se nalog aktivira odmah na otvaranju.',
-        'Nalog se izvršava po 1,0770, a ne po 1,0800, pa proklizavanje iznosi 30 pipsa.',
-        'Planirani gubitak od 30 pipsa (1,0830 − 1,0800) postao je stvarni gubitak od 60 pipsa.'
+        'Nalog se izvršava po 1.0770, a ne po 1.0800, pa proklizavanje iznosi 30 pipsa.',
+        'Planirani gubitak od 30 pipsa (1.0830 − 1.0800) postao je stvarni gubitak od 60 pipsa.'
       ],
       zakljucak: 'Stop nalog ograničava gubitak samo u normalnim uslovima, a pri jazovima cene gubitak može biti znatno veći od planiranog.'
     },
@@ -286,8 +286,8 @@ Object.assign(dopuna, {
 Object.assign(appliedNotes, {
  'trzista-vreme':[
   ['Od kamate do odluke o projektu',[
-   'Nacrtajte vremensku liniju i trenutak danas označite sa t = 0. Neto sadašnja vrednost (eng. Net Present Value, NPV) jednaka je sadašnjoj vrednosti svih budućih priliva i odliva umanjenoj za početno ulaganje. Ako danas uložite 100, a na kraju svake od naredne dve godine dobijete po 60, pri stopi od 8% NPV iznosi oko 7,00. Pozitivna NPV znači da projekat, pod datim pretpostavkama, stvara više vrednosti od alternative koju predstavlja diskontna stopa.',
-   'Za kredit sa jednakim ratama koje dospevaju na kraju perioda važi A = PV × r / (1 − (1 + r)⁻ⁿ). Za kredit od 15.000 evra na pet godina, uz nominalnu kamatnu stopu od 6% i mesečne rate, r iznosi 0,005, n iznosi 60, a rata oko 289,99 evra bez naknada. Kod redovne štednje, nasuprot tome, posmatrate buduću vrednost niza uplata, pa ako na kraju svakog meseca tokom 40 godina uplaćujete po 200 uz nominalnih 7% sa mesečnim kamatenjem, ukupno ćete uplatiti 96.000, dok će buduća vrednost iznositi oko 525.000. Razliku čini upravo složena kamata.',
+   'Nacrtajte vremensku liniju i trenutak danas označite sa t = 0. Neto sadašnja vrednost (eng. Net Present Value, NPV) jednaka je sadašnjoj vrednosti svih budućih priliva i odliva umanjenoj za početno ulaganje. Ako danas uložite 100, a na kraju svake od naredne dve godine dobijete po 60, pri stopi od 8% NPV iznosi oko 7.00. Pozitivna NPV znači da projekat, pod datim pretpostavkama, stvara više vrednosti od alternative koju predstavlja diskontna stopa.',
+   'Za kredit sa jednakim ratama koje dospevaju na kraju perioda važi A = PV × r / (1 − (1 + r)⁻ⁿ). Za kredit od 15 000 evra na pet godina, uz nominalnu kamatnu stopu od 6% i mesečne rate, r iznosi 0.005, n iznosi 60, a rata oko 289.99 evra bez naknada. Kod redovne štednje, nasuprot tome, posmatrate buduću vrednost niza uplata, pa ako na kraju svakog meseca tokom 40 godina uplaćujete po 200 uz nominalnih 7% sa mesečnim kamatenjem, ukupno ćete uplatiti 96 000, dok će buduća vrednost iznositi oko 525 000. Razliku čini upravo složena kamata.',
    'Vreme udvostručenja ulaganja pri složenoj kamati računa se kao ln(2) / ln(1 + r), dok pravilo 72 daje brzu približnu procenu, po kojoj se pri godišnjoj stopi od 8% novac udvostručuje za oko devet godina. Ovaj račun možete odmah uporediti sa diskontovanjem i sa realnom vrednošću novca, koja se obrađuje u celini o inflaciji.'
   ]]
  ],
@@ -300,13 +300,13 @@ Object.assign(appliedNotes, {
  'trzista-ucesnici':[
   ['Indeks kao merilo i valutna zaštita',[
    'Pri izboru referentnog indeksa prvo odredite tržište, valutu i vrstu prinosa koju poredite. Ako akcija poraste 4%, a domaći indeks 6% u istom periodu, akcija je za indeksom zaostala 2 procentna poena. Tržišna kapitalizacija jednaka je ceni pomnoženoj brojem akcija, ali indeks može veću težinu davati slobodno raspoloživim akcijama (eng. free float) i ograničavati udeo pojedinačne kompanije.',
-   'Za uvoznika kome za tri meseca dospeva faktura od 50.000 evra, rast kursa EUR/RSD direktno povećava trošak u dinarima. Ako unapred ugovori kurs od 118, njegova obaveza iznosi tačno 5.900.000 dinara bez obzira na buduće kretanje kursa, što ilustruje osnovnu namenu forward ugovora. Mali investitor koji trguje uz finansijsku polugu nalazi se u drugačijoj situaciji, jer se svaka promena osnovice odnosi na poziciju veću od uplaćenog iznosa, pa u račun mora uključiti troškove finansiranja, vrednost kolaterala i uslov prinudnog zatvaranja pozicije.'
+   'Za uvoznika kome za tri meseca dospeva faktura od 50 000 evra, rast kursa EUR/RSD direktno povećava trošak u dinarima. Ako unapred ugovori kurs od 118, njegova obaveza iznosi tačno 5 900 000 dinara bez obzira na buduće kretanje kursa, što ilustruje osnovnu namenu forward ugovora. Mali investitor koji trguje uz finansijsku polugu nalazi se u drugačijoj situaciji, jer se svaka promena osnovice odnosi na poziciju veću od uplaćenog iznosa, pa u račun mora uključiti troškove finansiranja, vrednost kolaterala i uslov prinudnog zatvaranja pozicije.'
   ]]
  ],
  'trzista-monetarno':[
   ['Od monetarne odluke do hipoteze',[
    'Pri analizi monetarne odluke važno je poštovati redosled. Najpre zapišite šta je tržište očekivalo, zatim izdvojite samu odluku, poruku o budućim kamatnim stopama i vreme objave, i tek tada posmatrajte kurs, prinose obveznica i akcije u istom vremenskom prozoru. Ako je istog dana objavljena i vest o zaradi neke kompanije, reakciju indeksa i sektora odvojite od reakcije te konkretne akcije.',
-   'Račun kupovne moći iz ove celine povežite sa prvim primerom o štednji, jer ako novac nominalno raste 7% godišnje, a cene 3%, realni rast iznosi približno 3,88%, pošto je (1,07 / 1,03) − 1 ≈ 0,0388. Pri proceni vrednosti akcije dosledno kombinujte nominalne prognoze sa nominalnom diskontnom stopom ili realne prognoze sa realnom stopom.'
+   'Račun kupovne moći iz ove celine povežite sa prvim primerom o štednji, jer ako novac nominalno raste 7% godišnje, a cene 3%, realni rast iznosi približno 3.88%, pošto je (1.07 / 1.03) − 1 ≈ 0.0388. Pri proceni vrednosti akcije dosledno kombinujte nominalne prognoze sa nominalnom diskontnom stopom ili realne prognoze sa realnom stopom.'
   ]]
  ]
 });

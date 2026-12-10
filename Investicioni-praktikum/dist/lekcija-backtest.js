@@ -99,7 +99,7 @@
         + (r.idleZ.length ? ` Izlaz na ${dayList(r.idleZ)} takođe ne menja ništa, jer pozicija tada nije otvorena.` : '')
         + (r.both.length ? ` Na ${dayList(r.both)} važe oba uslova, a where() zadržava vrednost iz niza ulaz, pa prednost ima ulaz.` : ''));
       if (p.shift === 'sa') {
-        out.push(`Sa shift(1) pozicija zarađuje prinos tek od dana posle signala, pa strategija donosi ${pc(r.a.total, 2)} uz ${r.a.ch} promena pozicije i trošak od 0,1% po promeni.`);
+        out.push(`Sa shift(1) pozicija zarađuje prinos tek od dana posle signala, pa strategija donosi ${pc(r.a.total, 2)} uz ${r.a.ch} promena pozicije i trošak od 0.1% po promeni.`);
       } else {
         out.push(`Bez shift(1) pozicija već na dan signala dobija prinos tog dana, iako je upravo zatvaranje tog dana proizvelo signal. Rezultat se zato menja sa ${pc(r.a.total, 2)} na ${pc(r.b.total, 2)}, a razlika od ${ppt(r.b.total - r.a.total)} nije ostvariva, već je posledica korišćenja podatka iz budućnosti (look-ahead bias).`);
       }
@@ -125,7 +125,7 @@
       title: 'Funkcija drzi u Python-u',
       lines: [
         ['def drzi(ulaz, izlaz):', 'Ulaz i izlaz su logičke serije sa istim indeksom kao cene.'],
-        ['    stanje = ulaz.astype(float).where(ulaz | izlaz)', 'where() zadržava vrednost samo u danima sa nekim signalom. Ulaz daje 1,0, izlaz daje 0,0, a ostali dani postaju NaN.'],
+        ['    stanje = ulaz.astype(float).where(ulaz | izlaz)', 'where() zadržava vrednost samo u danima sa nekim signalom. Ulaz daje 1.0, izlaz daje 0.0, a ostali dani postaju NaN.'],
         ['    return stanje.____  # TODO(ti): prenesite poslednje stanje unapred, a početak popunite nulom', 'ffill() prenosi poslednje poznato stanje na NaN dane, a fillna(0) popunjava dane pre prvog signala.'],
         ['', ''],
         ['u = pd.Series([False, True, False, False, False])', 'Ulaz na drugi dan.'],
@@ -299,14 +299,14 @@
         {line: 17, placeholder: 'poz_rsi2_trend = drzi(____, cene > prosek5).shift(1)  # TODO(ti): ulaz kada je RSI(2) ispod 10, samo iznad proseka od 200 dana',
           hint: 'Ulaz čine dva uslova, da je rsi2 ispod 10 i da je cena iznad prosek200. Dva logička niza spajate operatorom &, a svaki uslov stavite u zagrade.'}
       ],
-      resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0,1%',
+      resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0.1%',
       result: `                     godišnji prinos  volatilnost  Sharpe  najveći pad  uloženo  promene godišnje
-kupi i drži                    0.149        0.179   0.866       -0.337    1.000             0.000
-MACD > signal                  0.068        0.104   0.686       -0.162    0.528            21.375
-MACD > 0                       0.091        0.110   0.840       -0.182    0.730             7.312
-RSI 30/50                      0.013        0.110   0.175       -0.287    0.065             2.475
-Bolindžer                      0.040        0.128   0.371       -0.293    0.171             8.325
-RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110            16.200`
+kupi i drži                    0.149        0.179   0.866       -0.337    1 000             0.000
+MACD > signal                  0.068        0.104   0.686       -0.162    0.528            21 375
+MACD > 0                       0.091        0.110   0.840       -0.182    0.730             7 312
+RSI 30/50                      0.013        0.110   0.175       -0.287    0.065             2 475
+Bolindžer                      0.040        0.128   0.371       -0.293    0.171             8 325
+RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110            16 200`
     }
   };
 
@@ -323,7 +323,7 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
     id: 'bt-spy', title: 'Šest pravila na SPY, trening i test', tag: 'izvedeni rezultati, bez objavljenih cena', height: 300, strip: [0, 2, 3],
     params: [
       {k: 'rule', label: 'Istaknuto pravilo', type: 'seg', value: 'rsi2t', options: [['macd', 'MACD'], ['rsi14', 'RSI(14)'], ['rsi2', 'RSI(2)'], ['rsi2t', 'RSI(2) uz SMA(200)'], ['bb', 'Bollinger']]},
-      {k: 'cost', label: 'Trošak po promeni pozicije', type: 'seg', value: '0.001', options: [['0', '0%'], ['0.0005', '0,05%'], ['0.001', '0,1%'], ['0.002', '0,2%'], ['0.005', '0,5%']]},
+      {k: 'cost', label: 'Trošak po promeni pozicije', type: 'seg', value: '0.001', options: [['0', '0%'], ['0.0005', '0.05%'], ['0.001', '0.1%'], ['0.002', '0.2%'], ['0.005', '0.5%']]},
       {k: 'period', label: 'Period', type: 'seg', value: 'trening', options: [['trening', 'Trening 2016-2021'], ['test', 'Test od 2022'], ['ceo', 'Ceo period']]}
     ],
     compute(p) {
@@ -353,7 +353,7 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
       const out = [`${name} na ${per} ima Šarpov racio ${fx(s.sharpe, 2)} naspram ${fx(b.sharpe, 2)} kod Kupi i drži, uz godišnji prinos ${pc(s.god, 1)} prema ${pc(b.god, 1)} i najveći pad ${pc(s.pad, 1)} prema ${pc(b.pad, 1)}.`];
       out.push(`Prosečna dnevna razlika, preračunata na godinu, iznosi ${pc(s.dif, 1)}, a t-test daje t = ${fx(s.t, 2)} i p = ${pp(s.p)}, pa ${s.p < 0.05 ? (s.dif < 0 ? 'je pravilo na nivou od 5% značajno slabije od Kupi i drži' : 'je pravilo na nivou od 5% značajno bolje') : 'razlika nije značajna na nivou od 5%'}.`);
       const k = r.sig.length;
-      out.push(`Od pet pravila ${k === 0 ? 'nijedno nema' : k === 1 ? 'jedno ima' : k + ' imaju'} p ispod 0,05${k ? ` i ${k === 1 ? 'njegova razlika je' : 'sve razlike su'} ${r.sig.every(x => r.all[x].dif < 0) ? 'negativne' : 'različitog znaka'}` : ''}. Kada se testira pet pravila, verovatnoća da bar jedno slučajno pređe prag od 0,05 iznosi 1 − 0,95⁵ ≈ 22,6%, pa Bonferonijeva korekcija spušta prag na 0,01, a ispod njega je ${r.bonf.length === 0 ? 'nijedno pravilo' : r.bonf.length === 1 ? 'jedno pravilo' : r.bonf.length + ' pravila'}.`);
+      out.push(`Od pet pravila ${k === 0 ? 'nijedno nema' : k === 1 ? 'jedno ima' : k + ' imaju'} p ispod 0.05${k ? ` i ${k === 1 ? 'njegova razlika je' : 'sve razlike su'} ${r.sig.every(x => r.all[x].dif < 0) ? 'negativne' : 'različitog znaka'}` : ''}. Kada se testira pet pravila, verovatnoća da bar jedno slučajno pređe prag od 0.05 iznosi 1 − 0.95⁵ ≈ 22.6%, pa Bonferonijeva korekcija spušta prag na 0.01, a ispod njega je ${r.bonf.length === 0 ? 'nijedno pravilo' : r.bonf.length === 1 ? 'jedno pravilo' : r.bonf.length + ' pravila'}.`);
       out.push(`Po Šarpovom raciju ovo pravilo je ${r.rTr}. od pet na treningu i ${r.rTe}. na testu${r.rTr === r.rTe ? ', pa je poredak ostao isti' : ', pa se poredak promenio sa promenom režima tržišta'}.`);
       return out;
     },
@@ -379,7 +379,7 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
         ['TEST = slice("2022", None)', 'Test počinje januarom 2022. i traje do kraja podataka.'],
         ['stats.ttest_1samp(razlika.loc[TEST], 0).pvalue', 'Ista provera samo na test periodu.']
       ],
-      resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0,1%',
+      resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0.1%',
       result: `                     prosečna dnevna razlika  p-vrednost
 MACD > signal                        -0.0003      0.0871
 MACD > 0                             -0.0002      0.1883
@@ -394,7 +394,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
      ========================================================= */
   const YEARS = Object.keys(D.godine.bh);
   const fig4 = {
-    id: 'bt-godine', title: 'RSI(2) po godinama, sa filterom SMA(200) i bez njega', tag: 'izvedeni rezultati za SPY, trošak 0,1%', height: 300,
+    id: 'bt-godine', title: 'RSI(2) po godinama, sa filterom SMA(200) i bez njega', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 300,
     params: [{k: 'y', label: 'Godina', type: 'range', min: +YEARS[0], max: +YEARS[YEARS.length - 1], step: 1, value: 2022, fmt: v => String(v)}],
     compute(p) {
       const y = String(p.y), g = D.godine;
@@ -463,7 +463,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
   }
 
   const fig5 = {
-    id: 'bt-nalozi', title: 'Isti nalozi, drugi redosled', tag: 'simulirani nalozi, početni kapital 100.000 USD', height: 320, strip: [0, 4, 9],
+    id: 'bt-nalozi', title: 'Isti nalozi, drugi redosled', tag: 'simulirani nalozi, početni kapital 100 000 USD', height: 320, strip: [0, 4, 9],
     params: [
       {k: 'n', label: 'Broj naloga', type: 'range', min: 10, max: 200, step: 10, value: 80, fmt: v => String(v)},
       {k: 'p', label: 'Uspešnost', type: 'range', min: 20, max: 90, step: 5, value: 45, fmt: v => v + '%'},
@@ -564,7 +564,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <p>U pandas-u se ovo dobija bez petlje. Izraz <code>ulaz.astype(float).where(ulaz | izlaz)</code> upisuje 1 na dan ulaza, 0 na dan izlaza i NaN u sve ostale dane, metoda <code>ffill()</code> prenosi poslednje poznato stanje unapred, a <code>fillna(0)</code> popunjava dane pre prvog signala. Kada su istog dana ispunjena oba uslova, prednost ima ulaz, jer <code>where</code> zadržava vrednost iz niza ulaz.</p>
       <p>Dnevni prinos ${tex('r_t')} zarađuje pozicija sa prethodnog zatvaranja, ${tex(R`p_t = s_{t-1}`)}, što u kodu radi <code>shift(1)</code>. Prinos strategije posle troškova je</p>
       ${tex(R`r^{s}_t = p_t\, r_t - c\,\lvert p_t - p_{t-1} \rvert`, true)}
-      <p>gde je ${tex('c')} trošak po promeni pozicije, ovde 0,1%. Ova postavka podrazumeva da nalog izvršavate po ceni zatvaranja dana na kome je signal izračunat, što je u praksi približno moguće nalogom pred zatvaranje berze (market on close). Strožija varijanta izvršava nalog po otvaranju narednog dana.</p>
+      <p>gde je ${tex('c')} trošak po promeni pozicije, ovde 0.1%. Ova postavka podrazumeva da nalog izvršavate po ceni zatvaranja dana na kome je signal izračunat, što je u praksi približno moguće nalogom pred zatvaranje berze (market on close). Strožija varijanta izvršava nalog po otvaranju narednog dana.</p>
 
       <h4>Četiri pravila</h4>
       <ul>
@@ -592,7 +592,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
 
       <h3>Tumačenje i zamke</h3>
       <div class="lk-zamka"><p><strong>Podatak iz budućnosti.</strong> Bez <code>shift(1)</code> MACD &gt; signal na SPY daje ${pc(bs.macd[0], 1)} godišnje i Šarpov racio ${fx(bs.macd[1], 2)}, a RSI(2) bez filtera ${pc(bs.rsi2[0], 1)}. Oba broja su neostvariva i suprotnog su znaka, pa vas ova greška može zavarati i optimizmom i pesimizmom.</p></div>
-      <div class="lk-zamka"><p><strong>Troškovi su linearni u broju promena.</strong> Gubitak godišnjeg prinosa približno je jednak proizvodu broja promena pozicije godišnje i troška po promeni. Pravilo sa 20 promena godišnje gubi oko 2 procentna poena za svakih 0,1% troška.</p></div>
+      <div class="lk-zamka"><p><strong>Troškovi su linearni u broju promena.</strong> Gubitak godišnjeg prinosa približno je jednak proizvodu broja promena pozicije godišnje i troška po promeni. Pravilo sa 20 promena godišnje gubi oko 2 procentna poena za svakih 0.1% troška.</p></div>
       <div class="lk-zamka"><p><strong>Sintetička serija nije SPY.</strong> Ona ima iste prve momente i debele repove, ali ne i iste tržišne događaje. Služi da vidite mehanizam pravila, a brojeve za SPY čitate u sledećem delu, iz izvedenih rezultata.</p></div>
 
     </div>`;
@@ -619,10 +619,10 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <p>Za svaki dan posmatramo razliku ${tex(R`d_t = r^{s}_t - r_t`)} i testiramo nultu hipotezu da je njena očekivana vrednost nula. Funkcija <code>stats.ttest_1samp(d, 0)</code> računa</p>
       ${tex(R`t = \frac{\bar d}{s_d / \sqrt{n}}, \qquad df = n - 1`, true)}
       <p>Test pretpostavlja da su dnevne razlike približno nezavisne i iz iste raspodele. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a robusnije varijante su Newey-West standardna greška ili blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.</p>
-      <p>Kada isto pitanje postavimo za ${tex('m')} pravila, verovatnoća bar jednog lažnog nalaza na nivou ${tex(R`\alpha`)} raste na ${tex(R`1 - (1-\alpha)^m`)}, što je za pet pravila i ${tex(R`\alpha = 0{,}05`)} oko 22,6%. Bonferonijeva korekcija zato traži ${tex(R`p < \alpha / m`)}, odnosno 0,01.</p>
+      <p>Kada isto pitanje postavimo za ${tex('m')} pravila, verovatnoća bar jednog lažnog nalaza na nivou ${tex(R`\alpha`)} raste na ${tex(R`1 - (1-\alpha)^m`)}, što je za pet pravila i ${tex(R`\alpha = 0.05`)} oko 22.6%. Bonferonijeva korekcija zato traži ${tex(R`p < \alpha / m`)}, odnosno 0.01.</p>
 
       <h3>Šest pravila na SPY</h3>
-      <p>Brojevi u ovom prikazu izračunati su istim kodom kao u notebook-u, na SPY sa cenama prilagođenim za dividende, od 4. januara 2016. do 29. novembra 2024. Trening obuhvata 2016-2021 (1.508 dana), a test 2022-2024 (732 dana). Na sajtu su samo izvedeni pokazatelji, a sirove cene možete preuzeti sami i učitati ih u prethodni prikaz.</p>
+      <p>Brojevi u ovom prikazu izračunati su istim kodom kao u notebook-u, na SPY sa cenama prilagođenim za dividende, od 4. januara 2016. do 29. novembra 2024. Trening obuhvata 2016-2021 (1 508 dana), a test 2022-2024 (732 dana). Na sajtu su samo izvedeni pokazatelji, a sirove cene možete preuzeti sami i učitati ih u prethodni prikaz.</p>
       ${figure(fig3)}
 
       <h3>Filter trenda po godinama</h3>
@@ -635,8 +635,8 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
 
       <h3>Tumačenje i zamke</h3>
       <div class="lk-zamka"><p><strong>Viši Šarpov racio nije isto što i veći prinos.</strong> Pravilo koje je u tržištu 5% dana ima malu volatilnost, pa i skroman prinos daje visok Šarpov racio. Za ulagača koji ne može da uloži više kapitala, odnosno ne koristi polugu, viši Šarpov racio ne znači i više novca na kraju.</p></div>
-      <div class="lk-zamka"><p><strong>Višestruko testiranje (multiple testing).</strong> Kada isprobate pet pravila i izdvojite ono sa najboljim p, prag od 0,05 više ne važi. Prijavite koliko pravila ste ispitali i koristite korigovan prag.</p></div>
-      <div class="lk-zamka"><p><strong>Visoka uspešnost uz gubitak.</strong> Pravilo koje dobija 80% naloga, sa prosečnim dobitkom od 50 USD i prosečnim gubitkom od 250 USD, ima očekivanje 0,8 · 50 − 0,2 · 250 = −10 USD po nalogu i profitni faktor 0,8. Pri takvom odnosu dobitka i gubitka uspešnost mora biti iznad 250 / 300 ≈ 83,3%. Obrnuto, pravilo praćenja trenda sa uspešnošću od 35% i dobicima tri puta većim od gubitaka ima pozitivno očekivanje.</p></div>
+      <div class="lk-zamka"><p><strong>Višestruko testiranje (multiple testing).</strong> Kada isprobate pet pravila i izdvojite ono sa najboljim p, prag od 0.05 više ne važi. Prijavite koliko pravila ste ispitali i koristite korigovan prag.</p></div>
+      <div class="lk-zamka"><p><strong>Visoka uspešnost uz gubitak.</strong> Pravilo koje dobija 80% naloga, sa prosečnim dobitkom od 50 USD i prosečnim gubitkom od 250 USD, ima očekivanje 0.8 · 50 − 0.2 · 250 = −10 USD po nalogu i profitni faktor 0.8. Pri takvom odnosu dobitka i gubitka uspešnost mora biti iznad 250 / 300 ≈ 83.3%. Obrnuto, pravilo praćenja trenda sa uspešnošću od 35% i dobicima tri puta većim od gubitaka ima pozitivno očekivanje.</p></div>
       <div class="lk-zamka"><p><strong>Najveći pad je slučajna veličina.</strong> Isti nalozi u drugom redosledu daju isti neto profit i profitni faktor, ali drugi najveći pad i drugi najduži niz gubitaka. Jedna istorijska putanja zato ne pokazuje koliki pad treba očekivati ubuduće.</p></div>
       <div class="lk-zamka"><p><strong>Mali broj naloga.</strong> Profitni faktor 4 na pet naloga menja se drastično sa ishodom jednog naloga. Uz svaki zbirni pokazatelj navedite broj naloga. RSI(14) 30/50 na celom periodu ima samo ${get('rsi14', '0.001', 'ceo').nalozi} naloga.</p></div>
       <div class="lk-zamka"><p><strong>Pet pravila nije pet nezavisnih ideja.</strong> Dnevni prinosi RSI(14) 30/50 i Bollinger pravila imaju korelaciju ${fx(D.korelacija.r[2][5], 2)}, jer oba kupuju posle pada ispod proseka, dok MACD &gt; signal i RSI(2) bez filtera imaju korelaciju ${fx(D.korelacija.r[1][3], 2)}. Kombinacija pravila sa visokom korelacijom ne donosi diversifikaciju.</p></div>

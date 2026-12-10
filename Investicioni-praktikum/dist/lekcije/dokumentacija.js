@@ -12,7 +12,7 @@ Object.assign(koraci, {
     formulas: [
       ['Nezavisnost testa', 't_početak(test) > t_kraj(optimizacija)', 'bez preklapanja perioda'],
       ['Minimalni obim testa', 'n_test ≥ 500 perioda  ∧  najmanje 2 instrumenta'],
-      ['Bonferonijev prag', 'α_pojedinačno = α / K', 'za K isprobanih kombinacija pri α = 0,05'],
+      ['Bonferonijev prag', 'α_pojedinačno = α / K', 'za K isprobanih kombinacija pri α = 0.05'],
       ['Ponovljivost', 'podaci + kontrolni zbir + parametri + trošak + seme']
     ],
     table: {
@@ -106,7 +106,7 @@ stepWidgets.dokumentacija = {
       const okKod = Boolean(s.kod);
       const proslo = [okPodela, okBarovi, okInst, okNaloga, okMape, okKod].filter(Boolean).length;
       const bonf = 0.05 / s.komb;
-      const bonfTxt = bonf.toFixed(4).replace('.', ',');
+      const bonfTxt = bonf.toFixed(4);
       const padovi = [];
       if (!okPodela) padovi.push('podela perioda (test se preklapa sa optimizacijom)');
       if (!okBarovi) padovi.push(`dužina testa (${s.barova} je manje od 500 barova)`);
@@ -121,7 +121,7 @@ stepWidgets.dokumentacija = {
         ['Dužina testa', `${s.barova} barova`, okBarovi ? 'pos' : 'neg'],
         ['Instrumenata', String(s.inst), okInst ? 'pos' : 'neg'],
         ['Naloga na testu', String(s.naloga), okNaloga ? 'pos' : 'neg'],
-        ['Bonferonijev prag (α = 0,05)', bonfTxt]
+        ['Bonferonijev prag (α = 0.05)', bonfTxt]
       ]);
       r.querySelector('[data-f]').textContent = proslo === 6
         ? `Svih 6 uslova je ispunjeno. Pri ${s.komb} isprobanih kombinacija pojedinačna p-vrednost mora biti ispod ${bonfTxt} da bi rezultat bio značajan na nivou 5% posle Bonferonijeve korekcije.`
@@ -130,7 +130,7 @@ stepWidgets.dokumentacija = {
       const parovi = ['EUR/USD', 'USD/JPY', 'USD/GBP', 'USD/AUD'].slice(0, s.inst).join(', ');
       const ime = (pgDocPresets[s.primer] || pgDocPresets.potpun).ime;
       r.querySelector('[data-template]').textContent = `Dokumentacija strategije ${ime}
-Početni kapital 100.000 USD
+Početni kapital 100 000 USD
 
 1. Teorijske osnove
    Indikatori, obrasci i statistička merila sa formulama i izvorima.

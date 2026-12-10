@@ -13,15 +13,15 @@ Object.assign(koraci, {
       ['Složeni indeks', 'Z = (z_BB − z_put/call − z_vol) / 3', 'znak se okreće kod pokazatelja straha'],
       ['Kontrarijanski pragovi', 'Z > 1 → oprez,  Z < −1 → prilika', 'u srednjoj zoni nema prednosti']
     ],
-    exampleIntro: ['Anketa pokazuje 55% optimista i 20% pesimista, odnos put i call opcija iznosi 0,6, a indeks volatilnosti 12.'],
+    exampleIntro: ['Anketa pokazuje 55% optimista i 20% pesimista, odnos put i call opcija iznosi 0.6, a indeks volatilnosti 12.'],
     guided: [
-      ['Standardizujte anketni sentiment.', 'Razlika optimista i pesimista iznosi 35 procentnih poena, pa uz istorijski prosek 6 i σ od 15 dobijamo z = 1,93, što ukazuje na izražen optimizam.'],
+      ['Standardizujte anketni sentiment.', 'Razlika optimista i pesimista iznosi 35 procentnih poena, pa uz istorijski prosek 6 i σ od 15 dobijamo z = 1.93, što ukazuje na izražen optimizam.'],
       ['Uskladite smer tržišnih pokazatelja.', 'Nizak put/call odnos (malo zaštite od pada) i niska volatilnost (samozadovoljstvo) posle okretanja znaka takođe daju visoke pozitivne z-skorove.'],
       ['Primite signal kao filter rizika.', 'Kada složeni z-skor pređe 1, kontrarijanski oprez opravdava smanjenje veličine pozicije ili pooštravanje stopa, umesto automatskog otvaranja suprotne pozicije.'],
       ['Proverite istorijski ishod.', 'Pre uvođenja filtera proverite prosečan prinos u narednih jedan do tri meseca posle sličnih ekstrema i broj zabeleženih slučajeva.']
     ],
     experiment: [
-      'U simulaciji sentimenta najpre zapišite složeni skor i tumačenje pri početnim vrednostima (optimisti 52%, pesimisti 22%, put/call 0,62, volatilnost 13). Zatim pomerite put/call na 0,95 i volatilnost na 19 (neutralne nivoe), ostavljajući optimiste na 52% i pesimiste na 22%, i proverite novo tumačenje. Na kraju postavite optimiste na 20%, pesimiste na 55%, put/call na 1,30 i volatilnost na 35, pa zabeležite novi složeni skor i tumačenje.'
+      'U simulaciji sentimenta najpre zapišite složeni skor i tumačenje pri početnim vrednostima (optimisti 52%, pesimisti 22%, put/call 0.62, volatilnost 13). Zatim pomerite put/call na 0.95 i volatilnost na 19 (neutralne nivoe), ostavljajući optimiste na 52% i pesimiste na 22%, i proverite novo tumačenje. Na kraju postavite optimiste na 20%, pesimiste na 55%, put/call na 1.30 i volatilnost na 35, pa zabeležite novi složeni skor i tumačenje.'
     ],
     practice: [
       'Analiza sentimenta neposredno se povezuje sa **bihevioralnim finansijama** (FOMO, pristrasnost potvrđivanja i averzija prema gubitku), jer je masovno raspoloženje zbir pojedinačnih pristrasnosti. U strategijama sentiment služi kao filter režima koji se uvek standardizuje na prošlim podacima i testira istim postupkom kao tehnički signali.'
@@ -63,10 +63,10 @@ Object.assign(dopuna, {
     primer: {
       naslov: 'Složeni indeks',
       koraci: [
-        'Bull-bear razlika iznosi +35, a istorijski prosek je +6 uz devijaciju 15, pa je z = 1,93.',
-        'Put/call odnos iznosi 0,6, a prosek je 0,9 uz devijaciju 0,15, pa je z = −2, a sa obrnutim znakom +2.',
-        'Indeks volatilnosti iznosi 12, a prosek 19 uz devijaciju 6, pa je z ≈ −1,2, a sa obrnutim znakom +1,2.',
-        'Složeni indeks je (1,93 + 2 + 1,2)/3 ≈ 1,71, pa je sentiment u zoni euforije i kontrarijanski čitalac bi bio oprezan.'
+        'Bull-bear razlika iznosi +35, a istorijski prosek je +6 uz devijaciju 15, pa je z = 1.93.',
+        'Put/call odnos iznosi 0.6, a prosek je 0.9 uz devijaciju 0.15, pa je z = −2, a sa obrnutim znakom +2.',
+        'Indeks volatilnosti iznosi 12, a prosek 19 uz devijaciju 6, pa je z ≈ −1.2, a sa obrnutim znakom +1.2.',
+        'Složeni indeks je (1.93 + 2 + 1.2)/3 ≈ 1.71, pa je sentiment u zoni euforije i kontrarijanski čitalac bi bio oprezan.'
       ],
       zakljucak: 'Sentiment je bolji kao upozorenje na rizik nego kao precizan signal za ulaz, jer ekstremno raspoloženje može trajati mesecima.'
     },
@@ -91,7 +91,7 @@ Object.assign(dopuna, {
       koraci: [
         'Kompanija objavi rast dobiti od 12%, a konsenzus analitičara je 18%.',
         'Na dan objave akcija padne 4%, a tržište poraste 1%, pa je abnormalni prinos −5%.',
-        'Narednih pet dana abnormalni prinosi su −0,5%, −0,3%, 0,1%, 0 i −0,2%, pa CAR za šest dana iznosi −5,9%.',
+        'Narednih pet dana abnormalni prinosi su −0.5%, −0.3%, 0.1%, 0 i −0.2%, pa CAR za šest dana iznosi −5.9%.',
         'Većina reakcije desila se prvog dana, što ukazuje da je tržište brzo ugradilo informaciju.'
       ],
       zakljucak: 'Ton vesti bez poređenja sa očekivanjem može dati pogrešan zaključak o smeru reakcije.'
@@ -110,16 +110,16 @@ Object.assign(dopuna, {
       naslov: 'Granica ulaza',
       uvod: 'Cilj je 60, zaštitni nalog 46, a minimalni prihvatljivi odnos nagrade i rizika 2.',
       koraci: [
-        'Najviša ulazna cena je (60 + 2 · 46)/3 ≈ 50,67.',
-        'Pri ulazu po 50 odnos je (60 − 50)/(50 − 46) = 2,5, pa je ulaz prihvatljiv.',
-        'Posle skoka na 56 odnos pada na (60 − 56)/(56 − 46) = 0,4, odnosno rizikujete 10 da biste zaradili 4.',
+        'Najviša ulazna cena je (60 + 2 · 46)/3 ≈ 50.67.',
+        'Pri ulazu po 50 odnos je (60 − 50)/(50 − 46) = 2.5, pa je ulaz prihvatljiv.',
+        'Posle skoka na 56 odnos pada na (60 − 56)/(56 − 46) = 0.4, odnosno rizikujete 10 da biste zaradili 4.',
         'Da bi ulaz po 56 bio opravdan, cilj bi morao biti bar 56 + 2 · 10 = 76, a za to je potreban novi argument.'
       ],
       zakljucak: 'Rast cene sam po sebi pogoršava ulaz, pa unapred zapisana granica ulaza sprečava da emocija promeni plan.'
     },
     citanje: [
       'Stubovi pokazuju odnos nagrade i rizika za dve ulazne cene pri istom cilju i stopu.',
-      'Pad sa 2,5 na 0,4 pokazuje da je kasniji ulaz, uz isti plan, više od šest puta lošiji.'
+      'Pad sa 2.5 na 0.4 pokazuje da je kasniji ulaz, uz isti plan, više od šest puta lošiji.'
     ]
   },
   '3-3/c3': {
@@ -138,7 +138,7 @@ Object.assign(dopuna, {
       koraci: [
         'U dnevniku je 40 pozicija, od kojih je 22 imalo dobitak, a 18 gubitak u nekom trenutku.',
         'Od 22 dobitne zatvoreno je 16 ranije od plana, a od 18 gubitnih samo 5 je zatvoreno na planiranom stopu, dok je 13 držano duže.',
-        'PGR je oko 0,73, a PLR oko 0,28, pa je razlika 0,45 jasan znak efekta dispozicije.',
+        'PGR je oko 0.73, a PLR oko 0.28, pa je razlika 0.45 jasan znak efekta dispozicije.',
         'Prosečan dobitak je zbog toga manji od planiranog, a prosečan gubitak veći, pa je očekivanje strategije lošije nego u testu.'
       ],
       zakljucak: 'Dnevnik pretvara osećaj u merljive podatke i pokazuje gde se izvršenje razlikuje od plana.'
@@ -149,7 +149,7 @@ Object.assign(appliedNotes, {
  'sentiment':[
   ['Od naslova do vremenski poravnate mase podataka',[
    'Neslaganje između kretanja cene i tona vesti često se razjasni kada se pogleda šta je tržište već očekivalo. Koristan atribut je iznenađenje, na primer (objavljeni EPS − konsenzus) / |konsenzus|, pod uslovom da konsenzus ima smislen imenilac različit od nule, dok smer naslova, izvor i vreme prijema ostaju zasebne kolone. Pri obuci klasifikatora zadržite hronološku podelu podataka i pratite kako se rečnik vesti menja kroz vreme.',
-   'Ako akcija poraste 0,5%, tržište 2%, a ranije procenjena beta iznosi 1,2, jednostavan model bez slobodnog člana očekuje rast akcije od 2,4%, pa je odstupanje −1,9 procentnih poena. Tržišno prilagođena razlika iz ranijeg primera iznosi −1,5, a razlika između ova dva rezultata potiče od toga što drugi račun uključuje istorijsku osetljivost akcije na indeks. Model očekivanog prinosa zato izaberite pre nego što pogledate ishod.'
+   'Ako akcija poraste 0.5%, tržište 2%, a ranije procenjena beta iznosi 1.2, jednostavan model bez slobodnog člana očekuje rast akcije od 2.4%, pa je odstupanje −1.9 procentnih poena. Tržišno prilagođena razlika iz ranijeg primera iznosi −1.5, a razlika između ova dva rezultata potiče od toga što drugi račun uključuje istorijsku osetljivost akcije na indeks. Model očekivanog prinosa zato izaberite pre nego što pogledate ishod.'
   ]]
  ]
 });

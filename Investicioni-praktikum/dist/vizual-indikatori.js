@@ -101,7 +101,7 @@
         out.push(r.below > r.theo
           ? `Donji udeo je ${fx(r.below / r.theo, 1)} puta veći od teorijskog, jer dnevni prinosi imaju deblje repove od normalne raspodele, pa se odstupanja od ${fx(p.k, 2)} standardne devijacije dešavaju češće nego što bi ta raspodela predvidela.`
           : `Donji udeo je ovde manji od teorijskog. Standardna devijacija u prozoru uključuje i sam dan koji posmatramo, pa veliki skok istovremeno širi traku, a kod kratkog prozora i male širine to umanjuje broj izlazaka.`);
-        if (p.n === 20 && p.k === 2) out.push('U vežbi sa tehničkim indikatorima isti račun na SPY od 2016. do novembra 2024. daje 4,41% dana ispod donje trake i isto toliko iznad gornje, naspram teorijskih 2,28%.');
+        if (p.n === 20 && p.k === 2) out.push('U vežbi sa tehničkim indikatorima isti račun na SPY od 2016. do novembra 2024. daje 4.41% dana ispod donje trake i isto toliko iznad gornje, naspram teorijskih 2.28%.');
         return out;
       },
       table: (p, r) => ({head: ['Datum', 'Cena', 'Donja', 'Srednja', 'Gornja', 'z'], rows: r.dates.map((d, i) => [d, fx(r.c[i], 2), fx(r.lo[i], 2), fx(r.m[i], 2), fx(r.hi[i], 2), fx((r.c[i] - r.m[i]) / ((r.hi[i] - r.m[i]) / p.k), 2)])}),
@@ -110,7 +110,7 @@
         ['std20 = cene.rolling(20).std()', 'Standardna devijacija uzorka u istom prozoru, ddof = 1.'],
         ['donja = ____  # TODO(ti): donja traka, simetrično gornjoj', 'Cena ispod donje trake znači z < −2.'],
         ['(cene < donja).mean()', 'Udeo dana ispod donje trake.'],
-        ['stats.norm.cdf(-2)', 'Teorijski udeo pri normalnoj raspodeli, 0,0228.']
+        ['stats.norm.cdf(-2)', 'Teorijski udeo pri normalnoj raspodeli, 0.0228.']
       ], todo: {line: 2, placeholder: 'donja = ____  # TODO(ti): donja traka, simetrično gornjoj',
         hint: 'Srednja traka je SMA(20). Donja traka je za dve standardne devijacije iz istog prozora ispod nje.'},
       result: 'Udeo dana na SPY, 2016. do novembra 2024.\nispod donje    0.044\niznad gornje   0.044\nnormalna       0.023'}

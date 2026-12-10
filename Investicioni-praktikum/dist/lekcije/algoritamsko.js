@@ -48,7 +48,7 @@ Object.assign(koraci, {
       ['Dokumentujte sve pretpostavke.', 'U izveštaju obavezno navedite izvor podataka, model izvršenja, visinu spreda i tretman nejasnih barova.']
     ],
     experiment: [
-      'U simulaciji pretpostavki izvršenja ostavite pravilo Otvaranje bara ± d pipsa (TP = 15, SL = 15, spred 1,2) i uporedite realni rezultat u pipsima sa referentnim optimističnim rezultatom. Zatim uključite samo Optimistično (u istom baru prvo TP), pa potom uključite i Greška (ulaz jedan bar pre signala) i zabeležite koja pretpostavka donosi veći prividni skok rezultata.'
+      'U simulaciji pretpostavki izvršenja ostavite pravilo Otvaranje bara ± d pipsa (TP = 15, SL = 15, spred 1.2) i uporedite realni rezultat u pipsima sa referentnim optimističnim rezultatom. Zatim uključite samo Optimistično (u istom baru prvo TP), pa potom uključite i Greška (ulaz jedan bar pre signala) i zabeležite koja pretpostavka donosi veći prividni skok rezultata.'
     ],
     practice: [
       'Kod pravila sa malim ciljem i stopom (nekoliko pipsa) spred i **redosled događaja unutar bara** čine veliki udeo svakog naloga, pa zahtevaju tik podatke. Pravila sa širim ciljevima na H4 ili D1 znatno su manje osetljiva na sitne razlike u izvršenju.'
@@ -185,7 +185,7 @@ Object.assign(dopuna, {
       koraci: [
         'Strategija ima 120 naloga, a u 15 barova i cilj od 20 i stop od 20 pipsa dostignuti su u istom baru.',
         'Optimistično, tih 15 naloga daje +300 pipsa, a konzervativno −300 pipsa, pa je razlika 600 pipsa.',
-        'Spred od 1,5 pipsa na 120 naloga košta još 180 pipsa.',
+        'Spred od 1.5 pipsa na 120 naloga košta još 180 pipsa.',
         'Ako je optimistični rezultat bio +500 pipsa, realni rezultat je 500 − 600 − 180 = −280 pipsa.'
       ],
       zakljucak: 'Pre nego što poverujete rezultatu, ponovite test sa najnepovoljnijim realnim pretpostavkama, jer ako strategija tada ne preživi, nema stvarnu prednost.'
@@ -204,14 +204,14 @@ Object.assign(koraci, {
     theory: [
       "MetaTrader 4 (MT4) je platforma na kojoj se pravila iz prethodnih lekcija pretvaraju u program. Programi se pišu u jeziku MQL4, u uređivaču MetaEditor, a dele se u dve vrste. **Indikator (indicator)** samo crta vrednosti na grafikonu ili u posebnom prozoru, dok **ekspert savetnik (eng. Expert Advisor, EA)** šalje naloge za otvaranje i zatvaranje pozicija.",
       "Cene sveća čitaju se iz nizova Open[], High[], Low[], Close[], Time[] i Volume[], a **indeks 0 je uvek tekući bar koji se još formira**. Indeks 1 je poslednji završeni bar, indeks 2 onaj pre njega i tako unazad u prošlost. Zato se u pravilima koja čekaju potvrdu obično koristi bar sa indeksom 1, jer se cene tekućeg bara još menjaju.",
-      "Cena se izražava u poenima. **Point je najmanja promena cene instrumenta**, na primer 0,0001 kod valutnog para sa četiri decimale, što je jedan pip. Kod brokera koji kotiraju pet decimala Point iznosi 0,00001, pa je pip jednak deset poena. Zato svaki prag napisan kao n · Point treba proveriti na svom brokeru."
+      "Cena se izražava u poenima. **Point je najmanja promena cene instrumenta**, na primer 0.0001 kod valutnog para sa četiri decimale, što je jedan pip. Kod brokera koji kotiraju pet decimala Point iznosi 0.00001, pa je pip jednak deset poena. Zato svaki prag napisan kao n · Point treba proveriti na svom brokeru."
     ],
     table: {
       headers: ['Element MQL4', 'Značenje'],
       rows: [
         ['Open[i], High[i], Low[i], Close[i]', 'Cene otvaranja, maksimuma, minimuma i zatvaranja bara sa indeksom i'],
         ['Ask, Bid', 'Tekuća cena kupovine i prodaje, Ask je veće od Bid za spred'],
-        ['Point', 'Najmanja promena cene, 0,0001 ili 0,00001 zavisno od broja decimala'],
+        ['Point', 'Najmanja promena cene, 0.0001 ili 0.00001 zavisno od broja decimala'],
         ['input', 'Spoljni parametar koji se menja bez izmene koda i koji može da se optimizuje']
       ]
     },
@@ -254,7 +254,7 @@ Object.assign(koraci, {
     theory: [
       "Ekspert savetnik zapisuje pravilo kao program koji se izvršava na svaki tik, odnosno na svaku novu cenu. Funkcija **OnTick** prvo proverava da li postoji otvorena pozicija. Ako ne postoji, proverava uslov za ulaz, a ako postoji, proverava uslov za izlaz. Zbog toga ekspert u svakom trenutku ima najviše jednu otvorenu poziciju.",
       "Nalog se šalje funkcijom **OrderSend**, kojoj se zadaju instrument, smer, količina u lotovima, cena, dozvoljeno proklizavanje i **magični broj** koji identifikuje naloge baš ovog eksperta. Funkcija vraća broj naloga, a on se čuva kako bi se pozicija kasnije pronašla funkcijom OrderSelect.",
-      "Izlaz se proverava na osnovu OrderProfit(), koji vraća **profit u valuti depozita, a ne u pipsima**. Zato su takeProfit = 100 i stopLoss = −100 novčani iznosi. Za EUR/USD i račun u dolarima pip vredi oko 10 dolara po lotu, pa je prag od 100 dolara oko 10 pipsa pri lotu 1, a oko 100 pipsa pri lotu 0,1."
+      "Izlaz se proverava na osnovu OrderProfit(), koji vraća **profit u valuti depozita, a ne u pipsima**. Zato su takeProfit = 100 i stopLoss = −100 novčani iznosi. Za EUR/USD i račun u dolarima pip vredi oko 10 dolara po lotu, pa je prag od 100 dolara oko 10 pipsa pri lotu 1, a oko 100 pipsa pri lotu 0.1."
     ],
     formulas: [
       ['Ulaz BUY', 'Open[1] + 10 · Point ≤ Open[0]', 'otvaranje tekućeg bara je bar 10 poena iznad prethodnog'],

@@ -15,7 +15,7 @@ const technicalLabLesson = {
       'RSI se računa kao 100 − 100/(1 + RS), gde je RS odnos izglađenih pozitivnih i izglađenih apsolutnih negativnih promena zatvaranja. Koristimo Wilderovo izglađivanje sa α = 1/N i inicijalizaciju kao u Python primeru, počevši od prve promene. RSI(2) je znatno osetljiviji od RSI(14), pa u padu treba razlikovati tri događaja, a to su pad ispod 30, povratak iznad 30 i prelazak preko 50, imajući na umu da RSI može ostati ispod 30 tokom više sveća. Ako cena napravi niže dno, a RSI više dno, reč je o kandidatu za divergenciju, pa za potrebe testa odredite kako se dna uparuju i kada postaju poznata.',
       'Bollinger trake se računaju kao SMA(N) ± k × standardna devijacija uzorka zatvaranja u istom prozoru, a u laboratoriji su postavljene vrednosti N = 20 i k = 2. Cena ispod donje trake može označavati ekstrem u odnosu na prozor, ali i nastavak snažnog pada, dok su povratak unutar traka i dostizanje srednje linije dva različita događaja. Procenat probijanja traka izračunajte na samim podacima, jer granice izvedene iz normalne raspodele ovde nemaju automatsko važenje.',
       'ATR meri veličinu raspona, uključujući i jaz u odnosu na prethodno zatvaranje, preko izraza TR = max(H − L, |H − Cₜ₋₁|, |L − Cₜ₋₁|), dok ATR(14) izglađuje TR sa α = 1/14 nakon početnog proseka prvih 14 raspona. Relativni obim računa se kao RVOL = Vₜ / prosečan obim prethodnih 20 sveća. ATR, dakle, pruža meru veličine kretanja, a RVOL meru aktivnosti, dok se smer i potvrda čitaju iz same cene.'
-    ], 'Ako je MACD −2, a signalna linija −2,4, histogram iznosi +0,4, što znači da je brzi EMA i dalje ispod sporog, ali je MACD već iznad signalne linije. Ako RVOL istovremeno iznosi 1,6, obim trgovanja je 60% veći od prethodnog proseka, što ukazuje na pojačano interesovanje učesnika.', 'RSI, MACD, pokretni proseci i Bollinger trake koriste istu seriju zatvaranja, pa njihova saglasnost često odražava zajednički ulaz, a ne nezavisne dokaze. Kada obrazlažete signal, zato jasno razdvojite kontekst cene, zamah, volatilnost i obim.', [
+    ], 'Ako je MACD −2, a signalna linija −2.4, histogram iznosi +0.4, što znači da je brzi EMA i dalje ispod sporog, ali je MACD već iznad signalne linije. Ako RVOL istovremeno iznosi 1.6, obim trgovanja je 60% veći od prethodnog proseka, što ukazuje na pojačano interesovanje učesnika.', 'RSI, MACD, pokretni proseci i Bollinger trake koriste istu seriju zatvaranja, pa njihova saglasnost često odražava zajednički ulaz, a ne nezavisne dokaze. Kada obrazlažete signal, zato jasno razdvojite kontekst cene, zamah, volatilnost i obim.', [
     ], {sourceVisuals:true}),
     s('Pretvorite ideju u pravilo i testirajte je', [
       'Strategija praćenja trenda zasniva se na stanju „MACD iznad signalne linije“ ili na preseku brzog i sporog proseka. Strategija povratka ka proseku, nasuprot tome, definiše odvojen uslov ulaza i uslov izlaza i između njih pamti otvorenu poziciju, tako da RSI može otvoriti poziciju posle pada ispod praga i zatvoriti je kada pređe 50, dok kod Bollinger traka ulaz može biti zatvaranje ispod donje trake, a izlaz zatvaranje iznad SMA(20). Kombinacija RSI(2) i SMA(200) spaja kratkoročni pad sa dugoročnim filterom trenda, kao u sledećem odeljku.',
@@ -125,8 +125,8 @@ function renderMarketLab() {
       <label><input type="checkbox" data-market="zone" checked> Granice potvrde</label>
     </fieldset>
     <div class="ta-fields">
-      <label>Dodatni razmak od ekstrema<select data-market="buffer"><option value="0">Bez razmaka</option><option value="0.25">0,25 × ATR</option><option value="0.5">0,50 × ATR</option></select></label>
-      <label>Najmanji relativni obim<select data-market="minvol"><option value="0">Bez uslova</option><option value="1.25">1,25 × prethodni prosek</option><option value="1.5">1,50 × prethodni prosek</option></select></label>
+      <label>Dodatni razmak od ekstrema<select data-market="buffer"><option value="0">Bez razmaka</option><option value="0.25">0.25 × ATR</option><option value="0.5">0.50 × ATR</option></select></label>
+      <label>Najmanji relativni obim<select data-market="minvol"><option value="0">Bez uslova</option><option value="1.25">1.25 × prethodni prosek</option><option value="1.5">1.50 × prethodni prosek</option></select></label>
       <label>Rok za potvrdu<select data-market="horizon"><option value="3">3 sesije</option><option value="5" selected>5 sesija</option><option value="10">10 sesija</option></select></label>
     </div>
     <canvas class="ta-canvas" data-market="chart" aria-label="Grafikon sveća i izabranog indikatora"></canvas>
@@ -359,12 +359,12 @@ function renderStrategyLab() {
     <div class="ta-fields">
       <label data-option="threshold">RSI prag ulaza<select data-strategy="threshold"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30" selected>30</option><option value="35">35</option><option value="40">40</option></select></label>
       <label data-option="exit">RSI prag izlaza<select data-strategy="exit"><option value="50" selected>50</option><option value="55">55</option><option value="60">60</option><option value="65">65</option><option value="70">70</option><option value="75">75</option></select></label>
-      <label data-option="width">Širina trake k<select data-strategy="width"><option value="1">1</option><option value="1.5">1,5</option><option value="2" selected>2</option><option value="2.5">2,5</option><option value="3">3</option></select></label>
+      <label data-option="width">Širina trake k<select data-strategy="width"><option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option><option value="2.5">2.5</option><option value="3">3</option></select></label>
       <label>Trošak po nalogu · bazni poeni<select data-strategy="cost"><option value="0">0</option><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option></select></label>
     </div>
     <fieldset class="ta-toggles"><legend>Filteri za ulaz</legend>
       <label><input type="checkbox" data-strategy="trend"> Zatvaranje iznad SMA(200)</label>
-      <label><input type="checkbox" data-strategy="volume"> RVOL ≥ 1,2</label>
+      <label><input type="checkbox" data-strategy="volume"> RVOL ≥ 1.2</label>
     </fieldset>
     <div class="ta-controls">
       <button type="button" class="cta" data-strategy="lock">Zamrznite parametre i otkrijte test</button>
@@ -496,7 +496,7 @@ function bindStrategyLab() {
     get('reset').hidden=!locked;
     get('status').textContent=locked
       ? 'Isti parametri važe i na razvojnom i na test periodu. Ako ovaj test ponovo upotrebite za izbor parametara, tretirajte ga kao razvojni period.'
-      : 'Test period je sakriven. Na razvojnom periodu možete menjati pravilo, pragove, filtere i trošak. Pritom 10 baznih poena odgovara trošku od 0,10% po nalogu.';
+      : 'Test period je sakriven. Na razvojnom periodu možete menjati pravilo, pragove, filtere i trošak. Pritom 10 baznih poena odgovara trošku od 0.10% po nalogu.';
     get('results').innerHTML=results.join('');
     draw();
   }

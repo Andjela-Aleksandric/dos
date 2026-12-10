@@ -4,10 +4,10 @@
 (function () {
   const H = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const NF = {};
-  const nf = (d) => NF[d] || (NF[d] = new Intl.NumberFormat('sr-Latn-RS', {minimumFractionDigits: d, maximumFractionDigits: d}));
+  const nf = (d) => NF[d] || (NF[d] = brojevi({minimumFractionDigits: d, maximumFractionDigits: d}));
   const fx = (v, d = 2) => Number.isFinite(v) ? nf(d).format(v).replace('-', '−') : '·';
   const pc = (v, d = 1) => Number.isFinite(v) ? fx(v * 100, d) + '%' : '·';
-  const pp = v => !Number.isFinite(v) ? '·' : v < 0.001 ? '< 0,001' : fx(v, 3);
+  const pp = v => !Number.isFinite(v) ? '·' : v < 0.001 ? '< 0.001' : fx(v, 3);
 
   /* Raspored oznaka na x osi. Kategorije sa dugim nazivima prelaze u dva reda, a kod vremenske ose
      preskače se svaka oznaka koja bi dodirnula prethodnu, uz zadržavanje prve i poslednje. */

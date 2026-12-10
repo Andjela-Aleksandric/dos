@@ -12,13 +12,13 @@
     }
     return tip;
   }
-  const numFmt = new Intl.NumberFormat('sr-Latn-RS', {maximumFractionDigits: 5});
+  const numFmt = brojevi({maximumFractionDigits: 5});
   function fmtValue(v) {
     if (typeof v === 'string') return v;
     if (!Number.isFinite(v)) return '-';
     const a = Math.abs(v);
     const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.1 ? 3 : 5;
-    return new Intl.NumberFormat('sr-Latn-RS', {maximumFractionDigits: d}).format(v);
+    return brojevi({maximumFractionDigits: d}).format(v);
   }
   const probe = document.createElement('span');
   function norm(color) {

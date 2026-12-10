@@ -18,13 +18,13 @@ Object.assign(koraci, {
     ],
     note: 'Long-legged doji bi se mogao definisati strogom jednakošću H − O = O − L, ali takva jednakost se na decimalnim cenama gotovo nikada ne ostvaruje. Zato sve definicije u kursu koriste granicu izraženu u pipsima ili u procentu raspona, kao i strategija Trend i doji kroz parametar x.',
     exampleIntro: [
-      "Na satnom grafikonu EUR/USD jedna sveća ima O = 1,0850, H = 1,0890, L = 1,0848 i C = 1,0851. Granica za doji je 5% raspona."
+      "Na satnom grafikonu EUR/USD jedna sveća ima O = 1.0850, H = 1.0890, L = 1.0848 i C = 1.0851. Granica za doji je 5% raspona."
     ],
     guided: [
-      ['Izračunajte raspon.', 'H − L = 1,0890 − 1,0848 = 0,0042, odnosno 42 pipsa.'],
-      ['Izračunajte telo i njegov udeo u rasponu.', '|C − O| = 1,0851 − 1,0850 = 1 pip, što je 1/42 ≈ 2,4% raspona.'],
-      ['Izračunajte obe senke.', 'Gornja senka je H − C = 1,0890 − 1,0851 = 39 pipsa, a donja O − L = 1,0850 − 1,0848 = 2 pipsa.'],
-      ['Proverite uslov za doji.', 'Telo od 2,4% raspona manje je od granice od 5%, pa je sveća doji.'],
+      ['Izračunajte raspon.', 'H − L = 1.0890 − 1.0848 = 0.0042, odnosno 42 pipsa.'],
+      ['Izračunajte telo i njegov udeo u rasponu.', '|C − O| = 1.0851 − 1.0850 = 1 pip, što je 1/42 ≈ 2.4% raspona.'],
+      ['Izračunajte obe senke.', 'Gornja senka je H − C = 1.0890 − 1.0851 = 39 pipsa, a donja O − L = 1.0850 − 1.0848 = 2 pipsa.'],
+      ['Proverite uslov za doji.', 'Telo od 2.4% raspona manje je od granice od 5%, pa je sveća doji.'],
       ['Odredite vrstu dojija prema senkama.', 'Gornja senka zauzima oko 93% raspona, a donja oko 5%, pa je ovo gravestone doji.'],
       ['Protumačite oblik u kontekstu.', 'Kupci su tokom sata podigli cenu za 39 pipsa, a prodavci su je do zatvaranja vratili na nivo otvaranja. Posle rasta to je upozorenje da je viša cena odbijena, dok posle pada ista sveća nosi mnogo manje informacija.']
     ],
@@ -69,7 +69,7 @@ Object.assign(koraci, {
     theory: [
       "**Podrška i otpor** su nivoi na kojima je cena ranije menjala smer. Podrška je zona u kojoj je tražnja više puta zaustavila pad, a otpor zona u kojoj je ponuda zaustavljala rast. Učesnici pamte cene po kojima su trgovali, pa se na te nivoe vraćaju sa novim nalozima.",
       "Nivo crtajte **kao zonu, a ne kao liniju**. Gornja ivica zone otpora je najviše zatvaranje ili maksimum u prethodnim reakcijama, a donja ivica mesto gde je cena počela da usporava. Zona je značajnija kada je testirana više puta i kada je na njoj obim trgovanja bio veći, ali iz samih OHLC podataka ne možete znati ko je postavio naloge niti koliko ih još čeka u zoni.",
-      "Proboj otpora je zatvaranje iznad gornje ivice zone. **Lažni proboj** nastaje kada cena pređe zonu, aktivira stop naloge prodavaca i naloge za ulaz kupaca, a zatim se vrati ispod nje. Pravilo proboja zato može tražiti samo dodir, zatvaranje iznad zone, zatvaranje iznad zone uvećane za filter f, na primer 0,3% ili deo ATR, ili uz to i povećan obim. Svako pooštravanje smanjuje broj lažnih signala, ali pomera ulaz na višu cenu i povremeno propušta pravi proboj.",
+      "Proboj otpora je zatvaranje iznad gornje ivice zone. **Lažni proboj** nastaje kada cena pređe zonu, aktivira stop naloge prodavaca i naloge za ulaz kupaca, a zatim se vrati ispod nje. Pravilo proboja zato može tražiti samo dodir, zatvaranje iznad zone, zatvaranje iznad zone uvećane za filter f, na primer 0.3% ili deo ATR, ili uz to i povećan obim. Svako pooštravanje smanjuje broj lažnih signala, ali pomera ulaz na višu cenu i povremeno propušta pravi proboj.",
       "**Obim** pomaže da se proceni koliko je učesnika stajalo iza pomaka. Relativni obim (eng. Relative Volume, RVOL) poredi obim dana sa prosekom prethodnih uporedivih perioda, a kod unutardnevnih podataka poredi se isto doba dana, jer je obim najveći na otvaranju i zatvaranju sesije. Visok obim sam po sebi ne određuje smer. Ako cena uz dvostruki obim pređe zonu i zatvori se na dnu dnevnog raspona, obim prati odbijanje viših cena, a ne proboj.",
       "Posle pravog proboja nekadašnji **otpor često postaje podrška**, jer kupci koji su čekali ispod nivoa sada kupuju na povratku do njega. Ova zamena uloga je hipoteza koja se proverava kao i sam proboj. Stop se postavlja ispod zone, a ne tik ispod okruglog broja, gde ga postavlja većina učesnika."
     ],
@@ -79,16 +79,16 @@ Object.assign(koraci, {
       ['Relativni obim', 'RVOLₜ = Vₜ / prosek V u prethodnih 20 perioda']
     ],
     exampleIntro: [
-      "Akcija se tri meseca kreće između 180 i 200 dinara, a otpor na 200 testiran je četiri puta. Pravilo proboja traži zatvaranje iznad 200 uz relativni obim od najmanje 1,5."
+      "Akcija se tri meseca kreće između 180 i 200 dinara, a otpor na 200 testiran je četiri puta. Pravilo proboja traži zatvaranje iznad 200 uz relativni obim od najmanje 1.5."
     ],
     guided: [
-      ['Zapišite zonu i pravilo pre prvog pokušaja.', 'Zona otpora je od 198 do 200. Proboj je zatvaranje iznad 200 uz RVOL od najmanje 1,5, a scenario se poništava zatvaranjem ispod 198.'],
-      ['Proverite prvi pokušaj.', 'Maksimum dana je 203, ali zatvaranje je na 197, pa uslov nije ispunjen. Kupac koji je ušao na dodir nivoa po 200 sada je u gubitku od 1,5%.'],
-      ['Proverite drugi pokušaj.', 'Cena se zatvara na 206 uz obim od 1,8 miliona akcija, dok je prosek 0,9 miliona. RVOL je 2,0, pa su oba uslova ispunjena.'],
+      ['Zapišite zonu i pravilo pre prvog pokušaja.', 'Zona otpora je od 198 do 200. Proboj je zatvaranje iznad 200 uz RVOL od najmanje 1.5, a scenario se poništava zatvaranjem ispod 198.'],
+      ['Proverite prvi pokušaj.', 'Maksimum dana je 203, ali zatvaranje je na 197, pa uslov nije ispunjen. Kupac koji je ušao na dodir nivoa po 200 sada je u gubitku od 1.5%.'],
+      ['Proverite drugi pokušaj.', 'Cena se zatvara na 206 uz obim od 1.8 miliona akcija, dok je prosek 0.9 miliona. RVOL je 2.0, pa su oba uslova ispunjena.'],
       ['Odredite ulaz i stop.', 'Ulaz je na zatvaranju po 206, a stop ispod donje ivice zone, na 197. Rizik je 9 dinara po akciji.'],
       ['Pratite test zone sa druge strane.', 'Cena se vraća na 201 i ponovo raste, pa se nekadašnji otpor ponaša kao podrška. Zatvaranje ispod 198 bi i ovaj proboj proglasilo lažnim.']
     ],
-    experiment: ['Počnite od pravila Maksimum iznad 105 i zapišite broj signala i lažnih signala. Zatim pređite na zatvaranje, pa na zatvaranje uz filter, i nađite najmanji filter koji izbacuje sve lažne signale. Na kraju vratite pravilo dodira, uključite uslov obima i objasnite zašto ni obim od 1,9 ne spašava lažni proboj na sveći 13.'],
+    experiment: ['Počnite od pravila Maksimum iznad 105 i zapišite broj signala i lažnih signala. Zatim pređite na zatvaranje, pa na zatvaranje uz filter, i nađite najmanji filter koji izbacuje sve lažne signale. Na kraju vratite pravilo dodira, uključite uslov obima i objasnite zašto ni obim od 1.9 ne spašava lažni proboj na sveći 13.'],
     practice: [
       "Profesionalni trgovci podršku i otpor posmatraju kao mesta gde se gomilaju **limit nalozi i stop nalozi** drugih učesnika. Zato ulaz posle proboja uslovljavaju zatvaranjem izvan zone ili testom nivoa sa druge strane, a stop ne postavljaju tik iza okruglog broja."
     ]
@@ -109,17 +109,17 @@ Object.assign(koraci, {
       ['Odnos nagrade i rizika', '(otpor − ulaz) / (ulaz − stop)']
     ],
     exampleIntro: [
-      "Posle pada sa 110 na 96 sveća ima O = 98 i C = 96, a naredna O = 95,5, H = 99,4, L = 95,2 i C = 99. Sledeći otpor je na 106."
+      "Posle pada sa 110 na 96 sveća ima O = 98 i C = 96, a naredna O = 95.5, H = 99.4, L = 95.2 i C = 99. Sledeći otpor je na 106."
     ],
     guided: [
       ['Proverite prethodni trend.', 'Cena je pala sa 110 na 96 u sedam sveća, pa postoji pad koji obrazac može da preokrene.'],
-      ['Proverite uslov obuhvatanja.', 'Prva sveća je opadajuća, druga rastuća, a telo druge, od 95,5 do 99, obuhvata telo prve, od 96 do 98. Obrazac je rastući engulfing.'],
-      ['Postavite stop.', 'Stop ide ispod minimuma obrasca od 95,2, na 95.'],
-      ['Izračunajte ulaz bez potvrde.', 'Ulaz na zatvaranju signalne sveće je 99, rizik je 99 − 95 = 4, a prostor do otpora 106 − 99 = 7. Odnos nagrade i rizika je 7 / 4 = 1,75.'],
-      ['Izračunajte ulaz sa potvrdom.', 'Naredna sveća zatvara na 100,5, iznad maksimuma obrasca od 99,4. Rizik je sada 5,5, a prostor do otpora takođe 5,5, pa je odnos 1,0.'],
-      ['Odlučite i zapišite razlog.', 'Potvrda je isključila trenutni nastavak pada, ali je odnos nagrade i rizika spustila sa 1,75 na 1,0. Kada je otpor ovako blizu, ulaz sa potvrdom više nije dobar, iako je oblik isti.']
+      ['Proverite uslov obuhvatanja.', 'Prva sveća je opadajuća, druga rastuća, a telo druge, od 95.5 do 99, obuhvata telo prve, od 96 do 98. Obrazac je rastući engulfing.'],
+      ['Postavite stop.', 'Stop ide ispod minimuma obrasca od 95.2, na 95.'],
+      ['Izračunajte ulaz bez potvrde.', 'Ulaz na zatvaranju signalne sveće je 99, rizik je 99 − 95 = 4, a prostor do otpora 106 − 99 = 7. Odnos nagrade i rizika je 7 / 4 = 1.75.'],
+      ['Izračunajte ulaz sa potvrdom.', 'Naredna sveća zatvara na 100.5, iznad maksimuma obrasca od 99.4. Rizik je sada 5.5, a prostor do otpora takođe 5.5, pa je odnos 1.0.'],
+      ['Odlučite i zapišite razlog.', 'Potvrda je isključila trenutni nastavak pada, ali je odnos nagrade i rizika spustila sa 1.75 na 1.0. Kada je otpor ovako blizu, ulaz sa potvrdom više nije dobar, iako je oblik isti.']
     ],
-    experiment: ['Za oba načina ulaza nađite najniži otpor pri kome je odnos nagrade i rizika najmanje 1,5. Zatim spustite stop na 93 i objasnite zašto širi stop smanjuje odnos, iako štiti od kratkog probijanja minimuma obrasca.'],
+    experiment: ['Za oba načina ulaza nađite najniži otpor pri kome je odnos nagrade i rizika najmanje 1.5. Zatim spustite stop na 93 i objasnite zašto širi stop smanjuje odnos, iako štiti od kratkog probijanja minimuma obrasca.'],
     practice: [
       "Obrasci od dve sveće najčešće služe kao **okidač unutar plana**, a ne kao samostalan signal. Analitičar najpre odredi zonu podrške na dnevnom grafikonu, a zatim čeka engulfing upravo u toj zoni, sa stopom ispod minimuma obrasca. Pri skeniranju više instrumenata definicija obrasca ostaje ista, jer se samo tako može izmeriti njegova stvarna učestalost."
     ]
@@ -143,11 +143,11 @@ Object.assign(koraci, {
       "Na dnevnom grafikonu levo rame je na 140, glava na 152, desno rame na 141, a oba dna između njih na 130. Dozvoljena razlika ramena je 2%."
     ],
     guided: [
-      ['Proverite oblik.', 'Glava od 152 viša je od oba ramena, a ramena se razlikuju za |140 − 141| / 140 ≈ 0,7%, manje od dozvoljenih 2%.'],
+      ['Proverite oblik.', 'Glava od 152 viša je od oba ramena, a ramena se razlikuju za |140 − 141| / 140 ≈ 0.7%, manje od dozvoljenih 2%.'],
       ['Nacrtajte liniju vrata.', 'Oba dna su na 130, pa je linija vrata horizontalna na 130.'],
       ['Sačekajte potvrdu.', 'Dok se cena zatvara iznad 130, formacija ne postoji. Prvo zatvaranje ispod 130, na 129, potvrđuje je.'],
       ['Izračunajte visinu i cilj.', 'Visina je 152 − 130 = 22, a projektovani cilj 130 − 22 = 108.'],
-      ['Postavite stop i izračunajte odnos.', 'Stop iznad desnog ramena je na 142. Uz ulaz na 129 rizik je 13, a mogući dobitak do cilja 21, pa je odnos nagrade i rizika oko 1,6.'],
+      ['Postavite stop i izračunajte odnos.', 'Stop iznad desnog ramena je na 142. Uz ulaz na 129 rizik je 13, a mogući dobitak do cilja 21, pa je odnos nagrade i rizika oko 1.6.'],
       ['Uporedite cilj sa zonama.', 'Ako je prethodna podrška na 118, cena može tu da zastane, pa je razumno deo pozicije zatvoriti na 118, a ostatak voditi ka cilju.']
     ],
     experiment: ['U scenariju Dvostruki vrh nađite najmanju dozvoljenu razliku pri kojoj formacija još postoji. Zatim izaberite scenario bez potvrde i zapišite šta biste uradili sa postojećom kupovnom pozicijom na drugom vrhu. Na kraju uporedite odnos nagrade i rizika dvostrukog vrha i glave i ramena.'],
@@ -169,13 +169,13 @@ Object.assign(koraci, {
       ['Poništenje', 'Cₜ₊ⱼ < L']
     ],
     exampleIntro: [
-      "Prvi scenario u laboratoriji staje na hammer sveći sa O = 98,4, H = 99,6, L = 96 i C = 99,3, uz ATR od 2,3."
+      "Prvi scenario u laboratoriji staje na hammer sveći sa O = 98.4, H = 99.6, L = 96 i C = 99.3, uz ATR od 2.3."
     ],
     guided: [
-      ['Proverite oblik.', 'Telo je 99,3 − 98,4 = 0,9, donja senka 98,4 − 96 = 2,4, a gornja 99,6 − 99,3 = 0,3. Donja senka je duža od dvostrukog tela, a gornja kraća od tela, pa je sveća hammer.'],
-      ['Zapišite uslov potvrde.', 'Bez dodatnog razmaka potvrda je zatvaranje iznad 99,6. Uz razmak od 0,25 ATR prag je 99,6 + 0,25 · 2,3 = 100,175.'],
+      ['Proverite oblik.', 'Telo je 99.3 − 98.4 = 0.9, donja senka 98.4 − 96 = 2.4, a gornja 99.6 − 99.3 = 0.3. Donja senka je duža od dvostrukog tela, a gornja kraća od tela, pa je sveća hammer.'],
+      ['Zapišite uslov potvrde.', 'Bez dodatnog razmaka potvrda je zatvaranje iznad 99.6. Uz razmak od 0.25 ATR prag je 99.6 + 0.25 · 2.3 = 100.175.'],
       ['Zapišite uslov poništenja i rok.', 'Hipoteza je poništena zatvaranjem ispod 96. Ako u pet sesija nema ni potvrde ni poništenja, slučaj se beleži kao istekao.'],
-      ['Zapišite šta potvrda ne znači.', 'Zatvaranje iznad 99,6 potvrđuje sveću, ali struktura se menja tek zatvaranjem iznad poslednjeg nižeg vrha pre hammer sveće.'],
+      ['Zapišite šta potvrda ne znači.', 'Zatvaranje iznad 99.6 potvrđuje sveću, ali struktura se menja tek zatvaranjem iznad poslednjeg nižeg vrha pre hammer sveće.'],
       ['Otkrivajte sveće i beležite.', 'Pre svakog klika izaberite hipotezu, a posle njega upišite da li je nastupila potvrda, poništenje ili promena strukture i na kojoj sveći.']
     ],
     experiment: [
@@ -201,15 +201,15 @@ Object.assign(koraci, {
       ['Razlika u odnosu na osnovu', 'z = (Δ̄ obrasca − Δ̄ svih barova) / SE']
     ],
     exampleIntro: [
-      "Obrazac doji posle tri opadajuća bara pojavio se 18 puta. Prosečna promena tri bara posle njega je +4,1 pipsa, a posle svih barova +0,2 pipsa, uz standardnu devijaciju ishoda od 22 pipsa. Proverićemo da li je razlika stvarna."
+      "Obrazac doji posle tri opadajuća bara pojavio se 18 puta. Prosečna promena tri bara posle njega je +4.1 pipsa, a posle svih barova +0.2 pipsa, uz standardnu devijaciju ishoda od 22 pipsa. Proverićemo da li je razlika stvarna."
     ],
     guided: [
-      ['Izračunajte razliku od osnove.', '4,1 − 0,2 = 3,9 pipsa.'],
-      ['Izračunajte standardnu grešku.', 'SE = 22 / √18 ≈ 5,2 pipsa.'],
-      ['Postavite interval.', 'Približan interval je 4,1 ± 2 · 5,2, odnosno od −6,3 do +14,5 pipsa, i obuhvata osnovu od +0,2.'],
-      ['Donesite zaključak.', 'Razlika od 3,9 pipsa manja je od nesigurnosti procene, pa 18 slučajeva ne dokazuje prednost obrasca.'],
-      ['Procenite potreban uzorak.', 'Da poluširina intervala bude manja od 3,9 pipsa, potrebno je (2 · 22 / 3,9)² ≈ 127,3, dakle najmanje 128 nezavisnih slučajeva. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'],
-      ['Uporedite sa troškom.', 'I potvrđena razlika od 3,9 pipsa mora da pokrije spred i proviziju ulaza i izlaza, pa se obrazac proverava i posle troškova.']
+      ['Izračunajte razliku od osnove.', '4.1 − 0.2 = 3.9 pipsa.'],
+      ['Izračunajte standardnu grešku.', 'SE = 22 / √18 ≈ 5.2 pipsa.'],
+      ['Postavite interval.', 'Približan interval je 4.1 ± 2 · 5.2, odnosno od −6.3 do +14.5 pipsa, i obuhvata osnovu od +0.2.'],
+      ['Donesite zaključak.', 'Razlika od 3.9 pipsa manja je od nesigurnosti procene, pa 18 slučajeva ne dokazuje prednost obrasca.'],
+      ['Procenite potreban uzorak.', 'Da poluširina intervala bude manja od 3.9 pipsa, potrebno je (2 · 22 / 3.9)² ≈ 127.3, dakle najmanje 128 nezavisnih slučajeva. To je račun preciznosti, a za planiranje snage testa potrebne su dodatne pretpostavke.'],
+      ['Uporedite sa troškom.', 'I potvrđena razlika od 3.9 pipsa mora da pokrije spred i proviziju ulaza i izlaza, pa se obrazac proverava i posle troškova.']
     ],
     experiment: ['Pri podrazumevanim podešavanjima zapišite broj slučajeva i interval za doji posle tri opadajuća bara. Zatim menjajte seriju od 1 do 10 i zapišite koliko puta se prosek obrasca razlikuje od osnove za više od dve standardne greške. Na kraju povećajte N na 4 i objasnite zašto se interval širi.'],
     practice: ['Ovo je isti postupak kao kod pravila posle pada. Od hipoteze se dolazi do pravila sa **unapred zadatim prag**om, uslovni ishod se poredi sa bezuslovnim, a pravilo se na kraju proverava na drugom periodu. Samo obrazac koji prođe ovu proveru ulazi u strategiju, što je tema narednih lekcija o indikatorima i backtestu.']
@@ -433,9 +433,9 @@ stepWidgets.proboj = {
   render: key => pgShell(key, 'Pravilo proboja otpora', 'zona od 104 do 105', [
     ['select', 'pravilo', 'Šta se računa kao proboj', [['dodir', 'Maksimum iznad 105'], ['zatv', 'Zatvaranje iznad 105'], ['filter', 'Zatvaranje iznad 105 uz filter']], 'zatv'],
     ['range', 'f', 'Filter iznad zone', 0, 0.01, 0.001, 0.003, 'pct'],
-    ['check', 'obim', 'Traži relativni obim od najmanje 1,5', false]
+    ['check', 'obim', 'Traži relativni obim od najmanje 1.5', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Sveće sa zonom otpora i signalima proboja"></canvas>
-     ${pgLegend([['Zona otpora', 'rgba(224,162,58,.45)'], ['Proboj koji se održao', pgPalette.up], ['Lažni proboj', pgPalette.down], ['Relativni obim od najmanje 1,5', pgPalette.a]])}
+     ${pgLegend([['Zona otpora', 'rgba(224,162,58,.45)'], ['Proboj koji se održao', pgPalette.up], ['Lažni proboj', pgPalette.down], ['Relativni obim od najmanje 1.5', pgPalette.a]])}
      <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
   bind: key => pgWire(key, (root, s) => {
     const sv = pgProbojSvece, ob = pgProbojObim, gornja = 105, donja = 104;
@@ -451,7 +451,7 @@ stepWidgets.proboj = {
     const markers = signali.map(g => ({i: g.i, y: sv[g.i][2] - 0.4, type: 'up', color: g.lazan ? pgPalette.down : pgPalette.up, }));
     pgChart(root.querySelector('[data-c]'), {height: 340, n: sv.length, panels: [
       {candles: sv, zones: [{from: donja, to: gornja, color: 'rgba(224,162,58,.22)'}], hlines: s.pravilo === 'filter' && s.f > 0 ? [{y: prag, color: pgPalette.b, label: 'prag ' + pgFix(prag, 2)}] : [], markers, label: 'Dnevne sveće', fmt: v => pgFix(v, 0)},
-      {bars: {values: ob, color: v => v >= 1.5 ? pgPalette.a : '#b9c3cb'}, hlines: [{y: 1.5, label: '1,5'}], min: 0, max: 2.4, weight: 0.35, label: 'Relativni obim', fmt: v => pgFix(v, 1)}
+      {bars: {values: ob, color: v => v >= 1.5 ? pgPalette.a : '#b9c3cb'}, hlines: [{y: 1.5, label: '1.5'}], min: 0, max: 2.4, weight: 0.35, label: 'Relativni obim', fmt: v => pgFix(v, 1)}
     ]});
     const lazni = signali.filter(g => g.lazan).length, pravi = signali.find(g => !g.lazan);
     root.querySelector('[data-read]').innerHTML = pgReadout([['Signala', String(signali.length)], ['Lažnih', String(lazni), lazni ? 'neg' : ''], ['Ulaz na proboju koji se održao', pravi ? pgFix(pravi.ulaz, 1) + ' (sveća ' + (pravi.i + 1) + ')' : 'propušten']]);
@@ -554,10 +554,10 @@ Object.assign(dopuna, {
     teorija: [],
     primer: {
       naslov: 'Kada sveća ispunjava dve definicije',
-      uvod: 'Sveća ima O = 50, H = 51, L = 44 i C = 50,6, a granica za doji iznosi 10% raspona.',
+      uvod: 'Sveća ima O = 50, H = 51, L = 44 i C = 50.6, a granica za doji iznosi 10% raspona.',
       koraci: [
-        'Raspon je 51 − 44 = 7, a telo 50,6 − 50 = 0,6, odnosno oko 8,6% raspona.',
-        'Gornja senka je 51 − 50,6 = 0,4, a donja 50 − 44 = 6.',
+        'Raspon je 51 − 44 = 7, a telo 50.6 − 50 = 0.6, odnosno oko 8.6% raspona.',
+        'Gornja senka je 51 − 50.6 = 0.4, a donja 50 − 44 = 6.',
         'Telo je ispod granice od 10%, pa je sveća doji. Gornja senka je kratka, a donja duga, pa je to dragonfly doji.',
         'Donja senka je deset puta duža od tela, a gornja je kratka, pa ista sveća ispunjava i uslov za hammer.',
         'Redosled provere odlučuje koje ime sveća dobija. Konstruktor ispod prvo proverava doji, pa ovu sveću prikazuje kao dragonfly doji.'
@@ -575,7 +575,7 @@ Object.assign(dopuna, {
       naslov: 'Piercing ili engulfing',
       uvod: 'Prethodna sveća ima O = 105 i C = 100, a naredna otvara na 99 i zatvara na 103.',
       koraci: [
-        'Sredina prethodnog tela je (105 + 100) / 2 = 102,5, a zatvaranje od 103 je iznad nje.',
+        'Sredina prethodnog tela je (105 + 100) / 2 = 102.5, a zatvaranje od 103 je iznad nje.',
         'Drugo telo, od 99 do 103, ne obuhvata celo prvo telo, od 100 do 105, jer se završava ispod 105.',
         'Obrazac je zato piercing, a ne engulfing. Da je druga sveća zatvorila na 105 ili više, bio bi engulfing.',
         'Pre konačne klasifikacije proverite i pad koji je prethodio ovim svećama, jer bez njega nijedno od ova dva imena nema smisla.'
@@ -599,10 +599,10 @@ Object.assign(dopuna, {
   '2-1/c2': {
     primer: {
       naslov: 'Filter u procentima ili u ATR',
-      uvod: 'Zona otpora je od 104 do 105, ATR iznosi 1,0, a sveća se zatvara na 105,3.',
+      uvod: 'Zona otpora je od 104 do 105, ATR iznosi 1.0, a sveća se zatvara na 105.3.',
       koraci: [
-        'Filter od 0,3% daje prag 105 · 1,003 = 105,315, pa zatvaranje od 105,3 nije proboj.',
-        'Filter od četvrtine ATR daje prag 105 + 0,25 · 1,0 = 105,25, pa ista sveća jeste proboj.',
+        'Filter od 0.3% daje prag 105 · 1.003 = 105.315, pa zatvaranje od 105.3 nije proboj.',
+        'Filter od četvrtine ATR daje prag 105 + 0.25 · 1.0 = 105.25, pa ista sveća jeste proboj.',
         'Dva pravila sa naizgled sličnim pragom daju različite signale, pa se u izveštaju navodi i vrsta filtera, a ne samo njegova veličina.'
       ],
       zakljucak: 'Filter izražen preko ATR prilagođava se volatilnosti, pa je pogodniji kada isto pravilo primenjujete na mirne i nemirne periode.'
@@ -618,7 +618,7 @@ Object.assign(dopuna, {
       naslov: 'Dvostruki vrh koji još nije potvrđen',
       uvod: 'Vrhovi su na 110 i 109, dno između njih na 100, a poslednje zatvaranje na 101.',
       koraci: [
-        'Vrhovi se razlikuju za |110 − 109| / 110 ≈ 0,9%, pa oblik ispunjava uslov sličnosti od 2%.',
+        'Vrhovi se razlikuju za |110 − 109| / 110 ≈ 0.9%, pa oblik ispunjava uslov sličnosti od 2%.',
         'Linija vrata je na 100, a zatvaranje od 101 je iznad nje, pa formacija još nije potvrđena.',
         'Ako se sledeća sveća zatvori na 99, formacija je potvrđena, visina je 110 − 100 = 10, a cilj 90.',
         'Ako cena umesto toga ponovo pređe 110, oblik je bio zastoj u trendu, a postojeća kupovna pozicija ostaje otvorena uz stop ispod 100.'
@@ -683,14 +683,14 @@ Object.assign(koraci, {
       ['Falling window', 'H(t) < L(t − 1)', 'Zona prozora je od H(t) do L(t − 1), a ona je otpor'],
       ['Rising three methods', 'C₅ > C₁ ∧ max(O₂..₄, C₂..₄) ≤ H₁ ∧ min(O₂..₄, C₂..₄) ≥ L₁', 'Prva sveća je duga bela, tri srednja tela su unutar njenog raspona, peta zatvara iznad prvog zatvaranja']
     ],
-    exampleIntro: ['Morning star na cenama u kojima je pad trajao nekoliko dana. Sveća 1 ima O = 105, H = 106, L = 97, C = 98. Sveća 2 ima O = 97, H = 98, L = 95, C = 96,5. Sveća 3 ima O = 97,5, H = 103, L = 97, C = 102.'],
+    exampleIntro: ['Morning star na cenama u kojima je pad trajao nekoliko dana. Sveća 1 ima O = 105, H = 106, L = 97, C = 98. Sveća 2 ima O = 97, H = 98, L = 95, C = 96.5. Sveća 3 ima O = 97.5, H = 103, L = 97, C = 102.'],
     guided: [
       ['Proverite trend pre obrasca.', 'Obrazac se traži posle pada, jer je morning star obrt na dnu. Bez prethodnog pada isti niz sveća nema isto značenje.'],
       ['Proverite prvu sveću.', 'Telo je |98 − 105| = 7, a raspon H − L = 9, pa je sveća duga i crna. Ona dokazuje da su prodavci u kontroli.'],
-      ['Proverite zvezdu.', 'Telo druge sveće je |96,5 − 97| = 0,5, što je malo u odnosu na prvo telo od 7. Njeno telo (96,5 do 97) ne dodiruje telo prve (98 do 105), jer je 97 manje od 98.'],
-      ['Proverite treću sveću.', 'Bela je (97,5 < 102). Sredina prvog tela je S = (105 + 98) / 2 = 101,5, a zatvaranje 102 je iznad nje, pa treća sveća ulazi duboko u prvo telo.'],
+      ['Proverite zvezdu.', 'Telo druge sveće je |96.5 − 97| = 0.5, što je malo u odnosu na prvo telo od 7. Njeno telo (96.5 do 97) ne dodiruje telo prve (98 do 105), jer je 97 manje od 98.'],
+      ['Proverite treću sveću.', 'Bela je (97.5 < 102). Sredina prvog tela je S = (105 + 98) / 2 = 101.5, a zatvaranje 102 je iznad nje, pa treća sveća ulazi duboko u prvo telo.'],
       ['Odredite podršku.', 'Najniži minimum tri sveće je 95 i smatra se podrškom. Stop se stavlja ispod njega.'],
-      ['Proverite ulaz.', 'Obrazac je gotov tek na zatvaranju treće sveće na 102. Ulaz po toj ceni sa stopom na 94,5 nosi rizik 7,5, a do prvog otpora na 105 ostaje 3. Odnos je loš, pa se razmatra čekanje na povratak ka podršci.']
+      ['Proverite ulaz.', 'Obrazac je gotov tek na zatvaranju treće sveće na 102. Ulaz po toj ceni sa stopom na 94.5 nosi rizik 7.5, a do prvog otpora na 105 ostaje 3. Odnos je loš, pa se razmatra čekanje na povratak ka podršci.']
     ],
     experiment: [
       'Na grafikonu EUR/USD ili SPY pronađite jedan primer morning star ili evening star. Označite pet stvari, trend pre obrasca, telo prve sveće, telo zvezde, sredinu prvog tela i zatvaranje treće sveće. Zatim izračunajte rizik do minimuma obrasca i razmak do prvog otpora ili podrške, pa odlučite da li bi ulaz na zatvaranju treće sveće imao smisla.'

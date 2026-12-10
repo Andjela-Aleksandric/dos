@@ -1,5 +1,5 @@
 const storageKey = 'investicioni-praktikum-course-v2';
-const format = new Intl.NumberFormat('sr-Latn-RS',{maximumFractionDigits:3});
+const format = brojevi({maximumFractionDigits:3});
 const chartColors = ['#0967a0','#644b8a','#156b8c','#993c38'];
 let observer;
 let navigationInitialized = false;
@@ -207,7 +207,7 @@ function renderClassicSteps(item,key) {
     blocks.push(['Ideja', text+renderAcademicNotes(item.sourceKey)]);
     const extra=dopunaTeorija(item.sourceKey);
     if (extra) blocks.push(['Pojmovi i formule', extra]);
-    blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)+dopunaCitanje(item.sourceKey)]);
+    blocks.push(['Radimo u Pythonu', renderPythonPractice(item.pythonTerm,key)]);
   } else {
     blocks.push(['Ideja', text]);
     const lessonFormula=renderLessonFormula(item.sourceKey,key);
@@ -217,7 +217,7 @@ function renderClassicSteps(item,key) {
     if (item.example || item.table) blocks.push(['Brojčani primer', `${item.example?`<p class="practical">${fmt(item.example)}</p>`:''}${item.table?renderTable(item.table,item.title):''}`]);
     const lab=[renderChart(item.chart,key),renderLab(item.lab,key),item.marketLab?renderMarketLab():'',item.bookLab?renderBookLab(key):'',
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
-    if (lab.trim()) blocks.push(['Isprobajte', lab+dopunaCitanje(item.sourceKey)]);
+    if (lab.trim()) blocks.push(['Isprobajte', lab]);
   }
   return pgStepList(blocks,key);
 }

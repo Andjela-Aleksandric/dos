@@ -1,11 +1,11 @@
 const dosTerms = {
   2: { exercises:['return','mean'],
     theory:'Polazimo od dve kolone dnevnih cena, koje najpre pretvaramo u prinose, a zatim posmatramo šta dobijamo kada analiziramo ceo period, a šta kada isti račun ponavljamo u kratkim pokretnim prozorima. Na taj način razdvajamo pitanje ukupnog rasta od pitanja koliko je taj rast bio stabilan.',
-    example:'Cena raste sa 100 na 110, a zatim se vraća na 100. Prvi prinos iznosi 10%, drugi približno −9,09%, a ukupan prinos je 0%. Proverite zašto prost zbir dnevnih prinosa daje drugačiji rezultat.',
+    example:'Cena raste sa 100 na 110, a zatim se vraća na 100. Prvi prinos iznosi 10%, drugi približno −9.09%, a ukupan prinos je 0%. Proverite zašto prost zbir dnevnih prinosa daje drugačiji rezultat.',
   },
   3: { exercises:['scale'],
     theory:'Pre nego što izračunamo bilo kakav signal, potrebno je utvrditi šta tabela zapravo sadrži, jer vikend bez trgovanja i izgubljena cena u radnoj sesiji zahtevaju sasvim različit tretman. U vežbi ćemo popuniti poznate praznine, podeliti seriju hronološki i za svaki korak proveriti koje informacije pri tome koristimo.',
-    example:'Ako je raspon cena na trening skupu od 80 do 120, nova cena od 130 dobija skaliranu vrednost 1,25. Cena iz test perioda, dakle, može izaći iz intervala [0,1] kada premaši raniji maksimum, i to je ispravno ponašanje, a ne greška.',
+    example:'Ako je raspon cena na trening skupu od 80 do 120, nova cena od 130 dobija skaliranu vrednost 1.25. Cena iz test perioda, dakle, može izaći iz intervala [0,1] kada premaši raniji maksimum, i to je ispravno ponašanje, a ne greška.',
   },
   4: { exercises:['statRule'],
     theory:'Polazimo od hipoteze da se cena posle većeg pada u narednoj sesiji u proseku oporavlja. Ovu hipotezu pretvaramo u pravilo sa unapred zadatim pragom i upoređujemo ishod posle signala sa prosekom svih sesija.',
@@ -43,7 +43,7 @@ const dosExercises = {
   statRule:{
     title:'Signal posle pada',variables:{prinos:-0.035, prag:-0.02},starter:'prinos > prag',
     prompt:'Vratite True samo kada je prinos strogo manji od praga pada.',
-    solution:'prinos < prag',hint:'Prinos od −3,5% manji je od −2%, dok je pri jednakosti rezultat False.',
+    solution:'prinos < prag',hint:'Prinos od −3.5% manji je od −2%, dok je pri jednakosti rezultat False.',
     cases:[[-0.035,-0.02,true],[-0.01,-0.02,false],[-0.02,-0.02,false]]
   },
   drawdown:{
