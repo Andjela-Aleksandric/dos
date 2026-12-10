@@ -31,11 +31,11 @@
     ['', 'Dodatno · plan trgovine i rizik', ['rizik/c1', 'rizik/c2', 'rizik/c3']],
     ['V9', 'Kompletna strategija', ['optimizacija/c1']],
     ['P10', 'Analiza sentimenta', ['sentiment/c1', 'sentiment/c2', 'sentiment/c3', 'sentiment/c4']],
-    ['V10', 'Optimizacija dva parametra', ['optimizacija/c3']],
+    ['V10', 'Optimizacija dva parametra', ['optimizacija/c7']],
     ['P11', 'Merenje performansi', ['backtest/c4']],
     ['V11', 'Python, strategije', ['backtest/c3']],
-    ['P12', 'Strategije', ['optimizacija/c4']],
-    ['V12', 'Python, optimizacija', ['optimizacija/c2', 'optimizacija/c10']],
+    ['P12', 'Strategije', ['optimizacija/c2', 'optimizacija/c3', 'optimizacija/c4', 'optimizacija/c5', 'optimizacija/c6']],
+    ['V12', 'Python, optimizacija', ['optimizacija/c7', 'optimizacija/c8']],
     ['P13', 'Dokumentacija', ['dokumentacija/c1']],
     ['V13', 'Dokumentacija', ['dokumentacija/c1']]
   ];

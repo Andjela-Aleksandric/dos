@@ -82,7 +82,7 @@ const course = [
     backtestSections, 'Uporedite pravilo kupovine posle pada i RSI strategiju sa trend filterom na istom periodu, prema broju naloga, neto prinosu, profitnom faktoru i maksimalnom padu kapitala.'),
 
   combinedLesson('optimizacija','Strategija i optimizacija',
-    'Razvoj kompletne strategije, od opisa do testa, i izbor parametara na način koji omogućava da rezultat izdrži i proveru na periodu koji nismo koristili.',
+    'Četiri strategije opisane po istom obrascu, a zatim optimizacija njihovih parametara i provera da li izabrane vrednosti rade i na periodu koji nismo koristili.',
     optimizacijaSections, 'Izaberite kombinaciju parametara sa mape, zapišite njen rezultat i rezultate dve susedne kombinacije, i tek nakon toga otkrijte rezultat testa.'),
 
   combinedLesson('rizik','Plan trgovine i rizik',
@@ -100,7 +100,7 @@ const course = [
 
 const legacyDestinations = {
   '1-1':'izvestaji', '1-2':'izvestaji/c4', '1-3':'izvestaji', '1-4':'izvestaji/c6',
-  '2-1':'svece', '2-2':'indikatori', '2-3':'svece/c3', '2-4':'optimizacija/c5',
+  '2-1':'svece', '2-2':'indikatori', '2-3':'svece/c3', '2-4':'optimizacija/c7',
   '2-5':'svece/c6', '3-1':'izvestaji/c7', '3-2':'rizik', '3-3':'sentiment/c3',
   'termin-1':'uvod', 'termin-5':'trzista/c3', 'termin-6':'algoritamsko', 'termin-7':'svece',
   'termin-8':'indikatori', 'termin-9':'izvestaji', 'termin-10':'sentiment', 'termin-13':'dokumentacija',
@@ -118,7 +118,7 @@ const mergedLessons = {
   vrednovanje:{home:'izvestaji', keys:['1-2/c1','1-2/c2','1-2/c3','1-2/c4','1-3/c1','1-3/c2','1-3/c3']},
   'crvene-zastavice':{home:'izvestaji', keys:['1-4/c1','1-4/c2','1-4/c3','3-1/c1','3-1/c2','3-1/c3']},
   performanse:{home:'backtest', keys:['p11-merila']},
-  strategija:{home:'optimizacija', keys:['p12-trenddoji']}
+  strategija:{home:'optimizacija', keys:['p12-tok']}
 };
 
 const retainedChapters = new Map(course.flatMap(lesson=>lesson.sections.map((section,i)=>

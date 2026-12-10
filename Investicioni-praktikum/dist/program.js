@@ -487,7 +487,7 @@ function dopunaTeorija(k) {
 /* Dodatni primeri su uklonjeni, jer su ponavljali ono što teorija i simulacija već pokazuju. */
 function dopunaPrimer() { return ''; }
 /* Postupak po koracima ima smisla samo tamo gde se pravilo ili strategija zaista gradi korak po korak. */
-const postupakKljucevi = new Set(['termin-4', '2-5/c3', 'termin-11', 'termin-12', 'p12-trenddoji', 'p12-s1', 'p12-s2', 'p12-s3', 'p12-s4']);
+const postupakKljucevi = new Set(['termin-4', '2-5/c3', 'termin-11', 'p12-s1', 'p12-s2', 'p12-s3', 'p12-s4']);
 function renderSteps(item, key) {
   const st = item.steps;
   const paras = xs => (xs || []).map(p => `<p>${akcent(p)}</p>`).join('');

@@ -16,7 +16,7 @@ Object.assign(koraci, {
       ['Doji uz granicu ε', 'B ≤ ε · R'],
       ['Oblik hammer sveće', 'D ≥ 2B  i  U je kratka']
     ],
-    note: 'Long-legged doji bi se mogao definisati strogom jednakošću H − O = O − L, ali takva jednakost se na decimalnim cenama gotovo nikada ne ostvaruje. Zato sve definicije u kursu koriste granicu izraženu u pipsima ili u procentu raspona, kao i strategija Trend i doji kroz parametar x.',
+    note: 'Long-legged doji bi se mogao definisati strogom jednakošću H − O = O − L, ali takva jednakost se na decimalnim cenama gotovo nikada ne ostvaruje. Zato sve definicije u kursu koriste granicu izraženu u pipsima ili u procentu raspona.',
     exampleIntro: [
       "Na satnom grafikonu EUR/USD jedna sveća ima O = 1.0850, H = 1.0890, L = 1.0848 i C = 1.0851. Granica za doji je 5% raspona."
     ],

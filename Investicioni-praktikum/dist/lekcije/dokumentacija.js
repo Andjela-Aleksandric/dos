@@ -58,8 +58,8 @@ const pgDocItems = [
 ];
 
 const pgDocPresets = {
-  potpun: {ime: 'Trend i doji', optEnd: 2021, testStart: 2022, barova: 700, inst: 2, komb: 81, naloga: 42, mape: true, kod: true},
-  preklapanje: {ime: 'Trend i doji', optEnd: 2021, testStart: 2021, barova: 300, inst: 2, komb: 81, naloga: 40, mape: true, kod: true},
+  potpun: {ime: 'Primer strategije', optEnd: 2021, testStart: 2022, barova: 700, inst: 2, komb: 81, naloga: 42, mape: true, kod: true},
+  preklapanje: {ime: 'Primer strategije', optEnd: 2021, testStart: 2021, barova: 300, inst: 2, komb: 81, naloga: 40, mape: true, kod: true},
   skriveno: {ime: 'Brzi presek MA', optEnd: 2021, testStart: 2022, barova: 400, inst: 1, komb: 200, naloga: 14, mape: false, kod: false}
 };
 

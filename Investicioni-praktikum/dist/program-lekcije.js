@@ -83,18 +83,14 @@ const backtestSections = [
 
 /* ===== Strategija i optimizacija ===== */
 const optimizacijaSections = [
-  stepSection('p12-trenddoji', 'Kompletna strategija Trend i doji', null, 'trenddoji', []),
-  stepSection('termin-12', 'Mreža parametara i izdvojeni test', null, ['opMapa', 'opProzor', 'opSreca'], [], [],
-    () => lk.questions('op-a', window.lekcijaOptimizacija.qA) + renderSveska(12)),
-  stepSection('v10-optimizacija2d', 'Optimizacija dva parametra i 2D mape rezultata', null, 'optimizacija2d', []),
-  stepSection('2-4/c3', 'Pretraga parametara i provere izbora', null, ['opGenetski', 'opWf'], [], [],
-    () => lk.questions('op-b', window.lekcijaOptimizacija.qB)),
-  stepSection('p12-s1', 'Presek pokretnih proseka', null, ['pocetnaSim_s1', 'pocetnaStvarno_s1'], []),
-  stepSection('p12-s2', 'Indeks relativne snage RSI(2) sa filterom trenda', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
-  stepSection('p12-s3', 'Proboj Donchianovog kanala', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
-  stepSection('p12-s4', 'Apsolutni momentum', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),
-  stepSection('p12-s5', 'Mape parametara i poređenje četiri strategije', null, 'pocetneStrategije', []),
-  stepSection('p12-zakljucak', 'Zaključak optimizacije, trening, test i četiri provere', null, [], [])
+  stepSection('p12-tok', 'Tok rada, od ideje do odluke', null, [], []),
+  stepSection('p12-s1', 'Strategija 1, presek pokretnih proseka', null, ['pocetnaSim_s1', 'pocetnaStvarno_s1'], []),
+  stepSection('p12-s2', 'Strategija 2, RSI(2) sa filterom trenda', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
+  stepSection('p12-s3', 'Strategija 3, proboj Donchianovog kanala', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
+  stepSection('p12-s4', 'Strategija 4, bullish engulfing sa filterom trenda', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),
+  stepSection('p12-s5', 'Poređenje četiri strategije', null, [], []),
+  stepSection('op-trazenje', 'Optimizacija 1, kako se traže parametri', null, ['pocetneStrategije', 'opGenetski'], []),
+  stepSection('op-provera', 'Optimizacija 2, da li rezultatu verovati', null, ['opSreca', 'opWf'], [], [], () => renderSveska(12))
 ];
 
 /* ===== Dokumentacija ===== */

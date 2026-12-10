@@ -347,18 +347,50 @@ const primeri = {
     ],
     zakljucak: 'Agregacija i redukcija dimenzionalnosti ovde nisu potrebne, jer imamo jednu kolonu i dnevni nivo nam odgovara, ali redosled ostalih koraka ostaje isti i na velikoj tabeli.'
   },
-  'p12-zakljucak': {
-    uvod: 'Na SPY smo optimizovali Bolindžerove trake i trening je izabrao prozor 15 i množilac 2.0, pa proveravamo da li tom izboru treba verovati.',
+  'p12-tok': {
+    uvod: 'Prođimo ceo tok na jednoj strategiji, preseku pokretnih proseka, da bi se videlo šta svaki korak daje.',
     koraci: [
-      ['Pad na testu', 'Izabrana kombinacija daje Šarpov racio 0.44 na treningu i 0.82 na testu, a parametri iz knjige, 20 i 2.0, na testu daju 0.71. Prva provera je prošla.',
-        stubici('Šarpov racio na testu', [['Optimizovano, 15 i 2.0', 0.82, '0.82'], ['Iz knjige, 20 i 2.0', 0.71, '0.71', 'siva']])],
-      ['Mesto na testu', 'Ista kombinacija je na testu bolja od 89.6% od 77 isprobanih, pa je i druga provera prošla.'],
-      ['Veza ranga na treningu i testu', 'Spirmanov koeficijent za svih 77 kombinacija iznosi samo 0.20, što znači da dobar rezultat na treningu slabo najavljuje dobar rezultat na testu. Treća provera nije prošla.'],
-      ['Plato ili usamljeni vrh', 'Širok plato dobrih rezultata nalazi se oko prozora 35 i množioca 1.0, daleko od izabrane kombinacije, pa ni četvrta provera nije prošla.'],
-      ['Dodatno, walk-forward', 'Kada se parametri svake godine biraju iznova na tri prethodne godine, Šarpov racio je 0.06, dok stalni izbor 20 i 2.0 na istim godinama daje 0.32.',
-        stubici('Walk-forward na istim godinama', [['Godišnja optimizacija', 0.06, '0.06', 'crvena'], ['Uvek 20 i 2.0', 0.32, '0.32', 'siva']])]
+      ['Ideja i pravilo', 'Kada je prosek poslednjih 20 dana iznad proseka poslednjih 100 dana, tržište je u uzlaznom trendu i držimo SPY, a inače smo u gotovini.'],
+      ['Test sa početnim parametrima', 'Sa vrednostima 20 i 100 Šarpov racio je 0.83 na treningu i 0.65 na testu.'],
+      ['Optimizacija na treningu', 'Od 70 kombinacija najbolja na treningu je 5 i 175, sa Šarpovim raciom 1.23.'],
+      ['Provera na testu', 'Ista kombinacija na testu daje 0.44, manje od početnih parametara.',
+        stubici('Šarpov racio pre i posle optimizacije', [['20 i 100, trening', 0.83, '0.83', 'siva'], ['5 i 175, trening', 1.23, '1.23'], ['20 i 100, test', 0.65, '0.65', 'siva'], ['5 i 175, test', 0.44, '0.44', 'crvena']])],
+      ['Odluka', 'Optimizacija je popravila prošlost, a ne i nove podatke, pa zadržavamo 20 i 100.']
     ],
-    zakljucak: 'Dobar rezultat na testu sam nije dovoljan, pa ovde zadržavamo parametre iz knjige i u izveštaju navodimo svih 77 isprobanih kombinacija.'
+    zakljucak: 'Poenta optimizacije nije najveći broj na treningu, nego izbor koji i dalje radi na podacima koje nije video.'
+  },
+  'p12-s5': {
+    uvod: 'Poredimo četiri strategije na testu po dva merila, koliko zarađuju i koliko najviše padaju.',
+    koraci: [
+      ['Godišnji prinos', 'Kupi i drži donosi najviše, a presek proseka mu je najbliži.',
+        stubici('Godišnji prinos na testu', [['Presek proseka', 7.2, '7.2%'], ['RSI(2)', 2.5, '2.5%'], ['Donchian', 4.4, '4.4%'], ['Engulfing', 0.6, '0.6%'], ['Kupi i drži', 10.1, '10.1%', 'siva']])],
+      ['Najveći pad', 'Sve četiri strategije imaju plići pad, jer deo vremena provode u gotovini.',
+        stubici('Najveći pad na testu', [['Presek proseka', -19.5, '−19.5%', 'plava'], ['RSI(2)', -5.7, '−5.7%', 'plava'], ['Donchian', -17.3, '−17.3%', 'plava'], ['Engulfing', -7.0, '−7.0%', 'plava'], ['Kupi i drži', -24.5, '−24.5%', 'siva']])]
+    ],
+    zakljucak: 'Manji pad sam po sebi nije prednost ako se plaća gotovo celim prinosom, pa se oba broja čitaju zajedno.'
+  },
+  'op-trazenje': {
+    uvod: 'Tražimo parametre za presek proseka, brzi od 5 do 50 i spori od 50 do 200 dana.',
+    koraci: [
+      ['Šta menjamo', 'Brzi prosek ima 10 vrednosti, a spori 7, što daje 70 kombinacija sa različitim prozorima.'],
+      ['Najbolje polje', 'Na treningu pobeđuje 5 i 175, sa Šarpovim raciom 1.23.'],
+      ['Susedi najboljeg polja', 'Prosek tog polja i njegovih suseda je 1.10, pa mala promena parametara ne briše rezultat.',
+        stubici('Šarpov racio na treningu', [['Najbolje polje, 5 i 175', 1.23, '1.23'], ['Prosek susedstva 3 × 3', 1.1, '1.10'], ['Početni parametri, 20 i 100', 0.83, '0.83', 'siva']])],
+      ['Zamrznite izbor', 'Zapišite izabrane vrednosti i broj isprobanih kombinacija pre nego što pogledate test.']
+    ],
+    zakljucak: 'Optimizacija daje kandidata, a ne dokaz, pa sledi provera na testu.'
+  },
+  'op-provera': {
+    uvod: 'Proveravamo kandidata iz prethodnog poglavlja, brzi 5 i spori 175, redom kroz četiri provere.',
+    koraci: [
+      ['Pad na testu', 'Šarpov racio pada sa 1.23 na 0.44, dok početni parametri na testu daju 0.65. Nije prošlo.',
+        stubici('Šarpov racio na testu', [['Izabrano, 5 i 175', 0.44, '0.44', 'crvena'], ['Početno, 20 i 100', 0.65, '0.65', 'siva']])],
+      ['Mesto na testu', 'Izabrana kombinacija bolja je od svega 29% kombinacija na testu. Nije prošlo.'],
+      ['Spirmanov koeficijent', 'Koeficijent iznosi −0.54, pa su kombinacije dobre na treningu na testu pretežno slabije. Nije prošlo.'],
+      ['Plato', 'Susedi imaju prosek 1.10, pa je izbor na platou. Ovo jedino prolazi.'],
+      ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.89 ne nadmašuje Kupi i drži sa 0.93, pa zadržavamo 20 i 100.']
+    ],
+    zakljucak: 'Plato sam nije dovoljan, jer i cela dobra oblast na treningu može da oslabi kada se tržište promeni.'
   },
   'p1-sistem': {
     uvod: 'Imate 10 000 dinara i pravilo da posle dana u kome cena akcije poraste kupite 50 akcija po ceni zatvaranja sledećeg dana.',
