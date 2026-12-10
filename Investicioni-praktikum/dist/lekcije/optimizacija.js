@@ -327,8 +327,8 @@ Object.assign(koraci, {
   'p12-tok': {
     theory: [
       "Strategija je **pravilo zapisano tako da ga druga osoba može ponoviti** i dobiti iste trgovine. Zato mora da kaže kada se kupuje, kada se prodaje, koji parametri postoje i koliki je trošak.",
-      "**Svoju strategiju pravite u četiri poteza.** Izaberete indikator, zapišete uslov za ulaz, zapišete uslov za izlaz i odredite dva parametra koja se kasnije mogu menjati. Dobro pravilo ima jasnu ideju iza sebe, a ne samo dobar rezultat.",
-      "Cela lekcija ide jednim tokom. Prvo se opisuju **četiri strategije** po istom obrascu i porede se sa početnim parametrima, a tek zatim dolazi optimizacija, najpre traženje parametara, pa provera da li izboru treba verovati.",
+      "Kada pravite svoju strategiju, krenite od pitanja zašto bi cena posle nekog signala išla baš u smeru koji očekujete. Zatim izaberite indikator koji tu ideju meri i zapišite kada kupujete i kada prodajete, dovoljno precizno da druga osoba iz istih podataka dobije iste trgovine. Brojeve koje ste pri tome sami izabrali, na primer dužinu perioda ili prag, vodite kao parametre, jer ih kasnije možete menjati i proveravati. Koliko ih ima zavisi od pravila, ali sa svakim novim raste broj kombinacija, pa je sve lakše naići na onu koja je dobra samo slučajno.",
+      "U nastavku se najpre po istom redosledu opisuju **četiri strategije** i porede sa početnim parametrima, a zatim se ti parametri optimizuju i proverava se koliko takvom izboru treba verovati.",
       "Svuda se koriste **dnevne cene SPY**, fonda koji prati indeks S&P 500, sa treningom od 2016. do 2021, testom od 2022. do novembra 2024. i troškom od 0.1% po promeni pozicije. Pozicija se uvek menja dan posle signala."
     ],
     table: {
@@ -651,7 +651,7 @@ Object.keys(pregledDef).forEach((id, redni) => {
 Object.assign(koraci, {
   'p12-pregled': {
     theory: [
-      "Sve četiri strategije imaju **istu građu**, a to su indikator, uslov za kupovinu, uslov za prodaju i dva parametra koja se menjaju. Razlikuju se po ideji, odnosno po tome šta očekuju od cene posle signala.",
+      "Sve četiri strategije imaju **istu građu**, jer svaka koristi indikatore, ima uslov za kupovinu i uslov za prodaju, a kasnije joj se optimizuju po dva parametra. Razlikuju se po ideji, odnosno po tome šta očekuju od cene posle signala.",
       "**MACD prati kretanje**, jer kupuje kada rast već počne. **RSI i Bolindžerove trake kupuju pad**, jer računaju da će se cena vratiti naviše. **Četvrta strategija spaja oba pristupa**, jer kupuje pad, ali samo u uzlaznom i mirnom tržištu."
     ],
     table: {
