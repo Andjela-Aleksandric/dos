@@ -73,7 +73,7 @@ function slozi(poglavlje, kljuc) {
   if (ostalo.children.length) delovi.append(ostalo);
   const [prvi, ...suvisni] = koraci;
   const naslov = prvi.querySelector('h3');
-  naslov.textContent = 'Pojmovi i formule';
+  naslov.textContent = plan.naslov || 'Pojmovi i formule';
   prvi.replaceChildren(naslov, delovi);
   suvisni.forEach(s => s.remove());
 }

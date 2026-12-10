@@ -94,8 +94,8 @@ const course = [
   ], 'Predajte kratku investicionu belešku koja sadrži pretpostavke, računicu rizika, odluku i uslov koji bi je promenio.'),
 
   combinedLesson('dokumentacija','Dokumentacija strategije',
-    'Struktura dokumentacije strategije, od teorije, modela, optimizacije i testa do programskog koda i literature, uz primer popunjenog šablona.',
-    dokumentacijaSections, 'Predajte dokumentaciju svoje strategije prema šablonu, sa dvodimenzionalnim mapama optimizacije, tabelama najboljih kombinacija i testom na najmanje dva instrumenta.')
+    'Struktura dokumentacije strategije, od teorijskih osnova, modela, optimizacije i testiranja do koda i literature.',
+    dokumentacijaSections, 'Predajte dokumentaciju svoje strategije sa šest poglavlja opisanih u lekciji.')
 ];
 
 const legacyDestinations = {

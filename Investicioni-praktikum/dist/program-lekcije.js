@@ -96,5 +96,5 @@ const optimizacijaSections = [
 
 /* ===== Dokumentacija ===== */
 const dokumentacijaSections = [
-  stepSection('p13-dokumentacija', 'Struktura dokumentacije strategije', null, 'dokumentacija', [])
+  stepSection('p13-dokumentacija', 'Struktura dokumentacije strategije', null, [], [])
 ];
