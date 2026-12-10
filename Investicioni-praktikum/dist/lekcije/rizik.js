@@ -51,8 +51,8 @@ Object.assign(dopuna, {
   },
   '3-3/c4': {
     teorija: [
-      'Završni slučaj povezuje fundamentalnu analizu, tehničku analizu i upravljanje rizikom u jednu odluku. Fundamentalna analiza odgovara na pitanje da li je kompanija kvalitetna i kolika je njena vrednost, tehnička analiza na pitanje kada je povoljan trenutak za ulaz, a upravljanje rizikom na pitanje koliko uložiti i kada priznati da je procena bila pogrešna.',
-      'Odluka je dobra ako je doneta na osnovu informacija dostupnih u trenutku odluke, sa jasno zapisanim pretpostavkama i planom izlaza. Ishod, koji zavisi i od slučajnosti, procenjuje se odvojeno, pa se kroz više odluka meri da li proces daje pozitivno očekivanje.'
+      'Ovde se sve što ste do sada učili sreće u jednoj odluci. Najpre se pitate da li je kompanija dobra i koliko vredi, zatim da li je sada povoljan trenutak za ulaz, a na kraju koliko novca uložiti i po čemu ćete znati da ste pogrešili.',
+      'Dobra odluka može loše da se završi, a loša ponekad donese zaradu, jer u ishodu uvek ima i slučaja. Zato odluku ocenjujete po onome što ste znali kada ste je doneli, po zapisanim pretpostavkama i planu izlaza, a tek kroz veći broj odluka vidite da li vaš način rada donosi rezultat.'
     ],
     formule: [
       ['Margina sigurnosti', 'MS = (procenjena vrednost − cena) / procenjena vrednost'],
@@ -79,7 +79,7 @@ Object.assign(academicNotes, {
   ['Plan naspram stresa','Količinu dobijamo kada budžet rizika podelimo zbirom udaljenosti do stopa i troška po akciji. Pored toga proverite mogući jaz na otvaranju i zajednički pad više pozicija, imajući na umu da likvidnost pre objave pruža samo ograničenu informaciju o ceni po kojoj bi nalog mogao biti izvršen nakon objave.']
  ],
  '3-3/c4':[
-  ['Odluka koju možemo proveriti','U belešci navedite šta je bilo poznato u trenutku odluke, kolika je vrednost akcije u najmanje dva scenarija i koji bi dokaz oborio vašu tezu. Dodajte i stres račun za slabiju naplatu i otvaranje ispod stopa, a na kraju zapišite koji biste podatak sledeći potražili.']
+  ['Odluka koju možemo proveriti','U belešci zapišite šta ste znali u trenutku odluke, koliko akcija vredi u povoljnijem i u nepovoljnijem scenariju i koji bi podatak oborio vašu tezu. Izračunajte i šta se dešava ako najveći kupac ode ili ako cena otvori ispod stopa, pa na kraju navedite koji biste podatak prvi potražili.']
  ]
 });
 Object.assign(appliedNotes, {
@@ -95,7 +95,7 @@ Object.assign(appliedNotes, {
  ],
  '3-3/c4':[
   ['Završni rad kroz jednu odluku',[
-   'Izaberite jednu akciju i odgovarajući indeks, opišite strukturu cene i objavu koja je promenila očekivanja tržišta, a zatim definišite jedno pravilo trgovanja, uz trenutak izvršenja, procenjeni trošak i uslov koji bi oborio vašu tezu. Izračunajte neto prinos, najveći pad, broj naloga i rezultat repera u istom periodu, a u zaključku jasno odvojite nalaz o samoj akciji od nalaza o pravilu.'
+   'Sada isti postupak ponovite na stvarnoj kompaniji koju sami izaberete, na primer na onoj koja zarađuje od veštačke inteligencije. Pročitajte njen poslednji godišnji izveštaj, opišite kretanje cene i vest koja je promenila očekivanja, pa zapišite jedno pravilo za ulaz i izlaz i uslov pod kojim biste od svoje teze odustali. Zatim pravilo proverite na istorijskim cenama, uz trošak, i uporedite ga sa kupovinom i držanjem. Na kraju posebno napišite šta ste zaključili o kompaniji, a šta o pravilu.'
   ]]
  ]
 });

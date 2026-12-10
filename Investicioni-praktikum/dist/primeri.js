@@ -310,19 +310,23 @@ const primeri = {
     zakljucak: 'Zaštitni nalog ograničava planirani gubitak, ali ne i cenu po kojoj će biti izvršen.'
   },
   '3-3/c4': {
-    uvod: 'Vraćamo se fiktivnom proizvođaču i proveravamo da li je predloženi plan sa ulazom na 49, stopom na 45 i prvim ciljem na 52 prihvatljiv.',
+    uvod: 'Prođimo kroz odluku o kompaniji Orbita AI redom kojim biste je donosili, od onoga što prvo privlači pažnju do plana trgovine.',
     koraci: [
-      ['Plan na grafikonu', 'Nagrada do cilja je 52 − 49 = 3, a rizik do stopa 49 − 45 = 4, pa je odnos 0.75 i pre troškova.',
+      ['Šta privlači', 'Prihod raste 40% za godinu dana, a cena podeljena prijavljenom zaradom iznosi 48 / 6 = 8. Da se stane ovde, akcija bi delovala jeftino.'],
+      ['Kvalitet zarade', 'Pola prijavljene zarade dolazi od jednokratne prodaje udela. Bez nje je zarada po akciji 3, pa je odnos 48 / 3 = 16, a sama zarada je manja nego godinu ranije.'],
+      ['Da li kupci plaćaju', 'Prihod je porastao 40%, a potraživanja 85%. Na naplatu se ranije čekalo oko 73 dana, a sada oko 96, što znači da deo rasta još nije stigao na račun.',
+        stubici('Dani do naplate', [['Ranije', 73, '73', 'siva'], ['Sada', 96, '96', 'crvena']])],
+      ['Slobodni novčani tok', 'Kada od operativnog toka oduzmemo ulaganja, dobijamo 90 − 30 = 60 ranije i 65 − 35 = 30 sada, dakle novca koji ostaje ima upola manje.',
+        stubici('Ranije i sada, mil. evra', [['Operativni tok ranije', 90, '90', 'siva'], ['Operativni tok sada', 65, '65', 'crvena'], ['Ulaganja ranije', 30, '30', 'siva'], ['Ulaganja sada', 35, '35']])],
+      ['Šta preti u kratkom roku', 'Narednog kvartala dospeva 80 miliona duga, a na računu je 50. Razliku od 30 miliona kompanija mora da zaradi, pozajmi ili prikupi novim akcijama, a nove akcije bi smanjile udeo postojećih vlasnika.'],
+      ['Plan na grafikonu', 'Do cilja ima 52 − 49 = 3 evra, a do stopa 49 − 45 = 4, pa je odnos moguće dobiti i rizika 0.75 i pre troškova.',
         linija('Predloženi ulaz, stop i cilj', {
           serije: [{t: [[0, 49], [1, 49]], ton: 'siva'}], xOznake: [],
           nivoi: [[52, 'cilj i otpor 52, nagrada 3', 'plava'], [49, 'ulaz 49', 'siva'], [45, 'stop 45, rizik 4', 'crvena']], y: [43, 54], visina: 180
         })],
-      ['Zarada i novčani tok', 'Normalizovana zarada po akciji pala je sa 4 na 3, a operativni tok sa 90 na 65.',
-        stubici('Ranije i sada', [['Operativni tok ranije', 90, '90', 'siva'], ['Operativni tok sada', 65, '65', 'crvena'], ['CapEx ranije', 30, '30', 'siva'], ['CapEx sada', 35, '35']])],
-      ['Slobodni novčani tok', 'Kada od operativnog toka oduzmemo CapEx, FCF pada sa 90 − 30 = 60 na 65 − 35 = 30, dakle prepolovljen je.'],
-      ['Šta može da promeni tezu', 'Proverite koliko procena vrednosti zavisi od normalizovane zarade od 3 i šta se dešava ako se potraživanja ne naplate ili dug ne bude refinansiran na vreme.']
+      ['Šta bi promenilo odluku', 'Plan vredi ponovo otvoriti ako najveći kupac produži ugovor, dani do naplate padnu ispod 80, dug bude refinansiran i cena ponudi bolji ulaz. Na primer, ulaz po 46 sa stopom na 44 i ciljem na 52 daje 6 evra moguće dobiti na 2 evra rizika.']
     ],
-    zakljucak: 'Uz odnos ispod 1 i slabiji novčani tok razumna odluka je čekanje, uz unapred zapisan uslov pod kojim biste plan ponovo razmotrili.'
+    zakljucak: 'Priča o rastu je ubedljiva, ali zarada, naplata i dug govore protiv kupovine po ovom planu. Razumna odluka je čekanje, sa unapred zapisanim uslovima pod kojima se slučaj ponovo otvara.'
   },
   'p3-redosled': {
     uvod: 'Imamo cene zatvaranja za osam dana, pri čemu za treći dan podatak nedostaje, a za peti piše 160, i od te serije želimo da napravimo ulaz za model.',

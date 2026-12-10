@@ -105,7 +105,7 @@ const course = [
     'Ideju o ulaganju u akciju pretvaramo u odluku sa procenjenim ishodima, veličinom pozicije i jasno definisanim uslovom za promenu plana.',[
     originalChapter('3-2/c1'), originalChapter('3-2/c2'),
     {...originalChapter('3-3/c4'),addedTheory:[
-      'Pre odluke navedite jedan dokaz koji podržava vašu tezu i jedan koji bi je oborio. Ako vas privlači isključivo mogućnost oporavka cene, proverite da li naplata potraživanja, zaduženost i normalizovana zarada vode istom zaključku.'
+      'Pre odluke zapišite jedan podatak koji ide u prilog vašoj tezi i jedan koji bi je oborio. Ako vas privlači samo to što cena može da se oporavi, proverite da li naplata, dug i zarada bez jednokratnih stavki vode istom zaključku.'
     ]}
   ], 'Predajte kratku investicionu belešku koja sadrži pretpostavke, računicu rizika, odluku i uslov koji bi je promenio.'),
 
