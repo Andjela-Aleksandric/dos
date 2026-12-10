@@ -323,6 +323,70 @@ const primeri = {
       ['Šta može da promeni tezu', 'Proverite koliko procena vrednosti zavisi od normalizovane zarade od 3 i šta se dešava ako se potraživanja ne naplate ili dug ne bude refinansiran na vreme.']
     ],
     zakljucak: 'Uz odnos ispod 1 i slabiji novčani tok razumna odluka je čekanje, uz unapred zapisan uslov pod kojim biste plan ponovo razmotrili.'
+  },
+  'p3-redosled': {
+    uvod: 'Imamo cene zatvaranja za osam dana, pri čemu za treći dan podatak nedostaje, a za peti piše 160, i od te serije želimo da napravimo ulaz za model.',
+    koraci: [
+      ['Pogledajte sirove podatke', 'Pre bilo kakve izmene proverite da li je kolona brojčana i nacrtajte seriju. Prazan treći dan i skok petog dana na grafikonu se vide odmah.',
+        linija('Sirova serija bez trećeg dana', {
+          serije: [{t: [[1, 100], [2, 102]], ton: 'siva'}, {t: [[4, 104], [5, 160], [6, 108], [7, 112], [8, 116]], ton: 'siva'}],
+          tacke: [[5, 160, '160']], x: [1, 8], y: [85, 172], xOznake: [1, 2, 3, 4, 5, 6, 7, 8].map(d => [d, String(d)]), xNaziv: 'dan'
+        })],
+      ['Popunite prazninu bez gledanja unapred', 'Berza je trećeg dana bila otvorena, ali je zapis izgubljen. Prenosimo poslednju poznatu cenu, 102 (ffill), jer bi interpolacija između 102 i 104 koristila cenu koja tog dana još nije bila poznata.'],
+      ['Proverite ekstremnu vrednost u izvoru', 'Vrednost 160 se ne briše samo zato što odskače. Pretpostavimo da izvor za peti dan pokazuje 106, pa je 160 greška unosa i ispravljamo je. Da je izvor potvrdio 160, vrednost bi ostala.',
+        linija('Serija posle popunjavanja i ispravke', {
+          serije: [{t: [[1, 100], [2, 102], [3, 102], [4, 104], [5, 106], [6, 108], [7, 112], [8, 116]]}],
+          tacke: [[3, 102, 'ffill 102', 'ispod'], [5, 106, '106']], y: [96, 120], xOznake: [1, 2, 3, 4, 5, 6, 7, 8].map(d => [d, String(d)]), xNaziv: 'dan'
+        })],
+      ['Podelite po vremenu', 'Prvih šest dana čine trening skup, a poslednja dva test skup. Podela ide pre skaliranja, da test ne bi uticao na parametre.'],
+      ['Naučite parametre samo na treningu', 'Na trening skupu najmanja cena je 100, a najveća 108, pa svaku cenu skaliramo kao (x − 100) / (108 − 100).'],
+      ['Primenite iste parametre na test', 'Cene 112 i 116 daju 1.5 i 2.0. Izlazak iznad 1 nije greška, nego znak da je cena viša od svega što je model video na treningu.',
+        stubici('Skalirane vrednosti po danima', [['Dan 1, trening', 0, '0'], ['Dan 2, trening', 0.25, '0.25'], ['Dan 3, trening', 0.25, '0.25'], ['Dan 4, trening', 0.5, '0.50'], ['Dan 5, trening', 0.75, '0.75'], ['Dan 6, trening', 1, '1.00'], ['Dan 7, test', 1.5, '1.50', 'crvena'], ['Dan 8, test', 2, '2.00', 'crvena']])],
+      ['Šta bi se desilo uz curenje', 'Da smo maksimum uzeli iz cele serije, on bi bio 116, pa bi šesti dan umesto 1.00 dobio 0.50. Trening bi tada nosio informaciju o ceni koja se pojavila tek kasnije.',
+        stubici('Šesti dan pri dva načina učenja parametara', [['Maksimum iz treninga', 1, '1.00'], ['Maksimum iz cele serije', 0.5, '0.50', 'crvena']])]
+    ],
+    zakljucak: 'Agregacija i redukcija dimenzionalnosti ovde nisu potrebne, jer imamo jednu kolonu i dnevni nivo nam odgovara, ali redosled ostalih koraka ostaje isti i na velikoj tabeli.'
+  },
+  'p12-zakljucak': {
+    uvod: 'Na SPY smo optimizovali Bolindžerove trake i trening je izabrao prozor 15 i množilac 2.0, pa proveravamo da li tom izboru treba verovati.',
+    koraci: [
+      ['Pad na testu', 'Izabrana kombinacija daje Šarpov racio 0.44 na treningu i 0.82 na testu, a parametri iz knjige, 20 i 2.0, na testu daju 0.71. Prva provera je prošla.',
+        stubici('Šarpov racio na testu', [['Optimizovano, 15 i 2.0', 0.82, '0.82'], ['Iz knjige, 20 i 2.0', 0.71, '0.71', 'siva']])],
+      ['Mesto na testu', 'Ista kombinacija je na testu bolja od 89.6% od 77 isprobanih, pa je i druga provera prošla.'],
+      ['Veza ranga na treningu i testu', 'Spirmanov koeficijent za svih 77 kombinacija iznosi samo 0.20, što znači da dobar rezultat na treningu slabo najavljuje dobar rezultat na testu. Treća provera nije prošla.'],
+      ['Plato ili usamljeni vrh', 'Širok plato dobrih rezultata nalazi se oko prozora 35 i množioca 1.0, daleko od izabrane kombinacije, pa ni četvrta provera nije prošla.'],
+      ['Dodatno, walk-forward', 'Kada se parametri svake godine biraju iznova na tri prethodne godine, Šarpov racio je 0.06, dok stalni izbor 20 i 2.0 na istim godinama daje 0.32.',
+        stubici('Walk-forward na istim godinama', [['Godišnja optimizacija', 0.06, '0.06', 'crvena'], ['Uvek 20 i 2.0', 0.32, '0.32', 'siva']])]
+    ],
+    zakljucak: 'Dobar rezultat na testu sam nije dovoljan, pa ovde zadržavamo parametre iz knjige i u izveštaju navodimo svih 77 isprobanih kombinacija.'
+  },
+  'p1-sistem': {
+    uvod: 'Imate 10 000 dinara i pravilo da posle dana u kome cena akcije poraste kupite 50 akcija po ceni zatvaranja sledećeg dana.',
+    koraci: [
+      ['Početno stanje', 'Stanje sistema čine gotovina i broj akcija, pa na početku imate 10 000 dinara i nijednu akciju.'],
+      ['Ulaz iz okruženja', 'Cena na zatvaranju prvog dana je 100, a drugog 105. Rast je nova informacija koja na kraju drugog dana pokreće pravilo.',
+        linija('Cena kroz pet dana', {
+          serije: [{t: [[1, 100], [2, 105], [3, 106], [4, 110], [5, 108]]}],
+          tacke: [[2, 105, 'signal'], [3, 106, 'kupovina 106', 'ispod']], y: [95, 115], xOznake: [1, 2, 3, 4, 5].map(d => [d, d + '. dan'])
+        })],
+      ['Prelaz u novo stanje', 'Trećeg dana kupujete po 106, pa se gotovina smanjuje na 10 000 − 50 × 106 = 4 700 dinara, a u portfoliju se pojavljuje 50 akcija.'],
+      ['Izlaz koji merimo', 'Petog dana cena je 108, pa portfolio vredi 4 700 + 50 × 108 = 10 100 dinara.'],
+      ['Isti račun uz curenje informacija', 'Da ste kupili već prvog dana po 100, „znajući“ da će cena sutra porasti, imali biste 10 400 dinara. Taj dobitak u stvarnosti nije bio dostupan.',
+        stubici('Dobit posle pet dana', [['Odluka na osnovu poznatog', 100, '100'], ['Odluka uz pogled u budućnost', 400, '400', 'crvena']])]
+    ],
+    zakljucak: 'Rezultat je pošten samo ako svaka odluka koristi podatke koji su u tom trenutku već postojali.'
+  },
+  'p6-mql4-test': {
+    uvod: 'Optimizujete ekspert savetnik sa tri parametra iz tabele iznad, a rezultati u ovom primeru su izmišljeni da bi se videlo kako se čitaju.',
+    koraci: [
+      ['Koliko kombinacija tester isprobava', 'Svaki od tri parametra ima po četiri vrednosti, pa je ukupno 4 × 4 × 4 = 64 kombinacije.'],
+      ['Najveći profit na optimizacionom periodu', 'Držimo stopLoss i takeProfit na istim vrednostima i menjamo samo kraći prosek. Period 5 daje najveći profit, ali susedni period 6 završava u gubitku, pa je to usamljeni vrh.',
+        stubici('Profit na optimizacionom periodu', [['Kraći prosek 5', 2400, '2 400'], ['Kraći prosek 6', -300, '−300', 'crvena'], ['Kraći prosek 7', 1300, '1 300'], ['Kraći prosek 8', 1400, '1 400']])],
+      ['Izbor iz stabilne oblasti', 'Periodi 7 i 8 daju sličan profit, pa mala promena parametra ne menja bitno rezultat. Zato biramo 8, iako nije prvi na listi.'],
+      ['Provera na kasnijem periodu', 'Obe kombinacije bez ikakve izmene puštamo na period koji nije korišćen u optimizaciji. Pre zaključka pogledajte i broj naloga, jer mali broj trgovina ne dokazuje mnogo.',
+        stubici('Profit na kasnijem periodu', [['Kraći prosek 5', -600, '−600', 'crvena'], ['Kraći prosek 8', 900, '900']])]
+    ],
+    zakljucak: 'Prvi red izveštaja iz testera nije isto što i najbolji izbor, pa se parametri biraju po stabilnosti i potvrđuju na novim podacima.'
   }
 };
 

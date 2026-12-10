@@ -99,7 +99,6 @@ window.formuleTex = {
 "S = w₁n₁ + w₂n₂ + w₃n₃": "S=w_1n_1+w_2n_2+w_3n_3",
 "R = Close_kraj / Close_prethodni_kraj − 1": "R=\\dfrac{\\text{Close}_{\\text{kraj}}}{\\text{Close}_{\\text{prethodni kraj}}}-1",
 "trening = {t ≤ T}, test = {t > T}": "\\text{trening}=\\{t\\le T\\},\\quad\\text{test}=\\{t>T\\}",
-"fit na treningu, transform na treningu i testu": "\\text{fit na treningu, transform na treningu i testu}",
 "S = %optimista − %pesimista": "S=\\%\\text{optimista}-\\%\\text{pesimista}",
 "z = (S − μ_ist) / σ_ist": "z=\\dfrac{S-\\mu_{\\text{ist}}}{\\sigma_{\\text{ist}}}",
 "Z = (z_BB − z_put/call − z_vol) / 3": "Z=\\dfrac{z_{BB}-z_{\\text{put/call}}-z_{\\text{vol}}}{3}",

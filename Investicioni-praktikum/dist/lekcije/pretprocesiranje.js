@@ -693,8 +693,7 @@ stepWidgets.pcaOhlcv = {
         ]
       },
       formulas: [
-        ['Podela', 'trening = {t ≤ T}, test = {t > T}', 'hronološki, nikad nasumično'],
-        ['Parametri', 'fit na treningu, transform na treningu i testu', 'min, max, μ, σ, komponente PCA']
+        ['Podela', 'trening = {t ≤ T}, test = {t > T}', 'hronološki, nikad nasumično']
       ],
       exampleIntro: ['Dnevni podaci za SPY od 2015. do novembra 2024. treba da postanu ulaz za model.'],
       guided: [
@@ -704,9 +703,7 @@ stepWidgets.pcaOhlcv = {
         ['Podelite pa skalirajte.', 'Prvo hronološka podela, pa fit na treningu i transform na treningu i testu. Test vrednosti iznad 1 nisu greška.'],
         ['Smanjite broj kolona.', 'Open, High, Low i Close imaju korelaciju skoro 1, pa se zadržava Close i Volume. Posle standardizacije PCA daje isti zaključak.']
       ],
-      experiment: [
-        'Na kraju se ceo postupak sprovodi na jednoj seriji. Pratite redosled koraka iz tabele i za svaki korak zapišite koji se parametar uči i na kom delu podataka.'
-      ],
+      experiment: [],
       practice: [
         'U radu **dokumentujte svaki korak**, to jest pravilo i njegov uticaj na rezultate. Čitalac mora da može da ponovi pripremu istim redosledom i da vidi šta je promenjeno u podacima.'
       ]
@@ -878,7 +875,7 @@ Object.assign(raspored, {
   'p3-redosled': [
     ['Redosled je deo metode', 'p0'],
     ['Koraci po redu', 'p1', 'o0'],
-    ['Podela na trening i test', 'f0 f1', 'p2']
+    ['Podela na trening i test', 'f0', 'Parametri kao što su min, max, μ, σ i komponente PCA računaju se samo na trening skupu, a zatim se nepromenjeni primenjuju i na trening i na test.']
   ],
   'termin-3': [
     ['Šta tabela zaista sadrži', 'p0', 'n0'],

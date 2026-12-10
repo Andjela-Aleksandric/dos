@@ -499,7 +499,7 @@ function renderSteps(item, key) {
   const praksa = !postupak ? paras(st.practice) : '';
   return pgStepList([
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
-    ['Primena i ilustracija', (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
+    ['Primena i ilustracija', (primeri[item.sourceKey] ? '<h4>Primer</h4>' + renderPrimer(item.sourceKey, '') : '') + (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
     ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);
 }
@@ -508,6 +508,7 @@ function bindSteps(item, key) {
   const out = [].concat(item.widget || []).map((w, j) => stepWidgets[w] ? stepWidgets[w].bind(key.replace('/', '-') + '-' + j) : null).filter(Boolean);
   // pitanja sa obrazloženjem svake ponuđene opcije pune i mapu znanja na stranici napretka
   if (item.kraj) lk.bindQuestions(byId('section-' + key));
+  crtajPrimere(byId('section-' + key));
   return out;
 }
 
