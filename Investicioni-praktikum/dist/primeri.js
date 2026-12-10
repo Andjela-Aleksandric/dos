@@ -391,34 +391,6 @@ const primeri = {
       ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.48 nije blizu Kupi i drži sa 0.93, pa zadržavamo 12 i 26.']
     ],
     zakljucak: 'Plato sam nije dovoljan, jer i cela dobra oblast na treningu može da oslabi kada se tržište promeni.'
-  },
-  'p1-sistem': {
-    uvod: 'Imate 10 000 dinara i pravilo da posle dana u kome cena akcije poraste kupite 50 akcija po ceni zatvaranja sledećeg dana.',
-    koraci: [
-      ['Početno stanje', 'Stanje sistema čine gotovina i broj akcija, pa na početku imate 10 000 dinara i nijednu akciju.'],
-      ['Ulaz iz okruženja', 'Cena na zatvaranju prvog dana je 100, a drugog 105. Rast je nova informacija koja na kraju drugog dana pokreće pravilo.',
-        linija('Cena kroz pet dana', {
-          serije: [{t: [[1, 100], [2, 105], [3, 106], [4, 110], [5, 108]]}],
-          tacke: [[2, 105, 'signal'], [3, 106, 'kupovina 106', 'ispod']], y: [95, 115], xOznake: [1, 2, 3, 4, 5].map(d => [d, d + '. dan'])
-        })],
-      ['Prelaz u novo stanje', 'Trećeg dana kupujete po 106, pa se gotovina smanjuje na 10 000 − 50 × 106 = 4 700 dinara, a u portfoliju se pojavljuje 50 akcija.'],
-      ['Izlaz koji merimo', 'Petog dana cena je 108, pa portfolio vredi 4 700 + 50 × 108 = 10 100 dinara.'],
-      ['Isti račun uz curenje informacija', 'Da ste kupili već prvog dana po 100, „znajući“ da će cena sutra porasti, imali biste 10 400 dinara. Taj dobitak u stvarnosti nije bio dostupan.',
-        stubici('Dobit posle pet dana', [['Odluka na osnovu poznatog', 100, '100'], ['Odluka uz pogled u budućnost', 400, '400', 'crvena']])]
-    ],
-    zakljucak: 'Rezultat je pošten samo ako svaka odluka koristi podatke koji su u tom trenutku već postojali.'
-  },
-  'p6-mql4-test': {
-    uvod: 'Optimizujete ekspert savetnik sa tri parametra iz tabele iznad, a rezultati u ovom primeru su izmišljeni da bi se videlo kako se čitaju.',
-    koraci: [
-      ['Koliko kombinacija tester isprobava', 'Svaki od tri parametra ima po četiri vrednosti, pa je ukupno 4 × 4 × 4 = 64 kombinacije.'],
-      ['Najveći profit na optimizacionom periodu', 'Držimo stopLoss i takeProfit na istim vrednostima i menjamo samo kraći prosek. Period 5 daje najveći profit, ali susedni period 6 završava u gubitku, pa je to usamljeni vrh.',
-        stubici('Profit na optimizacionom periodu', [['Kraći prosek 5', 2400, '2 400'], ['Kraći prosek 6', -300, '−300', 'crvena'], ['Kraći prosek 7', 1300, '1 300'], ['Kraći prosek 8', 1400, '1 400']])],
-      ['Izbor iz stabilne oblasti', 'Periodi 7 i 8 daju sličan profit, pa mala promena parametra ne menja bitno rezultat. Zato biramo 8, iako nije prvi na listi.'],
-      ['Provera na kasnijem periodu', 'Obe kombinacije bez ikakve izmene puštamo na period koji nije korišćen u optimizaciji. Pre zaključka pogledajte i broj naloga, jer mali broj trgovina ne dokazuje mnogo.',
-        stubici('Profit na kasnijem periodu', [['Kraći prosek 5', -600, '−600', 'crvena'], ['Kraći prosek 8', 900, '900']])]
-    ],
-    zakljucak: 'Prvi red izveštaja iz testera nije isto što i najbolji izbor, pa se parametri biraju po stabilnosti i potvrđuju na novim podacima.'
   }
 };
 
