@@ -158,140 +158,130 @@ Object.assign(koraci, {
   },
   'p12-s2': {
     theory: [
-      "Indeks relativne snage (eng. Relative Strength Index, RSI) od n dana je **broj od 0 do 100**. Računa se kao RSI = 100 − 100 / (1 + RS), gde je RS prosečan rast podeljen prosečnim padom u poslednjih n dana, izravnat Vilderovim eksponencijalnim prosekom sa α = 1/n. Mala vrednost znači da su skoro svi poslednji dani bili padovi.",
-      "Pravilo kupuje kada je RSI(2) ispod praga, ali **samo ako je zatvaranje iznad SMA(200)**, a izlazi kada zatvaranje pređe iznad SMA(5).",
-      "Ovo je **povratak ka sredini**, suprotno od praćenja trenda, jer se cena posle oštrog pada često delimično vrati, kao gumena traka koja se razvuče pa pusti, dok filter SMA(200) sprečava da kupite pad usred dugog silaznog trenda.",
-      "Ovo je RSI sa kratkim periodom od 2, kojem je dodat **filter trenda SMA(200)**. Prag 10 i izlaz kada zatvaranje pređe SMA(5) su izbor koji se u praksi menja, pa ih treba posmatrati kao parametre pravila, a ne kao fiksne vrednosti."
+      "**Indeks relativne snage** (eng. Relative Strength Index, RSI) je broj od 0 do 100 koji poredi prosečan rast i prosečan pad cene u poslednjih n dana, ovde n = 14. Nizak RSI znači da su padovi preovlađivali, a visok da su preovlađivali rastovi.",
+      "Pravilo kupuje kada RSI **padne ispod 30**, a prodaje kada pređe 70. Između ta dva praga zadržava se prethodno stanje.",
+      "Ideja je **povratak ka sredini**, jer se posle niza padova cena često delimično oporavi, pa kupujemo kada drugi prodaju.",
+      "Parametri su **donji i gornji prag**. Vrednosti 30 i 70 su uobičajene u literaturi i uzete su unapred, bez gledanja rezultata."
     ],
     table: {
       headers: ['Deo strategije', 'Opis'],
       rows: [
-        ['Indikatori', 'RSI(n) sa eksponencijalnim izravnavanjem, SMA(200) i SMA(5) zatvaranja'],
-        ['Ulaz', 'RSI(n) < prag i C > SMA(200) na zatvaranju dana t, kupovina dana t + 1'],
-        ['Izlaz', 'C > SMA(5) na zatvaranju dana t, izlazak dana t + 1'],
-        ['Pozicija', 'Između ulaza i izlaza zadržava se prethodno stanje'],
-        ['Početni parametri', 'n = 2, prag = 10'],
-        ['Parametri za optimizaciju', 'n iz skupa 2, 3, 4, 5, 7, 10, 14 i prag od 10 do 35 sa korakom 5']
+        ['Indikator', 'RSI(14)'],
+        ['Ulaz', 'RSI < 30 na zatvaranju dana t, kupovina dana t + 1'],
+        ['Izlaz', 'RSI > 70 na zatvaranju dana t, izlazak dana t + 1'],
+        ['Pozicija', '1 (držite SPY) ili 0 (gotovina)'],
+        ['Početni parametri', '30 i 70'],
+        ['Parametri za optimizaciju', 'donji prag od 20 do 40, gornji od 50 do 75, sa korakom 5']
       ]
     },
     formulas: [
-      ['RS', 'RS = prosečan rast / prosečan pad', 'oba izravnata sa α = 1/n'],
+      ['RS', 'RS = prosečan rast / prosečan pad', 'oba izravnata sa α = 1/14'],
       ['RSI', 'RSI = 100 − 100 / (1 + RS)'],
-      ['Ulaz', 'RSI(n) < prag  ∧  C > SMA(200)'],
-      ['Izlaz', 'C > SMA(5)']
+      ['Ulaz i izlaz', 'ulaz kada RSI < 30,  izlaz kada RSI > 70']
     ],
-    exampleIntro: ["RSI(2) sa pragom 10 na SPY."],
+    exampleIntro: ["RSI(14) sa pragovima 30 i 70 na SPY."],
     guided: [
-      ['Izračunajte dnevne promene zatvaranja.', 'Promena = C(t) − C(t − 1).'],
-      ['Odvojite rastove i padove.', 'Rast je promena ako je pozitivna, inače 0. Pad je apsolutna vrednost promene ako je negativna, inače 0.'],
-      ['Izravnajte oba niza.', 'Eksponencijalni prosek sa α = 1/n. Za n = 2 to je α = 0.5.'],
-      ['Izračunajte RSI.', 'RS je prosečan rast podeljen prosečnim padom, pa RSI = 100 − 100 / (1 + RS).'],
-      ['Izračunajte SMA(200) i SMA(5).', 'Prvih 199 dana nema filtera trenda, pa nema signala.'],
-      ['Odredite ulaz i izlaz.', 'Ulaz je dan kada je RSI(2) < 10 i C > SMA(200). Izlaz je dan kada je C > SMA(5). Između njih zadržite stanje.'],
+      ['Izračunajte RSI(14).', 'Prosečan rast podelite prosečnim padom i primenite formulu.'],
+      ['Odredite ulaz.', 'Dan kada je RSI ispod 30.'],
+      ['Odredite izlaz.', 'Dan kada je RSI iznad 70.'],
+      ['Zadržite stanje između njih.', 'Kada ste kupili, držite sve dok se ne ispuni uslov za izlaz.'],
       ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Isto kao kod preseka proseka.']
     ],
     experiment: [
-      'Pomerajte Dan t i pratite srednji panel. Kada RSI padne ispod praga, a cena je iznad SMA(200), pojavljuje se ulaz. Zatim povećajte prag sa 10 na 30 i izbrojte koliko se kupovina dobija, pa proverite da li su dobijeni dodatni ulazi kvalitetni.'
+      'Pomerajte Dan t i pratite srednji panel. Zatim podignite donji prag sa 30 na 40 i izbrojte koliko se kupovina dobija.'
     ],
     practice: [
-      "Treba imati u vidu da izravnavanje u RSI počinje od prve vrednosti, pa se RSI na početku niza razlikuje od vrednosti iz biblioteka, da prvih 200 dana nema SMA(200) i da na testu ima malo kupovina, zbog čega je rezultat **osetljiv na slučaj**.",
-      "Na stvarnim podacima strategija ima **72 trgovine i 53 su dobitne** (74%). Prosečna trgovina donosi 0.30%, najduža traje 8 dana, a u tržištu je samo 5 do 16% dana po godinama. Trošak od 0.2% po trgovini (0.1% pri ulazu i 0.1% pri izlazu) čini oko 40% prosečnog bruto prinosa od 0.5%, pa je rezultat jako osetljiv na trošak. Najveći pad je 13.9% naspram 33.7%, ali kapital raste samo do 1.23 naspram 3.44. Zato strategija služi kao dopuna, a ne kao zamena za držanje.",
-      "Najvažnija osobina ove strategije je koliko se rezultat menja kada se **trošak po promeni pozicije** poveća sa 0 na 0.1% i 0.2%, jer se trguje često. Ista provera se radi i za prag 10 naspram 5 i 15 i za dužinu RSI 2 naspram 3 i 4."
+      "Na stvarnim podacima od 2016. do novembra 2024. strategija ima **svega 9 trgovina i 8 je dobitnih**. Prosečna trgovina donosi 6.4% i traje oko 85 dana, a najduža 179 dana.",
+      "Visok udeo dobitnih trgovina ne znači mali rizik, jer **najveći pad iznosi 28.4%**. Pravilo kupuje tokom pada i drži dok se tržište ne oporavi, a uz devet trgovina zaključak je nesiguran."
     ]
   },
   'p12-s3': {
     theory: [
-      "**Donchian kanal** od n dana ima gornju granicu (najviše zatvaranje prethodnih n dana) i donju granicu (najniže zatvaranje prethodnih m dana). Pripisuje se Richardu Donchianu.",
-      "**Pravilo kupuje** kada zatvaranje pređe gornju granicu (proboj naviše, breakout), a izlazi kada zatvaranje padne ispod donje granice.",
-      "Novi najviši nivo posle n dana znači da **kupci preuzimaju**, kao trkač koji prvi put prestigne sve ostale u poslednjih n krugova pa je verovatno u dobroj formi, a pošto je izlazni prozor kraći od ulaznog, ulaz je strog, izlaz je blaži i dobit se brzo štiti.",
-      "Granice se pomeraju za jedan dan, jer cena **ne sme biti deo sopstvenog maksimuma**, tada nikada ne bi mogla da ga probije.",
-      "Pored para 20 i 10 često se koristi i **par 55 i 20**. U oba slučaja ovde se koriste zatvaranja radi jednostavnosti, iako se u praksi često koriste dnevni maksimumi i minimumi."
+      "**MACD** je razlika dva eksponencijalna proseka cene, brzog od 12 dana i sporog od 26 dana. **Signalna linija** je eksponencijalni prosek same te razlike od 9 dana.",
+      "Pravilo kupuje kada je MACD **iznad signalne linije**, a prodaje kada padne ispod nje ili se sa njom izjednači.",
+      "MACD iznad signalne linije znači da se **zamah rasta pojačava**, pa pravilo prati kretanje i reaguje brže od preseka proseka 20 i 100.",
+      "Parametri su **dužine brzog i sporog proseka**, dok signalna linija ostaje 9 dana. Vrednosti 12, 26 i 9 su uobičajene u literaturi."
     ],
     table: {
       headers: ['Deo strategije', 'Opis'],
       rows: [
-        ['Indikator', 'Donchian kanal zatvaranja, gornja granica na n dana i donja granica na m dana, obe pomerene za jedan dan'],
-        ['Ulaz', 'C(t) > najviše zatvaranje prethodnih n dana, kupovina dana t + 1'],
-        ['Izlaz', 'C(t) < najniže zatvaranje prethodnih m dana, izlazak dana t + 1'],
-        ['Pozicija', 'Između ulaza i izlaza zadržava se prethodno stanje'],
-        ['Početni parametri', 'n = 55, m = 20'],
-        ['Parametri za optimizaciju', 'n iz skupa 10, 20, 30, 40, 55, 70, 85, 100 i m od 5 do 50 sa korakom 5']
+        ['Indikator', 'MACD = EMA(12) − EMA(26), signalna linija = EMA(9) od MACD'],
+        ['Ulaz', 'MACD > signalna linija na zatvaranju dana t, kupovina dana t + 1'],
+        ['Izlaz', 'MACD ≤ signalna linija, izlazak dana t + 1'],
+        ['Pozicija', '1 (držite SPY) ili 0 (gotovina)'],
+        ['Početni parametri', '12 i 26'],
+        ['Parametri za optimizaciju', 'brzi od 6 do 16 sa korakom 2, spori od 20 do 40 sa korakom 3 (poslednja vrednost 40)']
       ]
     },
     formulas: [
-      ['Gornja granica', 'G(t) = max C(t − n … t − 1)'],
-      ['Donja granica', 'D(t) = min C(t − m … t − 1)'],
-      ['Ulaz i izlaz', 'ulaz kada C(t) > G(t),  izlaz kada C(t) < D(t)']
+      ['MACD', 'MACD = EMA₁₂(C) − EMA₂₆(C)'],
+      ['Signalna linija', 'S = EMA₉(MACD)'],
+      ['Signal', 'signal(t) = 1 ako MACD > S, inače 0']
     ],
-    exampleIntro: ["Proboj kanala 55 i 20 na SPY."],
+    exampleIntro: ["MACD 12, 26 i 9 na SPY."],
     guided: [
-      ['Izračunajte najviše zatvaranje poslednjih 55 dana.', 'Pomerite ga za jedan dan, tako da se danas poredi sa prethodnih 55 dana.'],
-      ['Izračunajte najniže zatvaranje poslednjih 20 dana.', 'Takođe pomereno za jedan dan.'],
-      ['Odredite ulaz.', 'Ulaz je dan kada je zatvaranje iznad gornje granice.'],
-      ['Odredite izlaz.', 'Izlaz je dan kada je zatvaranje ispod donje granice.'],
-      ['Zadržite stanje između ta dva događaja.', 'Funkcija drzi prenosi prethodno stanje.'],
+      ['Izračunajte dva eksponencijalna proseka.', 'Jedan od 12, drugi od 26 dana.'],
+      ['Izračunajte MACD i signalnu liniju.', 'Oduzmite spori prosek od brzog, pa nad razlikom izračunajte EMA od 9 dana.'],
+      ['Odredite signal.', 'Signal je 1 kada je MACD iznad signalne linije.'],
       ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Isto kao kod ostalih strategija.']
     ],
     experiment: [
-      'Pomerajte Dan t i pratite plavu (gornja granica) i narandžastu (donja granica) liniju. Zapišite dan svakog proboja. Zatim smanjite n na 20 i izbrojte lažne proboje, kada cena prođe nivo pa se vrati ispod.'
+      'Pomerajte Dan t i pratite presek MACD i signalne linije u srednjem panelu. Zatim smanjite brzi prosek na 6 i uporedite broj kupovina.'
     ],
     practice: [
-      "**Spor izlaz** vraća dobit tržištu, prebrz izlaz povećava trošak i broj lažnih signala, a pošto na testu ima malo kupovina, zaključak ne treba graditi na jednom testu.",
-      "Na stvarnim podacima strategija ima **26 trgovina i 16 je dobitnih** (62%). Prosečna trgovina donosi 2.2%, najbolja 12.8%, najgora −6.3%, a prosečno traje 47 dana. U tržištu je 74 do 80% dana u 2017, 2021. i 2024, a svega 14% u 2022. Najveći pad je 18.8% naspram 33.7%. U 2022. gubi 13% naspram 18% za Kupi i drži.",
-      "Pošto su **trgovine retke**, vredi pogledati celu tabelu trgovina i videti koliko ih je izgubilo i koliko su tada izgubile. Rezultat treba proveriti i promenom ulaznog prozora sa 55 na 40 i 70 i izlaznog sa 20 na 15 i 25, jer stabilno pravilo ostaje slično."
+      "Na stvarnim podacima strategija ima **96 trgovina i 47 je dobitnih** (49%). Prosečna trgovina donosi 0.65% i traje oko 12 dana, najbolja 11.2%, a najgora −5.3%. Najveći pad je 16.2%.",
+      "Ova strategija **trguje daleko najčešće**, pa trošak od 0.2% po trgovini odnosi primetan deo zarade. Zato je rezultat na testu mnogo slabiji nego na treningu."
     ]
   },
   'p12-s4': {
     theory: [
-      "**Bullish engulfing** je obrazac od dve sveće. Jučerašnja sveća je opadajuća, a današnja rastuća, i njeno telo obuhvata celo jučerašnje telo, jer se otvara na jučerašnjem zatvaranju ili ispod njega, a zatvara na jučerašnjem otvaranju ili iznad njega.",
-      "Pravilo kupuje kada se obrazac pojavi, ali **samo ako je zatvaranje iznad SMA(n)**, pozicija se drži k dana, a zatim se izlazi u gotovinu. Ako se obrazac ponovi dok držite poziciju, rok od k dana počinje iznova.",
-      "Smisao obrasca je da su kupci u jednom danu **poništili ceo pad prethodnog dana**, dok filter SMA(n) traži da se to dogodi u uzlaznom trendu, a ne usred dugog pada.",
-      "Parametri su **dužina filtera n i broj dana držanja k**. Početne vrednosti n = 200 i k = 5 izabrane su unapred, bez gledanja rezultata."
+      "**Bolindžerove trake** čine srednja linija, odnosno prost prosek od 20 dana, i dve trake udaljene za k standardnih devijacija, ovde k = 2. Trake se šire kada cena jače osciluje.",
+      "Pravilo kupuje kada zatvaranje **padne ispod donje trake**, a prodaje kada se vrati iznad srednje linije.",
+      "Cena ispod donje trake je **neuobičajeno niska** u odnosu na poslednjih 20 dana, pa pravilo računa na povratak ka proseku.",
+      "Parametri su **dužina prozora n i širina trake k**. Vrednosti 20 i 2 su uobičajene u literaturi."
     ],
     table: {
       headers: ['Deo strategije', 'Opis'],
       rows: [
-        ['Obrazac', 'Juče C < O, danas C > O, današnje telo obuhvata jučerašnje i veće je od njega'],
-        ['Ulaz', 'Obrazac i C > SMA(n) na zatvaranju dana t, kupovina dana t + 1'],
-        ['Izlaz', 'Posle k dana od poslednjeg obrasca'],
+        ['Indikator', 'SMA(20) i donja traka SMA(20) − 2σ'],
+        ['Ulaz', 'C < donja traka na zatvaranju dana t, kupovina dana t + 1'],
+        ['Izlaz', 'C > SMA(20) na zatvaranju dana t, izlazak dana t + 1'],
         ['Pozicija', '1 (držite SPY) ili 0 (gotovina)'],
-        ['Početni parametri', 'n = 200, k = 5'],
-        ['Parametri za optimizaciju', 'n iz skupa 50, 100, 150, 200, 250 i k iz skupa 1, 2, 3, 5, 7, 10, 15, 20']
+        ['Početni parametri', 'n = 20, k = 2'],
+        ['Parametri za optimizaciju', 'n iz skupa 10, 15, 20, 25, 30, 40, 50 i k iz skupa 1, 1.5, 2, 2.5']
       ]
     },
     formulas: [
-      ['Obrazac', 'C(t − 1) < O(t − 1)  ∧  C(t) > O(t)  ∧  O(t) ≤ C(t − 1)  ∧  C(t) ≥ O(t − 1)'],
-      ['Telo', 'C(t) − O(t) > O(t − 1) − C(t − 1)'],
-      ['Ulaz', 'obrazac na dan t  ∧  C > SMA(n)']
+      ['Donja traka', 'D = SMAₙ(C) − k · σₙ(C)'],
+      ['Ulaz i izlaz', 'ulaz kada C < D,  izlaz kada C > SMAₙ(C)']
     ],
-    exampleIntro: ["Bullish engulfing sa n = 200 i k = 5 na SPY."],
+    exampleIntro: ["Bolindžerove trake 20 i 2 na SPY."],
     guided: [
-      ['Proverite jučerašnju sveću.', 'Mora biti opadajuća, dakle C(t − 1) < O(t − 1).'],
-      ['Proverite današnju sveću.', 'Mora biti rastuća, otvorena na jučerašnjem zatvaranju ili ispod njega i zatvorena na jučerašnjem otvaranju ili iznad njega, sa telom većim od jučerašnjeg.'],
-      ['Proverite filter trenda.', 'Današnje zatvaranje mora biti iznad SMA(200).'],
-      ['Odredite signal.', 'Signal je 1 na dan obrasca i naredna četiri dana, ukupno k = 5 dana.'],
+      ['Izračunajte SMA(20) i standardnu devijaciju.', 'Nad poslednjih 20 zatvaranja.'],
+      ['Izračunajte donju traku.', 'Od proseka oduzmite dve standardne devijacije.'],
+      ['Odredite ulaz i izlaz.', 'Ulaz ispod donje trake, izlaz iznad srednje linije.'],
       ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Isto kao kod ostalih strategija.']
     ],
     experiment: [
-      'Pomerajte Dan t i pročitajte ispod grafikona da li je obrazac ispunjen. Zatim povećajte k sa 5 na 20 i uporedite koliko dugo strategija ostaje u tržištu.'
+      'Pomerajte Dan t i pratite kada cena prođe ispod donje trake. Zatim smanjite k na 1 i uporedite broj kupovina i dužinu držanja.'
     ],
     practice: [
-      "Na stvarnim podacima od 2016. do novembra 2024. strategija ima **48 trgovina i 27 je dobitnih** (56%). Prosečna trgovina donosi svega 0.09% posle troškova, najbolja 3.2%, najgora −2.6%, a prosečno traje 5 dana. Kapital raste samo od 1 do 1.04, dok Kupi i drži dostiže 3.44.",
-      "Trošak od 0.2% po trgovini odnosi **veći deo bruto zarade**, koja je oko 0.29% po trgovini. Zato sam obrazac na SPY nije dovoljan razlog za kupovinu, a ovaj rezultat je koristan upravo zato što pokazuje da pravilo koje na grafikonu deluje ubedljivo mora da se proveri brojevima."
+      "Na stvarnim podacima strategija ima **38 trgovina i 32 su dobitne** (84%). Prosečna trgovina donosi 0.97% i traje oko 10 dana, najbolja 5.0%, a najgora −15.0%.",
+      "Mnogo malih dobitaka i nekoliko velikih gubitaka je **tipičan oblik** pravila koja kupuju pad, pa je najveći pad 29.7% iako je udeo dobitnih trgovina visok."
     ]
   },
   'p12-s5': {
     theory: [
       "Strategije se porede **na istim podacima i sa istim troškom**, i to sa početnim parametrima, pre bilo kakve optimizacije. Uz svaku stoji i Kupi i drži (eng. buy and hold), odnosno kupovina na početku bez ikakvog daljeg trgovanja.",
-      "**Nijedna strategija ne nadmašuje Kupi i drži** po godišnjem prinosu, a sve četiri imaju manji najveći pad. Presek proseka na testu ima nešto viši Šarpov racio od Kupi i drži, dok bullish engulfing zaostaje i po prinosu i po Šarpovom raciju."
+      "**Nijedna strategija ne nadmašuje Kupi i drži** po godišnjem prinosu, a sve četiri imaju manji najveći pad. Bolindžerove trake i presek proseka imaju na testu viši Šarpov racio od Kupi i drži, dok MACD uz mnogo trgovina zaostaje."
     ],
     table: {
       headers: ['Strategija, test 2022 do 2024', 'Godišnji prinos', 'Šarp', 'Najveći pad', 'Kupovina'],
       rows: [
         ['Presek proseka', '7.2%', '0.65', '−19.5%', '4'],
-        ['RSI(2)', '2.5%', '0.53', '−5.7%', '25'],
-        ['Donchian proboj', '4.4%', '0.57', '−17.3%', '7'],
-        ['Bullish engulfing', '0.6%', '0.18', '−7.0%', '14'],
+        ['RSI(14)', '8.0%', '0.60', '−20.6%', '3'],
+        ['MACD', '3.7%', '0.37', '−15.2%', '30'],
+        ['Bolindžerove trake', '7.5%', '0.71', '−9.2%', '14'],
         ['Kupi i drži', '10.1%', '0.63', '−24.5%', '']
       ]
     }
@@ -326,15 +316,15 @@ Object.assign(koraci, {
       ['Spirmanova korelacija', 'ρ_S = 1 − 6 Σ (Rᵢ − Qᵢ)² / (m (m² − 1))', 'veza rangova na treningu i testu']
     ],
     table: {
-      headers: ['Provera', 'Presek proseka', 'RSI(2)', 'Donchian', 'Engulfing'],
+      headers: ['Provera', 'Presek proseka', 'RSI(14)', 'MACD', 'Bolindžer'],
       rows: [
-        ['Izabrano na treningu', '5 i 175', '10 i 30', '30 i 45', '150 i 20'],
-        ['Šarp, trening pa test', '1.23 pa 0.44', '0.57 pa 0.08', '1.31 pa 0.30', '0.46 pa 0.27'],
-        ['1. Bolje od početnih na testu', 'ne (0.65)', 'ne (0.53)', 'ne (0.57)', 'da (0.18)'],
-        ['2. Slabije kombinacije na testu', '29%', '62%', '30%', '60%'],
-        ['3. Spirmanov koeficijent', '−0.54', '0.13', '−0.46', '0.07'],
-        ['4. Susedi na treningu (prosek 3 × 3)', '1.10, plato', '0.31, vrh', '1.22, plato', '0.42, plato'],
-        ['Walk-forward Šarp, Kupi i drži 0.93', '0.89', '0.30', '0.53', '0.25']
+        ['Izabrano na treningu', '5 i 175', '40 i 75', '8 i 40', '50 i 1'],
+        ['Šarp, trening pa test', '1.23 pa 0.44', '0.87 pa 0.52', '0.99 pa 0.27', '0.36 pa 0.13'],
+        ['1. Bolje od početnih na testu', 'ne (0.65)', 'ne (0.60)', 'ne (0.37)', 'ne (0.71)'],
+        ['2. Slabije kombinacije na testu', '29%', '63%', '45%', '29%'],
+        ['3. Spirmanov koeficijent', '−0.54', '0.20', '−0.08', '0.44'],
+        ['4. Susedi na treningu (prosek 3 × 3)', '1.10', '0.69', '0.85', '0.32'],
+        ['Walk-forward Šarp, Kupi i drži 0.93', '0.89', '0.64', '0.48', '0.14']
       ]
     },
     experiment: [
@@ -344,6 +334,7 @@ Object.assign(koraci, {
   'p12-tok': {
     theory: [
       "Strategija je **pravilo zapisano tako da ga druga osoba može ponoviti** i dobiti iste trgovine. Zato mora da kaže kada se kupuje, kada se prodaje, koji parametri postoje i koliki je trošak.",
+      "**Svoju strategiju pravite u četiri poteza.** Izaberete indikator, zapišete uslov za ulaz, zapišete uslov za izlaz i odredite dva parametra koja se kasnije mogu menjati. Dobro pravilo ima jasnu ideju iza sebe, a ne samo dobar rezultat.",
       "Cela lekcija ide jednim tokom. Prvo se opisuju **četiri strategije** po istom obrascu i porede se sa početnim parametrima, a tek zatim dolazi optimizacija, najpre traženje parametara, pa provera da li izboru treba verovati.",
       "Svuda se koriste **dnevne cene SPY**, fonda koji prati indeks S&P 500, sa treningom od 2016. do 2021, testom od 2022. do novembra 2024. i troškom od 0.1% po promeni pozicije. Pozicija se uvek menja dan posle signala."
     ],
@@ -369,7 +360,7 @@ const pocetneBoja = (t) => {
 };
 stepWidgets.pocetneStrategije = {
   render: key => pgShell(key, 'Mapa parametara četiri početne strategije', 'SPY, trening 2016 do 2021, test 2022 do 2024', [
-    ['select', 'st', 'Strategija', [['s1', 'Presek pokretnih proseka'], ['s2', 'RSI(2) sa filterom trenda'], ['s3', 'Proboj kanala (Donchian)'], ['s4', 'Bullish engulfing sa filterom trenda']], 's1'],
+    ['select', 'st', 'Strategija', [['s1', 'Presek pokretnih proseka'], ['s2', 'RSI(14)'], ['s3', 'MACD i signalna linija'], ['s4', 'Bolindžerove trake']], 's1'],
     ['select', 'pr', 'Prikaz', [['trening', 'Šarp na treningu'], ['test', 'Šarp na testu'], ['razlika', 'Pad Šarpa, trening minus test']], 'trening']
   ], `<div class="pg-heatwrap"><div class="pg-heat" data-heat role="grid" aria-label="Šarpov racio po kombinacijama parametara"></div></div>
      <p class="micro" data-mikro></p>
@@ -418,8 +409,6 @@ const pocCene = (() => {
   }
   return out;
 })();
-/* simulirano otvaranje: jučerašnje zatvaranje uz mali skok preko noći */
-const pocOtv = (() => { const rng = pgRng(11); return pocCene.map((x, i) => i ? pocCene[i - 1] * (1 + pgNormal(rng) * 0.004) : x); })();
 const pocSh = (a, k = 1) => [...new Array(k).fill(NaN), ...a.slice(0, a.length - k)];
 const pocMax = (a, n) => a.map((_, i) => i + 1 < n ? NaN : Math.max(...a.slice(i - n + 1, i + 1)));
 const pocMin = (a, n) => a.map((_, i) => i + 1 < n ? NaN : Math.min(...a.slice(i - n + 1, i + 1)));
@@ -443,52 +432,54 @@ const pocDef = {
     }
   },
   s2: {
-    kontrole: [['range', 'n', 'Dužina RSI(n)', 2, 14, 1, 2, 'raw'], ['range', 'prag', 'Prag RSI', 5, 35, 5, 10, 'raw']],
+    kontrole: [['range', 'lo', 'Donji prag RSI', 20, 40, 5, 30, 'raw'], ['range', 'hi', 'Gornji prag RSI', 50, 75, 5, 70, 'raw']],
     racun(c, s) {
-      const r = ipStrat.rsi(c, s.n), s200 = ipStrat.sma(c, 200), s5 = ipStrat.sma(c, 5);
-      const ulaz = c.map((x, i) => r[i] < s.prag && x > s200[i]), izlaz = c.map((x, i) => x > s5[i]);
-      return {sig: ipStrat.drzi(ulaz, izlaz), ind: {r, s200, s5, ulaz, izlaz}};
+      const r = ipStrat.rsi(c, 14);
+      const ulaz = c.map((_, i) => i >= 14 && r[i] < s.lo), izlaz = c.map((_, i) => r[i] > s.hi);
+      return {sig: ipStrat.drzi(ulaz, izlaz), ind: {r, ulaz, izlaz}};
     },
     paneli(c, s, k, ind, cut) {
       return [
-        {weight: 3, label: 'Cena, SMA(200) i SMA(5)', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.s200), color: pgPalette.b, name: 'SMA(200)'}, {values: cut(ind.s5), color: pgPalette.a, width: 1.2, name: 'SMA(5)'}]},
-        {weight: 1.6, label: `RSI(${s.n})`, min: 0, max: 100, lines: [{values: cut(ind.r), color: pgPalette.c, name: `RSI(${s.n})`}], hlines: [{y: s.prag, color: pgPalette.down, label: 'prag ' + s.prag}]}
+        {weight: 3, label: 'Cena', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}]},
+        {weight: 1.6, label: 'RSI(14)', min: 0, max: 100, lines: [{values: cut(ind.r), color: pgPalette.c, name: 'RSI(14)'}], hlines: [{y: s.lo, color: pgPalette.a, label: 'ulaz ' + s.lo}, {y: s.hi, color: pgPalette.down, label: 'izlaz ' + s.hi}]}
       ];
     },
     tekst(c, s, t, ind, sig) {
-      if (!Number.isFinite(ind.s200[t])) return `Dan ${t + 1}. SMA(200) još nema dovoljno dana, pa nema signala i ostajete u gotovini.`;
-      return `Dan ${t + 1}. RSI(${s.n}) ${pocF(ind.r[t], 1)} ${ind.r[t] < s.prag ? 'je ispod' : 'nije ispod'} praga ${s.prag}, zatvaranje ${pocF(c[t])} ${c[t] > ind.s200[t] ? 'je iznad' : 'nije iznad'} SMA(200) ${pocF(ind.s200[t])}, pa ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen. Zatvaranje ${c[t] > ind.s5[t] ? 'je iznad' : 'nije iznad'} SMA(5) ${pocF(ind.s5[t])}, pa izlaz ${ind.izlaz[t] ? 'je' : 'nije'} ispunjen. Signal je ${sig[t]}.`;
+      if (!Number.isFinite(ind.r[t])) return `Dan ${t + 1}. RSI još nema dovoljno dana, pa ostajete u gotovini.`;
+      return `Dan ${t + 1}. RSI ${pocF(ind.r[t], 1)}, pa ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
     }
   },
   s3: {
-    kontrole: [['range', 'n', 'Ulazni prozor n', 10, 100, 5, 55, 'raw'], ['range', 'm', 'Izlazni prozor m', 5, 50, 5, 20, 'raw']],
+    kontrole: [['range', 'b', 'Brzi EMA', 6, 16, 2, 12, 'raw'], ['range', 's', 'Spori EMA', 20, 40, 1, 26, 'raw']],
     racun(c, s) {
-      const gore = pocSh(pocMax(c, s.n)), dole = pocSh(pocMin(c, s.m));
-      const ulaz = c.map((x, i) => x > gore[i]), izlaz = c.map((x, i) => x < dole[i]);
-      return {sig: ipStrat.drzi(ulaz, izlaz), ind: {gore, dole, ulaz, izlaz}};
+      const ema = (a, n) => { const al = 2 / (n + 1); let v = a[0]; return a.map(x => (v = al * x + (1 - al) * v)); };
+      const f = ema(c, s.b), sp = ema(c, s.s), macd = c.map((_, i) => f[i] - sp[i]), lin = ema(macd, 9);
+      return {sig: c.map((_, i) => macd[i] > lin[i] ? 1 : 0), ind: {macd, lin}};
     },
     paneli(c, s, k, ind, cut) {
-      return [{weight: 3, label: 'Cena i Donchian kanal', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.gore), color: pgPalette.a, name: `Gornja granica (${s.n})`}, {values: cut(ind.dole), color: pgPalette.b, name: `Donja granica (${s.m})`}]}];
+      return [
+        {weight: 3, label: 'Cena', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}]},
+        {weight: 1.6, label: 'MACD i signalna linija', lines: [{values: cut(ind.macd), color: pgPalette.a, name: 'MACD'}, {values: cut(ind.lin), color: pgPalette.b, name: 'Signalna linija'}], hlines: [{y: 0, color: pgPalette.down, label: '0'}]}
+      ];
     },
     tekst(c, s, t, ind, sig) {
-      if (!Number.isFinite(ind.gore[t]) || !Number.isFinite(ind.dole[t])) return `Dan ${t + 1}. Kanal još nema dovoljno dana, pa nema signala i ostajete u gotovini.`;
-      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, gornja granica ${pocF(ind.gore[t])}, donja granica ${pocF(ind.dole[t])}. Zatvaranje ${ind.ulaz[t] ? 'je iznad' : 'nije iznad'} gornje granice, a ${ind.izlaz[t] ? 'je ispod' : 'nije ispod'} donje. Signal je ${sig[t]}.`;
+      return `Dan ${t + 1}. MACD ${pocF(ind.macd[t])}, signalna linija ${pocF(ind.lin[t])}. MACD je ${ind.macd[t] > ind.lin[t] ? 'iznad' : 'ispod ili jednak'} signalne linije, pa je signal ${sig[t]}.`;
     }
   },
   s4: {
-    kontrole: [['range', 'n', 'Filter trenda SMA(n)', 50, 250, 50, 200, 'raw'], ['range', 'k', 'Dana držanja k', 1, 20, 1, 5, 'raw']],
+    kontrole: [['range', 'n', 'Prozor n', 10, 50, 5, 20, 'raw'], ['range', 'k', 'Širina trake k', 1, 2.5, 0.5, 2, 'raw']],
     racun(c, s) {
-      const o = pocOtv, sma = ipStrat.sma(c, s.n);
-      const obr = c.map((x, i) => i > 0 && c[i - 1] < o[i - 1] && x > o[i] && o[i] <= c[i - 1] && x >= o[i - 1] && x - o[i] > o[i - 1] - c[i - 1]);
-      const ulaz = obr.map((v, i) => v && c[i] > sma[i]);
-      return {sig: c.map((_, i) => ulaz.slice(Math.max(0, i - s.k + 1), i + 1).some(Boolean) ? 1 : 0), ind: {sma, obr, ulaz}};
+      const sred = ipStrat.sma(c, s.n);
+      const donja = c.map((_, i) => { if (i + 1 < s.n) return NaN; const w = c.slice(i - s.n + 1, i + 1); return sred[i] - s.k * Math.sqrt(w.reduce((a, x) => a + (x - sred[i]) ** 2, 0) / s.n); });
+      const ulaz = c.map((x, i) => x < donja[i]), izlaz = c.map((x, i) => x > sred[i]);
+      return {sig: ipStrat.drzi(ulaz, izlaz), ind: {sred, donja, ulaz, izlaz}};
     },
     paneli(c, s, k, ind, cut) {
-      return [{weight: 3, label: 'Cena i filter trenda', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.sma), color: pgPalette.b, name: `SMA(${s.n})`}]}];
+      return [{weight: 3, label: 'Cena, srednja linija i donja traka', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.sred), color: pgPalette.a, name: `SMA(${s.n})`}, {values: cut(ind.donja), color: pgPalette.b, name: 'Donja traka'}]}];
     },
     tekst(c, s, t, ind, sig) {
-      if (!Number.isFinite(ind.sma[t])) return `Dan ${t + 1}. SMA(${s.n}) još nema dovoljno dana, pa nema signala i ostajete u gotovini.`;
-      return `Dan ${t + 1}. Juče O ${pocF(pocOtv[t - 1])} i C ${pocF(c[t - 1])}, danas O ${pocF(pocOtv[t])} i C ${pocF(c[t])}, pa obrazac ${ind.obr[t] ? 'jeste' : 'nije'} ispunjen. Zatvaranje ${c[t] > ind.sma[t] ? 'je iznad' : 'nije iznad'} SMA(${s.n}) ${pocF(ind.sma[t])}. Signal je ${sig[t]}.`;
+      if (!Number.isFinite(ind.donja[t])) return `Dan ${t + 1}. Trake još nemaju dovoljno dana, pa ostajete u gotovini.`;
+      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, donja traka ${pocF(ind.donja[t])}, srednja linija ${pocF(ind.sred[t])}. Ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
     }
   }
 };
@@ -585,8 +576,9 @@ const serSe = id => ({
 Object.assign(raspored, {
   'p12-tok': [
     ['Šta je strategija', 'p0'],
-    ['Podaci i pravila igre', 'p2'],
-    ['Tok rada', 'p1', 'o0']
+    ['Podaci i pravila igre', 'p3'],
+    ['Kako napravite svoju strategiju', 'p1'],
+    ['Tok rada', 'p2', 'o0']
   ],
   'p12-s1': [
     ['Ideja', 'p2', 'p0', 'f0'],
@@ -596,21 +588,21 @@ Object.assign(raspored, {
   ],
   'p12-s2': [
     ['Ideja', 'p2', 'p0', 'f0 f1'],
-    ['Pravilo za ulaz i izlaz', 'p1', 'f2 f3'],
+    ['Pravilo za ulaz i izlaz', 'p1', 'f2'],
     ['Parametri', 'p3', 'o0'],
-    ['Kada ne radi', 'U dugom padu cena se posle oštrog dana ne vraća, a filter SMA(200) zaustavlja kupovine tek kada cena već padne ispod njega.']
+    ['Kada ne radi', 'U dugom padu RSI ostaje nizak nedeljama, a pravilo kupuje rano i drži dok cena i dalje pada.']
   ],
   'p12-s3': [
     ['Ideja', 'p2', 'p0', 'f0 f1'],
-    ['Pravilo za ulaz i izlaz', 'p1', 'p3', 'f2'],
-    ['Parametri', 'p4', 'o0'],
-    ['Kada ne radi', 'U bočnom tržištu cena često probije granicu pa se odmah vrati, a svaki takav lažni proboj plaća trošak.']
-  ],
-  'p12-s4': [
-    ['Ideja', 'p2', 'p0', 'f0 f1'],
     ['Pravilo za ulaz i izlaz', 'p1', 'f2'],
     ['Parametri', 'p3', 'o0'],
-    ['Kada ne radi', 'Obrazac se javlja i u bočnom tržištu, gde posle njega nema nastavka rasta, pa se plaća trošak bez zarade.']
+    ['Kada ne radi', 'U bočnom tržištu dve linije se stalno seku, pa nastaje mnogo kratkih trgovina od kojih svaka plaća trošak.']
+  ],
+  'p12-s4': [
+    ['Ideja', 'p2', 'p0', 'f0'],
+    ['Pravilo za ulaz i izlaz', 'p1', 'f1'],
+    ['Parametri', 'p3', 'o0'],
+    ['Kada ne radi', 'U snažnom padu cena ostaje ispod donje trake i spušta se dalje, a pravilo nema zaštitni nalog koji bi ograničio gubitak.']
   ],
   'p12-s5': [
     ['Kako porediti strategije', 'p0'],

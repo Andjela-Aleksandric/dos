@@ -85,9 +85,9 @@ const backtestSections = [
 const optimizacijaSections = [
   stepSection('p12-tok', 'Tok rada, od ideje do odluke', null, [], []),
   stepSection('p12-s1', 'Strategija 1, presek pokretnih proseka', null, ['pocetnaSim_s1', 'pocetnaStvarno_s1'], []),
-  stepSection('p12-s2', 'Strategija 2, RSI(2) sa filterom trenda', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
-  stepSection('p12-s3', 'Strategija 3, proboj Donchianovog kanala', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
-  stepSection('p12-s4', 'Strategija 4, bullish engulfing sa filterom trenda', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),
+  stepSection('p12-s2', 'Strategija 2, RSI', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
+  stepSection('p12-s3', 'Strategija 3, MACD', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
+  stepSection('p12-s4', 'Strategija 4, Bolindžerove trake', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),
   stepSection('p12-s5', 'Poređenje četiri strategije', null, [], []),
   stepSection('op-trazenje', 'Optimizacija 1, kako se traže parametri', null, ['pocetneStrategije', 'opGenetski'], []),
   stepSection('op-provera', 'Optimizacija 2, da li rezultatu verovati', null, ['opSreca', 'opWf'], [], [], () => renderSveska(12))

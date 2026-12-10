@@ -362,10 +362,10 @@ const primeri = {
   'p12-s5': {
     uvod: 'Poredimo četiri strategije na testu po dva merila, koliko zarađuju i koliko najviše padaju.',
     koraci: [
-      ['Godišnji prinos', 'Kupi i drži donosi najviše, a presek proseka mu je najbliži.',
-        stubici('Godišnji prinos na testu', [['Presek proseka', 7.2, '7.2%'], ['RSI(2)', 2.5, '2.5%'], ['Donchian', 4.4, '4.4%'], ['Engulfing', 0.6, '0.6%'], ['Kupi i drži', 10.1, '10.1%', 'siva']])],
+      ['Godišnji prinos', 'Kupi i drži donosi najviše, a RSI i Bolindžerove trake su mu najbliže.',
+        stubici('Godišnji prinos na testu', [['Presek proseka', 7.2, '7.2%'], ['RSI', 8, '8.0%'], ['MACD', 3.7, '3.7%'], ['Bolindžer', 7.5, '7.5%'], ['Kupi i drži', 10.1, '10.1%', 'siva']])],
       ['Najveći pad', 'Sve četiri strategije imaju plići pad, jer deo vremena provode u gotovini.',
-        stubici('Najveći pad na testu', [['Presek proseka', -19.5, '−19.5%', 'plava'], ['RSI(2)', -5.7, '−5.7%', 'plava'], ['Donchian', -17.3, '−17.3%', 'plava'], ['Engulfing', -7.0, '−7.0%', 'plava'], ['Kupi i drži', -24.5, '−24.5%', 'siva']])]
+        stubici('Najveći pad na testu', [['Presek proseka', -19.5, '−19.5%', 'plava'], ['RSI', -20.6, '−20.6%', 'plava'], ['MACD', -15.2, '−15.2%', 'plava'], ['Bolindžer', -9.2, '−9.2%', 'plava'], ['Kupi i drži', -24.5, '−24.5%', 'siva']])]
     ],
     zakljucak: 'Manji pad sam po sebi nije prednost ako se plaća gotovo celim prinosom, pa se oba broja čitaju zajedno.'
   },
