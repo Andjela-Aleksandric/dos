@@ -320,7 +320,7 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
     return o;
   };
   const fig3 = {
-    id: 'bt-spy', title: 'Šest pravila na SPY, trening i test', tag: 'izvedeni rezultati, bez objavljenih cena', height: 300, strip: [0, 2, 3],
+    id: 'bt-spy', title: 'Pet pravila na SPY, trening i test', tag: 'izvedeni rezultati, bez objavljenih cena', height: 300, strip: [0, 2, 3],
     params: [
       {k: 'rule', label: 'Istaknuto pravilo', type: 'seg', value: 'rsi2t', options: [['macd', 'MACD'], ['rsi14', 'RSI(14)'], ['rsi2', 'RSI(2)'], ['rsi2t', 'RSI(2) uz SMA(200)'], ['bb', 'Bollinger']]},
       {k: 'cost', label: 'Trošak po promeni pozicije', type: 'seg', value: '0.001', options: [['0', '0%'], ['0.0005', '0.05%'], ['0.001', '0.1%'], ['0.002', '0.2%'], ['0.005', '0.5%']]},
@@ -621,7 +621,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <p>Test pretpostavlja da su dnevne razlike približno nezavisne i iz iste raspodele. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška ili blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.</p>
       <p>Kada isto pitanje postavimo za ${tex('m')} pravila, verovatnoća bar jednog lažnog nalaza na nivou ${tex(R`\alpha`)} raste na ${tex(R`1 - (1-\alpha)^m`)}, što je za pet pravila i ${tex(R`\alpha = 0.05`)} oko 22.6%. Bonferonijeva korekcija zato traži ${tex(R`p < \alpha / m`)}, odnosno 0.01.</p>
 
-      <h3>Šest pravila na SPY</h3>
+      <h3>Pet pravila na SPY</h3>
       <p>Brojevi u ovom prikazu izračunati su istim kodom kao u notebook-u, na SPY sa cenama prilagođenim za dividende, od 4. januara 2016. do 29. novembra 2024. Trening obuhvata 2016-2021 (1 508 dana), a test 2022-2024 (732 dana). Na sajtu su samo izvedeni pokazatelji, a sirove cene možete preuzeti sami i učitati ih u prethodni prikaz.</p>
       ${figure(fig3)}
 

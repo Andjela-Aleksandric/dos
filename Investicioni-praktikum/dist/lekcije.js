@@ -13,8 +13,27 @@ const lazyLk = (part, ime = 'lekcijaBacktest') => ({render: key => window[ime][p
 
 function combinedLesson(id,title,intro,sections,project) {
   const references = {
+    uvod:[
+      ['MIT OpenCourseWare · Dinamika sistema (engleski)','https://ocw.mit.edu/courses/15-871-introduction-to-system-dynamics-fall-2013/'],
+      ['London School of Economics · Priručnik za višekriterijumsku analizu (engleski)','https://eprints.lse.ac.uk/12761/1/Multi-criteria_Analysis.pdf']],
+    statistika:[
+      ['OpenStax, Rice University · Uvod u statistiku (engleski)','https://openstax.org/details/books/introductory-statistics-2e'],
+      ['Penn State · Regresija, STAT 501 (engleski)','https://online.stat.psu.edu/stat501/lesson/1'],
+      ['Penn State · Analiza vremenskih serija, STAT 510 (engleski)','https://online.stat.psu.edu/stat510/']],
+    pretprocesiranje:[
+      ['Penn State · Analiza glavnih komponenti, STAT 505 (engleski)','https://online.stat.psu.edu/stat505/Lesson11'],
+      ['Uvod u statističko učenje, besplatan udžbenik (engleski)','https://www.statlearning.com/'],
+      ['scikit-learn · Skaliranje i kodiranje podataka, dokumentacija (engleski)','https://scikit-learn.org/stable/modules/preprocessing.html']],
+    trzista:[
+      ['MIT OpenCourseWare · Teorija finansija (engleski)','https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/'],
+      ['Open Yale Courses · Finansijska tržišta (engleski)','https://oyc.yale.edu/economics/econ-252'],
+      ['Banka za međunarodna poravnanja · Promet na deviznom tržištu (engleski)','https://www.bis.org/statistics/rpfx22.htm']],
+    algoritamsko:[
+      ['MQL4 · Zvanična dokumentacija jezika (engleski)','https://docs.mql4.com/']],
+    sentiment:[
+      ['University of California, Berkeley · Efekat dispozicije (engleski)','https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/areinvestorsreluctant.pdf']],
     svece:[SUPPORT,HEADSHOULDERS],
-    backtest:[OVERFIT,SNOOP],optimizacija:[DEFLATED,OVERFIT]
+    backtest:[['Stanford · Šarpov racio (engleski)','https://web.stanford.edu/~wfsharpe/art/sr/sr.htm'],OVERFIT,SNOOP],optimizacija:[DEFLATED,OVERFIT]
   };
   const refs=[...new Map([...sections.flatMap(item=>item.refs),...(references[id]||[])].map(ref=>[ref[1],ref])).values()];
   return {id,title,intro,sections,refs,project};

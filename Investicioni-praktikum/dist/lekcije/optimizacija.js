@@ -301,7 +301,7 @@ Object.assign(koraci, {
       "Parametri su izabrani tako da najbolje odgovaraju treningu, pa je rezultat na treningu **skoro uvek ulepšan**. Pošten sud daje tek test period, koji se gleda jednom i posle koga se ništa ne menja.",
       "**Prva provera** je pad na testu, pa izabrana kombinacija mora na testu biti bolja od početnih parametara. **Druga** je mesto na testu, jer izabrana kombinacija treba da bude među boljima od svih isprobanih.",
       "**Treća provera** je Spirmanov koeficijent, koji meri da li se poredak kombinacija sa treninga ponavlja na testu. Vrednost blizu nule ili negativna znači da trening ne najavljuje test. **Četvrta** proverava da li je izbor na platou.",
-      "**Walk-forward** je dodatna provera, u kojoj se parametri svake godine biraju na prethodne četiri godine, a zatim se njima trguje naredne godine. Time se vidi šta bi se desilo da ste optimizaciju zaista ponavljali kroz vreme.",
+      "**Walk-forward** je dodatna provera, u kojoj se parametri svake godine biraju na prethodnim godinama, a zatim se njima trguje naredne godine. U tabeli provera uzimaju se četiri prethodne godine, a u grafikonu za Bolindžerove trake tri. Time se vidi šta bi se desilo da ste optimizaciju zaista ponavljali kroz vreme.",
       "Ako provere kažu da optimizacija nema smisla, **to je takođe rezultat**. Tada ostajete pri početnim parametrima i u izveštaju navodite koliko je kombinacija isprobano."
     ],
     formulas: [

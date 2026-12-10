@@ -128,7 +128,7 @@ Object.assign(koraci, {
       ['Zapišite zaključak.', 'Pravilo prepolovljava najveći pad, ali po svakom merilu prinosa zaostaje. Ono ima smisla samo za ulagača kome je dubina pada važnija od prinosa, i to bez dokaza da razlika nije slučajna.']
     ],
     experiment: [
-      'U prikazu šest pravila izaberite trening period i trošak od 0.1% i nađite pravilo sa najvišim Šarpovim raciom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1 500 i gubitak od 1 000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
+      'U prikazu pet pravila izaberite trening period i trošak od 0.1% i nađite pravilo sa najvišim Šarpovim raciom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1 500 i gubitak od 1 000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
     ],
     practice: [
       "U izveštajima fondova i u stručnoj literaturi rezultat strategije se navodi uz **najveći pad, broj naloga** i period testa, a sve češće i uz broj isprobanih varijanti."
@@ -363,7 +363,7 @@ Object.assign(dopuna, {
       zakljucak: 'Uspešnost bez odnosa prosečnog dobitka i gubitka ne govori ništa o profitabilnosti.'
     },
     citanje: [
-      'Prikaz šest pravila poredi Šarpov racio svakog pravila, a isprekidana linija je nivo kupi i drži. Istaknuto pravilo je izdvojeno u legendi, a brojevi ispod se odnose na njega.',
+      'Prikaz pet pravila poredi Šarpov racio svakog pravila, a isprekidana linija je nivo kupi i drži. Istaknuto pravilo je izdvojeno u legendi, a brojevi ispod se odnose na njega.',
       'Prikaz po godinama poredi isto pravilo RSI(2) sa filterom SMA(200) i bez njega, uz broj dana u kojima je cena bila ispod dugog proseka.',
       'U prikazu naloga gornji panel je stanje računa posle svakog naloga, a donji pad od prethodnog vrha. Najveći pad je najdublja tačka donjeg panela. Seme menja samo redosled naloga.'
     ]

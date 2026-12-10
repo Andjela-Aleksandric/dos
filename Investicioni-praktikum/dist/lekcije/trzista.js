@@ -89,7 +89,7 @@ stepWidgets.forex = {
       panels: [{label: 'P/L u USD', lines: [{values: ys, color: pgPalette.a, dots: i => Math.abs(xs[i] - s.move) < 2.5}], hlines: [{y: 0}],
         zones: [{from: Math.min(0, ...ys), to: 0, color: 'rgba(168,62,45,.06)'}]}]});
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Bid / Ask', pgFix(bid, jpy ? 3 : 5) + ' / ' + pgFix(ask, jpy ? 3 : 5)], ['Jedinica bazne valute', num(units)],
+      ['Bid / Ask', bid.toFixed(jpy ? 3 : 5) + ' / ' + ask.toFixed(jpy ? 3 : 5)], ['Jedinica bazne valute', num(units)],
       ['Vrednost 1 pipa', pgFix(pipValueUSD, 2) + ' USD'], ['Trošak spreda', pgFix(s.spread * pipValueUSD, 2) + ' USD'],
       ['Nominalna vrednost', num(Math.round(notionalUSD)) + ' USD'], ['Potrebna margina', num(Math.round(margin)) + ' USD', margin > s.balance ? 'neg' : ''],
       ['P/L pri pomeraju', pgFix(cur, 2) + ' USD', cur < 0 ? 'neg' : 'pos'], ['Promena računa', pgPct(cur / s.balance, 2), cur < 0 ? 'neg' : 'pos'],
@@ -124,7 +124,7 @@ stepWidgets.nalozi = {
       markers: at !== null ? [{i: at, y: fill, type: 'dot', color: pgPalette.gold, r: 6}] : []}]});
     const slip = fill !== null ? Math.abs(fill - lvl) / pip : 0;
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Početni Bid / Ask', pgFix(base, 5) + ' / ' + pgFix(base + sp, 5)], ['Nivo naloga', pgFix(lvl, 5)],
+      ['Početni Bid / Ask', base.toFixed(5) + ' / ' + (base + sp).toFixed(5)], ['Nivo naloga', lvl.toFixed(5)],
       ['Ispravan položaj nivoa?', valid ? 'Da' : 'Ne, izvršio bi se odmah kao tržišni', valid ? 'pos' : 'neg'],
       ['Aktiviran na baru', at !== null ? String(at + 1) : 'nije aktiviran'], ['Cena izvršenja', fill !== null ? pgFix(fill, 5) : '-'],
       ['Proklizavanje', fill !== null ? pgFix(slip, 1) + ' pips' : '-', slip > 0.05 ? 'neg' : '']
