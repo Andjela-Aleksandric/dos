@@ -31,7 +31,7 @@ Object.assign(koraci, {
       'Simulacija koristi sintetičku seriju od 2 231 dana sa istim prosekom i volatilnošću kao dnevni prinosi SPY i sa blagom negativnom autokorelacijom, pa je efekat oporavka u njoj izraženiji nego u stvarnim podacima. Pri trošku 0 pomerajte prag od 0.5% do 3% i zapišite pri kom pragu je razlika proseka najveća, a pri kom je t vrednost najveća. Zatim postavite prag na 1% i povećavajte trošak dok Šarpov racio pravila ne padne ispod Šarpovog racija kupi i drži.'
     ],
     practice: [
-      "Uslovni prosek je **prvi filter za svaku ideju**. Kvantitativni analitičari pre pisanja strategije proveravaju da li efekat postoji i koliko je velik u odnosu na troškove, a pravilo grade tek posle toga."
+      "Uslovni prosek je **prvi filter za svaku ideju**. Zato pre pisanja strategije proverite da li efekat postoji i koliko je velik u odnosu na troškove, pa tek onda gradite pravilo."
     ]
   },
   '2-5/c3': {
@@ -62,7 +62,7 @@ Object.assign(koraci, {
       'Izaberite seriju Bočno kretanje · lažni prelazi i trošak od 10 baznih poena. Na razvojnom periodu uporedite MACD i Bollinger trake i zapišite prinos i broj naloga za oba pravila. Zatim podignite trošak na 50 baznih poena i proverite koje pravilo gubi više i zašto. Na kraju izaberite bolje pravilo, zamrznite parametre, otkrijte test i zapišite da li je prednost opstala.'
     ],
     practice: [
-      "Pre nego što strategiju puste u rad sa stvarnim novcem, kvantitativni timovi je **testiraju na istorijskim** podacima sa realističnim troškovima, a zatim je nekoliko meseci prate na demo računu ili sa malim iznosom. Kapital se povećava tek kada se rezultati u stvarnom vremenu slažu sa testom."
+      "Pre nego što strategiju pustite u rad sa stvarnim novcem, **testirajte je na istorijskim** podacima sa realnim troškovima, a zatim je neko vreme pratite na demo računu ili sa malim iznosom. Ulog povećavajte tek kada se rezultati uživo slažu sa testom."
     ]
   },
   'termin-11': {
@@ -95,7 +95,7 @@ Object.assign(koraci, {
       'U prvom grafikonu uključite izlaz i na dan 3, tako da je taj dan istovremeno i ulaz i izlaz, i proverite da li se stanje menja. Zatim prebacite na Bez shift(1) i objasnite zašto se rezultat menja. U drugom grafikonu, na sintetičkoj seriji i periodu Ceo period, nađite pravilo sa najviše promena pozicije godišnje i zapišite koliko godišnjeg prinosa ono izgubi kada trošak poraste sa 0 na 0.5%.'
     ],
     practice: [
-      "Pretvaranje signala u pozicije je mesto na kome nastaje **najveći broj grešaka** u testovima. Iskusni analitičari zato pre bilo kakvog zbirnog rezultata ispišu tabelu sa signalom, stanjem i pozicijom za nekoliko dana i ručno provere prvi nalog."
+      "Pretvaranje signala u pozicije je mesto na kome nastaje **najveći broj grešaka** u testovima. Zato pre bilo kakvog zbirnog rezultata ispišite tabelu sa signalom, stanjem i pozicijom za nekoliko dana i ručno proverite prvi nalog."
     ]
   },
   'p11-merila': {
@@ -131,7 +131,7 @@ Object.assign(koraci, {
       'U prikazu pet pravila izaberite trening period i trošak od 0.1% i nađite pravilo sa najvišim Šarpovim raciom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1 500 i gubitak od 1 000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
     ],
     practice: [
-      "U izveštajima fondova i u stručnoj literaturi rezultat strategije se navodi uz **najveći pad, broj naloga** i period testa, a sve češće i uz broj isprobanih varijanti."
+      "Kada prijavljujete rezultat strategije, uz njega navedite **najveći pad, broj naloga**, period testa i broj isprobanih varijanti."
     ]
   }
 });

@@ -63,7 +63,7 @@ Object.assign(koraci, {
     ],
     experiment: ['Pomerajte klizač Danas je sveća od 17 do 48 i zapišite prvu sveću na kojoj struktura prelazi iz uzlazne u silaznu. Ponovite isto za k = 1 i uporedite koliko ranije pravilo menja procenu. Zatim izaberite k = 4 i objasnite zašto ovo pravilo do kraja serije ne stiže do silazne strukture, iako je pad na grafikonu jasan.'],
     practice: [
-      "Trgovci na deviznom tržištu obično smer i važne zone određuju na **dnevnom grafikonu**, a trenutak ulaza traže na satnom. U automatizovanim sistemima swing tačke se računaju istim pravilom sa fiksnim k, a trenutak potvrde čuva se kao posebna kolona, da backtest ne bi koristio vrh pre nego što je postao poznat."
+      "Na deviznom tržištu možete, na primer, smer i važne zone odrediti na **dnevnom grafikonu**, a trenutak ulaza tražiti na satnom. U automatizovanim sistemima swing tačke se računaju istim pravilom sa fiksnim k, a trenutak potvrde čuva se kao posebna kolona, da backtest ne bi koristio vrh pre nego što je postao poznat."
     ]
   },
   '2-1/c2': {
@@ -91,7 +91,7 @@ Object.assign(koraci, {
     ],
     experiment: ['Počnite od pravila Maksimum iznad 105 i zapišite broj signala i lažnih signala. Zatim pređite na zatvaranje, pa na zatvaranje uz filter, i nađite najmanji filter koji izbacuje sve lažne signale. Na kraju vratite pravilo dodira, uključite uslov obima i objasnite zašto ni obim od 1.9 ne spašava lažni proboj na sveći 13.'],
     practice: [
-      "Profesionalni trgovci podršku i otpor posmatraju kao mesta gde se gomilaju **limit nalozi i stop nalozi** drugih učesnika. Zato ulaz posle proboja uslovljavaju zatvaranjem izvan zone ili testom nivoa sa druge strane, a stop ne postavljaju tik iza okruglog broja."
+      "Na podršci i otporu često se gomilaju **limit nalozi i stop nalozi** drugih učesnika. Zato za ulaz posle proboja sačekajte zatvaranje izvan zone ili test nivoa sa druge strane, a stop ne postavljajte tik iza okruglog broja."
     ]
   },
   '2-3/c2': {
@@ -153,7 +153,7 @@ Object.assign(koraci, {
     ],
     experiment: ['U scenariju Dvostruki vrh nađite najmanju dozvoljenu razliku pri kojoj formacija još postoji. Zatim izaberite scenario bez potvrde i zapišite šta biste uradili sa postojećom kupovnom pozicijom na drugom vrhu. Na kraju uporedite odnos nagrade i rizika dvostrukog vrha i glave i ramena.'],
     practice: [
-      "Ove formacije su najčešće na dnevnim i nedeljnim grafikonima akcija, gde nastaju tokom **više nedelja**. Profesionalni analitičari ih koriste pre svega za upravljanje rizikom, pa je proboj linije vrata signal da se smanji izloženost, a ne nužno i da se otvori kratka pozicija."
+      "Ove formacije su najčešće na dnevnim i nedeljnim grafikonima akcija, gde nastaju tokom **više nedelja**. Korisne su pre svega za upravljanje rizikom, pa proboj linije vrata može biti razlog da smanjite izloženost, a ne nužno i da otvorite kratku poziciju."
     ]
   },
   '2-5/c1': {
@@ -184,7 +184,7 @@ Object.assign(koraci, {
       "Izaberite prvi scenario, ostavite rok od pet sesija i bez dodatnog razmaka otkrivajte sveće do potvrde ili poništenja. Zatim isto uradite sa drugim scenarijom, čiji su podaci do hammer sveće isti, i zapišite prvu sveću na kojoj se dve putanje razlikuju i šta ste u tom trenutku mogli da znate."
     ],
     practice: [
-      "Metod **sveću po sveću** koriste i profesionalni trgovci u obuci. Grafikon se zaustavi na trenutku odluke, zapiše se plan sa ulazom, stopom i ciljem, i tek tada se otkriva nastavak. Isti princip važi za proveru automatskih strategija, koje se simuliraju bar po bar i u svakom trenutku vide samo završene sveće."
+      "Kod metoda **sveću po sveću** grafikon zaustavite na trenutku odluke, zapišete plan sa ulazom, stopom i ciljem i tek tada otkrijete nastavak. Isti princip važi za proveru automatskih strategija, koje se simuliraju bar po bar i u svakom trenutku vide samo završene sveće."
     ]
   },
   'p7-skener': {

@@ -30,7 +30,7 @@ Object.assign(dopuna, {
   },
   '1-1/c3': {
     teorija: [
-      'Slobodni novčani tok pokazuje koliko gotovine kompanija stvara posle ulaganja potrebnih za održavanje i rast poslovanja. Upravo iz FCF-a se isplaćuju dividende, otkupljuju akcije i vraćaju dugovi, pa se on smatra najboljom merom stvarne sposobnosti kompanije da stvara vrednost za vlasnike.',
+      'Slobodni novčani tok pokazuje koliko gotovine kompanija stvara posle ulaganja potrebnih za održavanje i rast poslovanja. Upravo iz FCF-a se isplaćuju dividende, otkupljuju akcije i vraćaju dugovi, pa pokazuje koliko kompanija može da vrati vlasnicima i poveriocima bez novog zaduživanja.',
       'Pri tumačenju FCF-a važno je razlikovati CapEx za održavanje od CapEx-a za rast. Kompanija koja privremeno ima nizak FCF zbog velikih ulaganja u nove kapacitete može biti u boljoj poziciji od kompanije sa visokim FCF-om koja ne ulaže dovoljno da bi sačuvala postojeću imovinu. Zato se FCF prati kroz više godina i poredi sa amortizacijom, koja je gruba procena troška održavanja.'
     ],
     formule: [

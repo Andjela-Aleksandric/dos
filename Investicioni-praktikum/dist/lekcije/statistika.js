@@ -418,7 +418,7 @@ Object.assign(dopuna, {
   },
   'termin-2': {
     teorija: [
-      'Teorija se povezuje sa praksom tako što se iste formule primenjuju na dve stvarne serije cena. Dnevni prinosi dobijaju se metodom pct_change, ukupni rast proizvodom faktora 1 + r, a pokretna volatilnost metodom rolling(k).std(). Ova tri koraka čine osnovu gotovo svake analize finansijskih serija.',
+      'Iste formule sada primenjujemo na dve stvarne serije cena. Dnevni prinosi dobijaju se metodom pct_change, ukupni rast proizvodom faktora 1 + r, a pokretna volatilnost metodom rolling(k).std().',
       'Pokretna volatilnost pokazuje da rizik nije konstantan, već se menja kroz vreme i grupiše u periode, što je pojava poznata kao grupisanje volatilnosti. Zbog toga procena rizika na osnovu cele istorije može biti potcenjena u burnim, a precenjena u mirnim periodima.'
     ],
     formule: [
@@ -638,7 +638,7 @@ Object.assign(koraci, {
       "U finansijama se nagib regresije prinosa akcije na prinos tržišta zove **beta (β)**, osetljivost akcije na tržište, a odsečak alfa (α), deo prinosa koji ne potiče od tržišta. Beta 1 znači da se akcija kreće kao tržište, β veće od 1 da pojačava kretanje tržišta i da je rizičnija, β između 0 i 1 da ga ublažava, a β oko 0 da ne zavisi od tržišta. Funkcija stats.linregress daje nagib, odsečak, korelaciju i p-vrednost za H₀ da je nagib 0.",
       "NVIDIA na S&P 500 daje **β oko 1.75**, α oko 0.19% dnevno, r oko 0.64 i p-vrednost praktično nula. Kad S&P 500 poraste 1%, NVIDIA u proseku poraste oko 1.75%, a kad padne 1%, u proseku padne oko 1.75%.",
       "Koliko je model dobar kažu **tri mere greške**. MAE je prosek apsolutnih grešaka, prosečna veličina promašaja u procentnim poenima. RMSE je koren proseka kvadrata grešaka i jače kažnjava velike greške, a uvek je veći ili jednak od MAE, jer jedna greška od 10 vredi kao sto grešaka od 1. R² = 1 − Σe² / Σ(y − ȳ)² poredi greške modela sa greškama najjednostavnijeg modela, koji svaki dan predviđa prosek. R² = 1 je savršen model, a R² = 0 znači da nije bolji od proseka. Kod jedne nezavisne promenljive R² je kvadrat korelacije.",
-      "MAE za NVIDIA je oko 1.6 procentnih poena, RMSE je veći od MAE zbog dana sa velikim greškama, kao što je objava rezultata, a **R² je oko 0.4**, što znači da tržište objašnjava oko 40% dnevnog kretanja NVIDIA, a ostalo su vesti o samoj kompaniji. Bitcoin ima β oko 0.8, ali R² samo oko 5%, pa veza postoji, ali tržište objašnjava vrlo mali deo njegovog kretanja. To je primer kada beta i R² pričaju različite priče. Evro praktično ne zavisi od berze."
+      "MAE za NVIDIA je oko 1.6 procentnih poena, RMSE je veći od MAE zbog dana sa velikim greškama, kao što je objava rezultata, a **R² je oko 0.4**, što znači da tržište objašnjava oko 40% dnevnog kretanja NVIDIA, a ostalo su vesti o samoj kompaniji. Bitcoin ima β oko 0.8, ali R² samo oko 5%, pa veza postoji, ali tržište objašnjava vrlo mali deo njegovog kretanja. Zato sama beta nije dovoljna, jer tek R² pokazuje koliki deo kretanja ta veza objašnjava. Evro praktično ne zavisi od berze."
     ],
     formulas: [
       ['Regresiona prava', 'ŷ = a + b · x', 'b je beta, a je alfa'],

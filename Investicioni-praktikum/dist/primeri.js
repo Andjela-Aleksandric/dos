@@ -357,7 +357,7 @@ const primeri = {
         stubici('Šarpov racio pre i posle optimizacije', [['12 i 26, trening', 0.87, '0.87', 'siva'], ['8 i 40, trening', 0.99, '0.99'], ['12 i 26, test', 0.37, '0.37', 'siva'], ['8 i 40, test', 0.27, '0.27', 'crvena']])],
       ['Odluka', 'Optimizacija je popravila prošlost, a ne i nove podatke, pa zadržavamo 12 i 26.']
     ],
-    zakljucak: 'Poenta optimizacije nije najveći broj na treningu, nego izbor koji i dalje radi na podacima koje nije video.'
+    zakljucak: 'Cilj optimizacije nije najveći broj na treningu, nego izbor koji i dalje radi na podacima koje nije video.'
   },
   'p12-s5': {
     uvod: 'Poredimo četiri strategije na testu po dva merila, koliko zarađuju i koliko najviše padaju.',

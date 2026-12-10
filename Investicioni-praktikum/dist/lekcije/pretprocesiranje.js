@@ -326,7 +326,7 @@ Object.assign(dopuna, {
   'termin-3': {
     teorija: [
       'Ceo postupak pripreme sprovodi se na jednoj seriji. Najpre se popunjavaju praznine, zatim se serija hronološki deli na trening i test, i na kraju se transformacije uče na treningu i primenjuju na test. U pandas biblioteci to odgovara metodama ffill ili interpolate, zatim podeli po indeksu i na kraju ručnom računanju parametara na trening delu.',
-      'Važno je da se redosled koraka poštuje, jer zamena redosleda, na primer skaliranje pre podele, unosi curenje podataka koje se kasnije teško otkriva.'
+      'Redosled koraka nemojte menjati, jer na primer skaliranje pre podele unosi curenje podataka koje se kasnije teško otkriva.'
     ],
     formule: [
       ['Hronološka podela', 'trening = {t ≤ T}, test = {t > T}'],
@@ -682,7 +682,7 @@ stepWidgets.pcaOhlcv = {
     },
     'p3-redosled': {
       theory: [
-        '**Redosled koraka je deo metode**. Svaki korak postavlja pitanje na koje odgovara, a svaki ima svoje alate u pandas-u i sklearn-u. Svi koraci koji uče parametre iz podataka, kao što su skaliranje, popunjavanje medijanom i PCA, ispravno rade samo kada se parametri uče na trening skupu.',
+        '**Redosled koraka je deo metode**. Svaki korak rešava svoj problem i oslanja se na prethodni, a za svaki postoje alati u pandas-u i sklearn-u. Svi koraci koji uče parametre iz podataka, kao što su skaliranje, popunjavanje medijanom i PCA, ispravno rade samo kada se parametri uče na trening skupu.',
         'Prvo se proveravaju **tipovi i kodiranje kategorija**. Zatim se utvrđuje zašto vrednosti nedostaju (MCAR, MAR ili MNAR) i bira se način popunjavanja koji ne koristi budućnost. Ekstremne vrednosti se prvo proveravaju u izvoru, jer mogu biti greška ili stvaran događaj. Tek zatim dolazi skaliranje, pa agregacija i na kraju redukcija dimenzionalnosti, kada se pogleda da li neke kolone ponavljaju istu informaciju.'
       ],
       table: {
@@ -762,7 +762,7 @@ stepWidgets.pcaOhlcv = {
       '**Otporni z-skor** računa se kao (x − medijana) / (1.4826 · MAD). Faktor 1.4826 čini da 1.4826 · MAD za normalnu raspodelu bude uporediv sa standardnom devijacijom, a isto je i 0.6745 · (x − medijana) / MAD, jer je 1 / 1.4826 ≈ 0.6745. Kao prag se koristi 3, a često i 3.5. Medijana i MAD ne reaguju na ekstremne vrednosti.',
       'Tri metode proveravamo na dnevnim prinosima S&P 500. Obična standardna devijacija je oko 1.12%, a **otporna (1.4826 · MAD) samo oko 0.70%**. Ekstremni dani povećali su standardnu devijaciju, pa su proširili granicu |z| > 3 i delimično sakrili sami sebe, a to je maskiranje. Zato obični z-skor označi oko 36 dana, otporni z-skor oko 137, a IQR pravilo oko 173. Na SPY od 2016. do novembra 2024. (2242 dana) dobija se isti obrazac, 32, 129 i 160 dana, uz običnu devijaciju 1.13% i otpornu 0.70%.',
       '**Winsorizacija** za 1. i 99. percentil svaku vrednost ispod 1. percentila postavlja na 1. percentil, a svaku iznad 99. na 99. percentil. U pandas-u to radi clip(lower, upper). Za dnevne prinose Bitcoina granice su −10.2% i 10.7%, najgori dan se spušta sa −37.2% na −10.2%, najbolji sa 25.2% na 10.7%, standardna devijacija sa 3.64% na 3.35%, a spljoštenost sa oko 7.6 na oko 1.9. Na SPY granice su −3.28% i 2.66%, najgori dan se spušta sa −10.94% na −3.28%, standardna devijacija sa 1.13% na 0.98%, a spljoštenost sa 13.4 na 1.7.',
-      'Podaci posle winsorizacije postaju lepši za model, ali **gubi se informacija o najvećim gubicima**. Winsorizacija se koristi kada model treba da nauči tipično ponašanje i ekstremi mu smetaju. Za merenje rizika (VaR, najveći pad) ekstremne dane ne diramo.'
+      'Podaci posle winsorizacije postaju pogodniji za model, ali **gubi se informacija o najvećim gubicima**. Winsorizacija se koristi kada model treba da nauči tipično ponašanje i ekstremi mu smetaju. Za merenje rizika (VaR, najveći pad) ekstremne dane ne diramo.'
     ]);
     dodaj('p3-outlieri', 'guided', [
       ['Primenite tri metode na SPY.', 'Na celom periodu običan z-skor označi 32 dana, otporni 129, a IQR pravilo 160, od 2242 dana. Otporna standardna devijacija 0.70% manja je od obične 1.13%.'],

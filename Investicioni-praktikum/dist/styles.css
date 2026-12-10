@@ -209,9 +209,9 @@ mark{color:inherit;background:none}
 .formula-controls{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;max-width:38rem}
 .formula-controls input{grid-column:1/-1;margin:0;min-height:28px}
 .formula-controls span{font-weight:750;font-variant-numeric:tabular-nums}
-.paper-expression,.paper-line{font:italic 600 clamp(1.22rem,2.5vw,1.98rem)/1.42 'Segoe Print','Bradley Hand',var(--serif)}
+.paper-expression,.paper-line{font:italic 600 clamp(1.22rem,2.5vw,1.98rem)/1.42 var(--sans)}
 .paper-line{margin:17px 0;padding:9px 15px;overflow-wrap:anywhere}
-.paper-calculator output{display:block;font:italic 700 clamp(1.18rem,2.5vw,1.55rem)/1.42 'Segoe Print','Bradley Hand',var(--serif);margin:3px 0 7px}
+.paper-calculator output{display:block;font:italic 700 clamp(1.18rem,2.5vw,1.55rem)/1.42 var(--sans);margin:3px 0 7px}
 .paper-calculator p{margin:4px 0 12px}
 .paper-calculator label,.paper-calculator a{font-size:.91rem}
 .paper-calculator a{font-weight:720}
@@ -1050,3 +1050,7 @@ th.tx,td.tx{text-align:left;vertical-align:top}
 .pg-pusti{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .pg-pusti button{min-height:40px;padding:6px 16px;border-radius:8px;border:1px solid var(--linija);background:var(--povrsina);color:var(--tinta);font:600 .9rem var(--sans);cursor:pointer;transition:transform .18s,border-color .18s}
 .pg-pusti button:hover{transform:translateY(-2px);border-color:var(--zelena-2)}
+
+/* formule: reči i skraćenice u istom matematičkom kurzivu kao promenljive */
+.katex .text,.katex .text .mord,.katex .mathrm,.katex .mop:not(.op-symbol),.katex .mathsf,.katex .textsf{font-family:KaTeX_Main,serif;font-style:italic}
+.pg-formula-expression,.formula{font-style:italic}

@@ -24,7 +24,7 @@ Object.assign(koraci, {
       'Ostavite seriju sa semenom 3 i u prikazu Presek kraćeg i dužeg MA zapišite broj preseka naviše i naniže za MA(5) i MA(20), a zatim povećajte kraći MA na 10 i duži na 40 i uporedite ukupan broj preseka. Potom prebacite indikator na Stohastički oscilator %K / %D (periodi 14 i 3, seme 3) i zapišite broj barova iznad 80, broj barova ispod 20 i ukupan broj signala.'
     ],
     practice: [
-      'Oscilatori poput Stochastic-a i RSI-ja **pouzdaniji su u bočnom tržištu**, dok indikatori trenda poput preseka MA bolje rade u izraženom trendu. Uobičajena praksa je upotreba filtera režima, tako da se oscilatorski BUY signal prihvata samo kada cena potvrđuje uzlazni dugoročni trend, na primer iznad MA(200).'
+      'Oscilatori poput Stochastic-a i RSI-ja **pouzdaniji su u bočnom tržištu**, dok indikatori trenda poput preseka MA bolje rade u izraženom trendu. Zato se često dodaje filter režima, pa se BUY signal oscilatora prihvata samo kada cena potvrđuje uzlazni dugoročni trend, na primer iznad MA(200).'
     ]
   }
 });
@@ -121,7 +121,7 @@ Object.assign(dopuna, {
   },
   '2-2/c2': {
     teorija: [
-      'Indeks relativne snage (eng. Relative Strength Index, RSI) poredi izglađene dobitke i apsolutne gubitke, uz period koji određuje koliko brzo reaguje i izražava ih na skali od 0 do 100. Vrednost blizu 100 znači da su u posmatranom periodu preovladavali dobici, a vrednost blizu 0 da su preovladavali gubici. Uobičajeni pragovi 70 i 30 označavaju preterani rast i preterani pad, ali u jakom trendu RSI može dugo ostati u tim zonama.',
+      'Indeks relativne snage (eng. Relative Strength Index, RSI) poredi izglađene dobitke i gubitke i njihov odnos izražava na skali od 0 do 100, a izabrani period određuje koliko brzo reaguje. Vrednost blizu 100 znači da su u posmatranom periodu preovladavali dobici, a vrednost blizu 0 da su preovladavali gubici. Uobičajeni pragovi 70 i 30 označavaju preterani rast i preterani pad, ali u jakom trendu RSI može dugo ostati u tim zonama.',
       'Divergencija nastaje kada cena napravi novi vrh, a RSI ne napravi novi vrh, ili obrnuto na dnu. Ona pokazuje da se novi ekstrem cene ostvaruje uz slabiji momentum, pa upozorava na mogući preokret. Divergencija nije signal za ulaz sama po sebi, već informacija koju treba potvrditi ponašanjem cene.'
     ],
     formule: [
@@ -231,7 +231,7 @@ Object.assign(dopuna, {
   '2-5/c2': {
     teorija: [
       'Tokom promene smera trenda indikatori iz različitih grupa reaguju u različitom trenutku. Oscilatori kao što su RSI i Stochastic po pravilu reaguju najranije, jer mere momentum, pa često pokazuju divergenciju pre nego što se cena okrene. Indikatori zasnovani na prosecima, kao što su MACD i preseci proseka, reaguju kasnije, ali uz manje lažnih signala.',
-      'Zbog toga se u praksi indikatori ne koriste pojedinačno, već kao niz upozorenja i potvrda. Rani indikator upozorava da trend slabi, cena potvrđuje promenu probojem nivoa, a spori indikator potvrđuje novi trend. Važno je izbeći da više indikatora iste vrste, na primer RSI i Stochastic, smatrate nezavisnim potvrdama, jer mere gotovo istu stvar.'
+      'Zbog toga indikatore ima smisla čitati kao niz upozorenja i potvrda, a ne pojedinačno. Rani indikator upozorava da trend slabi, cena potvrđuje promenu probojem nivoa, a spori indikator potvrđuje novi trend. Važno je izbeći da više indikatora iste vrste, na primer RSI i Stochastic, smatrate nezavisnim potvrdama, jer mere gotovo istu stvar.'
     ],
     formule: [
       ['Uobičajen redosled reakcije', 'oscilator → cena → MACD → presek proseka'],
@@ -340,7 +340,7 @@ Object.assign(appliedNotes, {
     'ATR je izglađeni prosek pravih raspona. Prvi ATR(n) je običan prosek prvih n vrednosti, na primer za pravi raspon 4, 6 i 5 ATR(3) je 5. Posle toga se koristi isto izglađivanje kao kod RSI, ATR danas = (ATR juče · (n − 1) + pravi raspon danas)/n. ATR je u jedinicama cene, pa se za poređenje različitih instrumenata deli cenom.'
   ]);
   pre('2-5/c2', [
-    'Pre nego što dodate novi indikator, postavite tri pitanja. Na koje pitanje odgovara, trend, momentum, volatilnost ili obim. Da li je to pitanje već pokriveno indikatorom koji koristite. Da li ste proverili osetljivost na period, na primer da rezultat ne propadne kada se 14 promeni na 13 ili 15. Pet indikatora iz iste porodice daju jedan odgovor pet puta.'
+    'Pre nego što dodate novi indikator, proverite tri stvari. Prva je da li govori o trendu, momentumu, volatilnosti ili obimu, druga da li to isto već dobijate od indikatora koji koristite, a treća da li rezultat opstaje kada period promenite, na primer sa 14 na 13 ili 15. Pet indikatora iz iste porodice daju jedan odgovor pet puta.'
   ]);
   if (koraci['p8-oscilatori']) koraci['p8-oscilatori'].theory = [
     '**Presek je događaj, a ne stanje**. Stanje glasi MA1 > MA2 i traje mnogo dana. Događaj glasi da je juče važilo MA1 ≤ MA2, a danas MA1 > MA2, i javlja se jednom. Primer sa SMA(2) i SMA(3). Ako je juče SMA(2) bio 12.0 a SMA(3) 12.3, a danas je 12.6 prema 12.4, presek naviše je upravo nastao.',
