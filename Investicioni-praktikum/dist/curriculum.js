@@ -187,6 +187,14 @@ function renderSveska(number) {
     <a class="secondary" href="sveske/${fajl}" download>Preuzmi svesku</a></p></div>`;
 }
 
+function renderSveskaStrategije() {
+  const fajl = 'DOS_strategije.ipynb';
+  return `<div class="sveska"><h3>Sveska sa sve četiri strategije</h3>
+    <p>Sveska ima ceo kod za svaku strategiju, sa idejom, pravilom, grafikonom signala i rezultatom, a zatim mape optimizacije i provere na testu. Sve ćelije su popunjene i rezultati su već prikazani.</p>
+    <p class="sveska-dugmad"><a class="cta" href="https://colab.research.google.com/github/Andjela-Aleksandric/dos/blob/main/Investicioni-praktikum/dist/sveske/${fajl}" target="_blank" rel="noopener">Otvori u Colab-u</a>
+    <a class="secondary" href="sveske/${fajl}" download>Preuzmi svesku</a></p></div>`;
+}
+
 function bindPythonPractice(number) {
   return bindPythonLab(number);
 }

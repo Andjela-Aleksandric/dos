@@ -148,7 +148,7 @@ Object.assign(koraci, {
       ['Zapišite parametre.', 'Brzi 20 i spori 100 su početni parametri, a druge vrednosti isprobavamo tek u poglavlju o optimizaciji.']
     ],
     experiment: [
-      'Pomerajte Dan t unapred i pratite kada se brzi prosek (plava) seče sa sporim (narandžasta). Zapišite dan svakog preseka i proverite da li se pozicija menja tek sledećeg dana. Zatim smanjite brzi prosek na 5 i izbrojte koliko se kupovina dobija.'
+      'Pomerajte Dan t unapred i pratite kada se brzi prosek (plava) seče sa sporim (narandžasta). Kod svakog preseka proverite da li se pozicija menja tek sledećeg dana. Zatim smanjite brzi prosek na 5 i uporedite broj kupovina.'
     ],
     practice: [
       "Kratak brzi prosek (5) seče se često, pa **trošak raste**. Pokretni prosek sme da se računa nad celim nizom pre podele na trening i test, jer u svakom danu koristi samo prošlost, ali parametri ne smeju da se biraju gledajući test.",
@@ -188,7 +188,7 @@ Object.assign(koraci, {
       ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Isto kao kod preseka proseka.']
     ],
     experiment: [
-      'Pomerajte Dan t i pratite srednji panel. Zatim podignite donji prag sa 30 na 40 i izbrojte koliko se kupovina dobija.'
+      'Pomerajte Dan t i pratite srednji panel. Zatim podignite donji prag sa 30 na 40 i uporedite broj kupovina.'
     ],
     practice: [
       "Na stvarnim podacima od 2016. do novembra 2024. strategija ima **svega 9 trgovina i 8 je dobitnih**. Prosečna trgovina donosi 6.4% i traje oko 85 dana, a najduža 179 dana.",
@@ -299,7 +299,7 @@ Object.assign(koraci, {
       ['Izbor parametara', 'θ* = argmax Ŝ(θ; trening)']
     ],
     experiment: [
-      "U prvoj simulaciji izaberite strategiju i prikaz Šarp na treningu, zatim nađite polje sa žutim okvirom i pogledajte njegove susede. Zapišite kombinaciju iz sredine platoa pre nego što otvorite test.",
+      "U prvoj simulaciji izaberite strategiju i prikaz Šarp na treningu, zatim nađite polje sa žutim okvirom i pogledajte njegove susede. Izaberite kombinaciju iz sredine platoa pre nego što otvorite test.",
       "Druga simulacija pokazuje kako genetski algoritam dolazi do izbora kroz generacije na simuliranoj seriji. Promenite seme i proverite da li bira iste parametre."
     ]
   },
@@ -572,6 +572,68 @@ const serSe = id => ({
   })
 });
 ['s1', 's2', 's3', 's4'].forEach(id => { stepWidgets['pocetnaStvarno_' + id] = serSe(id); });
+
+/* ===== Četiri strategije na jednom mestu, struktura i signali na stvarnom SPY ===== */
+const pregledDef = {
+  s1: {ime: 'Presek pokretnih proseka', s: {b: 20, s: 100},
+    ideja: 'Pratimo trend, pa držimo SPY dok su skorašnje cene u proseku više od dugoročnih.',
+    tok: ['Prosek 20 i 100 dana', 'Brzi pređe iznad sporog', 'Brzi padne ispod sporog', 'Dužine dva proseka']},
+  s2: {ime: 'RSI', s: {lo: 30, hi: 70},
+    ideja: 'Računamo na oporavak, pa kupujemo posle niza padova i prodajemo posle niza rastova.',
+    tok: ['RSI(14)', 'RSI padne ispod 30', 'RSI pređe 70', 'Donji i gornji prag']},
+  s3: {ime: 'MACD', s: {b: 12, s: 26},
+    ideja: 'Pratimo zamah, pa držimo SPY dok se rast ubrzava.',
+    tok: ['MACD i signalna linija', 'MACD pređe iznad linije', 'MACD padne ispod linije', 'Dužine dva proseka']},
+  s4: {ime: 'Bolindžerove trake', s: {n: 20, k: 2},
+    ideja: 'Računamo na povratak ka proseku, pa kupujemo kada je cena neuobičajeno niska.',
+    tok: ['Prosek 20 dana i trake', 'Cena ispod donje trake', 'Cena iznad srednje linije', 'Dužina i širina']}
+};
+const pregledTok = tok => `<ol class="tok4">${['Indikator', 'Kupovina', 'Prodaja', 'Parametri'].map((n, i) => `<li><span>${n}</span>${esc(tok[i])}</li>`).join('')}</ol>`;
+Object.keys(pregledDef).forEach((id, redni) => {
+  const p = pregledDef[id];
+  stepWidgets['pregled_' + id] = {
+    render: key => pgShell(key, `${redni + 1}. ${p.ime}`, 'SPY, 2022. i 2023.', [],
+      `<p>${esc(p.ideja)}</p>${pregledTok(p.tok)}<canvas class="ta-canvas" data-c aria-label="${esc(p.ime)}, cena, indikator, kupovine i prodaje"></canvas>
+       ${pgLegend([['Kupovina', pgPalette.a], ['Prodaja', pgPalette.b]])}<p class="ta-feedback" data-f></p>`),
+    bind: key => pgWire(key, root => {
+      const D = window.ohlcvSpy;
+      if (!D) { root.querySelector('[data-f]').textContent = 'Podaci nisu učitani.'; return; }
+      const c = D.c, def = pocDef[id], {sig, ind} = def.racun(c, p.s);
+      const od = D.d.findIndex(d => d >= 20220101), kraj = D.d.findIndex(d => d > 20231231), n = kraj - od;
+      const cut = a => a.slice(od, kraj);
+      const paneli = def.paneli(c, p.s, id, ind, cut);
+      const znaci = [];
+      for (let i = od; i < kraj; i++) {
+        if (sig[i] && !sig[i - 1]) znaci.push({i: i - od, y: c[i], type: 'up', color: pgPalette.a});
+        if (!sig[i] && sig[i - 1]) znaci.push({i: i - od, y: c[i], type: 'down', color: pgPalette.b});
+      }
+      paneli[0].markers = znaci;
+      const datum = i => { const d = String(D.d[od + i]); return d.slice(4, 6) + '.' + d.slice(0, 4); };
+      pgChart(root.querySelector('[data-c]'), {height: paneli.length > 1 ? 380 : 280, n, panels: paneli, xTick: datum});
+      const kup = znaci.filter(z => z.type === 'up').length;
+      root.querySelector('[data-f]').textContent = `U ove dve godine broj kupovina je ${kup}, a broj prodaja ${znaci.length - kup}.${sig[od - 1] ? ' Na početku perioda pozicija je već bila otvorena.' : ''}`;
+    })
+  };
+});
+
+Object.assign(koraci, {
+  'p12-pregled': {
+    theory: [
+      "Sve četiri strategije imaju **istu građu**, a to su indikator, uslov za kupovinu, uslov za prodaju i dva parametra. Razlikuju se po ideji, odnosno po tome šta očekuju od cene posle signala.",
+      "**Presek proseka i MACD prate kretanje**, jer kupuju kada rast već počne. **RSI i Bolindžerove trake kupuju pad**, jer računaju da će se cena vratiti naviše."
+    ],
+    table: {
+      headers: ['Strategija', 'Ideja', 'Dobra kada', 'Slaba kada'],
+      rows: [
+        ['Presek proseka', 'praćenje trenda', 'trend traje mesecima', 'cena ide bočno'],
+        ['RSI', 'povratak posle pada', 'cena osciluje', 'pad dugo traje'],
+        ['MACD', 'praćenje zamaha', 'kretanja su jasna i traju nedeljama', 'linije se stalno seku'],
+        ['Bolindžerove trake', 'povratak ka proseku', 'cena osciluje oko proseka', 'cena naglo propada']
+      ]
+    }
+  }
+});
+Object.assign(raspored, {'p12-pregled': [['Šta im je zajedničko', 'p0'], ['Po čemu se razlikuju', 'p1', 'o0']]});
 
 Object.assign(raspored, {
   'p12-tok': [
