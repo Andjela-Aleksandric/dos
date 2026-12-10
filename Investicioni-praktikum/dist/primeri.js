@@ -352,17 +352,17 @@ const primeri = {
     zakljucak: 'Agregacija i redukcija dimenzionalnosti ovde nisu potrebne, jer imamo jednu kolonu i dnevni nivo nam odgovara, ali redosled ostalih koraka ostaje isti i na velikoj tabeli.'
   },
   'p12-tok': {
-    uvod: 'Šest koraka pokazaćemo na jednom primeru, strategiji koja koristi MACD i signalnu liniju.',
+    uvod: 'Od ideje do odluke ide se u šest koraka, a uz svaki stoji primer strategije koja koristi MACD i signalnu liniju.',
     koraci: [
-      ['1. Pretpostavka', 'Kretanje cene koje jača ima izgleda da se još neko vreme nastavi. Ako je to tačno, ulaganje samo u periodima jačanja trebalo bi da da bolji odnos prinosa i rizika od stalnog držanja.'],
-      ['2. Pravilo', 'SPY se drži kada je MACD iznad signalne linije, a inače je novac u gotovini. Signal se računa na zatvaranju, a pozicija menja narednog dana.'],
-      ['3. Uslovi provere', 'Period za razvoj je od 2016. do 2021, test od 2022. do novembra 2024, a trošak 0.1% po promeni pozicije.'],
-      ['4. Početni test', 'Sa uobičajenim vrednostima 12 i 26 Šarpov racio iznosi 0.87 u periodu za razvoj i 0.37 na testu, dok Kupi i drži na testu ima 0.63.'],
-      ['5. Optimizacija', 'Od 42 isprobane kombinacije najbolja je u periodu za razvoj bila 8 i 40, sa Šarpovim raciom 0.99.'],
-      ['6. Provera i odluka', 'Ista kombinacija na testu daje 0.27, manje od početne. Zadržavaju se vrednosti 12 i 26.',
+      ['Pretpostavka', 'Recite jednom rečenicom zašto bi pravilo moglo da zaradi. Ovde pretpostavljamo da će se kretanje cene koje jača još neko vreme nastaviti.'],
+      ['Pravilo', 'Zapišite ga tako da nema mesta tumačenju. SPY držimo dok je MACD iznad signalne linije, a inače je novac u gotovini, pri čemu se pozicija menja dan posle signala.'],
+      ['Podaci i trošak', 'Pre prvog računa odvojite periode i odredite trošak. Strategiju razvijamo na podacima od 2016. do 2021, proveravamo je na periodu od 2022. do novembra 2024, a svaka promena pozicije košta 0.1%.'],
+      ['Početni test', 'Pokrenite pravilo sa uobičajenim vrednostima. Sa 12 i 26 Šarpov racio je 0.87 u periodu za razvoj i 0.37 na testu, dok Kupi i drži na testu ima 0.63.'],
+      ['Optimizacija', 'Druge vrednosti isprobajte samo na periodu za razvoj. Od 42 kombinacije najbolja je 8 i 40, sa Šarpovim raciom 0.99.'],
+      ['Provera i odluka', 'Izabrane vrednosti proverite na podacima koje niste gledali. Par 8 i 40 na testu daje 0.27, manje od početnog, pa ostajemo pri 12 i 26.',
         stubici('Šarpov racio pre i posle optimizacije', [['12 i 26, razvoj', 0.87, '0.87', 'siva'], ['8 i 40, razvoj', 0.99, '0.99'], ['12 i 26, test', 0.37, '0.37', 'siva'], ['8 i 40, test', 0.27, '0.27', 'crvena']])]
     ],
-    zakljucak: 'Optimizacija je popravila rezultat na starim podacima, ali ne i na novim. Uz to, ni početna strategija na testu nije bila bolja od kupovine i držanja, i to je nalaz koji treba otvoreno navesti.'
+    zakljucak: 'Optimizacija je popravila rezultat na starim podacima, ali ne i na novim. Ni početna strategija na testu nije bila bolja od kupovine i držanja, i to treba otvoreno reći.'
   },
   'p12-s5': {
     uvod: 'Četiri strategije porede se na test periodu po dva merila, godišnjem prinosu i najvećem padu.',

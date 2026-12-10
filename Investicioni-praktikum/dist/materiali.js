@@ -182,7 +182,7 @@ function renderLessonFormula(section,key) {
   };
   const [lesson,chapter]=section.split('/c');
   const line=notes[lesson]?.[Number(chapter)-1];
-  return line?`<p class="paper-line"><mark>${line}</mark></p>`:'';
+  return line?`<div class="paper-line">${formulaTeks(line)}</div>`:'';
 }
 
 function renderMaterialHub() {
@@ -208,7 +208,7 @@ function renderFormulaCalculator(key,id) {
   const inputId=id+'-input';
   return `<section class="paper-calculator jump-target" id="${id}" data-calculator="${key}" tabindex="-1">
     <h3>Formula · ${f.name}</h3>
-    <p class="paper-expression"><mark>${f.expression}</mark></p>
+    <div class="paper-expression">${formulaTeks(f.expression)}</div>
     <p>${f.fixed}</p>
     <div class="formula-controls">
       <label for="${inputId}">${f.label}</label><span data-formula-value aria-hidden="true">${num(f.initial)}</span>

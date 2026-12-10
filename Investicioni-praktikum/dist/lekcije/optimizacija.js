@@ -119,164 +119,78 @@ Object.assign(koraci, {
       "Potpuno zapisana strategija ima pet delova. To su tržište na kome se primenjuje, uslov za ulaz, uslov za izlaz, brojevi koje je autor sam izabrao i koji se nazivaju **parametri**, i **trošak** svake promene pozicije.",
       "Većina tehničkih pravila polazi od jedne od dve pretpostavke. **Praćenje trenda** pretpostavlja da će se započeto kretanje cene još neko vreme nastaviti, pa se kupuje pošto je rast već počeo. **Povratak ka proseku** pretpostavlja da je veliko udaljavanje cene od uobičajenog nivoa privremeno, pa se kupuje posle pada. Pre izbora indikatora treba reći koju od te dve tvrdnje proveravate.",
       "Prema **hipotezi o efikasnom tržištu**, u njenom slabom obliku, podaci o prošlim cenama već su ugrađeni u sadašnju cenu, pa pravilo zasnovano samo na njima ne bi trebalo da donosi prinos veći od onoga koji odgovara preuzetom riziku. Istraživanja nisu saglasna. Jedna nalaze da jednostavna pravila imaju izvesnu moć predviđanja, a druga da ta prednost nestaje kada se uzme u obzir koliko je pravila isprobano. Zato se nijedna strategija ne prihvata bez provere.",
-      "U ovoj lekciji sve strategije proveravaju se na **dnevnim cenama fonda SPY**, koji prati indeks S&P 500. Period od 2016. do 2021. služi za razvoj i izbor parametara, a period od 2022. do novembra 2024. za nezavisnu proveru. Svaka promena pozicije košta 0.1%, a signal izračunat na zatvaranju dana t izvršava se narednog dana, jer se u trenutku zatvaranja po toj ceni više ne može trgovati.",
-      "Najpre jednom rečenicom recite zašto mislite da pravilo može da zaradi, na primer da se posle naglog pada cena često delimično oporavi.",
-      "Zatim to pretvorite u pravilo koje nema mesta tumačenju, tako da se tačno zna kada kupujete, kada prodajete i koliko ulažete.",
-      "Pre nego što išta izračunate, izaberite tržište, odvojite period na kome ćete raditi od perioda za proveru i odredite trošak trgovine.",
-      "Pokrenite pravilo sa uobičajenim vrednostima parametara i uporedite ga sa običnom kupovinom i držanjem.",
-      "Tek tada probajte druge vrednosti parametara, i to samo na periodu na kome razvijate strategiju.",
-      "Na kraju izabrane vrednosti proverite na podacima koje niste gledali. Ako se tu ne pokažu bolje od početnih, ostanite pri početnim."
+      "U ovoj lekciji sve strategije proveravaju se na **dnevnim cenama fonda SPY**, koji prati indeks S&P 500. Period od 2016. do 2021. služi za razvoj i izbor parametara, a period od 2022. do novembra 2024. za nezavisnu proveru. Svaka promena pozicije košta 0.1%, a signal izračunat na zatvaranju dana t izvršava se narednog dana, jer se u trenutku zatvaranja po toj ceni više ne može trgovati."
     ]
   },
   'p12-s2': {
     theory: [
-      "**Indeks relativne snage** (eng. Relative Strength Index, RSI) pokazuje koliki je udeo rasta u ukupnim promenama cene u poslednjem periodu. Kreće se od 0 do 100. Vrednost 50 znači da su prosečan rast i prosečan pad jednaki, vrednost blizu 0 da su gotovo sve promene bile naniže, a blizu 100 da su gotovo sve bile naviše.",
-      "Strategija polazi od **povratka ka proseku**. Posle niza izrazitih padova deo prodavaca je već prodao, pa se očekuje bar delimičan oporavak. To je pretpostavka koju proveravamo, a ne svojstvo tržišta.",
-      "Najpre se računa dnevna promena cene. Zatim se posebno prate rastovi i padovi i svaki od ta dva niza se izravnava, tako da nova vrednost dobija težinu 1/14, a prethodni prosek 13/14. Njihov količnik označava se sa RS.",
-      "Pravilo kupuje kada RSI padne ispod 30, a prodaje kada pređe 70. Dok je između ta dva praga, zadržava se prethodno stanje, pa strategija ima pamćenje, jer ista vrednost RSI može da znači i držanje i čekanje.",
-      "Vrednost 14 za dužinu i pragovi 30 i 70 uobičajeni su u literaturi i uzeti su unapred. Pri optimizaciji menjaju se samo pragovi. Viši donji prag daje češće ulaze, ali posle manjeg pada, a niži gornji prag ranije izlaze.",
-      "Pravilo je pogodnije za tržište koje se kreće u rasponu. U dugom padu RSI ostaje nizak nedeljama, pa se kupuje rano i pozicija se drži dok cena i dalje pada, jer nema zaštitnog izlaza."
+      "Posle niza jakih padova deo onih koji su želeli da prodaju to je već učinio, pa se očekuje bar delimičan oporavak. **RSI** meri koliko su u poslednjih 14 dana padovi nadjačali rastove. Strategija kupuje kada je ta prevaga velika, a prodaje kada prevagnu rastovi.",
+      "Za svaki dan izračunajte koliko se cena promenila u odnosu na prethodni dan.",
+      "Posebno uprosečite rastove i padove za 14 dana, pa iz njihovog količnika izračunajte RSI.",
+      "Kada RSI na zatvaranju padne ispod 30, narednog dana kupite SPY.",
+      "Držite sve dok RSI ne pređe 70, a zatim narednog dana prodajte."
     ],
-    table: {
-      headers: ['Deo strategije', 'Opis'],
-      rows: [
-        ['Indikator', 'RSI(14)'],
-        ['Ulaz', 'RSI < 30 na zatvaranju dana t, kupovina dana t + 1'],
-        ['Izlaz', 'RSI > 70 na zatvaranju dana t, prodaja dana t + 1'],
-        ['Pozicija', '1 (ulaganje u SPY) ili 0 (gotovina)'],
-        ['Početni parametri', '30 i 70'],
-        ['Opseg pri optimizaciji', 'donji prag od 20 do 40, gornji od 50 do 75, sa korakom 5']
-      ]
-    },
+    table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Dužina RSI", "14 dana", "ne menja se"], ["Donji prag za kupovinu", "30", "od 20 do 40, korak 5"], ["Gornji prag za prodaju", "70", "od 50 do 75, korak 5"]]},
     formulas: [
       ['Relativna snaga', 'RS = prosečan rast / prosečan pad', 'oba niza izravnata su sa α = 1/14'],
       ['RSI', 'RSI = 100 − 100 / (1 + RS)'],
       ['Ulaz i izlaz', 'ulaz kada RSI < 30,  izlaz kada RSI > 70']
     ],
-    exampleIntro: ["Postupak za RSI(14) sa pragovima 30 i 70."],
-    guided: [
-      ['Izračunajte dnevne promene.', 'Od svakog zatvaranja oduzmite prethodno.'],
-      ['Razdvojite rastove i padove.', 'Pad se upisuje kao pozitivan broj.'],
-      ['Izravnajte oba niza i izračunajte RSI.', 'Primenite formule iznad.'],
-      ['Odredite signal.', 'Ispod 30 signal postaje 1, iznad 70 postaje 0, a između zadržava prethodnu vrednost.'],
-      ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Trošak se plaća samo na dan kada se pozicija promeni.']
-    ],
-    experiment: ['Pustite simulaciju dan po dan i pratite kada RSI prelazi pragove. Zatim podignite donji prag sa 30 na 40 i uporedite broj kupovina i koliko dugo se pozicija drži.'],
-    practice: [
-      "Na stvarnim podacima od 2016. do novembra 2024. pravilo je napravilo **9 trgovina, od kojih je 8 bilo dobitno**. Prosečna trgovina donela je 6.4% i trajala oko 85 dana, a najduža 179 dana.",
-      "Visok udeo dobitnih trgovina ne znači da je rizik mali, jer je **najveći pad vrednosti uloga bio 28.4%**. Uz samo devet trgovina nijedan zaključak o uspešnosti pravila nije pouzdan."
-    ]
+    experiment: ["Pustite simulaciju dan po dan, a zatim podignite donji prag sa 30 na 40 i uporedite broj kupovina."],
+    practice: ["Na cenama SPY od 2016. do novembra 2024. bilo je 9 trgovina, od kojih 8 dobitnih, sa prosečnim prinosom od 6.4%. Najveći pad ipak je iznosio 28.4%, a devet trgovina premalo je za pouzdan zaključak."]
   },
   'p12-s3': {
     theory: [
-      "**MACD** (eng. Moving Average Convergence Divergence) meri razliku između kratkoročnog i dugoročnog proseka cene. Kada je razlika pozitivna, cene iz bliže prošlosti u proseku su više od onih iz dalje. **Signalna linija** je prosek same te razlike i služi da pokaže da li ona u poslednje vreme raste ili opada.",
-      "Strategija polazi od **praćenja trenda**. Pretpostavlja se da kretanje koje jača ima izgleda da se još neko vreme nastavi, pa se hartija drži dok traje to jačanje.",
-      "Koriste se **eksponencijalni pokretni proseci**, u kojima novije cene imaju veću težinu. Težina najnovije cene je α = 2/(n + 1), pa za 12 dana iznosi oko 0.15, a za 26 dana oko 0.07. Zbog toga kraći prosek brže prati promene.",
-      "Hartija se drži kada je MACD **iznad signalne linije**. Tada je razlika dva proseka veća nego što je u proseku bila prethodnih dana, što se tumači kao jačanje rasta ili slabljenje pada. Kada MACD siđe na signalnu liniju ili ispod nje, prelazi se u gotovinu. MACD može da bude iznad signalne linije i dok je negativan, dakle dok je kratkoročni prosek još ispod dugoročnog.",
-      "Parametri su dužine kratkog i dugog proseka, dok signalna linija ostaje 9 dana. Vrednosti 12, 26 i 9 uobičajene su u literaturi. Kraći proseci daju ranije, ali i češće signale.",
-      "Pravilo je pogodnije kada kretanja cene traju nedeljama. Kada se cena kreće u uskom rasponu, dve linije se često seku, pa nastaje mnogo kratkih trgovina od kojih svaka plaća trošak."
+      "Kretanje cene koje jača ima izgleda da se još neko vreme nastavi. **MACD** je razlika kratkog i dugog eksponencijalnog proseka, a **signalna linija** prosek te razlike. Dok je MACD iznad signalne linije, razlika je veća nego prethodnih dana, pa se SPY drži.",
+      "Izračunajte eksponencijalni prosek cene za 12 i za 26 dana.",
+      "Oduzmite dugi prosek od kratkog i tako dobijate MACD.",
+      "Nad dobijenim vrednostima izračunajte prosek od 9 dana, odnosno signalnu liniju.",
+      "Kada MACD pređe iznad signalne linije, narednog dana kupite SPY.",
+      "Kada siđe na nju ili ispod nje, narednog dana prodajte."
     ],
-    table: {
-      headers: ['Deo strategije', 'Opis'],
-      rows: [
-        ['Indikator', 'MACD = EMA(12) − EMA(26), signalna linija = EMA(9) od MACD'],
-        ['Ulaz', 'MACD > signalna linija na zatvaranju dana t, kupovina dana t + 1'],
-        ['Izlaz', 'MACD ≤ signalna linija, prodaja dana t + 1'],
-        ['Pozicija', '1 (ulaganje u SPY) ili 0 (gotovina)'],
-        ['Početni parametri', '12 i 26, signalna linija 9'],
-        ['Opseg pri optimizaciji', 'kratki od 6 do 16 sa korakom 2, dugi 20, 23, 26, 29, 32, 35 i 40']
-      ]
-    },
+    table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Kratki prosek", "12 dana", "od 6 do 16, korak 2"], ["Dugi prosek", "26 dana", "20, 23, 26, 29, 32, 35 i 40"], ["Signalna linija", "9 dana", "ne menja se"]]},
     formulas: [
       ['Eksponencijalni prosek', 'EMA_t = α · C_t + (1 − α) · EMA_{t−1}', 'α = 2/(n + 1)'],
       ['MACD i signalna linija', 'MACD = EMA₁₂(C) − EMA₂₆(C),  S = EMA₉(MACD)'],
       ['Signal', 'signal_t = 1 ako je MACD > S, inače 0']
     ],
-    exampleIntro: ["Postupak za MACD sa vrednostima 12, 26 i 9."],
-    guided: [
-      ['Izračunajte dva eksponencijalna proseka.', 'Jedan sa 12, a drugi sa 26 dana.'],
-      ['Izračunajte MACD i signalnu liniju.', 'Oduzmite dugi prosek od kratkog, pa nad razlikom izračunajte EMA sa 9 dana.'],
-      ['Odredite signal.', 'Signal je 1 kada je MACD iznad signalne linije.'],
-      ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Trošak se plaća samo na dan kada se pozicija promeni.']
-    ],
-    experiment: ['Pratite preseke MACD i signalne linije. Zatim smanjite kratki prosek na 6 i uporedite broj kupovina.'],
-    practice: [
-      "Na stvarnim podacima pravilo je napravilo **96 trgovina, od kojih je 47 bilo dobitno** (49%). Prosečna trgovina donela je 0.65% i trajala oko 12 dana, najbolja 11.2%, a najgora −5.3%. Najveći pad bio je 16.2%.",
-      "Ovo pravilo **trguje znatno češće od ostalih**, pa trošak od 0.2% za kupovinu i prodaju odnosi primetan deo zarade. To je jedan od razloga slabijeg rezultata na testu."
-    ]
+    experiment: ["Pratite preseke dve linije, a zatim smanjite kratki prosek na 6 i uporedite broj kupovina."],
+    practice: ["Na cenama SPY bilo je 96 trgovina, od kojih 47 dobitnih, sa prosečnim prinosom od 0.65% i najvećim padom od 16.2%. Zbog velikog broja trgovina trošak odnosi primetan deo zarade."]
   },
   'p12-s4': {
     theory: [
-      "**Bolindžerove trake** pokazuju koliko je današnja cena udaljena od skorašnjeg proseka, mereno skorašnjim kolebanjem. Srednja linija je prost prosek zatvaranja za n dana, a trake su od nje udaljene za k standardnih devijacija. Kada cena jače osciluje, trake se šire.",
-      "Strategija polazi od **povratka ka proseku**. Cena ispod donje trake neuobičajeno je niska u odnosu na prethodnih dvadesetak dana, pa se očekuje da se vrati prema sredini.",
-      "Računaju se prosek i standardna devijacija poslednjih n zatvaranja, uključujući i današnje. Zato nagli pad istovremeno spušta prosek i širi traku.",
-      "Kupuje se kada zatvaranje padne ispod donje trake, a prodaje kada se vrati iznad srednje linije. Gornja traka u ovoj strategiji nema ulogu.",
-      "Parametri su dužina prozora n i širina k. Uobičajene vrednosti su 20 i 2. Manje k daje češće signale, a duži prozor mirniju i sporiju srednju liniju. Cene ne prate normalnu raspodelu sa stalnim prosekom, pa se iz vrednosti k = 2 ne sme zaključiti da je izlazak van trake događaj sa poznatom malom verovatnoćom.",
-      "Pravilo je pogodnije kada cena osciluje oko proseka koji se sporo menja. U snažnom padu cena ostaje ispod trake i spušta se dalje, a nema zaštitnog naloga koji bi ograničio gubitak."
+      "Cena koja je mnogo niža od svog skorašnjeg proseka često mu se vrati. **Bolindžerove trake** određuju šta je „mnogo“ prema tome koliko je cena poslednjih dana kolebala. Kupuje se ispod donje trake, a prodaje kada se cena vrati iznad proseka.",
+      "Izračunajte prosek poslednjih 20 zatvaranja.",
+      "Izračunajte standardnu devijaciju istih 20 cena.",
+      "Od proseka oduzmite dve devijacije i tako dobijate donju traku.",
+      "Kada zatvaranje padne ispod donje trake, narednog dana kupite SPY.",
+      "Kada zatvaranje pređe prosek, narednog dana prodajte."
     ],
-    table: {
-      headers: ['Deo strategije', 'Opis'],
-      rows: [
-        ['Indikator', 'SMA(20) i donja traka SMA(20) − 2σ'],
-        ['Ulaz', 'C < donja traka na zatvaranju dana t, kupovina dana t + 1'],
-        ['Izlaz', 'C > SMA(20) na zatvaranju dana t, prodaja dana t + 1'],
-        ['Pozicija', '1 (ulaganje u SPY) ili 0 (gotovina)'],
-        ['Početni parametri', 'n = 20, k = 2'],
-        ['Opseg pri optimizaciji', 'n iz skupa 10, 15, 20, 25, 30, 40, 50 i k iz skupa 1, 1.5, 2, 2.5']
-      ]
-    },
+    table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Dužina proseka n", "20 dana", "10, 15, 20, 25, 30, 40 i 50"], ["Širina trake k", "2", "1, 1.5, 2 i 2.5"]]},
     formulas: [
       ['Donja traka', 'D = SMAₙ(C) − k · σₙ(C)'],
       ['Ulaz i izlaz', 'ulaz kada C < D,  izlaz kada C > SMAₙ(C)']
     ],
-    exampleIntro: ["Postupak za trake sa vrednostima 20 i 2."],
-    guided: [
-      ['Izračunajte prosek i standardnu devijaciju.', 'Nad poslednjih 20 zatvaranja.'],
-      ['Izračunajte donju traku.', 'Od proseka oduzmite dve standardne devijacije.'],
-      ['Odredite ulaz i izlaz.', 'Ulaz je ispod donje trake, a izlaz iznad srednje linije.'],
-      ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Trošak se plaća samo na dan kada se pozicija promeni.']
-    ],
-    experiment: ['Pratite kada cena prođe ispod donje trake. Zatim smanjite k na 1 i uporedite broj kupovina i dužinu držanja.'],
-    practice: [
-      "Na stvarnim podacima pravilo je napravilo **38 trgovina, od kojih su 32 bile dobitne** (84%). Prosečna trgovina donela je 0.97% i trajala oko 10 dana, najbolja 5.0%, a najgora −15.0%.",
-      "Mnogo malih dobitaka i nekoliko velikih gubitaka **čest su oblik rezultata** pravila koja kupuju posle pada. Zato je najveći pad 29.7%, iako je udeo dobitnih trgovina visok."
-    ]
+    experiment: ["Pratite kada cena prođe ispod donje trake, a zatim smanjite k na 1 i uporedite broj i dužinu trgovina."],
+    practice: ["Na cenama SPY bilo je 38 trgovina, od kojih 32 dobitne, sa prosečnim prinosom od 0.97%. Najgora je donela gubitak od 15.0%, pa je najveći pad 29.7% uprkos velikom udelu dobitnih."]
   },
   'p12-kombinacija': {
     theory: [
-      "Četvrta strategija spaja **dva tehnička indikatora i jednu statističku meru**, a svaka ima svoj zadatak. Prosek od 200 dana određuje smer dugoročnog kretanja, RSI(14) pokazuje da li je cena nedavno pala, a volatilnost koliko je tržište nemirno.",
-      "Ideja je da se kupuje **kratkotrajan pad u mirnom rastućem tržištu**. Time se povratak ka proseku koristi samo kada ga dugoročni trend podržava.",
-      "Volatilnost je standardna devijacija poslednjih 20 dnevnih prinosa pomnožena korenom iz 252, približnim brojem dana trgovanja u godini. Dnevno odstupanje od 1% odgovara godišnjoj volatilnosti od oko 16%.",
-      "Za ulaz moraju biti ispunjena sva tri uslova, dok je za izlaz dovoljan jedan. Prodaje se kada RSI pređe 65 ili volatilnost pređe 25%.",
-      "Pri optimizaciji menjaju se samo pragovi RSI za ulaz i izlaz. Dužina proseka, dužina RSI i granica volatilnosti takođe su izabrani brojevi, iako se ovde ne menjaju.",
-      "Trend se proverava samo na ulazu. Pozicija zato ostaje otvorena i kada cena padne ispod proseka od 200 dana, sve dok RSI ne pređe 65 ili volatilnost ne pređe 25%, pa u sporom i dugom padu gubitak može dugo da raste."
+      "Kupovina posle pada ima više smisla kada tržište dugoročno raste i kada je mirno. Zato **prosek od 200 dana** proverava trend, **RSI** da li je cena upravo pala, a **volatilnost** koliko je tržište nemirno. Svaki deo ima jedan zadatak.",
+      "Proverite da li je cena iznad proseka od 200 dana.",
+      "Proverite da li je RSI ispod 45.",
+      "Izračunajte volatilnost, odnosno standardnu devijaciju poslednjih 20 dnevnih prinosa preračunatu na godinu, i proverite da li je ispod 25%.",
+      "Ako su sva tri uslova ispunjena, narednog dana kupite SPY.",
+      "Prodajte narednog dana pošto RSI pređe 65 ili volatilnost pređe 25%."
     ],
-    table: {
-      headers: ['Deo strategije', 'Zadatak', 'Pravilo'],
-      rows: [
-        ['SMA(200)', 'smer trenda', 'za ulaz cena mora biti iznad proseka'],
-        ['RSI(14)', 'trenutak ulaza i izlaza', 'ulaz ispod 45, izlaz iznad 65'],
-        ['Volatilnost za 20 dana', 'zaštita u nemirnom periodu', 'ulaz samo ispod 25%, izlaz iznad 25%']
-      ]
-    },
+    table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Prosek za trend", "200 dana", "ne menja se"], ["Dužina RSI", "14 dana", "ne menja se"], ["RSI za ulaz", "45", "od 35 do 55, korak 5"], ["RSI za izlaz", "65", "od 55 do 75, korak 5"], ["Granica volatilnosti za 20 dana", "25%", "ne menja se"]]},
     formulas: [
       ['Volatilnost', 'σ = s₂₀(r) · √252', 's₂₀ je standardna devijacija poslednjih 20 dnevnih prinosa'],
       ['Ulaz', 'C > SMA₂₀₀  ∧  RSI < 45  ∧  σ < 25%'],
       ['Izlaz', 'RSI > 65  ∨  σ > 25%']
     ],
-    exampleIntro: ["Postupak za strategiju sa tri uslova."],
-    guided: [
-      ['Proverite trend.', 'Današnje zatvaranje mora biti iznad proseka od 200 dana.'],
-      ['Proverite da li je cena pala.', 'RSI(14) mora biti ispod 45.'],
-      ['Proverite da li je tržište mirno.', 'Volatilnost za 20 dana mora biti ispod 25%.'],
-      ['Držite do izlaza.', 'Prodaje se kada RSI pređe 65 ili volatilnost pređe 25%.'],
-      ['Pomerite poziciju za jedan dan i obračunajte trošak.', 'Trošak se plaća samo na dan kada se pozicija promeni.']
-    ],
-    experiment: ['Pomerajte izabrani dan i pročitajte ispod grafikona koji je uslov ispunjen. Zatim menjajte pragove RSI i uporedite broj kupovina.'],
-    practice: [
-      "Na stvarnim podacima od 2016. do novembra 2024. pravilo je napravilo **27 trgovina, od kojih su 24 bile dobitne** (89%). Prosečna trgovina donela je 3.0% i trajala oko 28 dana, najbolja 10.8%, a najgora −14.0%. Najveći pad bio je 18.1%, dok je za Kupi i drži iznosio 33.7%.",
-      "Pragovi 45, 65 i 25% izabrani su **među nekoliko varijanti na podacima do 2021**, pa je rezultat u tom periodu bolji nego što bi se unapred moglo očekivati. Šarpov racio pada sa 1.16 u periodu za razvoj na 0.50 na testu."
-    ]
+    experiment: ["Pomerajte izabrani dan i pročitajte ispod grafikona koji uslov nije ispunjen."],
+    practice: ["Od 2016. do novembra 2024. bilo je 27 trgovina, od kojih 24 dobitne, sa prosečnim prinosom od 3.0% i najvećim padom od 18.1%. Pragovi su birani na podacima do 2021, pa je Šarpov racio tada 1.16, a na testu 0.50."]
   },
   'p12-s5': {
     theory: [
@@ -652,43 +566,49 @@ Object.assign(koraci, {
       "**MACD prati trend**, jer kupuje pošto je rast već počeo. **RSI i Bolindžerove trake kupuju posle pada**, u očekivanju povratka ka proseku. **Četvrta strategija spaja oba pristupa**, jer kupuje posle pada, ali samo kada je dugoročni trend rastući, a tržište mirno."
     ],
     table: {
-      headers: ['Strategija', 'Pretpostavka', 'Pogoduje joj', 'Šteti joj'],
+      headers: ['Strategija', 'Pretpostavka', 'Kupuje kada', 'Prodaje kada'],
       rows: [
-        ['RSI', 'povratak posle pada', 'kretanje u rasponu', 'dug pad'],
-        ['MACD', 'nastavak trenda', 'kretanja koja traju nedeljama', 'česti preseci linija u mirnom tržištu'],
-        ['Bolindžerove trake', 'povratak ka proseku', 'oscilovanje oko stabilnog proseka', 'nagao i dubok pad'],
-        ['Trend, RSI i volatilnost', 'kratak pad u mirnom rastu', 'rast sa povremenim padovima', 'spor i dug pad posle ulaza']
+        ['RSI', 'povratak posle pada', 'RSI padne ispod 30', 'RSI pređe 70'],
+        ['MACD', 'nastavak trenda', 'MACD pređe iznad signalne linije', 'MACD siđe na nju ili ispod nje'],
+        ['Bolindžerove trake', 'povratak ka proseku', 'cena padne ispod donje trake', 'cena pređe prosek'],
+        ['Trend, RSI i volatilnost', 'kratak pad u mirnom rastu', 'ispunjena su sva tri uslova', 'RSI pređe 65 ili volatilnost 25%']
       ]
     }
   }
 });
 Object.assign(raspored, {'p12-pregled': [['Šta im je zajedničko', 'p0'], ['Po čemu se razlikuju', 'p1', 'o0']]});
 
-/* Sve četiri strategije izlažu se istim redom, da bi se mogle porediti deo po deo. */
-const redosledStrategije = [
-  ['Čemu služi', 'p0 p1'],
-  ['Kako se računa', 'p2', 'f0 f1'],
-  ['Pravilo trgovanja', 'p3', 'o0']
-];
+/* Sve četiri strategije izlažu se istim redom, od ideje do formula. */
 Object.assign(raspored, {
   'p12-tok': [
     ['Šta je strategija', 'p0 p1'],
     ['Od koje pretpostavke polazite', 'p2'],
     ['Zašto je provera neophodna', 'p3'],
-    ['Podaci i uslovi provere', 'p4'],
-    ['Kako se to radi, korak po korak', '#p5 p6 p7 p8 p9 p10']
+    ['Podaci i uslovi provere', 'p4']
   ],
-  'p12-s2': [...redosledStrategije,
-    ['Parametri', 'p4'], ['Kada radi, a kada ne', 'p5']
+  'p12-s2': [
+    ['Logika i ideja', 'p0'],
+    ['Parametri', 'o0'],
+    ['Koraci', '#p1 p2 p3 p4'],
+    ['Formule', 'f0 f1 f2']
   ],
-  'p12-s3': [['Čemu služi', 'p0 p1'], ['Kako se računa', 'p2', 'f0 f1'], ['Pravilo trgovanja', 'p3', 'f2', 'o0'],
-    ['Parametri', 'p4'], ['Kada radi, a kada ne', 'p5']
+  'p12-s3': [
+    ['Logika i ideja', 'p0'],
+    ['Parametri', 'o0'],
+    ['Koraci', '#p1 p2 p3 p4 p5'],
+    ['Formule', 'f0 f1 f2']
   ],
-  'p12-s4': [...redosledStrategije,
-    ['Parametri', 'p4'], ['Kada radi, a kada ne', 'p5']
+  'p12-s4': [
+    ['Logika i ideja', 'p0'],
+    ['Parametri', 'o0'],
+    ['Koraci', '#p1 p2 p3 p4 p5'],
+    ['Formule', 'f0 f1']
   ],
-  'p12-kombinacija': [['Čemu služi', 'p0 p1'], ['Kako se računa', 'p2', 'f0'], ['Pravilo trgovanja', 'p3', 'f1 f2', 'o0'],
-    ['Parametri', 'p4'], ['Kada radi, a kada ne', 'p5']
+  'p12-kombinacija': [
+    ['Logika i ideja', 'p0'],
+    ['Parametri', 'o0'],
+    ['Koraci', '#p1 p2 p3 p4 p5'],
+    ['Formule', 'f0 f1 f2']
   ],
   'p12-s5': [['Kako se porede strategije', 'p0'], ['Šta pokazuje svako merilo', 'p1'], ['Rezultati sa početnim parametrima', 'o0', 'p2']],
   'op-trazenje': [
