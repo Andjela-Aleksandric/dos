@@ -47,7 +47,7 @@ const course = [
     sveceSections, 'Uporedite dva scenarija koja počinju istom hammer svećom i za svaki zapišite uslov potvrde i prvu sveću koja taj uslov ispunjava ili poništava.'),
 
   combinedLesson('indikatori','Tehnički indikatori',
-    'Istu cenovnu putanju posmatramo kroz trend, zamah i volatilnost, a zatim ove ideje pretvaramo u precizna, proverljiva pravila.',[
+    'Istu cenovnu putanju posmatramo kroz trend, momentum i volatilnost, a zatim ove ideje pretvaramo u precizna, proverljiva pravila.',[
     originalChapter('2-2/c1'), originalChapter('2-2/c2'), {...originalChapter('2-2/c3'),sourceVisuals:'macd'},
     {...originalChapter('2-2/c4'),sourceVisuals:'bolindzer',addedTheory:[
       'Za poređenje veličine dnevnih pomaka koristimo ATR. Najpre se računa true range kao najveća od tri vrednosti, dnevnog raspona i dve apsolutne razlike u odnosu na prethodno zatvaranje, a zatim se taj raspon pokretno izglađuje, pa mera obuhvata i cenovni jaz između dve sesije.'

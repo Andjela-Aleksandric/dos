@@ -89,7 +89,7 @@ const primeri = {
           serije: [{t: [[0, 90], [1, 100], [2, 94], [3, 102], [4, 110], [5, 104]]}],
           nivoi: [[94, 'poslednje dno', 'siva']], tacke: [[1, 100, '1. vrh 100'], [4, 110, '2. vrh 110']], y: [86, 116], visina: 190
         })],
-      ['RSI pravi niži vrh', 'Na istim mestima RSI iznosi 78 pa 67, dakle cena raste uz sve slabiji zamah. To neslaganje zove se negativna divergencija.',
+      ['RSI pravi niži vrh', 'Na istim mestima RSI iznosi 78 pa 67, dakle cena raste uz sve slabiji momentum. To neslaganje zove se negativna divergencija.',
         linija('RSI na istim danima', {
           serije: [{t: [[0, 55], [1, 78], [2, 52], [3, 60], [4, 67], [5, 48]], ton: 'crvena'}],
           nivoi: [[70, '70', 'siva']], tacke: [[1, 78, '78'], [4, 67, '67']], y: [30, 90], visina: 170
@@ -103,7 +103,7 @@ const primeri = {
       ['Linija MACD', 'Od kratkog proseka oduzimamo dugi, pa je MACD = 105 − 102 = 3. Pozitivan broj znači da su skorašnje cene iznad dugoročnijeg nivoa.'],
       ['Histogram', 'Histogram je razlika linije MACD i signalne linije, pa iznosi 3 − 3.5 = −0.5.',
         stubici('Tri vrednosti MACD indikatora', [['MACD', 3, '3'], ['Signalna linija', 3.5, '3.5', 'siva'], ['Histogram', -0.5, '−0.5', 'crvena']])],
-      ['Tumačenje', 'Kratki prosek je i dalje iznad dugog, ali je MACD već pao ispod svoje signalne linije, što znači da zamah rasta slabi.']
+      ['Tumačenje', 'Kratki prosek je i dalje iznad dugog, ali je MACD već pao ispod svoje signalne linije, što znači da momentum rasta slabi.']
     ],
     zakljucak: 'MACD i histogram odgovaraju na dva različita pitanja, prvi o smeru trenda, a drugi o tome da li taj trend jača ili slabi.'
   },
@@ -348,14 +348,14 @@ const primeri = {
     zakljucak: 'Agregacija i redukcija dimenzionalnosti ovde nisu potrebne, jer imamo jednu kolonu i dnevni nivo nam odgovara, ali redosled ostalih koraka ostaje isti i na velikoj tabeli.'
   },
   'p12-tok': {
-    uvod: 'Prođimo ceo tok na jednoj strategiji, preseku pokretnih proseka, da bi se videlo šta svaki korak daje.',
+    uvod: 'Prođimo ceo tok na jednoj strategiji, MACD sa signalnom linijom, da bi se videlo šta svaki korak daje.',
     koraci: [
-      ['Ideja i pravilo', 'Kada je prosek poslednjih 20 dana iznad proseka poslednjih 100 dana, tržište je u uzlaznom trendu i držimo SPY, a inače smo u gotovini.'],
-      ['Test sa početnim parametrima', 'Sa vrednostima 20 i 100 Šarpov racio je 0.83 na treningu i 0.65 na testu.'],
-      ['Optimizacija na treningu', 'Od 70 kombinacija najbolja na treningu je 5 i 175, sa Šarpovim raciom 1.23.'],
-      ['Provera na testu', 'Ista kombinacija na testu daje 0.44, manje od početnih parametara.',
-        stubici('Šarpov racio pre i posle optimizacije', [['20 i 100, trening', 0.83, '0.83', 'siva'], ['5 i 175, trening', 1.23, '1.23'], ['20 i 100, test', 0.65, '0.65', 'siva'], ['5 i 175, test', 0.44, '0.44', 'crvena']])],
-      ['Odluka', 'Optimizacija je popravila prošlost, a ne i nove podatke, pa zadržavamo 20 i 100.']
+      ['Ideja i pravilo', 'Kada je MACD iznad signalne linije, rast se ubrzava, pa držimo SPY, a inače smo u gotovini.'],
+      ['Test sa početnim parametrima', 'Sa vrednostima 12 i 26 Šarpov racio je 0.87 na treningu i 0.37 na testu.'],
+      ['Optimizacija na treningu', 'Od 42 kombinacije najbolja na treningu je 8 i 40, sa Šarpovim raciom 0.99.'],
+      ['Provera na testu', 'Ista kombinacija na testu daje 0.27, manje od početnih parametara.',
+        stubici('Šarpov racio pre i posle optimizacije', [['12 i 26, trening', 0.87, '0.87', 'siva'], ['8 i 40, trening', 0.99, '0.99'], ['12 i 26, test', 0.37, '0.37', 'siva'], ['8 i 40, test', 0.27, '0.27', 'crvena']])],
+      ['Odluka', 'Optimizacija je popravila prošlost, a ne i nove podatke, pa zadržavamo 12 i 26.']
     ],
     zakljucak: 'Poenta optimizacije nije najveći broj na treningu, nego izbor koji i dalje radi na podacima koje nije video.'
   },
@@ -363,32 +363,32 @@ const primeri = {
     uvod: 'Poredimo četiri strategije na testu po dva merila, koliko zarađuju i koliko najviše padaju.',
     koraci: [
       ['Godišnji prinos', 'Kupi i drži donosi najviše, a RSI i Bolindžerove trake su mu najbliže.',
-        stubici('Godišnji prinos na testu', [['Presek proseka', 7.2, '7.2%'], ['RSI', 8, '8.0%'], ['MACD', 3.7, '3.7%'], ['Bolindžer', 7.5, '7.5%'], ['Kupi i drži', 10.1, '10.1%', 'siva']])],
+        stubici('Godišnji prinos na testu', [['RSI', 8, '8.0%'], ['MACD', 3.7, '3.7%'], ['Bolindžer', 7.5, '7.5%'], ['Kombinacija', 4.4, '4.4%'], ['Kupi i drži', 10.1, '10.1%', 'siva']])],
       ['Najveći pad', 'Sve četiri strategije imaju plići pad, jer deo vremena provode u gotovini.',
-        stubici('Najveći pad na testu', [['Presek proseka', -19.5, '−19.5%', 'plava'], ['RSI', -20.6, '−20.6%', 'plava'], ['MACD', -15.2, '−15.2%', 'plava'], ['Bolindžer', -9.2, '−9.2%', 'plava'], ['Kupi i drži', -24.5, '−24.5%', 'siva']])]
+        stubici('Najveći pad na testu', [['RSI', -20.6, '−20.6%', 'plava'], ['MACD', -15.2, '−15.2%', 'plava'], ['Bolindžer', -9.2, '−9.2%', 'plava'], ['Kombinacija', -13.8, '−13.8%', 'plava'], ['Kupi i drži', -24.5, '−24.5%', 'siva']])]
     ],
     zakljucak: 'Manji pad sam po sebi nije prednost ako se plaća gotovo celim prinosom, pa se oba broja čitaju zajedno.'
   },
   'op-trazenje': {
-    uvod: 'Tražimo parametre za presek proseka, brzi od 5 do 50 i spori od 50 do 200 dana.',
+    uvod: 'Tražimo parametre za MACD, brzi prosek od 6 do 16 i spori od 20 do 40 dana.',
     koraci: [
-      ['Šta menjamo', 'Brzi prosek ima 10 vrednosti, a spori 7, što daje 70 kombinacija sa različitim prozorima.'],
-      ['Najbolje polje', 'Na treningu pobeđuje 5 i 175, sa Šarpovim raciom 1.23.'],
-      ['Susedi najboljeg polja', 'Prosek tog polja i njegovih suseda je 1.10, pa mala promena parametara ne briše rezultat.',
-        stubici('Šarpov racio na treningu', [['Najbolje polje, 5 i 175', 1.23, '1.23'], ['Prosek susedstva 3 × 3', 1.1, '1.10'], ['Početni parametri, 20 i 100', 0.83, '0.83', 'siva']])],
-      ['Zamrznite izbor', 'Zapišite izabrane vrednosti i broj isprobanih kombinacija pre nego što pogledate test.']
+      ['Šta menjamo', 'Brzi prosek ima 6 vrednosti, a spori 7, što daje 42 kombinacije, dok signalna linija ostaje 9 dana.'],
+      ['Najbolje polje', 'Na treningu pobeđuje 8 i 40, sa Šarpovim raciom 0.99.'],
+      ['Susedi najboljeg polja', 'Prosek tog polja i njegovih suseda je 0.85, pa mala promena parametara ne briše rezultat.',
+        stubici('Šarpov racio na treningu', [['Najbolje polje, 8 i 40', 0.99, '0.99'], ['Prosek susedstva 3 × 3', 0.85, '0.85'], ['Početni parametri, 12 i 26', 0.87, '0.87', 'siva']])],
+      ['Zamrznite izbor', 'Zapisuju se izabrane vrednosti i broj isprobanih kombinacija, pre nego što se pogleda test.']
     ],
     zakljucak: 'Optimizacija daje kandidata, a ne dokaz, pa sledi provera na testu.'
   },
   'op-provera': {
-    uvod: 'Proveravamo kandidata iz prethodnog poglavlja, brzi 5 i spori 175, redom kroz četiri provere.',
+    uvod: 'Proveravamo kandidata iz prethodnog poglavlja, MACD sa 8 i 40, redom kroz četiri provere.',
     koraci: [
-      ['Pad na testu', 'Šarpov racio pada sa 1.23 na 0.44, dok početni parametri na testu daju 0.65. Nije prošlo.',
-        stubici('Šarpov racio na testu', [['Izabrano, 5 i 175', 0.44, '0.44', 'crvena'], ['Početno, 20 i 100', 0.65, '0.65', 'siva']])],
-      ['Mesto na testu', 'Izabrana kombinacija bolja je od svega 29% kombinacija na testu. Nije prošlo.'],
-      ['Spirmanov koeficijent', 'Koeficijent iznosi −0.54, pa su kombinacije dobre na treningu na testu pretežno slabije. Nije prošlo.'],
-      ['Plato', 'Susedi imaju prosek 1.10, pa je izbor na platou. Ovo jedino prolazi.'],
-      ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.89 ne nadmašuje Kupi i drži sa 0.93, pa zadržavamo 20 i 100.']
+      ['Pad na testu', 'Šarpov racio pada sa 0.99 na 0.27, dok početni parametri na testu daju 0.37. Nije prošlo.',
+        stubici('Šarpov racio na testu', [['Izabrano, 8 i 40', 0.27, '0.27', 'crvena'], ['Početno, 12 i 26', 0.37, '0.37', 'siva']])],
+      ['Mesto na testu', 'Izabrana kombinacija bolja je od 45% kombinacija na testu, dakle nalazi se oko sredine. Nije prošlo.'],
+      ['Spirmanov koeficijent', 'Koeficijent iznosi −0.08, pa poredak sa treninga ne govori ništa o testu. Nije prošlo.'],
+      ['Plato', 'Susedi imaju prosek 0.85, pa je izbor na platou. Ovo jedino prolazi.'],
+      ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.48 nije blizu Kupi i drži sa 0.93, pa zadržavamo 12 i 26.']
     ],
     zakljucak: 'Plato sam nije dovoljan, jer i cela dobra oblast na treningu može da oslabi kada se tržište promeni.'
   },

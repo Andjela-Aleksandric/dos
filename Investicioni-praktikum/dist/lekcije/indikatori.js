@@ -4,7 +4,7 @@ Object.assign(koraci, {
     theory: [
       "U automatskim strategijama često se koriste **presek dva pokretna proseka** za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.",
       "Kod preseka pokretnih proseka **kraći MA brže reaguje** na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA₁ ≤ MA₂, a na tekućem MA₁ > MA₂, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA₁ > MA₂ opisivalo stanje režima, a ne trenutak preseka.",
-      "**Envelope** postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog zamaha.",
+      "**Envelope** postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog momentuma.",
       "**Stohastički oscilator** ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog."
     ],
     formulas: [
@@ -122,7 +122,7 @@ Object.assign(dopuna, {
   '2-2/c2': {
     teorija: [
       'Indeks relativne snage (eng. Relative Strength Index, RSI) poredi izglađene dobitke i apsolutne gubitke, uz period koji određuje koliko brzo reaguje i izražava ih na skali od 0 do 100. Vrednost blizu 100 znači da su u posmatranom periodu preovladavali dobici, a vrednost blizu 0 da su preovladavali gubici. Uobičajeni pragovi 70 i 30 označavaju preterani rast i preterani pad, ali u jakom trendu RSI može dugo ostati u tim zonama.',
-      'Divergencija nastaje kada cena napravi novi vrh, a RSI ne napravi novi vrh, ili obrnuto na dnu. Ona pokazuje da se novi ekstrem cene ostvaruje uz slabiji zamah, pa upozorava na mogući preokret. Divergencija nije signal za ulaz sama po sebi, već informacija koju treba potvrditi ponašanjem cene.'
+      'Divergencija nastaje kada cena napravi novi vrh, a RSI ne napravi novi vrh, ili obrnuto na dnu. Ona pokazuje da se novi ekstrem cene ostvaruje uz slabiji momentum, pa upozorava na mogući preokret. Divergencija nije signal za ulaz sama po sebi, već informacija koju treba potvrditi ponašanjem cene.'
     ],
     formule: [
       ['Relativna snaga', 'RS = prosečan dobitak(n) / prosečan gubitak(n)'],
@@ -137,7 +137,7 @@ Object.assign(dopuna, {
         'Prosečan dobitak je 18/14 ≈ 1.29, a prosečan gubitak 6/14 ≈ 0.43.',
         'RS iznosi 1.29 / 0.43 = 3.',
         'RSI iznosi 100 − 100/(1 + 3) = 75, pa je indikator u zoni preteranog rasta.',
-        'Ako cena za dve nedelje napravi novi maksimum, a RSI na tom maksimumu iznosi 64, imate negativnu divergenciju, jer zamah slabi iako cena još raste.'
+        'Ako cena za dve nedelje napravi novi maksimum, a RSI na tom maksimumu iznosi 64, imate negativnu divergenciju, jer momentum slabi iako cena još raste.'
       ],
       zakljucak: 'Ista vrednost RSI ima različito značenje u trendu i u konsolidaciji, pa pragove 70 i 30 koristite u kontekstu, a ne mehanički.'
     },
@@ -148,8 +148,8 @@ Object.assign(dopuna, {
   },
   '2-2/c3': {
     teorija: [
-      'MACD meri razliku između kratkog i dugog eksponencijalnog proseka. Kada je kratki prosek iznad dugog, MACD je pozitivan i pokazuje da su skorašnje cene više od dugoročnog proseka, odnosno da postoji rastući zamah. Signalna linija je EMA same MACD linije, a histogram razlika između njih, pa histogram pokazuje da li zamah jača ili slabi.',
-      'Zbog toga se MACD može čitati na tri nivoa. Znak MACD linije govori o smeru trenda, presek MACD i signalne linije o promeni zamaha, a veličina i smer histograma o ubrzanju. Pošto se svi delovi zasnivaju na prosecima, MACD kasni za cenom, pa je pouzdaniji u trendu nego u bočnom kretanju, gde daje mnogo lažnih preseka.'
+      'MACD meri razliku između kratkog i dugog eksponencijalnog proseka. Kada je kratki prosek iznad dugog, MACD je pozitivan i pokazuje da su skorašnje cene više od dugoročnog proseka, odnosno da postoji rastući momentum. Signalna linija je EMA same MACD linije, a histogram razlika između njih, pa histogram pokazuje da li momentum jača ili slabi.',
+      'Zbog toga se MACD može čitati na tri nivoa. Znak MACD linije govori o smeru trenda, presek MACD i signalne linije o promeni momentuma, a veličina i smer histograma o ubrzanju. Pošto se svi delovi zasnivaju na prosecima, MACD kasni za cenom, pa je pouzdaniji u trendu nego u bočnom kretanju, gde daje mnogo lažnih preseka.'
     ],
     formule: [
       ['MACD linija', 'MACD = EMA₁₂(C) − EMA₂₆(C)'],
@@ -160,7 +160,7 @@ Object.assign(dopuna, {
       naslov: 'Tri dana MACD-a',
       koraci: [
         'Prvog dana EMA(12) = 105.0 i EMA(26) = 103.0, pa je MACD = 2.0, a signal 1.6 i histogram 0.4.',
-        'Drugog dana MACD = 2.2 i signal 1.7, pa histogram raste na 0.5 i zamah jača.',
+        'Drugog dana MACD = 2.2 i signal 1.7, pa histogram raste na 0.5 i momentum jača.',
         'Trećeg dana MACD = 2.1 i signal 1.78, pa histogram pada na 0.32. Trend je i dalje rastući, ali ubrzanje slabi.',
         'Presek naniže, kada histogram pređe u negativnu zonu, bio bi sledeći signal, ali MACD bi i tada mogao biti pozitivan.'
       ],
@@ -230,7 +230,7 @@ Object.assign(dopuna, {
   },
   '2-5/c2': {
     teorija: [
-      'Tokom promene smera trenda indikatori iz različitih grupa reaguju u različitom trenutku. Oscilatori kao što su RSI i Stochastic reaguju najranije, jer mere zamah, pa često pokazuju divergenciju pre nego što se cena okrene. Indikatori zasnovani na prosecima, kao što su MACD i preseci proseka, reaguju kasnije, ali uz manje lažnih signala.',
+      'Tokom promene smera trenda indikatori iz različitih grupa reaguju u različitom trenutku. Oscilatori kao što su RSI i Stochastic reaguju najranije, jer mere momentum, pa često pokazuju divergenciju pre nego što se cena okrene. Indikatori zasnovani na prosecima, kao što su MACD i preseci proseka, reaguju kasnije, ali uz manje lažnih signala.',
       'Zbog toga se u praksi indikatori ne koriste pojedinačno, već kao niz upozorenja i potvrda. Rani indikator upozorava da trend slabi, cena potvrđuje promenu probojem nivoa, a spori indikator potvrđuje novi trend. Važno je izbeći da više indikatora iste vrste, na primer RSI i Stochastic, smatrate nezavisnim potvrdama, jer mere gotovo istu stvar.'
     ],
     formule: [
@@ -260,7 +260,7 @@ Object.assign(dopuna, {
         'Raspon je 1.1050 − 1.0900 = 0.0150, odnosno 150 pipsa.',
         'Zatvaranje je 120 pipsa iznad minimuma.',
         '%K = 120/150 · 100 = 80, pa se zatvaranje nalazi na 80% raspona, blizu njegovog maksimuma.',
-        'Ako je %D, odnosno prosek poslednje tri vrednosti %K, jednak 85, a %K pada ispod njega, to je signal slabljenja zamaha.'
+        'Ako je %D, odnosno prosek poslednje tri vrednosti %K, jednak 85, a %K pada ispod njega, to je signal slabljenja momentuma.'
       ],
       zakljucak: 'Stochastic ne govori da je cena previsoka, već samo gde je zatvaranje u odnosu na nedavni raspon, pa je informativniji kada se poklapa sa nivoima podrške ili otpora.'
     },
@@ -281,7 +281,7 @@ Object.assign(academicNotes, {
   ['Signal, potvrda i izlaz','Uporedite RSI(2) i RSI(14) na istom nizu i uočite koliko kraći period češće dostiže ekstremne vrednosti. Kada analizirate divergenciju, dokumentujte koje vrhove upoređujete i kada su oni postali poznati. Ako strategiju gradite na pragu za ulaz, odredite i posebno pravilo za izlaz, na primer zatvaranje iznad kratkog pokretnog proseka.']
  ],
  '2-2/c3':[
-  ['Dva različita preseka','MACD prelazi nulu kada se dva EMA izjednače, a histogram prelazi nulu kada se izjednače MACD i signalna linija. Histogram, prema tome, može rasti i dok je brzi EMA još ispod sporog, što znači da pad gubi zamah. Uporedite broj naloga i neto učinak strategije zasnovane na MACD-u i strategije preseka SMA u istom scenariju.']
+  ['Dva različita preseka','MACD prelazi nulu kada se dva EMA izjednače, a histogram prelazi nulu kada se izjednače MACD i signalna linija. Histogram, prema tome, može rasti i dok je brzi EMA još ispod sporog, što znači da pad gubi momentum. Uporedite broj naloga i neto učinak strategije zasnovane na MACD-u i strategije preseka SMA u istom scenariju.']
  ],
  '2-2/c4':[
   ['Trake kao standardizovano odstupanje','Kada je standardna devijacija pozitivna, zatvaranje ispod donje trake ekvivalentno je uslovu z = (C − SMA)/s < −k, pa se Bollinger trake mogu tumačiti kao standardizovano odstupanje od proseka. Unapred zapišite i kako se pravilo ponaša kada je s = 0, i imajte na umu da isto odstupanje u rasponu i u ubrzanom padu nosi sasvim različit kontekst.'],
@@ -327,7 +327,7 @@ Object.assign(appliedNotes, {
     'Uobičajeni period je 14, a izglađivanje je takvo da je prosek novog dana (n − 1)/n starog proseka plus 1/n nove vrednosti. To je EMA sa α = 1/n. Kraći period, na primer RSI(2), reaguje na svaki skok i skoro uvek se nalazi blizu 0 ili 100, pa se koristi za kratkoročne povratke ka sredini, a RSI(14) se pomera sporije.'
   ]);
   pre('2-2/c3', [
-    'MACD je razlika dva eksponencijalna proseka, brzog (12 dana) i sporog (26 dana). Zamislite dva čoveka koji hodaju iza cene, jedan brzo, a drugi sporo. Dok cena raste, brzi je bliži ceni, pa je ispred sporog i razlika je pozitivna. Kad rast uspori, brzi se vraća ka sporom i razlika se smanjuje iako cena još raste. Zato MACD pokazuje zamah, a ne cenu.',
+    'MACD je razlika dva eksponencijalna proseka, brzog (12 dana) i sporog (26 dana). Zamislite dva čoveka koji hodaju iza cene, jedan brzo, a drugi sporo. Dok cena raste, brzi je bliži ceni, pa je ispred sporog i razlika je pozitivna. Kad rast uspori, brzi se vraća ka sporom i razlika se smanjuje iako cena još raste. Zato MACD pokazuje momentum, a ne cenu.',
     'Ako je EMA(12) = 105, a EMA(26) = 103, MACD je 2, dok je signalna linija EMA(9) samog MACD-a, a histogram razlika između njih. Histogram se okreće prvi, presek MACD i signala posle njega, a promena znaka MACD linije poslednja, pa je svaka naredna faza pouzdanija, ali i kasnija.'
   ]);
   pre('2-2/c4', [
@@ -340,7 +340,7 @@ Object.assign(appliedNotes, {
     'ATR je izglađeni prosek pravih raspona. Prvi ATR(n) je običan prosek prvih n vrednosti, na primer za pravi raspon 4, 6 i 5 ATR(3) je 5. Posle toga se koristi isto izglađivanje kao kod RSI, ATR danas = (ATR juče · (n − 1) + pravi raspon danas)/n. ATR je u jedinicama cene, pa se za poređenje različitih instrumenata deli cenom.'
   ]);
   pre('2-5/c2', [
-    'Pre nego što dodate novi indikator, postavite tri pitanja. Na koje pitanje odgovara, trend, zamah, volatilnost ili obim. Da li je to pitanje već pokriveno indikatorom koji koristite. Da li ste proverili osetljivost na period, na primer da rezultat ne propadne kada se 14 promeni na 13 ili 15. Pet indikatora iz iste porodice daju jedan odgovor pet puta.'
+    'Pre nego što dodate novi indikator, postavite tri pitanja. Na koje pitanje odgovara, trend, momentum, volatilnost ili obim. Da li je to pitanje već pokriveno indikatorom koji koristite. Da li ste proverili osetljivost na period, na primer da rezultat ne propadne kada se 14 promeni na 13 ili 15. Pet indikatora iz iste porodice daju jedan odgovor pet puta.'
   ]);
   if (koraci['p8-oscilatori']) koraci['p8-oscilatori'].theory = [
     '**Presek je događaj, a ne stanje**. Stanje glasi MA1 > MA2 i traje mnogo dana. Događaj glasi da je juče važilo MA1 ≤ MA2, a danas MA1 > MA2, i javlja se jednom. Primer sa SMA(2) i SMA(3). Ako je juče SMA(2) bio 12.0 a SMA(3) 12.3, a danas je 12.6 prema 12.4, presek naviše je upravo nastao.',
