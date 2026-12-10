@@ -199,6 +199,7 @@ function bindChapter(item,key) {
   if (item.strategyLab) lessonCleanup.push(bindStrategyLab());
   if (item.chart?.type) bindChart(item.chart,key);
   if (item.sourceVisuals) lessonCleanup.push(lk.bindAll(byId('section-'+key)));
+  crtajPrimere(byId('section-'+key));
 }
 
 function renderClassicSteps(item,key) {
@@ -215,7 +216,9 @@ function renderClassicSteps(item,key) {
     const duplicateLine=dopunaDeo(item.sourceKey).formule?.length&&lessonFormula.startsWith('<p class="paper-line">');
     const theory=dopunaTeorija(item.sourceKey)+renderAcademicNotes(item.sourceKey)+(duplicateLine?'':lessonFormula);
     if (theory.trim()) blocks.push(['Pojmovi i formule', theory]);
-    if (item.example || item.table) blocks.push(['Brojčani primer', `${item.example?`<p class="practical">${fmt(item.example)}</p>`:''}${item.table?renderTable(item.table,item.title):''}`]);
+    const tabela=item.table?renderTable(item.table,item.title):'';
+    if (primeri[item.sourceKey]) blocks.push(['Primer', renderPrimer(item.sourceKey,tabela)]);
+    else if (item.example || item.table) blocks.push(['Primer', `${item.example?`<p class="practical">${fmt(item.example)}</p>`:''}${tabela}`]);
     const lab=[renderChart(item.chart,key),renderLab(item.lab,key),item.marketLab?renderMarketLab():'',item.bookLab?renderBookLab(key):'',
       item.strategyLab?renderStrategyLab():'',item.sourceVisuals?renderTechnicalVisuals(item.sourceVisuals):''].join('');
     if (lab.trim()) blocks.push(['Isprobajte', lab]);
