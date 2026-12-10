@@ -119,19 +119,14 @@ Object.assign(koraci, {
       "Potpuno zapisana strategija ima pet delova. To su tržište na kome se primenjuje, uslov za ulaz, uslov za izlaz, brojevi koje je autor sam izabrao i koji se nazivaju **parametri**, i **trošak** svake promene pozicije.",
       "Većina tehničkih pravila polazi od jedne od dve pretpostavke. **Praćenje trenda** pretpostavlja da će se započeto kretanje cene još neko vreme nastaviti, pa se kupuje pošto je rast već počeo. **Povratak ka proseku** pretpostavlja da je veliko udaljavanje cene od uobičajenog nivoa privremeno, pa se kupuje posle pada. Pre izbora indikatora treba reći koju od te dve tvrdnje proveravate.",
       "Prema **hipotezi o efikasnom tržištu**, u njenom slabom obliku, podaci o prošlim cenama već su ugrađeni u sadašnju cenu, pa pravilo zasnovano samo na njima ne bi trebalo da donosi prinos veći od onoga koji odgovara preuzetom riziku. Istraživanja nisu saglasna. Jedna nalaze da jednostavna pravila imaju izvesnu moć predviđanja, a druga da ta prednost nestaje kada se uzme u obzir koliko je pravila isprobano. Zato se nijedna strategija ne prihvata bez provere.",
-      "U ovoj lekciji sve strategije proveravaju se na **dnevnim cenama fonda SPY**, koji prati indeks S&P 500. Period od 2016. do 2021. služi za razvoj i izbor parametara, a period od 2022. do novembra 2024. za nezavisnu proveru. Svaka promena pozicije košta 0.1%, a signal izračunat na zatvaranju dana t izvršava se narednog dana, jer se u trenutku zatvaranja po toj ceni više ne može trgovati."
-    ],
-    table: {
-      headers: ['Korak', 'Šta radite', 'Šta zapisujete', 'Česta greška'],
-      rows: [
-        ['1. Pretpostavka', 'Objasnite zašto bi cena posle signala išla u očekivanom smeru.', 'Jednu tvrdnju koja može da se pokaže netačnom.', 'Indikator se bira pre nego što se zna šta se njime proverava.'],
-        ['2. Pravilo', 'Odredite uslov za ulaz, uslov za izlaz i veličinu pozicije.', 'Formule, pragove i trenutak izvršenja.', 'Pravilo koristi podatak koji u trenutku odluke nije bio poznat.'],
-        ['3. Uslovi provere', 'Izaberite tržište, periode i trošak.', 'Datume oba perioda i iznos troška, pre prvog računa.', 'Periodi se menjaju dok rezultat ne postane lep.'],
-        ['4. Početni test', 'Pokrenite pravilo sa uobičajenim vrednostima parametara.', 'Prinos, Šarpov racio, najveći pad i broj trgovina, uz isto za Kupi i drži.', 'Gleda se samo ukupna zarada.'],
-        ['5. Optimizacija', 'Isprobajte druge vrednosti parametara na periodu za razvoj.', 'Opseg, merilo izbora i broj isprobanih kombinacija.', 'Prijavljuje se samo najbolji pokušaj.'],
-        ['6. Provera i odluka', 'Uporedite izabrane i početne vrednosti na nezavisnom periodu.', 'Odluku i razloge, i kada glasi da se ništa ne menja.', 'Pravilo se popravlja posle uvida u test, a test se i dalje naziva nezavisnim.']
-      ]
-    }
+      "U ovoj lekciji sve strategije proveravaju se na **dnevnim cenama fonda SPY**, koji prati indeks S&P 500. Period od 2016. do 2021. služi za razvoj i izbor parametara, a period od 2022. do novembra 2024. za nezavisnu proveru. Svaka promena pozicije košta 0.1%, a signal izračunat na zatvaranju dana t izvršava se narednog dana, jer se u trenutku zatvaranja po toj ceni više ne može trgovati.",
+      "Najpre jednom rečenicom recite zašto mislite da pravilo može da zaradi, na primer da se posle naglog pada cena često delimično oporavi.",
+      "Zatim to pretvorite u pravilo koje nema mesta tumačenju, tako da se tačno zna kada kupujete, kada prodajete i koliko ulažete.",
+      "Pre nego što išta izračunate, izaberite tržište, odvojite period na kome ćete raditi od perioda za proveru i odredite trošak trgovine.",
+      "Pokrenite pravilo sa uobičajenim vrednostima parametara i uporedite ga sa običnom kupovinom i držanjem.",
+      "Tek tada probajte druge vrednosti parametara, i to samo na periodu na kome razvijate strategiju.",
+      "Na kraju izabrane vrednosti proverite na podacima koje niste gledali. Ako se tu ne pokažu bolje od početnih, ostanite pri početnim."
+    ]
   },
   'p12-s2': {
     theory: [
@@ -681,7 +676,7 @@ Object.assign(raspored, {
     ['Od koje pretpostavke polazite', 'p2'],
     ['Zašto je provera neophodna', 'p3'],
     ['Podaci i uslovi provere', 'p4'],
-    ['Šest koraka od ideje do odluke', 'o0']
+    ['Kako se to radi, korak po korak', '#p5 p6 p7 p8 p9 p10']
   ],
   'p12-s2': [...redosledStrategije,
     ['Parametri', 'p4'], ['Kada radi, a kada ne', 'p5']
