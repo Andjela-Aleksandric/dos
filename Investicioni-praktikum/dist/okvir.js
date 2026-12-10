@@ -32,6 +32,8 @@
     set(v) { fontDesc.set.call(this, String(v).replace(/system-ui,?\s*(sans-serif)?|Inter,?/g, '"Jost",').replace(/,\s*$/, '').replace(/,,/g, ',')); },
     configurable: true
   });
+  // grafikon nacrtan pre nego što stigne font sajta crta se ponovo
+  document.fonts?.addEventListener('loadingdone', e => { if (e.fontfaces.some(f => f.family.includes('Jost'))) softRedraw(); });
   const addStop = CanvasGradient.prototype.addColorStop;
   CanvasGradient.prototype.addColorStop = function (o, c) { return addStop.call(this, o, ipTheme.map(c, mode())); };
 

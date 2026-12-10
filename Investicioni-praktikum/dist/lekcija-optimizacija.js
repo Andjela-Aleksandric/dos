@@ -38,7 +38,7 @@
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.dataset.raw = '1';
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
     const L = 46, T = 6, B = 34, cw = (w - L - 8) / K.length, ch = (h - T - B) / P.length;
-    ctx.font = (cw < 46 ? '10px' : '11px') + ' "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = (cw < 46 ? '10px' : '12px') + ' "Jost", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const oznaceno = new Set(oznake.map(([i, j]) => i + '/' + j));
     g.forEach((red, i) => red.forEach((v, j) => {
       const x = L + j * cw, y = T + i * ch, a = Number.isFinite(v) ? Math.min(1, Math.abs(v)) * 0.85 : 0, dole = oznaceno.has(i + '/' + j) ? 4 : 1;

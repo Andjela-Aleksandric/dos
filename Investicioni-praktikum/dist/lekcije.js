@@ -13,9 +13,6 @@ const lazyLk = (part, ime = 'lekcijaBacktest') => ({render: key => window[ime][p
 
 function combinedLesson(id,title,intro,sections,project) {
   const references = {
-    uvod:[
-      ['MIT OpenCourseWare · Dinamika sistema (engleski)','https://ocw.mit.edu/courses/15-871-introduction-to-system-dynamics-fall-2013/'],
-      ['London School of Economics · Priručnik za višekriterijumsku analizu (engleski)','https://eprints.lse.ac.uk/12761/1/Multi-criteria_Analysis.pdf']],
     statistika:[
       ['OpenStax, Rice University · Uvod u statistiku (engleski)','https://openstax.org/details/books/introductory-statistics-2e'],
       ['Penn State · Regresija, STAT 501 (engleski)','https://online.stat.psu.edu/stat501/lesson/1'],
@@ -35,7 +32,7 @@ function combinedLesson(id,title,intro,sections,project) {
     svece:[SUPPORT,HEADSHOULDERS],
     backtest:[['Stanford · Šarpov racio (engleski)','https://web.stanford.edu/~wfsharpe/art/sr/sr.htm'],OVERFIT,SNOOP],optimizacija:[DEFLATED,OVERFIT]
   };
-  const refs=[...new Map([...sections.flatMap(item=>item.refs),...(references[id]||[])].map(ref=>[ref[1],ref])).values()];
+  const refs=id==='uvod'?[]:[...new Map([...sections.flatMap(item=>item.refs),...(references[id]||[])].map(ref=>[ref[1],ref])).values()];
   return {id,title,intro,sections,refs,project};
 }
 

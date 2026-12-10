@@ -116,7 +116,7 @@ function pgSetup(canvas, height) {
   const ctx = canvas.getContext('2d');
   ctx.setTransform(r, 0, 0, r, 0, 0);
   ctx.clearRect(0, 0, w, height);
-  ctx.font = '11px system-ui, sans-serif';
+  ctx.font = '12px system-ui, sans-serif';
   return {ctx, w, h: height};
 }
 

@@ -60,7 +60,19 @@ function slozi(poglavlje, kljuc) {
     pojam.className = 'pg-pojam';
     if (naslov) { const h = document.createElement('h4'); h.textContent = naslov; pojam.append(h); }
     stavke.forEach(s => {
-      if (!OZNAKE.test(s)) pojam.insertAdjacentHTML('beforeend', '<p>' + akcent(s) + '</p>');
+      if (s[0] === '#') { // '#p1 p2' slaže navedene pasuse u numerisanu listu
+        const ol = document.createElement('ol');
+        ol.className = 'pg-guided';
+        s.slice(1).split(' ').forEach(o => {
+          if (!celine[o]) return;
+          iskorisceno.add(o);
+          const li = document.createElement('li');
+          li.innerHTML = celine[o].innerHTML;
+          ol.append(li);
+        });
+        pojam.append(ol);
+      }
+      else if (!OZNAKE.test(s)) pojam.insertAdjacentHTML('beforeend', '<p>' + akcent(s) + '</p>');
       else if (s[0] === '-') s.slice(1).split(' ').forEach(o => iskorisceno.add(o));
       else s.split(' ').forEach(o => stavi(pojam, o));
     });
@@ -96,7 +108,7 @@ function akcent(value) {
 }
 function istakniPojam(t) {
   const m = t.match(/^([A-ZČĆŽŠĐ][^.,;:()]{2,58}?)( (?:je|su|označava|označavaju|meri|predstavlja|predstavljaju|se naziva|pokazuje|opisuje|čini|čine|znači|računa se|nastaje|postoji|ima|imaju)\b)/);
-  if (m && m[1].split(' ').length <= 6) return '<strong>' + esc(m[1]) + '</strong>' + esc(t.slice(m[1].length));
+  if (m && m[1].split(' ').length <= 6 && !/\b(koj\w+|počinje|kada|ako|što|da|se)\b/i.test(m[1])) return '<strong>' + esc(m[1]) + '</strong>' + esc(t.slice(m[1].length));
   return esc(t);
 }
 

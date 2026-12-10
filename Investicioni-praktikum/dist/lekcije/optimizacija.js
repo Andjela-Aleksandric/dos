@@ -481,16 +481,50 @@ const pocDef = {
   }
 };
 
+/* Dugmad i klik na grafikon samo pomeraju klizač za dan t, pa se sve ostalo crta istim putem. */
+function pocUpravljanje(key, id, ugasi) {
+  const root = byId('pg-' + key);
+  if (!root) return ugasi;
+  const t = root.querySelector('[data-k="t"]'), pusti = root.querySelector('[data-pusti]'), cv = root.querySelector('[data-c]');
+  let sat = null;
+  const stani = () => { clearInterval(sat); sat = null; pusti.textContent = '▶ Pusti'; };
+  const idi = v => { t.value = Math.min(pocN, Math.max(1, v)); t.dispatchEvent(new Event('input', {bubbles: true})); };
+  pusti.addEventListener('click', () => {
+    if (sat) return stani();
+    if (+t.value >= pocN) idi(200);
+    pusti.textContent = '❚❚ Pauza';
+    sat = setInterval(() => { idi(+t.value + 2); if (+t.value >= pocN || !root.isConnected) stani(); }, 80);
+  });
+  root.querySelectorAll('[data-korak]').forEach(b => b.addEventListener('click', () => { stani(); idi(+t.value + +b.dataset.korak); }));
+  root.querySelector('[data-signal]').addEventListener('click', () => {
+    stani();
+    const sig = root.sig || [];
+    let i = +t.value >= pocN ? 1 : +t.value;
+    while (i < pocN - 1 && sig[i] === sig[i - 1]) i++;
+    idi(i + 1);
+  });
+  cv.addEventListener('click', e => {
+    if (!cv.xAt) return;
+    stani();
+    const x = e.clientX - cv.getBoundingClientRect().left;
+    let best = 0;
+    for (let i = 1; i < pocN; i++) if (Math.abs(cv.xAt(i) - x) < Math.abs(cv.xAt(best) - x)) best = i;
+    idi(best + 1);
+  });
+  return () => { stani(); ugasi(); };
+}
+
 const pocSim = id => ({
   render: key => pgShell(key, 'Strategija korak po korak', 'simulirane cene, ne SPY', [
     ...pocDef[id].kontrole, ['range', 't', 'Prikaži do dana t', 1, pocN, 1, pocN, 'raw']
-  ], `<canvas class="ta-canvas" data-c aria-label="Cena, indikator i pozicija strategije"></canvas>
+  ], `<div class="pg-pusti"><button type="button" data-pusti>▶ Pusti</button><button type="button" data-korak="-1">← Dan nazad</button><button type="button" data-korak="1">Sledeći dan →</button><button type="button" data-signal>Sledeći signal ⇥</button></div>
+     <canvas class="ta-canvas" data-c aria-label="Cena, indikator i pozicija strategije"></canvas>
      ${pgLegend([['Kupovina (signal 0 u 1)', pgPalette.a], ['Prodaja (signal 1 u 0)', pgPalette.b], ['Izabrani dan t', pgPalette.gold]])}
      <p class="ta-feedback" data-f></p>
      <div class="ta-readout" data-read></div>
      <p class="micro">Cene su simulirane, pa rezultati nemaju veze sa pravim tržištem. Pravi rezultati na SPY nalaze se u tabeli ispod.</p>
      <div class="table-wrap" data-t></div>`),
-  bind: key => pgWire(key, (root, s) => {
+  bind: key => pocUpravljanje(key, id, pgWire(key, (root, s) => {
     const def = pocDef[id], c = pocCene, N = pocN, t = Math.min(N, Math.max(1, s.t)) - 1;
     const {sig, ind} = def.racun(c, s);
     const cut = a => a.map((v, i) => i <= t ? v : NaN);
@@ -506,7 +540,8 @@ const pocSim = id => ({
     const paneli = def.paneli(c, s, id, ind, cut);
     paneli[0].markers = [...buyM, ...sellM, {i: t, y: c[t], type: 'circle', r: 5, color: pgPalette.gold}];
     paneli.push({weight: 0.9, label: 'Signal na zatvaranju (1 držite, 0 gotovina)', min: -0.2, max: 1.2, lines: [{values: cut(sig.map(x => x)), color: pgPalette.d, width: 2, name: 'Signal'}]});
-    pgChart(root.querySelector('[data-c]'), {height: window.innerWidth < 600 ? 360 : 420, n: N, panels: paneli, xLabel: 'Dan', xTick: i => String(i + 1)});
+    root.querySelector('[data-c]').xAt = pgChart(root.querySelector('[data-c]'), {height: window.innerWidth < 600 ? 360 : 420, n: N, panels: paneli, xLabel: 'Dan', xTick: i => String(i + 1)}).xAt;
+    root.sig = sig;
     const prom = sig[t] !== (t ? sig[t - 1] : 0) ? `Signal se promenio sa ${t ? sig[t - 1] : 0} na ${sig[t]}, pa se dana ${t + 2} ${sig[t] ? 'kupuje' : 'prodaje'}, uz trošak 0.1%.` : `Signal je isti kao prethodnog dana, pa se pozicija ne menja.`;
     root.querySelector('[data-f]').textContent = def.tekst(c, s, t, ind, sig) + ' ' + prom;
     root.querySelector('[data-read]').innerHTML = pgReadout([
@@ -518,7 +553,7 @@ const pocSim = id => ({
       const S = D[id], re = (n, m) => `<tr><th scope="row">${n}</th><td>${pocF(m[0] * 100, 1)}%</td><td>${pocF(m[1])}</td><td>${pocF(m[2] * 100, 1)}%</td><td>${Math.round(m[3] * 100)}%</td><td>${m[4]}</td></tr>`;
       root.querySelector('[data-t]').innerHTML = `<table><caption>Rezultati na SPY, početni parametri ${esc(S.pocetni.join(' i '))}</caption><thead><tr><th scope="col">Period</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening 2016–2021', S.res.trening)}${re('Test 2022–2024', S.res.test)}${re('Ranije 2005–2015', S.res.ranije)}${re('Kupi i drži, test', D.bh.test)}</tbody></table>`;
     }
-  })
+  }))
 });
 ['s2', 's3', 's4', 's5'].forEach(id => { stepWidgets['pocetnaSim_' + id] = pocSim(id); });
 

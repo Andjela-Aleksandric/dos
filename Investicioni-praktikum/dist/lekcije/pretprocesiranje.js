@@ -4,7 +4,7 @@ Object.assign(koraci, {
     theory: [
       'Pre svake transformacije utvrđujemo **tip atributa**, jer od njega zavise dozvoljene operacije. Numerički podaci su kontinuirani (cena) ili diskretni (broj transakcija), dok su kategorijski nominalni bez redosleda (sektor) ili ordinalni sa redosledom (kreditni rejting). Ordinalne kategorije kodiramo rednim brojevima (eng. label encoding), a nominalne binarnim 0/1 kolonama (eng. one-hot encoding) kako ne bismo uveli nepostojeći redosled.',
       'Razlikujemo **tri mehanizma nedostajanja**. Kod MCAR nedostajanje nije povezano ni sa jednim podatkom, kod MAR zavisi od drugih posmatranih promenljivih, a kod MNAR zavisi od same nedostajuće vrednosti ili njenog neopaženog uzroka. Kada nedostaju cene upravo u danima velikih padova, svako jednostavno brisanje ili popunjavanje sistematski potcenjuje rizik.',
-      'U vremenskim serijama neradni dan berze (vikend ili praznik) **nije nedostajuća vrednost** i ne popunjava se. Praznina postoji samo kada nedostaje zapis iz radne sesije. Prenos prethodne vrednosti koristi samo prošlost i dozvoljen je u simulaciji odluka, dok prenos naredne vrednosti, linearna interpolacija i prosek cele serije koriste buduće podatke i stvaraju curenje informacija.'
+      'U vremenskim serijama neradni dan berze (vikend ili praznik) **nije nedostajuća vrednost** i ne popunjava se. Praznina postoji samo kada nedostaje zapis iz radne sesije. Prenos prethodne vrednosti koristi samo prošlost i dozvoljen je u simulaciji odluka, dok prenos naredne vrednosti, linearna interpolacija i prosek cele serije koriste buduće podatke i stvaraju curenje podataka.'
     ],
     formulas: [
       ['Forward fill', 'x̂ₜ = poslednja poznata vrednost do trenutka t', 'koristi samo prošlost, bez curenja'],
@@ -45,7 +45,7 @@ Object.assign(koraci, {
     ],
     guided: [
       ['Proverite IQR ograde.', 'Kvartili iznose Q₁ = 21 i Q₃ = 24, pa je IQR = 3, a gornja ograda 24 + 4.5 = 28.5, čime je vrednost 52 jasno označena.'],
-      ['Izračunajte klasični z-skor.', 'Sredina iznosi x̄ = 27.2, a s ≈ 14.0, pa z-skor za 52 iznosi svega 1.77 jer je sam ekstrem naduvao standardnu devijaciju (maskiranje).'],
+      ['Izračunajte klasični z-skor.', 'Sredina iznosi 27.2, a s ≈ 14.0, pa z-skor za 52 iznosi svega 1.77 jer je sam ekstrem naduvao standardnu devijaciju (maskiranje).'],
       ['Primenite otporni z-skor.', 'Medijana iznosi 21, a MAD = 3, pa z* = 0.6745 · 31 / 3 ≈ 6.97 nedvosmisleno izdvaja vrednost 52.'],
       ['Proverite izvor pre odluke.', 'Detekcija daje samo signal za proveru izvora, a tek potom se odlučuje o ispravci, zadržavanju ili winsorizaciji.']
     ],
@@ -80,12 +80,12 @@ Object.assign(koraci, {
       'Postavite kraj trening perioda na dan 100 uz transformaciju Min-maks i zapišite najveću skaliranu vrednost u testu i broj test tačaka izvan [0,1]. Zatim uključite opciju Parametri izračunati na celoj seriji (pogrešno) i proverite kako se te dve vrednosti menjaju.'
     ],
     practice: [
-      "Kod serija cena sa dugoročnim trendom skaliranje nivoa gotovo uvek dovodi do izlaska budućih vrednosti iz trening opsega. Zbog toga se **skaliraju prino**si, odnosi cene i pokretnog proseka ili se parametri računaju u pokretnom prozoru poslednjih N dana."
+      "Kod serija cena sa dugoročnim trendom skaliranje nivoa gotovo uvek dovodi do izlaska budućih vrednosti iz trening opsega. Zbog toga se **skaliraju prinosi**, odnosi cene i pokretnog proseka ili se parametri računaju u pokretnom prozoru poslednjih N dana."
     ]
   },
   'p3-pca': {
     theory: [
-      "Kada više atributa prenosi gotovo istu informaciju, poput nekoliko pokretnih proseka iste cene, model postaje redundantan i nestabilan. **Redukcija dime**nzionalnosti sažima podatke uz očuvanje najvećeg dela varijabilnosti.",
+      "Kada više atributa prenosi gotovo istu informaciju, poput nekoliko pokretnih proseka iste cene, model postaje redundantan i nestabilan. **Redukcija dimenzionalnosti** sažima podatke uz očuvanje najvećeg dela varijabilnosti.",
       "**Izbor atributa** zadržava podskup izvornih promenljivih kroz metode filtriranja, omotača ili ugrađene metode. Ekstrakcija atributa, poput analize glavnih komponenti (eng. Principal Component Analysis, PCA), stvara nove ortogonalne promenljive kao linearne kombinacije postojećih.",
       "PCA pronalazi međusobno **nekorelisane pravce** (glavne komponente) koji redom objašnjavaju najveći udeo varijanse podataka. Udeo j-te komponente iznosi λⱼ / Σλ. Nekorelisanost komponenti pritom sama po sebi ne podrazumeva statističku nezavisnost.",
       "Pošto PCA meri varijansu, izrazito je **osetljiva na jedinice merenja**, pa atribut sa najvećim brojevima preuzima prvu komponentu ako podaci nisu standardizovani. Kao i kod skaliranja, sredine, devijacije i sopstveni vektori PCA uče se isključivo na trening skupu."
@@ -157,7 +157,7 @@ stepWidgets.nedostajuci = {
       ['Volatilnost stvarna', pgPct(pgStd(rets.slice(1)), 2)], ['Volatilnost posle popune', pgPct(pgStd(fr), 2)],
       ['Koristi buduće podatke?', usesFuture ? 'Da, curenje' : 'Ne', usesFuture ? 'neg' : 'pos']
     ]) + `<p class="ta-feedback">${s.method === 'ffill' ? 'Prenos prethodne vrednosti koristi samo prošlost, ali pravi ravne dane sa prinosom 0, što veštački smanjuje volatilnost, a sledeći stvarni dan dobija ceo nagomilani skok.' :
-      s.method === 'linear' ? 'Interpolacija daje najmanju grešku na istorijskom grafikonu, ali u trenutku praznine desna tačka još nije postojala, pa bi njeno korišćenje u backtestu značilo curenje informacija iz budućnosti.' :
+      s.method === 'linear' ? 'Interpolacija daje najmanju grešku na istorijskom grafikonu, ali u trenutku praznine desna tačka još nije postojala, pa bi njeno korišćenje u backtestu značilo curenje podataka iz budućnosti.' :
       s.method === 'bfill' ? 'Prenos naredne vrednosti direktno ugrađuje budućnost u prošlost, što je u istorijskoj simulaciji strategije nedopustivo.' :
       s.method === 'drop' ? 'Brisanje redova je opravdano samo kada je nedostajanje malo i slučajno (MCAR). U seriji cena brisanje spaja dva udaljena dana u jedan prividni prinos.' :
       'Prosek ili medijana cele serije zanemaruju redosled i trend, pa popunjena tačka može biti daleko od susednih cena, a pritom se računa iz celog uzorka, uključujući i budućnost.'}${s.pattern === 'mnar' ? ' Kod MNAR obrasca nedostaju upravo dani velikih padova, pa svaka popuna potcenjuje rizik, jer je mehanizam nedostajanja vezan za samu vrednost.' : ''}</p>`;
@@ -253,7 +253,7 @@ stepWidgets.pca = {
 Object.assign(dopuna, {
   'p3-nedostajuci': {
     primer: {
-      naslov: 'Interpolacija i curenje informacija',
+      naslov: 'Interpolacija i curenje podataka',
       uvod: 'Cena zatvaranja u utorak nedostaje, a poznato je da je u ponedeljak bila 100, a u sredu 110.',
       koraci: [
         'Popunjavanje prethodnom vrednošću daje 100 za utorak, što je vrednost koja je u utorak zaista bila poznata.',
@@ -326,7 +326,7 @@ Object.assign(dopuna, {
   'termin-3': {
     teorija: [
       'Ceo postupak pripreme sprovodi se na jednoj seriji. Najpre se popunjavaju praznine, zatim se serija hronološki deli na trening i test, i na kraju se transformacije uče na treningu i primenjuju na test. U pandas biblioteci to odgovara metodama ffill ili interpolate, zatim podeli po indeksu i na kraju ručnom računanju parametara na trening delu.',
-      'Važno je da se redosled koraka poštuje, jer zamena redosleda, na primer skaliranje pre podele, unosi curenje informacija koje se kasnije teško otkriva.'
+      'Važno je da se redosled koraka poštuje, jer zamena redosleda, na primer skaliranje pre podele, unosi curenje podataka koje se kasnije teško otkriva.'
     ],
     formule: [
       ['Hronološka podela', 'trening = {t ≤ T}, test = {t > T}'],
@@ -547,15 +547,19 @@ stepWidgets.kriterijumi4 = {
 /* P3 · Korelacija i PCA na pet kolona jedne cene (SPY) */
 stepWidgets.pcaOhlcv = {
   render: key => pgShell(key, 'Pet kolona SPY, korelacija i glavne komponente', 'redukcija dimenzionalnosti', [
-    ['select', 'cor', 'Korelacija obima sa cenom zatvaranja', [['p', 'Pirson, linearna veza'], ['s', 'Spirman, veza rangova']], 'p'],
+    ['select', 'par', 'Par za korelaciju', [['raspon', 'Obim i dnevni raspon cene'], ['cena', 'Obim i cena zatvaranja'], ['oc', 'Open i Close']], 'raspon'],
+    ['select', 'cor', 'Šta prikazuje grafikon tačaka', [['p', 'Pirson, stvarne vrednosti'], ['s', 'Spirman, rangovi']], 'p'],
     ['check', 'std', 'Standardizujte kolone pre PCA', true]
-  ], `<canvas class="ta-canvas" data-c aria-label="Udeo varijanse po komponentama"></canvas><div data-t></div><div class="ta-readout" data-read></div>`),
+  ], `<canvas class="ta-canvas" data-c aria-label="Udeo varijanse po komponentama"></canvas><div data-t></div><canvas class="ta-canvas" data-s aria-label="Dijagram rasipanja izabranog para"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const D = window.ohlcvSpy;
     if (!D) { root.querySelector('[data-read]').innerHTML = '<p>Podaci se učitavaju, osvežite stranicu.</p>'; return; }
     const cols = [D.o, D.h, D.l, D.c, D.v.map(v => v * 1e6)], names = ['Open', 'High', 'Low', 'Close', 'Volume'], n = D.c.length;
-    const R = a => s.cor === 's' ? pgRanks(a) : a;
-    const cv = pgPearson(R(cols[3]), R(cols[4])), co = pgPearson(R(cols[0]), R(cols[3]));
+    const milioni = D.v.slice(), raspon = D.c.map((v, i) => (D.h[i] - D.l[i]) / v * 100);
+    const par = {raspon: [milioni, raspon, 'Obim, mil. akcija', 'Raspon (H − L) / C, %'], cena: [milioni, D.c, 'Obim, mil. akcija', 'Cena zatvaranja, USD'], oc: [D.o, D.c, 'Open, USD', 'Close, USD']}[s.par];
+    const rangovi = s.cor === 's', xs = rangovi ? pgRanks(par[0]) : par[0], ys = rangovi ? pgRanks(par[1]) : par[1];
+    const pirson = pgPearson(par[0], par[1]), spirman = pgPearson(pgRanks(par[0]), pgRanks(par[1]));
+    pgScatter(root.querySelector('[data-s]'), xs, ys, {height: 300, xName: (rangovi ? 'Rang · ' : '') + par[2], yName: (rangovi ? 'Rang · ' : '') + par[3], pointTitle: i => 'Dan ' + (i + 1)});
     const X = cols.map(c => { const m = pgMean(c), sd = pgStd(c); return c.map(v => s.std ? (v - m) / sd : v - m); });
     const C = X.map(a => X.map(b => pgSum(a.map((v, i) => v * b[i])) / (n - 1)));
     /* Jakobijeva metoda za sopstvene vrednosti simetrične matrice */
@@ -576,9 +580,9 @@ stepWidgets.pcaOhlcv = {
       panels: [{label: 'Udeo varijanse', fmt: v => pgFix(v * 100, 0) + '%', min: 0, max: 1, bars: {values: share, color: () => pgPalette.a}}]});
     root.querySelector('[data-t]').innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Komponenta</th>${names.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[0,1].map(k => `<tr><th scope="row">PC${k + 1}</th>${ev[k].v.map(v => `<td>${pgFix(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Korelacija Open i Close', pgFix(co, 4)], ['Korelacija Volume i Close', pgFix(cv, 3)],
+      ['Pirson za izabrani par', pgFix(pirson, 3)], ['Spirman za izabrani par', pgFix(spirman, 3)],
       ['PC1 objašnjava', pgPct(share[0], 1)], ['PC1 i PC2 zajedno', pgPct(share[0] + share[1], 1)]
-    ]) + `<p class="ta-feedback">${s.std ? 'Open, High, Low i Close imaju korelaciju skoro 1, pa nose istu informaciju o nivou cene, a obim je zasebna informacija. PC1 ima skoro jednake težine na četiri cene, a PC2 je skoro sav Volume, pa dve komponente čuvaju gotovo svu informaciju pet kolona.' : 'Bez standardizacije obim, izražen u stotinama miliona akcija, ima nesrazmerno veću varijansu od cene, pa PC1 postaje gotovo samo Volume i skoro sva varijansa pripada jednoj komponenti. To je posledica jedinica, a ne podataka.'}</p>`;
+    ]) + `<p class="ta-feedback">Vodoravna osa · ${par[2]}. Uspravna osa · ${par[3]}. Na grafikonu su ${rangovi ? 'rangovi' : 'stvarne vrednosti'}${rangovi ? ', pa se nekoliko ekstremnih dana više ne izdvaja od ostalih' : ', pa se vide i ekstremni dani koji snažno utiču na Pirsonov koeficijent'}.</p><p class="ta-feedback">${s.std ? 'Open, High, Low i Close imaju korelaciju skoro 1, pa nose istu informaciju o nivou cene, a obim je zasebna informacija. PC1 ima skoro jednake težine na četiri cene, a PC2 je skoro sav Volume, pa dve komponente čuvaju gotovo svu informaciju pet kolona.' : 'Bez standardizacije obim, izražen u stotinama miliona akcija, ima nesrazmerno veću varijansu od cene, pa PC1 postaje gotovo samo Volume i skoro sva varijansa pripada jednoj komponenti. To je posledica jedinica, a ne podataka.'}</p>`;
   })
 };
 
@@ -806,7 +810,7 @@ stepWidgets.pcaOhlcv = {
       ]
     };
     dodaj('p3-pca', 'theory', [
-      'Dimenzije su atributi, odnosno kolone. Smanjujemo njihov broj, a čuvamo svojstva podataka, **iz četiri razl**oga. Redundantnost znači da više promenljivih nosi sličnu informaciju. Šum znači da uklanjanje slabih ili nestabilnih obrazaca može pomoći. Efikasnost znači manje memorije i brže treniranje modela, a vizuelizacija znači svođenje na 2D ili 3D. Cena je mogući gubitak dela informacije.',
+      'Dimenzije su atributi, odnosno kolone. Smanjujemo njihov broj, a čuvamo svojstva podataka, **iz četiri razloga**. Redundantnost znači da više promenljivih nosi sličnu informaciju. Šum znači da uklanjanje slabih ili nestabilnih obrazaca može pomoći. Efikasnost znači manje memorije i brže treniranje modela, a vizuelizacija znači svođenje na 2D ili 3D. Cena je mogući gubitak dela informacije.',
       'Za izbor atributa najjednostavnije je pogledati **korelaciju**. Pirsonov koeficijent meri linearnu vezu i pretpostavlja približno normalne podatke. Spirmanov meri vezu rangova, odnosno da li veća vrednost jednog prati veću vrednost drugog, ne zavisi od raspodele i radi i za ordinalne podatke. Za NVIDIA Open, High, Low i Close imaju međusobnu korelaciju 1, jer nose praktično istu informaciju, a to je nivo cene tog dana. Obim trgovanja je drugačija informacija, sa Pirsonovom korelacijom −0.12 i Spirmanovom 0.059. Od pet kolona ostaju dve bez gubitka. Na SPY od 2015. do 2024. Open i Close imaju korelaciju 0.9997, a obim sa zatvaranjem −0.31 po Pirsonu i −0.34 po Spirmanu.',
       'Visoko korelisane atribute ponekad **izbacujemo, a ponekad agregiramo** u jedan. Korelaciju atributa sa izlazom, odnosno onim što predviđamo, proveravamo tek pri pravljenju modela i samo na trening skupu, inače dolazi do curenja podataka.',
       'PCA pravi nove kolone, **glavne komponente**, kao linearne kombinacije postojećih. Prva komponenta objašnjava što veći deo varijanse podataka, druga objašnjava najviše od onoga što je ostalo i nije korelisana sa prvom, i tako dalje. Pre PCA podatke standardizujemo kada su merne jedinice različite, inače bi kolona sa najvećim brojevima, obim trgovanja sa stotinama miliona, sama činila prvu komponentu.',
@@ -818,7 +822,7 @@ stepWidgets.pcaOhlcv = {
       ['Standardizujte pa primenite PCA.', 'Na SPY PC1 objašnjava oko 82.5% varijanse, a PC2 oko 17.5%. Težine na ceni su oko 0.49, a PC2 je oko 0.98 na obimu.'],
       ['Isključite standardizaciju.', 'Kada se obim izrazi u akcijama, njegova varijansa je neuporedivo veća, pa PC1 objašnjava gotovo svu varijansu i postaje skoro samo obim.']
     ]);
-    pc.experiment.push('U drugoj simulaciji uporedite Pirsona i Spirmana, pa isključite standardizaciju i primetite kako udeo PC1 skače, što je posledica jedinica.');
+    pc.experiment.push('U drugoj simulaciji za obim i dnevni raspon uporedite Pirsona i Spirmana i prebacite grafikon sa stvarnih vrednosti na rangove. Zatim isto uradite za Open i Close, a na kraju isključite standardizaciju i primetite kako udeo PC1 skače, što je posledica jedinica.');
   }
 
 })();

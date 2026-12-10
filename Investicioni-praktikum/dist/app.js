@@ -83,8 +83,10 @@ function renderHome() {
 }
 
 function renderTable(data,caption) {
-  return `<div class="table-wrap"><table aria-label="${esc(caption)}"><thead><tr>${data.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>i===0?`<th scope="row">${stepen(esc(item))}</th>`:`<td>${stepen(esc(item))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const broj = v => /^[−+\-]?[\d  .,]+%?( [A-Z]{3})?$/.test(String(v).trim());
+  const kl = i => i === 0 || data.rows.every(row => broj(row[i])) ? '' : ' class="tx"';
+  return `<div class="table-wrap"><table aria-label="${esc(caption)}"><thead><tr>${data.headers.map((h,i)=>`<th scope="col"${kl(i)}>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>i===0?`<th scope="row">${stepen(esc(item))}</th>`:`<td${kl(i)}>${stepen(esc(item))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function renderChart(chart,key) {
@@ -135,6 +137,12 @@ function renderLesson(lesson,topic) {
   const index=lessons.indexOf(lesson.id);
   const previous=lessons[index-1];
   const next=lessons[index+1];
+  const redni=materialTopics.indexOf(topic);
+  const sledeciModul=!next&&topic?materialTopics[redni+1]:null;
+  const prethodniModul=!previous&&topic?materialTopics[redni-1]:null;
+  const naslovLekcije=id=>course.find(l=>l.id===id).title;
+  const dalje=next?['#'+next,esc(naslovLekcije(next))+' →']:sledeciModul?['#'+sledeciModul.lessons[0],'Sledeći modul, '+esc(sledeciModul.title)+' →']:['#materijali','Svi moduli'];
+  const nazad=previous?['#'+previous,'← '+esc(naslovLekcije(previous))]:prethodniModul?['#'+prethodniModul.lessons.at(-1),'← Prethodni modul, '+esc(prethodniModul.title)]:['#materijali','Svi moduli'];
   const total=lesson.sections.length;
   byId('sadrzaj').innerHTML = `
     <header class="panel lesson-header">
@@ -153,7 +161,7 @@ function renderLesson(lesson,topic) {
         ${item.lk ? item.lk.render(key) : item.steps ? renderSteps(item,key) : renderClassicSteps(item,key)}
         ${total>1?`<nav class="chapter-actions" aria-label="Delovi lekcije">
           ${i>0?`<a class="secondary" href="#${sectionKey(lesson,i-1)}" title="${esc(lesson.sections[i-1].title)}"><span aria-hidden="true">←</span><span class="ca-t">${esc(lesson.sections[i-1].title)}</span></a>`:'<span></span>'}
-          ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}" title="${esc(lesson.sections[i+1].title)}"><span class="ca-t">${esc(lesson.sections[i+1].title)}</span><span aria-hidden="true">→</span></a>`:''}
+          ${i<total-1?`<a class="cta" href="#${sectionKey(lesson,i+1)}" title="${esc(lesson.sections[i+1].title)}"><span class="ca-t">${esc(lesson.sections[i+1].title)}</span><span aria-hidden="true">→</span></a>`:sledeciModul?`<a class="cta" href="${dalje[0]}"><span class="ca-t">Sledeći modul, ${esc(sledeciModul.title)}</span><span aria-hidden="true">→</span></a>`:''}
         </nav>`:''}
       </section>`;
     }).join('')}
@@ -162,8 +170,8 @@ function renderLesson(lesson,topic) {
     </details>`:''}
     </div>
     <nav class="prevnext" aria-label="Prethodna i sledeća lekcija">
-      <a class="secondary" href="${previous?'#'+previous:'#materijali'}">${previous?'← '+esc(course.find(l=>l.id===previous).title):'Svi moduli'}</a>
-      <a class="cta" href="${next?'#'+next:'#materijali'}">${next?esc(course.find(l=>l.id===next).title)+' →':'Svi moduli'}</a>
+      <a class="secondary" href="${nazad[0]}">${nazad[1]}</a>
+      <a class="cta" href="${dalje[0]}">${dalje[1]}</a>
     </nav>`;
 
   lesson.sections.forEach((item,i)=>slozi(byId('section-'+sectionKey(lesson,i)), item.sourceKey));

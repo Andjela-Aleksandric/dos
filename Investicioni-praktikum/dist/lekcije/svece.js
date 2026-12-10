@@ -213,7 +213,7 @@ Object.assign(koraci, {
       ['Uporedite sa troškom.', 'I potvrđena razlika od 3.9 pipsa mora da pokrije spred i proviziju ulaza i izlaza, pa se obrazac proverava i posle troškova.']
     ],
     experiment: ['Pri podrazumevanim podešavanjima zapišite broj slučajeva i interval za doji posle tri opadajuća bara. Zatim menjajte seriju od 1 do 10 i zapišite koliko puta se prosek obrasca razlikuje od osnove za više od dve standardne greške. Na kraju povećajte N na 4 i objasnite zašto se interval širi.'],
-    practice: ['Ovo je isti postupak kao kod pravila posle pada. Od hipoteze se dolazi do pravila sa **unapred zadatim prag**om, uslovni ishod se poredi sa bezuslovnim, a pravilo se na kraju proverava na drugom periodu. Samo obrazac koji prođe ovu proveru ulazi u strategiju, što je tema narednih lekcija o indikatorima i backtestu.']
+    practice: ['Ovo je isti postupak kao kod pravila posle pada. Od hipoteze se dolazi do pravila sa **unapred zadatim pragom**, uslovni ishod se poredi sa bezuslovnim, a pravilo se na kraju proverava na drugom periodu. Samo obrazac koji prođe ovu proveru ulazi u strategiju, što je tema narednih lekcija o indikatorima i backtestu.']
   }
 });
 /* Simulacije ove lekcije */

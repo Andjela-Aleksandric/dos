@@ -103,7 +103,7 @@ Object.assign(koraci, {
       'Iz niza dnevnih prinosa strategije računa se **vrednost jedne uložene jedinice** Vₜ. Godišnji prinos je geometrijski, uz 252 dana trgovanja u godini. Volatilnost je standardna devijacija dnevnih prinosa pomnožena sa √252. Šarpov racio je prosečan dnevni prinos podeljen standardnom devijacijom i pomnožen sa √252, uz bezrizičnu stopu nula.',
       '**Najveći pad** je najdublji pad vrednosti ispod prethodnog vrha i meri se hronološki, od vrha do kasnijeg dna. Razlika najvećeg i najmanjeg stanja nije isto, jer kada je najmanje stanje nastupilo pre najvećeg, ta razlika meri rast. Pad od D traži rast od 1 / (1 − D) − 1 samo za povratak na vrh, pa je pad SPY od 33.7% u martu 2020. tražio rast od 50.9%. Zato se prinos stavlja u odnos sa padom, kao Kalmarov racio ili kao faktor oporavka.',
       'Za pojedinačne naloge, odnosno nizove uzastopnih dana u poziciji, računaju se **uspešnost**, kao udeo dobitnih naloga, i profitni faktor, kao odnos zbira dobitaka i apsolutnog zbira gubitaka. Uspešnost sama ne govori da li je pravilo isplativo. Očekivani ishod naloga zavisi i od prosečnog dobitka i prosečnog gubitka, pa pravilo sa 80% dobitnih naloga može gubiti, a pravilo sa 35% zarađivati.',
-      'Neto profit i profitni faktor ne **zavis**e od redosleda naloga, ali najveći pad i najduži niz gubitaka zavise. Ista lista naloga u drugom redosledu daje drugi pad, pa je i istorijski najveći pad samo jedna od mogućih vrednosti.',
+      'Neto profit i profitni faktor ne **zavise** od redosleda naloga, ali najveći pad i najduži niz gubitaka zavise. Ista lista naloga u drugom redosledu daje drugi pad, pa je i istorijski najveći pad samo jedna od mogućih vrednosti.',
       'Da li je razlika stvarna, proverava se na **dnevnim razlikama** dₜ = rᴾₜ − rₜ. Test proverava da li je njihova očekivana vrednost nula i pretpostavlja da su razlike približno nezavisne. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška i blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.',
       'Kada isto pitanje postavite za m pravila, verovatnoća **bar jednog lažnog nalaza** na nivou α raste na 1 − (1 − α)ᵐ, što je za pet pravila i α = 0.05 oko 22.6%. Bonferonijeva korekcija zato traži p < α / m, odnosno p < 0.01 za pet pravila.'
     ],
@@ -417,7 +417,7 @@ stepWidgets.statStrategije = {
       pad: 'Pravilo menja poziciju više od hiljadu puta. Bez troškova ima solidan Šarp, a sa troškom od 0.1% po promeni postaje negativno. Pomerite trošak na 0 i uporedite.',
       mom: 'Pozicija je 1 kada je prinos poslednjih 252 dana pozitivan. Pravilo ostaje u tržištu oko 83% dana, pa se najviše razlikuje samo u godinama dugog pada.'
     }[s.st];
-    root.querySelector('[data-f]').textContent = tekst + ' Svaka pozicija se računa iz signala prethodnog dana, metodom shift, pa nema curenja informacija.';
+    root.querySelector('[data-f]').textContent = tekst + ' Svaka pozicija se računa iz signala prethodnog dana, metodom shift, pa nema curenja podataka.';
   })
 };
 
@@ -447,7 +447,7 @@ Object.assign(koraci, {
       ['Pozicija', 'pₜ = sₜ₋₁', 'signal sa kašnjenjem od jednog dana'],
       ['Neto prinos', 'rᴾₜ = pₜ · rₜ − c · |pₜ − pₜ₋₁|', 'c = 0.001'],
       ['Šarp', 'S = prosek(r) / std(r) · √252'],
-      ['Ciljana volatilnost', 'pₜ = min(1, 15% / σ̂ₜ₋₁)', 'σ̂ je godišnja volatilnost poslednjih 21 dana'],
+      ['Ciljana volatilnost', 'pₜ = min(1, 15% / σ̂ₜ₋₁)', 'σ je procenjena godišnja volatilnost poslednjih 21 dana'],
       ['Z-vrednost', 'z = (P − prosek₂₀) / std₂₀', 'kupovina kada je z < −2'],
       ['Inverzna volatilnost', 'wᵢ = (1 / σᵢ) / Σⱼ (1 / σⱼ)', 'težine sabiraju na 1']
     ],

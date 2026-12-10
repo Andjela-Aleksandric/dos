@@ -6,11 +6,11 @@ Object.assign(koraci, {
       "Prost prinos meri relativnu promenu između dve uzastopne cene. Za višeperiodski rezultat **prosti prinosi se ne sabiraju**, već se množe faktori (1 + r₁)(1 + r₂)… − 1. Prost prinos je prirodan u analizi portfolija, jer je prinos portfolija ponderisani zbir prostih prinosa pojedinačnih hartija.",
       "Logaritamski prinos predstavlja prirodni logaritam količnika cena i ima svojstvo **aditivnosti kroz vreme**, što ga čini izuzetno pogodnim za vremensku agregaciju i statističko modelovanje. Za male promene log-prinos približno je jednak prostom prinosu (ln(1 + r) ≈ r − r²/2), dok razlika raste sa veličinom promene, pa rast od 10% daje log-prinos od 9.53%, a pad od 10% daje −10.54%.",
       "Log-prinosi se koriste iz **četiri praktična razloga**, a svaki ćete videti na pravim podacima u simulaciji ispod.",
-      "Prvi razlog je **sabiranje kroz vreme**. Ukupan prinos za mnogo dana dobija se kao zbir dnevnih log-prinosa, jer je ln(P₅/P₀) = ln(P₁/P₀) + ln(P₂/P₁) + … + ln(P₅/P₄). Sa prostim prinosima to ne radi, pa se pri sabiranju dobija pogrešan ukupni rezultat. Na SPY-u od 2016. do novembra 2024. cena je porasla za 248.4%, a zbir dnevnih prostih prinosa daje samo 139.1%.",
-      "Drugi razlog je **simetrija**. Ako cena ode sa 100 na 110 i vrati se na 100, prosti prinosi su +10% i −9.09%, pa njihov prosek (+0.45%) pogrešno sugeriše rast iako je cena ostala ista. Log-prinosi su +9.53% i −9.53%, njihov zbir i prosek su nula, što tačno opisuje da se ništa nije promenilo.",
-      "Treći razlog je **pretvaranje u godišnje brojke**. Prosečan dnevni log-prinos pomnožen sa 252 trgovačka dana daje godišnji log-prinos, a e^{godišnji log-prinos} − 1 daje godišnji složeni prinos (eng. Compound Annual Growth Rate, CAGR), gde je e ≈ 2.718 osnova prirodnog logaritma. Dnevna standardna devijacija log-prinosa pomnožena sa √252 daje godišnju volatilnost, pod pretpostavkom da su dnevni prinosi približno nezavisni.",
-      "Četvrti razlog je **statistika**. Prost prinos ne može biti ispod −100%, dok log-prinos može imati bilo koju vrednost, pa su log-prinosi bliži simetričnoj raspodeli koju većina metoda (korelacija, regresija, testovi normalnosti) pretpostavlja. Zato se standardne statističke metode u ovoj lekciji računaju na log-prinosima.",
-      "Prosti prinosi ostaju pravi izbor u dva slučaja. Prvi je **prinos portfolija**, jer je Rₚ = Σ wᵢ Rᵢ tačno samo za proste prinose, pa se pojedinačni log-prinosi pre ponderisanja pretvaraju u proste kao e^{ℓ} − 1. Drugi je izveštavanje o jednom trgovanju, jer je kupio za 100, prodao za 110, dobit 10% svima razumljivo.",
+      "**Sabiranje kroz vreme.** Ukupan prinos za mnogo dana dobija se kao zbir dnevnih log-prinosa, jer je ln(P₅/P₀) = ln(P₁/P₀) + ln(P₂/P₁) + … + ln(P₅/P₄). Sa prostim prinosima to ne radi, pa se pri sabiranju dobija pogrešan ukupni rezultat. Na SPY-u od 2016. do novembra 2024. cena je porasla za 248.4%, a zbir dnevnih prostih prinosa daje samo 139.1%.",
+      "**Simetrija.** Ako cena ode sa 100 na 110 i vrati se na 100, prosti prinosi su +10% i −9.09%, pa njihov prosek (+0.45%) pogrešno sugeriše rast iako je cena ostala ista. Log-prinosi su +9.53% i −9.53%, njihov zbir i prosek su nula, što tačno opisuje da se ništa nije promenilo.",
+      "**Pretvaranje u godišnje brojke.** Prosečan dnevni log-prinos pomnožen sa 252 trgovačka dana daje godišnji log-prinos, a e^{godišnji log-prinos} − 1 daje godišnji složeni prinos (eng. Compound Annual Growth Rate, CAGR), gde je e ≈ 2.718 osnova prirodnog logaritma. Dnevna standardna devijacija log-prinosa pomnožena sa √252 daje godišnju volatilnost, pod pretpostavkom da su dnevni prinosi približno nezavisni.",
+      "**Statistika.** Prost prinos ne može biti ispod −100%, dok log-prinos može imati bilo koju vrednost, pa su log-prinosi bliži simetričnoj raspodeli koju većina metoda (korelacija, regresija, testovi normalnosti) pretpostavlja. Zato se standardne statističke metode u ovoj lekciji računaju na log-prinosima.",
+      "Prosti prinosi ostaju pravi izbor u dva slučaja. Prvi je **prinos portfolija**, jer je Rₚ = Σ wᵢ Rᵢ tačno samo za proste prinose, pa se pojedinačni log-prinosi pre ponderisanja pretvaraju u proste kao e^{log-prinos} − 1. Drugi je izveštavanje o jednom trgovanju, jer je kupio za 100, prodao za 110, dobit 10% svima razumljivo.",
     ],
     formulas: [
       ['Apsolutna promena', 'ΔPₜ = Pₜ − Pₜ₋₁'],
@@ -60,7 +60,8 @@ Object.assign(koraci, {
       ['Aritmetička sredina', 'x̄ = (1/n) Σ xᵢ'],
       ['St. devijacija uzorka', 's = √[ Σ (xᵢ − x̄)² / (n − 1) ]'],
       ['Interkvartilni raspon', 'IQR = Q₃ − Q₁'],
-      ['Asimetrija i spljoštenost', 'S = m₃ / m₂^(3/2),  K = m₄ / m₂²', 'mₖ = (1/n) Σ (xᵢ − x̄)ᵏ, višak je K − 3'],
+      ['Centralni moment reda k', 'mₖ = (1/n) Σ (xᵢ − x̄)ᵏ', 'prosek odstupanja od sredine podignutih na k-ti stepen'],
+      ['Asimetrija i spljoštenost', 'S = m₃ / m₂^(3/2),  K = m₄ / m₂²', 'višak spljoštenosti je K − 3'],
       ['Jarque-Bera test', 'JB = (n/6) · (S² + (K − 3)² / 4)', 'pod H₀ približno χ² sa 2 stepena slobode'],
       ['Istorijski VaR 95%', 'VaR = −P₅(prinosi)', 'gubitak koji nije premašen u 95% dana']
     ],
@@ -105,7 +106,7 @@ Object.assign(koraci, {
       'Pri početnim vrednostima (k = 9, šum 1.5, skok 18) zapišite najveći otklon posle skoka za pokretni prosek MA(k) i pokretnu medijanu MM(k), kao i procenjeno kašnjenje MA. Zatim povećajte skok sa 18 na 30 i proverite kako se promenio otklon pokretnog proseka, a kako otklon pokretne medijane.'
     ],
     practice: [
-      'U tehničkoj analizi pokretni prosek služi kao **filter trenda**, dinamička podrška ili otpor i osnova za preseke kraćeg i dužeg proseka, dok se pokretna medijana koristi za čišćenje podataka i detekciju grešaka pre izvođenja signala. Centrirani pokretni prosek koji uključuje buduće vrednosti ne sme se koristiti u istorijskoj simulaciji jer unosi curenje informacija.'
+      'U tehničkoj analizi pokretni prosek služi kao **filter trenda**, dinamička podrška ili otpor i osnova za preseke kraćeg i dužeg proseka, dok se pokretna medijana koristi za čišćenje podataka i detekciju grešaka pre izvođenja signala. Centrirani pokretni prosek koji uključuje buduće vrednosti ne sme se koristiti u istorijskoj simulaciji jer unosi curenje podataka.'
     ]
   },
   'p2-korelacija': {
@@ -122,7 +123,7 @@ Object.assign(koraci, {
     ],
     exampleIntro: ['Prinosi dve akcije u pet dana iznose za akciju A redom 1%, 2%, −1%, 0% i 3%, a za akciju B 2%, 3%, −2%, 1% i 5%.'],
     guided: [
-      ['Izračunajte sredine i odstupanja.', 'Sredine iznose x̄ = 1% i ȳ = 1.8%, pa su odstupanja za A redom 0, 1, −2, −1 i 2, a za B 0.2, 1.2, −3.8, −0.8 i 3.2.'],
+      ['Izračunajte sredine i odstupanja.', 'Sredina za x je 1%, a za y 1.8%, pa su odstupanja za A redom 0, 1, −2, −1 i 2, a za B 0.2, 1.2, −3.8, −0.8 i 3.2.'],
       ['Saberite proizvode i kvadrate odstupanja.', 'Zbir proizvoda iznosi 16, zbir kvadrata za A iznosi 10, a za B iznosi 26.8.'],
       ['Izračunajte Pirsonov koeficijent.', 'Dobijamo r = 16 / √(10 · 26.8) = 16 / 16.37 ≈ 0.977, što ukazuje na vrlo jaku linearnu vezu.'],
       ['Uporedite sa Spirmanovim koeficijentom.', 'Pošto su rangovi vrednosti obe akcije potpuno identični, Spirmanov koeficijent iznosi tačno ρ = 1.']
@@ -131,7 +132,7 @@ Object.assign(koraci, {
       'U prvoj simulaciji (Pirson naspram Spirmana) pri ρ = 0.6 i n = 80 najpre uključite jedan ekstremni par i zapišite promenu Pirsonovog r i Spirmanovog ρ, a zatim isključite ekstremni par i uključite nelinearnu monotonu vezu (y = eˣ) pa uporedite oba koeficijenta. U drugoj simulaciji (ACF) postavite φ = 0.8, sezonski period 0 i n = 240, pa uporedite broj značajnih kašnjenja za samu seriju xₜ i za prve razlike Δxₜ.'
     ],
     practice: [
-      'Dnevni prinosi likvidnih instrumenata najčešće imaju autokorelaciju ρ₁ **blizu nule**, dok apsolutni i kvadrirani prinosi pokazuju izraženu pozitivnu autokorelaciju jer se mirni i burni periodi grupišu. U pretprocesiranju visoko korelisani atributi prenose redundantnu informaciju, dok se korelacija atributa sa ciljnom promenljivom uvek računa isključivo na trening skupu kako bi se sprečilo curenje informacija.'
+      'Dnevni prinosi likvidnih instrumenata najčešće imaju autokorelaciju ρ₁ **blizu nule**, dok apsolutni i kvadrirani prinosi pokazuju izraženu pozitivnu autokorelaciju jer se mirni i burni periodi grupišu. U pretprocesiranju visoko korelisani atributi prenose redundantnu informaciju, dok se korelacija atributa sa ciljnom promenljivom uvek računa isključivo na trening skupu kako bi se sprečilo curenje podataka.'
     ]
   }
 });
@@ -174,7 +175,7 @@ stepWidgets.deskriptiva = {
     ctx.moveTo(toX(Math.max(lo, mn)), y); ctx.lineTo(toX(q1), y); ctx.moveTo(toX(q3), y); ctx.lineTo(toX(Math.min(hi, mx)), y); ctx.stroke();
     ctx.fillStyle = pgPalette.down; xs.filter(x => x < lo || x > hi).forEach(x => { ctx.beginPath(); ctx.arc(toX(x), y, 2.5, 0, 7); ctx.fill(); });
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Sredina x̄', pgPct(m, 3)], ['Medijana', pgPct(med, 3)], ['St. devijacija s', pgPct(st, 3)],
+      ['Sredina', pgPct(m, 3)], ['Medijana', pgPct(med, 3)], ['St. devijacija s', pgPct(st, 3)],
       ['Asimetrija', pgFix(sk, 2)], ['Višak spljoštenosti', pgFix(ku, 2)], ['Q1 / Q3', pgPct(q1, 2) + ' / ' + pgPct(q3, 2)],
       ['IQR outlieri', String(out)], ['|z| > 3', String(z3)], ['Jarque-Bera', pgFix(jb, 1)], ['p-vrednost (χ², 2 s.s.)', p < 0.0001 ? '< 0.0001' : pgFix(p, 4), p < 0.05 ? 'neg' : 'pos']
     ]) + `<p class="ta-feedback">${p < 0.05 ? 'Pošto je p < 0.05, odbacujemo hipotezu H₀ da prinosi potiču iz normalne raspodele. ' : 'Pošto je p ≥ 0.05, nemamo dovoljno dokaza protiv normalnosti, ali to ne dokazuje da je raspodela normalna, naročito kod malog uzorka. '}${ku > 1 ? 'Pozitivan višak spljoštenosti ukazuje na debele repove, pa su ekstremni dani češći nego što normalni model predviđa i σ potcenjuje rizik velikih gubitaka.' : 'Spljoštenost je blizu normalne.'}${Math.abs(m - med) > st * 0.05 ? ' Sredina i medijana se primetno razlikuju, pa proverite asimetriju i ekstremne vrednosti.' : ''}</p>`;
@@ -240,7 +241,7 @@ stepWidgets.korelacija = {
     ['range', 'rho', 'Ciljna linearna veza ρ', -0.95, 0.95, 0.05, 0.6, 'raw'],
     ['range', 'n', 'Broj parova', 20, 300, 10, 80, 'raw'],
     ['check', 'outlier', 'Dodajte jedan ekstremni par', false],
-    ['check', 'mono', 'Nelinearna, ali monotona veza (y = eˣ)', false]
+    ['check', 'mono', 'Nelinearna, ali monotona veza (eksponencijalna)', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Dijagram rasipanja"></canvas><div class="ta-readout" data-read></div>`),
   bind: key => pgWire(key, (root, s) => {
     const rng = pgRng(21);
@@ -550,7 +551,7 @@ Object.assign(koraci, {
       "**Decimalni brojevi nisu uvek tačni**. Rezultat izraza 0.1 + 0.2 nije tačno 0.3, pa je 0.1 + 0.2 == 0.3 netačno. Razlog je što računar pamti brojeve u binarnom sistemu, u kome se tačno mogu zapisati samo razlomci čiji je imenilac stepen dvojke. Broj 0.1 = 1/10 ima peticu u imeniocu, pa u binarnom sistemu ima beskonačan zapis, kao 1/3 u dekadnom, a računar ga skraćuje na 64 bita, oko 15 do 17 tačnih cifara. Za statistiku to nije problem, jer cene imaju dve do četiri decimale, a greška je na sedamnaestoj. Problem je samo poređenje sa ==, pa se decimalni brojevi porede posle zaokruživanja, na primer round(0.1 + 0.2, 10) == 0.3.",
       "Lista čuva više vrednosti po redu, u uglastim zagradama. **Indeksi kreću od 0**, a negativni indeksi broje od kraja, pa je cene[0] prva, a cene[-1] poslednja vrednost. Isečak cene[1:3] uzima elemente sa indeksima 1 i 2, bez indeksa 3. Funkcije len, min, max i sum daju dužinu, najmanju, najveću vrednost i zbir, a prosek je sum(cene) / len(cene).",
       "**Naredba if** izvršava kod samo ako je uslov tačan, a else ako nije. Poređenja su >, <, >=, <=, == i !=. Važna su dva detalja, dvotačka na kraju reda i uvlačenje, koje određuje šta pripada uslovu, a bez njega se dobija IndentationError. Petlja for ponavlja kod za svaku vrednost, a range(1, 5) daje brojeve 1, 2, 3, 4, jer se kraj ne uključuje. Za pet cena petlja ide od 1 do 4, jer prvi dan nema prethodni sa kojim bi se poredio, pa se iz pet cena dobija četiri promene.",
-      "Funkcija se **def**iniše sa def, ime i ulazi, a rezultat vraća sa return. Funkcija promena(stara, nova) vraća (nova − stara) / stara, pa za 100 i 110 daje 0.1. Rečnik povezuje ključ sa vrednošću. Portfolio {NVDA: 10, BTC: 0.05} sa cenama {NVDA: 138.25, BTC: 97512} daje vrednosti pozicija 1382.50 i 4875.60 dolara, ukupno 6258.10, a petlja .items() daje parove ključ i vrednost.",
+      "Funkcija se **definiše** sa def, ime i ulazi, a rezultat vraća sa return. Funkcija promena(stara, nova) vraća (nova − stara) / stara, pa za 100 i 110 daje 0.1. Rečnik povezuje ključ sa vrednošću. Portfolio {NVDA: 10, BTC: 0.05} sa cenama {NVDA: 138.25, BTC: 97512} daje vrednosti pozicija 1382.50 i 4875.60 dolara, ukupno 6258.10, a petlja .items() daje parove ključ i vrednost.",
       "**Biblioteke** su gotove funkcije koje se uvoze sa import, a as daje kratko ime. Numpy (np) računa nad nizovima brojeva, pandas (pd) daje tabele, matplotlib (plt) i seaborn (sns) crtaju grafike, scipy.stats daje statističke testove i raspodele, sklearn.metrics daje mere greške modela, a yfinance (yf) preuzima cene sa Yahoo Finance. Numpy računa nad celim nizom odjednom. Ako je c niz cena, c[1:] su cene od drugog dana (danas), a c[:-1] cene do pretposlednjeg dana (juče), pa je c[1:] / c[:-1] − 1 niz svih prinosa bez petlje.",
       "Pravi podaci se preuzimaju funkcijom **yf.download** sa oznakama sredstava na Yahoo-u, ^GSPC za S&P 500, NVDA, BTC-USD i EURUSD=X, od 1. januara 2015. do kraja novembra 2024. Parametar auto_adjust=True daje prilagođene cene, koje ispravljaju podele akcija i dividende. NVIDIA je 2024. podelila svaku akciju na 10, cena tog dana padne 10 puta, a vlasnik ima 10 puta više akcija, pa bi bez prilagođavanja izgledalo da je došlo do lažnog pada od 90%. Zadržava se samo cena zatvaranja (Close).",
       "Rezultat je **pandas tabela, DataFrame**, u kojoj su kolone sredstva, redovi dani, a datumi su indeks. NaN, Not a Number, stoji tamo gde nema podatka, na primer za akcije vikendom i praznikom, kada Bitcoin trguje. Metode head i tail pokazuju prvih i poslednjih pet redova. Metoda pct_change() za sve dane odjednom deli svaku vrednost prethodnom i oduzima 1, a prvi dan je NaN, pa se izbacuje sa dropna(). Prinos se računa posebno za svako sredstvo, tako da je prinos Bitcoina u ponedeljak promena od nedelje, a prinos akcije promena od petka. Za poređenje sredstava istog dana pravi se tabela samo od dana kada postoje sva četiri sredstva, df.dropna().pct_change().dropna()."
@@ -562,7 +563,7 @@ Object.assign(koraci, {
         ['pandas', 'pd', 'Tabele podataka i serije sa datumima'],
         ['matplotlib, seaborn', 'plt, sns', 'Grafici, histogram i heat map'],
         ['scipy.stats', 'stats', 'Statistički testovi i raspodele'],
-        ['sklearn.metrics', '', 'Mere greške modela, MAE, RMSE i R²'],
+        ['sklearn.metrics', 'metrics', 'Mere greške modela, MAE, RMSE i R²'],
         ['yfinance', 'yf', 'Preuzimanje cena sa Yahoo Finance']
       ]
     },
@@ -600,7 +601,7 @@ Object.assign(koraci, {
       "Za period od 2015. do 2024. NVIDIA i Bitcoin imaju vrlo malu p-vrednost, pa je njihov prosek **pouzdano iznad nule**. Za EUR/USD je p oko 0.69, pa nema dokaza da se kurs u proseku menjao. Za S&P 500 je p oko 0.03, jer je dnevni prosek oko 20 puta manji od dnevnog skakanja. Za SPY od 2016. do novembra 2024. dobija se t = 2.61 i p = 0.0091."
     ],
     formulas: [
-      ['T-statistika', 't = x̄ / (s / √n)', 'x̄ je prosek, s standardna devijacija uzorka, n broj dana'],
+      ['T-statistika', 't = x̄ / (s / √n)', 'prosek podeljen svojom standardnom greškom, gde je s standardna devijacija uzorka, a n broj dana'],
       ['Odluka', 'p < 0.05 ⇒ odbacujemo H₀', 'prag od 5% je dogovor, ne zakon'],
       ['Binomni test', 'P(k glava u n bacanja) = C(n, k) · 0.5ⁿ', 'p-vrednost je zbir verovatnoća ishoda bar toliko neobičnih']
     ],
@@ -822,7 +823,7 @@ Object.assign(raspored, {
     ['Zašto prinos, a ne promena cene', 'p3'],
     ['Prost prinos', 'p1', 'f0 f1', 'p4', 'f3', 'Ista osobina prostog prinosa korisna je kada se posmatra više hartija u istom danu, jer je prinos portfolija ponderisani zbir prinosa pojedinačnih hartija.', 'f4'],
     ['Logaritamski prinos', 'Množenje faktora rasta je nezgodno za statistiku, pa se zato uvodi logaritam, koji množenje pretvara u sabiranje.', 'p2', 'f2'],
-    ['Zašto se koriste log-prinosi', 'p5 p6 p7 p8 p9'],
+    ['Zašto se koriste log-prinosi', 'p5', '#p6 p7 p8 p9'],
     ['Kada koji prinos', 'p10', 'o0', 'p11 o1']
   ],
   'p2-deskriptiva': [

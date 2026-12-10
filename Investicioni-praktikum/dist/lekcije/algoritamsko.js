@@ -25,7 +25,7 @@ Object.assign(koraci, {
       'Ostavite pravilo Otvaranje bara iznad/ispod prethodnog za d pipsa (d = 6, TP = 20, SL = 20, spred 1), pa pomerite klizač Trenutni bar do kraja (179) i zapišite broj zatvorenih naloga, zbir u pipsima i profitni faktor. Zatim povećajte spred sa 1 na 2 pipsa na istom baru 179 i uporedite novi zbir u pipsima i profitni faktor.'
     ],
     practice: [
-      'Pre programiranja na bilo kojoj platformi pravilo se zapisuje kroz **verbalni opis, logički model i dijagra**m toka. Ako dva člana tima iz istog opisa na istim podacima ne dobiju identičan spisak naloga, opis još nije dovoljno precizan.'
+      'Pre programiranja na bilo kojoj platformi pravilo se zapisuje kroz **verbalni opis, logički model i dijagram** toka. Ako dva člana tima iz istog opisa na istim podacima ne dobiju identičan spisak naloga, opis još nije dovoljno precizan.'
     ]
   },
   'p6-testiranje': {
