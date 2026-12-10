@@ -83,7 +83,7 @@ const backtestSections = [
 
 /* ===== Strategija i optimizacija ===== */
 const optimizacijaSections = [
-  stepSection('p12-tok', 'Tok rada, od ideje do odluke', null, [], []),
+  stepSection('p12-tok', 'Kako nastaje strategija', null, [], []),
   stepSection('p12-s2', 'Strategija 1, RSI', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
   stepSection('p12-s3', 'Strategija 2, MACD', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
   stepSection('p12-s4', 'Strategija 3, Bolindžerove trake', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),

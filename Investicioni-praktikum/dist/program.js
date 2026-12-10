@@ -499,7 +499,7 @@ function renderSteps(item, key) {
   const praksa = !postupak ? paras(st.practice) : '';
   return pgStepList([
     ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
-    ['Primena i ilustracija', (primeri[item.sourceKey] ? '<h4>Primer</h4>' + renderPrimer(item.sourceKey, '') : '') + (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
+    ['Primer', (primeri[item.sourceKey] ? renderPrimer(item.sourceKey, '') : '') + (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
     ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);
 }
