@@ -161,3 +161,31 @@
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 })();
+
+/* Znakovi za indeks (ₜ, ₋₁, ₁₂) ne postoje u fontu sajta, pa bi ih pregledač crtao drugim fontom.
+   Zato se u prikazanom tekstu pišu običnim slovima i ciframa u pravom podindeksu. */
+(() => {
+  const znak = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₊':'+','₋':'−','ₐ':'a','ₑ':'e','ₒ':'o','ₓ':'x','ₕ':'h','ₖ':'k','ₗ':'l','ₘ':'m','ₙ':'n','ₚ':'p','ₛ':'s','ₜ':'t','ᵢ':'i','ⱼ':'j'};
+  const niz = new RegExp('([' + Object.keys(znak).join('') + ']+)');
+  const preskoci = 'code,pre,textarea,option,select,script,style,svg,sub,.katex,[data-tex]';
+  const sredi = koren => {
+    const hod = document.createTreeWalker(koren, NodeFilter.SHOW_TEXT);
+    const cvorovi = koren.nodeType === 3 ? [koren] : [];
+    while (hod.nextNode()) cvorovi.push(hod.currentNode);
+    cvorovi.forEach(t => {
+      if (!niz.test(t.data) || !t.parentElement || t.parentElement.closest(preskoci)) return;
+      const delovi = t.data.split(niz).map((deo, i) => {
+        if (!(i % 2)) return document.createTextNode(deo);
+        const sub = document.createElement('sub'); sub.textContent = [...deo].map(z => znak[z]).join(''); return sub;
+      });
+      // omotač čuva razmake u rasporedima gde bi svaki deo postao zasebna kolona
+      const omot = document.createElement('ip-i'); omot.append(...delovi); t.replaceWith(omot);
+    });
+  };
+  // skripta je u zaglavlju, pa se čeka da telo strane postoji
+  const kreni = () => {
+    sredi(document.body);
+    new MutationObserver(promene => promene.forEach(p => p.addedNodes.forEach(sredi))).observe(document.body, {childList: true, subtree: true});
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', kreni); else kreni();
+})();

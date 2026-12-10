@@ -141,19 +141,20 @@ function topicForMaterial(hash) {
   return materialTopics.find(topic=>topic.lessons.includes(id));
 }
 
+// Sve u kalkulatoru piše se u TeX zapisu, da brojevi i oznake imaju isti font kao ostale formule.
 const interactiveFormulas = {
-  return:{name:'Dnevni prinos', expression:'r = (Pₜ − Pₜ₋₁) / Pₜ₋₁', fixed:'Prethodna cena Pₜ₋₁ = 100',
-    label:'Današnja cena Pₜ', min:80,max:120,initial:107,
-    work:x=>`(${num(x)} − 100) / 100 = ${num(x-100)}%`, link:['Izračunajte prinos u Pythonu','#statistika/c9/vezba-return']},
-  rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:'RS = prosečan dobitak / prosečan gubitak',
-    label:'Odnos RS',min:0,max:6,step:0.1,initial:3,
-    work:x=>`100 − 100 / (1 + ${num(x)}) = ${num(100-100/(1+x))}`, link:['Pratite RSI na grafikonu','#svece/c6']},
-  bands:{name:'Bollinger trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:'SMA = 100, standardna devijacija s = 2',
-    label:'Multiplikator k',min:0.5,max:4,step:0.1,initial:2,
-    work:x=>`100 ± ${num(x)} × 2 daje ${num(100-x*2)} i ${num(100+x*2)}`,link:['Isprobajte strategiju sa trakama','#backtest/c2']},
+  return:{name:'Dnevni prinos', expression:'r = (Pₜ − Pₜ₋₁) / Pₜ₋₁', fixed:['Prethodna cena','P_{t-1}=100'],
+    label:['Današnja cena','P_t'], min:80,max:120,initial:107,
+    work:x=>`\\dfrac{${num(x)}-100}{100}=${num(x-100)}\\,\\%`},
+  rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:['Odnos prosečnog dobitka i prosečnog gubitka','RS'],
+    label:['Odnos','RS'],min:0,max:6,step:0.1,initial:3,
+    work:x=>`100-\\dfrac{100}{1+${num(x)}}=${num(100-100/(1+x))}`},
+  bands:{name:'Bollinger trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:['Prosek i standardna devijacija','SMA=100,\\ s=2'],
+    label:['Multiplikator','k'],min:0.5,max:4,step:0.1,initial:2,
+    work:x=>`100\\pm ${num(x)}\\cdot 2\\ \\Rightarrow\\ ${num(100-x*2)}\\ \\text{i}\\ ${num(100+x*2)}`},
   drawdown:{name:'Pad od prethodnog vrha',expression:'Pad = trenutna vrednost / prethodni vrh − 1',
-    fixed:'Prethodni vrh portfolija = 120',label:'Trenutna vrednost portfolija',min:60,max:120,initial:90,
-    work:x=>`${num(x)} / 120 − 1 = ${num((x/120-1)*100)}%`,link:['Izračunajte pad u Pythonu','#backtest/c3/vezba-drawdown']}
+    fixed:['Prethodni vrh portfolija','V=120'],label:['Trenutna vrednost portfolija','P'],min:60,max:120,initial:90,
+    work:x=>`\\dfrac{${num(x)}}{120}-1=${num((x/120-1)*100)}\\,\\%`}
 };
 
 function renderHeroCandles() {
@@ -209,13 +210,12 @@ function renderFormulaCalculator(key,id) {
   return `<section class="paper-calculator jump-target" id="${id}" data-calculator="${key}" tabindex="-1">
     <h3>Formula · ${f.name}</h3>
     <div class="paper-expression">${formulaTeks(f.expression)}</div>
-    <p>${f.fixed}</p>
+    <p>${f.fixed[0]} ${lk.tex(f.fixed[1])}</p>
     <div class="formula-controls">
-      <label for="${inputId}">${f.label}</label><span data-formula-value aria-hidden="true">${num(f.initial)}</span>
+      <label for="${inputId}">${f.label[0]} ${lk.tex(f.label[1])}</label><span data-formula-value aria-hidden="true">${num(f.initial)}</span>
       <input type="range" id="${inputId}" min="${f.min}" max="${f.max}" step="${f.step??1}" value="${f.initial}">
     </div>
-    <output for="${inputId}">${f.work(f.initial)}</output>
-    <a href="${f.link[1]}">${f.link[0]}</a>
+    <output for="${inputId}">${lk.tex(f.work(f.initial))}</output>
   </section>`;
 }
 
@@ -227,7 +227,9 @@ function bindFormulaCalculators() {
     const result=panel.querySelector('output');
     input.addEventListener('input',()=>{
       value.textContent=num(input.valueAsNumber);
-      result.textContent=work(input.valueAsNumber);
+      const src=work(input.valueAsNumber);
+      if (window.katex) katex.render(src,result,{throwOnError:false,output:'htmlAndMathml'});
+      else { result.innerHTML=lk.tex(src); lk.renderTex(result); }
     });
   });
 }

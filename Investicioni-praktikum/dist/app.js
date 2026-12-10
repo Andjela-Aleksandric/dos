@@ -299,7 +299,7 @@ function drawChart(canvas, chart) {
   const top = 9, bottom = height-45, left = 50, right = width-15;
   const xAt = i => left+(right-left)*(i+0.5)/n;
   const yAt = value => bottom - (value-min+pad)/(max-min+2*pad)*(bottom-top);
-  ctx.font = '12px system-ui';
+  ctx.font = '12px "Jost", sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
   for (let i=0;i<=4;i++) {

@@ -154,7 +154,7 @@ function taPlot(canvas,height,draw) {
   canvas.style.height = height+'px';
   const ctx = canvas.getContext('2d');
   ctx.scale(ratio,ratio);
-  ctx.font = '11px system-ui';
+  ctx.font = '11px "Jost", sans-serif';
   draw(ctx,width);
 }
 

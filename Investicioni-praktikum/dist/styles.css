@@ -209,10 +209,12 @@ mark{color:inherit;background:none}
 .formula-controls{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;max-width:38rem}
 .formula-controls input{grid-column:1/-1;margin:0;min-height:28px}
 .formula-controls span{font-weight:750;font-variant-numeric:tabular-nums}
-.paper-expression,.paper-line{font:italic 600 clamp(1.22rem,2.5vw,1.98rem)/1.42 var(--sans)}
+.paper-expression,.paper-line{font:italic 500 1.12rem/1.5 var(--sans)}
 .paper-line{margin:17px 0;padding:9px 15px;overflow-wrap:anywhere}
-.paper-calculator output{display:block;font:italic 700 clamp(1.18rem,2.5vw,1.55rem)/1.42 var(--sans);margin:3px 0 7px}
+.paper-calculator output{display:block;font:italic 500 1.12rem/1.5 var(--sans);margin:8px 0 4px;text-align:center}
 .paper-calculator p{margin:4px 0 12px}
+.paper-calculator .paper-expression{text-align:center}
+sub{font-size:.72em;line-height:0}
 .paper-calculator label,.paper-calculator a{font-size:.91rem}
 .paper-calculator a{font-weight:720}
 .lesson-module{color:var(--k-d8e6f0);margin-bottom:12px;font-weight:700;font-size:.9rem}
