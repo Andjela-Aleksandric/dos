@@ -10,7 +10,6 @@ window.formuleTex = {
 "C > SMA₂₀₀  ∧  RSI < 45  ∧  σ < 25%": "C>\\text{SMA}_{200}\\;\\wedge\\;\\text{RSI}<45\\;\\wedge\\;\\sigma<25\\%",
 "RSI > 65  ∨  σ > 25%": "\\text{RSI}>65\\;\\vee\\;\\sigma>25\\%",
 "θ* = argmax Ŝ(θ; trening)": "\\theta^*=\\arg\\max_\\theta\\hat S(\\theta;\\text{trening})",
-"S ∈ {RAVNO, KUPOVINA, PRODAJA}": "\\begin{gathered}S\\in\\{\\text{RAVNO},\\\\ \\text{KUPOVINA},\\ \\text{PRODAJA}\\}\\end{gathered}",
 "BUY ⇔ Open₀ ≥ Open₁ + d·pip,  SELL ⇔ Open₀ ≤ Open₁ − d·pip": "\\begin{gathered}\\text{BUY}\\Leftrightarrow \\text{Open}_0\\ge \\text{Open}_1+d\\cdot\\text{pip}\\\\ \\text{SELL}\\Leftrightarrow \\text{Open}_0\\le \\text{Open}_1-d\\cdot\\text{pip}\\end{gathered}",
 "BUY ⇔ doji(bar 1) ∧ silazni(barovi 2, 3, 4) ∧ Open₀ ≥ Open₁ + d·pip": "\\begin{gathered}\\text{BUY}\\Leftrightarrow \\text{doji(bar 1)}\\\\ \\wedge\\ \\text{silazni(barovi 2, 3, 4)}\\\\ \\wedge\\ \\text{Open}_0\\ge\\text{Open}_1+d\\cdot\\text{pip}\\end{gathered}",
 "zatvori ⇔ P/L ≥ TP ∨ P/L ≤ −SL": "\\text{zatvori}\\Leftrightarrow P/L\\ge TP\\vee P/L\\le -SL",

@@ -305,22 +305,15 @@ Object.assign(koraci, {
       "**Optimizacija** je traženje vrednosti parametara koje po unapred izabranom merilu daju najbolji rezultat na periodu za razvoj. Test period se pri tom izboru ne koristi.",
       "Pre pretrage određuju se tri stvari, a to su parametri koji se menjaju, opseg i korak njihovih vrednosti i merilo izbora. Ovde je merilo Šarpov racio posle troškova, jer bi izbor samo po prinosu vodio ka najrizičnijim rešenjima.",
       "Kod **pretrage po mreži** računar proba svaku kombinaciju. Za parametre sa 6 i 7 vrednosti to su 42 kombinacije, koje se prikazuju kao mapa. Svako polje je jedna kombinacija, a tamnija boja znači veći Šarpov racio.",
-      "Na mapi se traži **plato**, oblast u kojoj i susedna polja daju dobar rezultat. Usamljeno dobro polje često je posledica nekoliko srećnih trgovina, pa se pri maloj promeni parametra gubi.",
-      "Broj kombinacija množi se sa svakim novim parametrom. Pet parametara sa po deset vrednosti daje 100 000 kombinacija, pa se tada koriste postupci koji ne obilaze sve."
+      "Na mapi se traži **stabilna oblast**, deo u kome i susedna polja daju dobar rezultat. Usamljeno dobro polje često je posledica nekoliko srećnih trgovina, pa se pri maloj promeni parametra gubi.",
+      "Broj kombinacija množi se sa svakim novim parametrom. Pet parametara sa po deset vrednosti daje 100 000 kombinacija, pa se tada koriste postupci koji ne obilaze sve.",
+      "Najpre prebrojte kombinacije i izmerite koliko traje jedno testiranje. Ako se sve mogu izračunati za prihvatljivo vreme, koristite mrežu, a ako ne mogu, neki od ostala tri postupka. Nijedan algoritam ne štiti od preteranog prilagođavanja podacima, pa je provera na testu potrebna uz svaki od njih."
     ],
     formulas: [
       ['Broj kombinacija', 'K = k₁ · k₂ · … · kₘ', 'kᵢ je broj vrednosti i-tog parametra'],
       ['Izbor parametara', 'θ* = argmax S(θ)', 'S(θ) je merilo izračunato na periodu za razvoj']
     ],
-    table: {
-      headers: ['Algoritam', 'Kako traži', 'Kada ga koristiti', 'Na šta paziti'],
-      rows: [
-        ['Pretraga po mreži', 'proba svaku kombinaciju', 'dva ili tri parametra sa malo vrednosti', 'broj kombinacija brzo raste'],
-        ['Nasumična pretraga', 'proba nasumično izabrane kombinacije', 'više parametara, a ograničen broj pokušaja', 'može da preskoči usku dobru oblast'],
-        ['Genetski algoritam', 'ukršta i menja najbolje kombinacije', 'veliki prostor, kada se uz parametre biraju i pravila', 'ishod zavisi od slučajnog semena i podešavanja'],
-        ['Bajesova optimizacija', 'iz prethodnih pokušaja procenjuje gde vredi probati', 'kada jedan pokušaj dugo traje', 'kod vrlo šumovitog merila procena ume da zavede']
-      ]
-    },
+    table: {"headers": ["Algoritam", "Koraci", "Karakteristike", "Kada se koristi"], "rows": [["Pretraga po mreži", "1. Za svaki parametar zadajte spisak vrednosti.\n2. Izračunajte merilo za svaku kombinaciju.\n3. Rezultate prikažite na mapi.\n4. Izaberite kombinaciju iz stabilne oblasti.", "Proverava sve zadate kombinacije i daje potpunu sliku. Isti ulaz uvek daje isti ishod. Broj kombinacija brzo raste.", "dva ili tri parametra sa malim brojem vrednosti"], ["Nasumična pretraga", "1. Zadajte opseg svakog parametra.\n2. Odredite broj pokušaja.\n3. Nasumično izvucite kombinacije i izračunajte merilo.\n4. Zadržite najbolju.", "Broj pokušaja ne zavisi od broja parametara. Uz 60 pokušaja verovatnoća da bar jedan bude među najboljih 5% iznosi oko 95%. Može da preskoči usku dobru oblast.", "više parametara, od kojih samo neki bitno utiču na rezultat"], ["Genetski algoritam", "1. Napravite početnu populaciju slučajnih kombinacija.\n2. Ocenite svaku merilom.\n3. Izaberite bolje.\n4. Ukrstite njihove vrednosti.\n5. Poneku nasumično promenite (mutacija).\n6. Ponavljajte kroz generacije.", "Pretražuje oko dobrih rešenja i može da menja i strukturu pravila. Ishod zavisi od slučajnog semena, veličine populacije i učestalosti mutacije.", "veliki prostor, kada se uz parametre biraju i pravila"], ["Bajesova optimizacija", "1. Izračunajte merilo za nekoliko početnih kombinacija.\n2. Procenite kako merilo zavisi od parametara.\n3. Izaberite sledeću kombinaciju tamo gde se očekuje dobar rezultat ili je procena nesigurna.\n4. Obnovite procenu i ponovite.", "Uči iz prethodnih pokušaja, pa ih zahteva manje. Kod merila sa mnogo šuma procena može da zavede.", "kada jedno testiranje traje dugo"]]},
     experiment: [
       "Na prvoj mapi izaberite strategiju i prikaz Šarpovog racija u periodu za razvoj, pa pronađite najbolje polje i pogledajte susedna. Zapišite koju biste kombinaciju izabrali pre nego što otvorite test.",
       "Druga simulacija pokazuje kako genetski algoritam kroz generacije dolazi do izbora na veštački napravljenoj seriji. Promenite seme i proverite da li bira iste parametre."
@@ -706,13 +699,10 @@ Object.assign(raspored, {
   'op-trazenje': [
     ['Šta je optimizacija', 'p0'],
     ['Šta se određuje pre pretrage', 'p1', 'f0 f1'],
-    ['Pretraga po mreži', 'p2'],
-    ['Plato i usamljeni vrh', 'p3'],
-    ['Kada je parametara mnogo', 'p4'],
-    ['Nasumična pretraga', 'Probaju se nasumično izabrane kombinacije, na primer njih 60. Uz toliko nezavisnih pokušaja verovatnoća da bar jedan bude među najboljih 5% iznosi oko 95%. Postupak je koristan kada parametara ima mnogo, a samo neki od njih bitno utiču na rezultat.'],
-    ['Genetski algoritam', 'Polazi se od skupa slučajnih kombinacija. Bolje se zadržavaju, njihove vrednosti se ukrštaju, a poneka se nasumično promeni, i tako kroz više generacija. Nasumična promena, odnosno mutacija, sprečava da pretraga ostane oko prvog dobrog rešenja.'],
-    ['Bajesova optimizacija', 'Posle svakog pokušaja obnavlja se procena zavisnosti rezultata od parametara. Sledeći pokušaj bira se tamo gde se očekuje dobar rezultat ili gde je procena još nesigurna.'],
-    ['Koji algoritam izabrati', 'Najpre prebrojte kombinacije i izmerite koliko traje jedno testiranje. Ako se sve mogu izračunati za prihvatljivo vreme, koristite mrežu, a ako ne mogu, neki od ostala tri postupka.', 'o0', 'Nijedan algoritam ne štiti od preteranog prilagođavanja podacima. Uspešnija pretraga lakše nalazi i kombinaciju koja odgovara samo prošlosti, pa je provera na testu potrebna uz svaki od njih.']
+    ['Mapa parametara', 'p2'],
+    ['Stabilna oblast i usamljeni rezultat', 'p3'],
+    ['Algoritmi pretrage', 'p4', 'o0'],
+    ['Kako da izaberete', 'p5']
   ],
   'op-provera': [
     ['Zašto period za razvoj nije dovoljan', 'p0', 'f0'],

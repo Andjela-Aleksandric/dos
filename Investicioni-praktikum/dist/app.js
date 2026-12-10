@@ -86,7 +86,7 @@ function renderTable(data,caption) {
   const broj = v => /^[−+\-]?[\d  .,]+%?( [A-Z]{3})?$/.test(String(v).trim());
   const kl = i => i === 0 || data.rows.every(row => broj(row[i])) ? '' : ' class="tx"';
   return `<div class="table-wrap"><table aria-label="${esc(caption)}"><thead><tr>${data.headers.map((h,i)=>`<th scope="col"${kl(i)}>${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>i===0?`<th scope="row">${stepen(esc(item))}</th>`:`<td${kl(i)}>${stepen(esc(item))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${data.rows.map(row=>`<tr>${row.map((item,i)=>{const h=stepen(esc(item)).replace(/^(\d+\.) /,'$1\u00a0').replace(/\n/g,'<br>');return i===0?`<th scope="row">${h}</th>`:`<td${kl(i)}>${h}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function renderChart(chart,key) {

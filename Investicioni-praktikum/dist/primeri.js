@@ -392,10 +392,10 @@ const primeri = {
         stubici('Šarpov racio na testu', [['Izabrano, 8 i 40', 0.27, '0.27', 'crvena'], ['Početno, 12 i 26', 0.37, '0.37', 'siva']])],
       ['Mesto na testu', 'Izabrana kombinacija bolja je od 45% kombinacija na testu, dakle nalazi se oko sredine. Nije prošlo.'],
       ['Spirmanov koeficijent', 'Koeficijent iznosi −0.08, pa poredak sa treninga ne govori ništa o testu. Nije prošlo.'],
-      ['Plato', 'Susedi imaju prosek 0.85, pa je izbor na platou. Ovo jedino prolazi.'],
+      ['Stabilna oblast', 'Susedne kombinacije imaju prosek 0.85, pa je izbor u stabilnoj oblasti. Ovo je jedina provera koju prolazi.'],
       ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.48 nije blizu Kupi i drži sa 0.93, pa zadržavamo 12 i 26.']
     ],
-    zakljucak: 'Plato sam nije dovoljan, jer i cela dobra oblast na treningu može da oslabi kada se tržište promeni.'
+    zakljucak: 'Stabilna oblast sama nije dovoljna, jer i cela dobra oblast može da oslabi kada se tržište promeni.'
   }
 };
 

@@ -3,15 +3,13 @@ Object.assign(koraci, {
   'p6-automat': {
     theory: [
       "Algoritamsko (automatsko) trgovanje podrazumeva da se odluke o otvaranju i zatvaranju pozicija donose **po unapred** zapisanom pravilu, bez ručne intervencije.",
-      "Strategija se ponaša kao **konačni automat** koji se u svakom trenutku nalazi u jednom od stanja, bez pozicije (RAVNO), u kupovini (KUPOVINA) ili u prodaji (PRODAJA). Životni ciklus obuhvata inicijalizaciju početnog stanja, obradu svake nove cene ili bara i zatvaranje po isteku uslova.",
       "Svako pravilo mora precizirati **četiri dela**, i to uslov ulaza (kada i u kom smeru), uslov izlaza (TP, SL, suprotan signal ili vreme), veličinu pozicije i ograničenja poput najviše jedne otvorene pozicije ili maksimalnog spreda. Ulazni parametri poput TP, SL i praga d izdvajaju se kao spoljni parametri radi lakšeg testiranja.",
-      "Zapis u obliku automata primorava autora da unapred definiše **sve rubne slučajeve**, na primer šta se dešava ako novi signal stigne dok je pozicija već otvorena i kako se postupa kada su u istom baru dodirnuti i TP i SL."
+      "Ovakav zapis primorava autora da unapred definiše **sve rubne slučajeve**, na primer šta se dešava ako novi signal stigne dok je pozicija već otvorena i kako se postupa kada su u istom baru dodirnuti i TP i SL."
     ],
     formulas: [
-      ['Stanja automata', 'S ∈ {RAVNO, KUPOVINA, PRODAJA}'],
       ['Pravilo otvaranja bara', 'BUY ⇔ Open₀ ≥ Open₁ + d·pip,  SELL ⇔ Open₀ ≤ Open₁ − d·pip', 'indeks 0 je tekući bar, 1 prethodni'],
       ['Pravilo doji posle trenda', 'BUY ⇔ doji(bar 1) ∧ silazni(barovi 2, 3, 4) ∧ Open₀ ≥ Open₁ + d·pip'],
-      ['Prelaz pri izlazu', 'zatvori ⇔ P/L ≥ TP ∨ P/L ≤ −SL', 'posle izlaza automat se vraća u RAVNO']
+      ['Prelaz pri izlazu', 'zatvori ⇔ P/L ≥ TP ∨ P/L ≤ −SL', 'posle izlaza strategija je ponovo bez pozicije']
     ],
     flow: true,
     note: 'Barovi se numerišu unazad, tako da je 0 tekući (nezavršeni) bar, 1 prethodni završeni bar i tako redom. Pravilo sme da koristi Open₀ čim bar počne, ali ne sme da koristi High₀, Low₀ niti Close₀ tekućeg bara jer su te cene poznate tek po njegovom zatvaranju.',
@@ -166,12 +164,12 @@ Object.assign(dopuna, {
       naslov: 'Prolaz kroz pet barova',
       uvod: 'Prag d = 5 pipsa, TP = 20 i SL = 15 pipsa, a strategija je bez pozicije.',
       koraci: [
-        'Bar 1 se otvara 7 pipsa iznad otvaranja prethodnog bara, pa automat prelazi u stanje KUPOVINA.',
-        'Barovi 2 i 3 ne dostižu ni cilj ni stop, pa stanje ostaje isto, a novi signali se ignorišu.',
-        'U baru 4 cena dostiže ulaz + 20, pa se pozicija zatvara sa dobitkom i automat se vraća u stanje RAVNO.',
-        'Bar 5 nema signal, pa automat ostaje u stanju RAVNO.'
+        'Bar 1 se otvara 7 pipsa iznad otvaranja prethodnog bara, pa se otvara kupovna pozicija.',
+        'Barovi 2 i 3 ne dostižu ni cilj ni stop, pa pozicija ostaje otvorena, a novi signali se ne uzimaju u obzir.',
+        'U baru 4 cena dostiže ulaz + 20, pa se pozicija zatvara sa dobitkom.',
+        'Bar 5 nema signal, pa strategija ostaje bez pozicije.'
       ],
-      zakljucak: 'Kada je strategija zapisana kao automat, svaki bar ima jednoznačan ishod, pa se rezultat može ponoviti i proveriti.'
+      zakljucak: 'Kada je strategija ovako zapisana, svaki bar ima jednoznačan ishod, pa se rezultat može ponoviti i proveriti.'
     },
     citanje: [
       'Indikator stanja iznad grafikona pokazuje da li je automat bez pozicije ili u otvorenoj poziciji, a dnevnik ispod beleži poslednje događaje.',
@@ -389,10 +387,9 @@ stepWidgets.mql4Sveca = {
 /* Raspored po pojmovima */
 Object.assign(raspored, {
   'p6-automat': [
-    ['Šta je algoritamsko trgovanje', 'p0', 'p2'],
-    ['Strategija kao automat stanja', 'p1', 'f0'],
-    ['Pravila prelaza', 'p3', 'f1 f2 f3'],
-    ['Od opisa do dijagrama toka', 'p4', 'o0'],
+    ['Šta je algoritamsko trgovanje', 'p0', 'p1'],
+    ['Pravila za ulaz i izlaz', 'p2', 'f0 f1 f2'],
+    ['Od opisa do dijagrama toka', 'p3', 'o0'],
     ['Numerisanje barova', 'o1']
   ],
   'p6-testiranje': [

@@ -50,7 +50,7 @@
     'ttest': 't-test razlike prema Kupi i drži',
     'trening-test': 'Podela na trening i test',
     'pristrasnost-izbora': 'Izbor najboljeg od mnogo pokušaja',
-    'plato': 'Plato i usamljeni vrh na mapi parametara',
+    'plato': 'Stabilna oblast i usamljeni rezultat na mapi parametara',
     'spirman': 'Rang na treningu i rang na testu',
     'genetski': 'Genetski algoritam',
     'walk-forward': 'Walk-forward provera'

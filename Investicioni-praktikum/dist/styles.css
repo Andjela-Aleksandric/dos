@@ -1054,3 +1054,20 @@ th.tx,td.tx{text-align:left;vertical-align:top}
 /* formule: reči i skraćenice u istom matematičkom kurzivu kao promenljive */
 .katex .text,.katex .text .mord,.katex .mathrm,.katex .mop:not(.op-symbol),.katex .mathsf,.katex .textsf{font-family:KaTeX_Main,serif;font-style:italic}
 .pg-formula-expression,.formula{font-style:italic}
+
+/* Redovi tabela poravnati su po vrhu, da naslov reda stoji u istoj liniji sa ostalim poljima. */
+.table-wrap th,.table-wrap td{vertical-align:top}
+.table-wrap thead th{vertical-align:bottom}
+
+/* Isticanje pri prelasku mišem, za svaki deo lekcije. */
+.pg-pojam{position:relative;border-radius:10px;transition:background-color .25s ease,box-shadow .25s ease}
+.pg-pojam h4,.pg-formula,.pr-koraci>li,.pr-graf,.callout,.practical,.pg-guided>li,.pg-pitfalls,.academic-notes>*,.table-wrap,.ta-lab,.visual,tbody tr{transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease,color .25s ease}
+@media (hover:hover){
+  .pg-pojam:hover{background-color:var(--blue-pale);box-shadow:0 0 0 8px var(--blue-pale)}
+  .pg-pojam:hover h4{color:var(--green)}
+  .pg-pojam:hover .table-wrap{background-color:var(--paper)}
+  .pg-formula:hover,.pr-graf:hover,.ta-lab:hover,.visual:hover,.table-wrap:hover{border-color:var(--green);box-shadow:0 6px 18px var(--k-r3_41_67_p08)}
+  .pr-koraci>li:hover,.pg-guided>li:hover{background-color:var(--blue-pale)}
+  .callout:hover,.practical:hover,.pg-pitfalls:hover,.academic-notes>*:hover{box-shadow:inset 3px 0 0 var(--mint)}
+  .table-wrap tbody tr:hover>*{background-color:var(--blue-pale)}
+}
