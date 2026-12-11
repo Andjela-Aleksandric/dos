@@ -5,9 +5,9 @@ Object.assign(koraci, {
       "**Hipoteza** tvrdi nešto o prosečnom ishodu posle određenog događaja, dok strategija mora da kaže kada tačno kupujete, koliko dugo držite poziciju i koliko vas svaki nalog košta.",
       "Da bi se hipoteza mogla proveriti, prag i horizont **zadajete unapred**. Signal je dan u kome je prinos manji od minus praga, na primer od −1%, a ishod je prinos naredne sesije. Prosečan ishod posle signala ima smisla samo uz poređenje sa osnovom, odnosno sa prosekom svih sesija. Pozitivan prosek posle pada ništa ne dokazuje ako je i prosečna sesija jednako pozitivna.",
       "Razlika dva proseka nosi i **slučajnu grešku**. Standardna greška proseka posle signala jednaka je standardnoj devijaciji tih ishoda podeljenoj korenom broja signala, pa sa manje signala brzo raste. Odnos razlike i standardne greške je t vrednost. Kada je ona manja od približno dva, uzorak ne razlikuje efekat od slučaja. Viši prag daje izraženiji prosečan efekat, ali na manjem broju slučajeva, pa dokaz zbog toga ne mora biti jači.",
-      "Signal je poznat **tek na zatvaranju dana pada**. Pravilo zato drži poziciju od tog zatvaranja do sledećeg, što je u praksi približno ostvarivo nalogom pred zatvaranje berze. Strožija varijanta kupuje na otvaranju narednog dana i propušta deo oporavka koji se dogodi preko noći. Kod uzastopnih signala pozicija ostaje otvorena, a trošak se plaća pri svakom ulasku i svakom izlasku.",
-      "Uslovni prosek ne govori **koliko često pravilo menja poziciju**. Pravilo koje je u tržištu samo nekoliko procenata dana ima i mali godišnji prinos, iako je svaki njegov dan u proseku dobar. Svaka promena pozicije nosi trošak, pa je gubitak godišnjeg prinosa približno jednak broju promena godišnje pomnoženom troškom po promeni. Pravilo se zato uvek poredi sa strategijom kupi i drži, i to po neto godišnjem prinosu i po Šarpovom raciju.",
-      "Šarpov racio meri prinos **po jedinici volatilnosti**. Pravilo koje je retko u tržištu ima malu volatilnost, pa može imati viši Šarpov racio od indeksa, a ipak donositi manje novca. Ova dva pokazatelja zato čitate zajedno."
+      "Signal je poznat **tek na zatvaranju dana pada**. Pravilo zato drži poziciju od tog zatvaranja do sledećeg. Time se pretpostavlja izvršenje po ceni zatvaranja na kojoj je signal nastao, što je pojednostavljenje, jer se konačna cena zna tek kad berza zatvori. Strožija varijanta kupuje na otvaranju narednog dana i propušta deo oporavka koji se dogodi preko noći. Kod uzastopnih signala pozicija ostaje otvorena, a trošak se plaća pri svakom ulasku i svakom izlasku.",
+      "Uslovni prosek ne govori **koliko često pravilo menja poziciju**. Pravilo koje je u tržištu samo nekoliko procenata dana ima i mali godišnji prinos, iako je svaki njegov dan u proseku dobar. Svaka promena pozicije nosi trošak, pa je gubitak godišnjeg prinosa približno jednak broju promena godišnje pomnoženom troškom po promeni. Pravilo se zato uvek poredi sa strategijom kupi i drži, i to po neto godišnjem prinosu i po Šarpovom koeficijentu.",
+      "Šarpov koeficijent meri prinos **po jedinici volatilnosti**. Pravilo koje je retko u tržištu ima malu volatilnost, pa može imati viši Šarpov koeficijent od indeksa, a ipak donositi manje novca. Ova dva pokazatelja zato čitate zajedno."
     ],
     formulas: [
       ['Signal', 'sₜ = 1 ako je rₜ < −prag, inače sₜ = 0'],
@@ -23,12 +23,12 @@ Object.assign(koraci, {
       ['Izračunajte osnovu.', 'Prosečan dnevni prinos SPY za sve dane iznosi 0.061%. Sa tim brojem poredite svaki uslovni prosek.'],
       ['Izračunajte uslovne proseke.', 'Posle dana pada naredna sesija u proseku donosi 0.089%, a posle dana rasta 0.039%. Razlika od oko 0.03 procentna poena ide u smeru hipoteze.'],
       ['Pretvorite hipotezu u pravilo.', 'Pozicija je 1 dan posle dana pada i 0 u ostalim danima. Pravilo je u tržištu 44.3% dana.'],
-      ['Uporedite pravilo bez troškova sa osnovom.', 'Šarpov racio pravila je 0.717, a strategije kupi i drži 0.866. Pravilo zaostaje već pre troškova, jer propušta više od polovine dana u kojima indeks raste.'],
-      ['Uračunajte troškove.', 'Pravilo menja poziciju 1 136 puta. Uz 0.1% po promeni Šarpov racio pada na −0.224, a godišnji prinos na −3.9%, dok kupi i drži donosi 14.9% godišnje.'],
+      ['Uporedite pravilo bez troškova sa osnovom.', 'Šarpov koeficijent pravila je 0.717, a strategije kupi i drži 0.866. Pravilo zaostaje već pre troškova, jer propušta više od polovine dana u kojima indeks raste.'],
+      ['Uračunajte troškove.', 'Pravilo menja poziciju 1 136 puta. Uz 0.1% po promeni Šarpov koeficijent pada na −0.224, a godišnji prinos na −3.9%, dok kupi i drži donosi 14.9% godišnje.'],
       ['Zapišite zaključak.', 'Uslovni prosek ide u smeru hipoteze, ali je razlika premala da pokrije troškove čestih promena. Hipoteza ima osnova, a strategija ne.']
     ],
     experiment: [
-      'Simulacija koristi sintetičku seriju od 2 231 dana sa istim prosekom i volatilnošću kao dnevni prinosi SPY i sa blagom negativnom autokorelacijom, pa je efekat oporavka u njoj izraženiji nego u stvarnim podacima. Pri trošku 0 pomerajte prag od 0.5% do 3% i zapišite pri kom pragu je razlika proseka najveća, a pri kom je t vrednost najveća. Zatim postavite prag na 1% i povećavajte trošak dok Šarpov racio pravila ne padne ispod Šarpovog racija kupi i drži.'
+      'Simulacija koristi sintetičku seriju od 2 231 dana sa istim prosekom i volatilnošću kao dnevni prinosi SPY i sa blagom negativnom autokorelacijom, pa je efekat oporavka u njoj izraženiji nego u stvarnim podacima. Pri trošku 0 pomerajte prag od 0.5% do 3% i zapišite pri kom pragu je razlika proseka najveća, a pri kom je t vrednost najveća. Zatim postavite prag na 1% i povećavajte trošak dok Šarpov koeficijent pravila ne padne ispod Šarpovog koeficijenta kupi i drži.'
     ],
     practice: [
       "Uslovni prosek je **prvi filter za svaku ideju**. Zato pre pisanja strategije proverite da li efekat postoji i koliko je velik u odnosu na troškove, pa tek onda gradite pravilo."
@@ -59,7 +59,7 @@ Object.assign(koraci, {
       ['Uporedite sa osnovom.', 'Kupi i drži kupuje na prvom otvaranju perioda i trošak plaća jednom. Rezultat pravila čitate samo u odnosu na tu liniju, na istim sesijama.']
     ],
     experiment: [
-      'Izaberite seriju Bočno kretanje · lažni prelazi i trošak od 10 baznih poena. Na razvojnom periodu uporedite MACD i Bollinger trake i zapišite prinos i broj naloga za oba pravila. Zatim podignite trošak na 50 baznih poena i proverite koje pravilo gubi više i zašto. Na kraju izaberite bolje pravilo, zamrznite parametre, otkrijte test i zapišite da li je prednost opstala.'
+      'Izaberite seriju Bočno kretanje · lažni prelazi i trošak od 10 baznih poena. Na razvojnom periodu uporedite MACD i Bolindžerove trake i zapišite prinos i broj naloga za oba pravila. Zatim podignite trošak na 50 baznih poena i proverite koje pravilo gubi više i zašto. Na kraju izaberite bolje pravilo, zamrznite parametre, otkrijte test i zapišite da li je prednost opstala.'
     ],
     practice: [
       "Pre nego što strategiju pustite u rad sa stvarnim novcem, **testirajte je na istorijskim** podacima sa realnim troškovima, a zatim je neko vreme pratite na demo računu ili sa malim iznosom. Ulog povećavajte tek kada se rezultati uživo slažu sa testom."
@@ -69,7 +69,7 @@ Object.assign(koraci, {
     theory: [
       'Pravilo daje **dva logička niza**. Uslov ulaza uₜ i uslov izlaza zₜ zavise samo od cena do dana t. Funkcija drzi od njih pravi stanje pozicije. Na dan ulaza stanje je 1, na dan izlaza 0, a u svim ostalim danima ostaje kao prethodnog dana. Kada su istog dana ispunjena oba uslova, prednost ima ulaz.',
       'U pandas-u ovo ide bez petlje. Izraz ulaz.astype(float).where(ulaz | izlaz) upisuje 1 na dan ulaza, 0 na dan izlaza i NaN u ostale dane. Metoda **ffill**() zatim prenosi poslednje poznato stanje unapred, a fillna(0) popunjava dane pre prvog signala.',
-      'Stanje izračunato na zatvaranju dana t zarađuje tek prinos narednog dana, pa se pozicija **pomera za jedan dan** metodom shift(1). Bez tog pomeranja pozicija koristi cenu zatvaranja pre nego što je ona postojala, pa rezultat ne opisuje nijednu ostvarivu strategiju. Trošak se plaća pri svakoj promeni pozicije, pa se od prinosa oduzima c · |pₜ − pₜ₋₁|.',
+      'Stanje izračunato na zatvaranju dana t zarađuje tek prinos narednog dana, pa se pozicija **pomera za jedan dan** metodom shift(1). Izraz shift(1) puta dnevni prinos daje prinos od zatvaranja na kome je signal nastao do narednog zatvaranja, a ne kupovinu na narednom otvaranju. To je poseban model, **od zatvaranja do zatvaranja**, i koristi se na stvarnom SPY u ovom delu i u sveskama. Simulator pravila ranije u lekciji računa drugačije, jer nalog izvršava po otvaranju sledeće sveće. Bez tog pomeranja pozicija zarađuje prinos dana čiju je cenu tek trebalo da vidi, pa rezultat ne opisuje nijednu ostvarivu strategiju. Trošak se plaća pri svakoj promeni pozicije, pa se od prinosa oduzima c · |pₜ − pₜ₋₁|.',
       'Poredimo **četiri pravila**. MACD > signal drži poziciju dok je razlika EMA(12) i EMA(26) iznad svoje EMA(9) i prati trend. RSI(14) 30/50 ulazi kada indikator padne ispod 30, a izlazi kada pređe 50. RSI(2) bez filtera ulazi kada je RSI(2) ispod 10, a izlazi kada zatvaranje pređe SMA(5). Četvrto pravilo je isto, ali ulaz dopušta samo dok je zatvaranje iznad SMA(200).',
       'Ovakav test važi uz **četiri pretpostavke**. Signal je poznat na zatvaranju, a nalog se izvršava po toj ceni, što je u praksi približno ostvarivo nalogom pred zatvaranje berze. Trošak je isti za svaki nalog, što je za SPY i mali nalog razumno. Cene su prilagođene za dividende, pa ih kupi i drži dobija u celosti, a pravilo samo dok je u poziciji. Novac van tržišta ne donosi kamatu, što potcenjuje pravila koja su retko u tržištu.'
     ],
@@ -100,16 +100,16 @@ Object.assign(koraci, {
   },
   'p11-merila': {
     theory: [
-      'Iz niza dnevnih prinosa strategije računa se **vrednost jedne uložene jedinice** Vₜ. Godišnji prinos je geometrijski, uz 252 dana trgovanja u godini. Volatilnost je standardna devijacija dnevnih prinosa pomnožena sa √252. Šarpov racio je prosečan dnevni prinos podeljen standardnom devijacijom i pomnožen sa √252, uz bezrizičnu stopu nula.',
+      'Iz niza dnevnih prinosa strategije računa se **vrednost jedne uložene jedinice** Vₜ. Godišnji prinos je geometrijski, uz 252 dana trgovanja u godini. Volatilnost je standardna devijacija dnevnih prinosa pomnožena sa √252. Šarpov koeficijent je prosečan dnevni prinos podeljen standardnom devijacijom i pomnožen sa √252, uz bezrizičnu stopu nula.',
       '**Najveći pad** je najdublji pad vrednosti ispod prethodnog vrha i meri se hronološki, od vrha do kasnijeg dna. Razlika najvećeg i najmanjeg stanja nije isto, jer kada je najmanje stanje nastupilo pre najvećeg, ta razlika meri rast. Pad od D traži rast od 1 / (1 − D) − 1 samo za povratak na vrh, pa je pad SPY od 33.7% u martu 2020. tražio rast od 50.9%. Zato se prinos stavlja u odnos sa padom, kao Kalmarov racio ili kao faktor oporavka.',
       'Za pojedinačne naloge, odnosno nizove uzastopnih dana u poziciji, računaju se **uspešnost**, kao udeo dobitnih naloga, i profitni faktor, kao odnos zbira dobitaka i apsolutnog zbira gubitaka. Uspešnost sama ne govori da li je pravilo isplativo. Očekivani ishod naloga zavisi i od prosečnog dobitka i prosečnog gubitka, pa pravilo sa 80% dobitnih naloga može gubiti, a pravilo sa 35% zarađivati.',
       'Neto profit i profitni faktor ne **zavise** od redosleda naloga, ali najveći pad i najduži niz gubitaka zavise. Ista lista naloga u drugom redosledu daje drugi pad, pa je i istorijski najveći pad samo jedna od mogućih vrednosti.',
-      'Da li je razlika stvarna, proverava se na **dnevnim razlikama** dₜ = rᴾₜ − rₜ. Test proverava da li je njihova očekivana vrednost nula i pretpostavlja da su razlike približno nezavisne. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška i blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.',
+      'Da li je razlika stvarna, proverava se na **dnevnim razlikama** dₜ = rᴾₜ − rₜ. Test proverava da li je njihova očekivana vrednost nula i pretpostavlja da su razlike približno nezavisne. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška i blok bootstrap. Test poredi prosečne prinose, a ne Šarpov koeficijent, pa pravilo sa manjom volatilnošću može imati viši Šarpov koeficijent i istovremeno negativnu prosečnu razliku.',
       'Kada isto pitanje postavite za m pravila, verovatnoća **bar jednog lažnog nalaza** na nivou α raste na 1 − (1 − α)ᵐ, što je za pet pravila i α = 0.05 oko 22.6%. Bonferonijeva korekcija zato traži p < α / m, odnosno p < 0.01 za pet pravila.'
     ],
     formulas: [
       ['Godišnji prinos', '(Vₙ)^(252 / n) − 1'],
-      ['Šarpov racio', '(r̄ / s) · √252'],
+      ['Šarpov koeficijent', '(r̄ / s) · √252'],
       ['Najveći pad', 'MDD = min (Vₜ / max(V₀ … Vₜ) − 1)'],
       ['Potreban oporavak', '1 / (1 − D) − 1'],
       ['Profitni faktor', 'zbir dobitaka / |zbir gubitaka|'],
@@ -121,14 +121,14 @@ Object.assign(koraci, {
     ],
     guided: [
       ['Izračunajte godišnji prinos.', 'MACD > signal donosi 6.79% godišnje, a kupi i drži 14.89%. Po prinosu je kupi i drži jasno bolji.'],
-      ['Uporedite rizik.', 'Volatilnost pravila je 10.36%, a kupi i drži 17.89%, jer je pravilo u tržištu samo 52.8% dana. Šarpov racio je 0.69 naspram 0.87, pa kupi i drži vodi i po prinosu po jedinici rizika.'],
+      ['Uporedite rizik.', 'Volatilnost pravila je 10.36%, a kupi i drži 17.89%, jer je pravilo u tržištu samo 52.8% dana. Šarpov koeficijent je 0.69 naspram 0.87, pa kupi i drži vodi i po prinosu po jedinici rizika.'],
       ['Izmerite pad od vrha.', 'Najveći pad pravila je 16.2%, a kupi i drži 33.7%, od 19. februara do 23. marta 2020. Kalmarov racio je 6.79 / 16.2 ≈ 0.42 za pravilo i 14.89 / 33.7 ≈ 0.44 za kupi i drži.'],
       ['Pogledajte naloge.', 'Pravilo je imalo 96 naloga, uspešnost od 49.0% i profitni faktor 1.86. Dobici su u proseku veći od gubitaka, pa pravilo zarađuje iako dobija manje od polovine naloga.'],
       ['Testirajte razliku.', 'Prosečna dnevna razlika prema kupi i drži, preračunata na godinu, iznosi −8.39%, uz t = −1.71 i p = 0.087. Na nivou od 5% ovu razliku ne možete odvojiti od slučaja.'],
       ['Zapišite zaključak.', 'Pravilo prepolovljava najveći pad, ali po svakom merilu prinosa zaostaje. Ono ima smisla samo za ulagača kome je dubina pada važnija od prinosa, i to bez dokaza da razlika nije slučajna.']
     ],
     experiment: [
-      'U prikazu pet pravila izaberite trening period i trošak od 0.1% i nađite pravilo sa najvišim Šarpovim raciom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1 500 i gubitak od 1 000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
+      'U prikazu pet pravila izaberite trening period i trošak od 0.1% i nađite pravilo sa najvišim Šarpovim koeficijentom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1 500 i gubitak od 1 000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
     ],
     practice: [
       "Kada prijavljujete rezultat strategije, uz njega navedite **najveći pad, broj naloga**, period testa i broj isprobanih varijanti."
@@ -189,7 +189,7 @@ stepWidgets.poslePada = {
       ['Razlika', pp(x.dif)], ['Standardna greška', pp(x.se)], ['t vrednost', pgFix(x.t, 2), x.t >= 2 ? 'pos' : 'neg']]);
     root.querySelector('[data-s]').innerHTML = pgReadout([['Dana u tržištu', pgPct(x.udeo, 1)], ['Promena godišnje', pgFix(x.promene, 1)],
       ['Godišnje pre troškova', pgPct(x.annG, 2)], ['Godišnje posle troškova', pgPct(x.annN, 2), x.annN < x.annB ? 'neg' : 'pos'], ['Kupi i drži godišnje', pgPct(x.annB, 2)],
-      ['Šarpov racio pravila', pgFix(x.shN, 2), x.shN < x.shB ? 'neg' : 'pos'], ['Šarpov racio kupi i drži', pgFix(x.shB, 2)]]);
+      ['Šarpov koeficijent pravila', pgFix(x.shN, 2), x.shN < x.shB ? 'neg' : 'pos'], ['Šarpov koeficijent kupi i drži', pgFix(x.shB, 2)]]);
     const gubitak = x.annG - x.annN;
     root.querySelector('[data-f]').textContent = (x.t >= 2
       ? `Posle pada većeg od ${pgFix(s.prag * 100, 2)}% naredna sesija u proseku donosi ${pp(x.dif)} više od obične, a t vrednost ${pgFix(x.t, 2)} pokazuje da razlika nije samo slučajna. `
@@ -210,7 +210,7 @@ print("posle signala", ishod[signal].mean(), "sve sesije", ishod.mean())
 se = ishod[signal].std() / signal.sum() ** 0.5
 print("t", (ishod[signal].mean() - ishod.mean()) / se)
 
-poz = signal.astype(int).shift(1).fillna(0)   # pozicija se drži dan posle signala
+poz = signal.astype(int).shift(1).fillna(0)   # model od zatvaranja do zatvaranja, pozicija zarađuje sledeći dan
 neto = poz * r - trosak * poz.diff().abs().fillna(0)
 print("godišnje", (1 + neto).prod() ** (252 / len(neto)) - 1)`;
   })
@@ -323,7 +323,7 @@ Object.assign(dopuna, {
     citanje: [
       'Tri linije prikazuju vrednost jedne uložene jedinice. Isprekidana linija je kupi i drži, a dve pune linije su pravilo pre i posle troškova, kao u legendi. Pređite mišem preko grafikona da vidite vrednosti na izabrani dan.',
       'Pri trošku 0 linije pravila pre i posle troškova se poklapaju. Što je razmak između njih veći, to troškovi više troše prednost signala.',
-      'Brojevi su podeljeni u dve grupe. Prva meri hipotezu, odnosno razliku proseka i njenu t vrednost, a druga strategiju, odnosno godišnji prinos i Šarpov racio u poređenju sa kupi i drži.'
+      'Brojevi su podeljeni u dve grupe. Prva meri hipotezu, odnosno razliku proseka i njenu t vrednost, a druga strategiju, odnosno godišnji prinos i Šarpov koeficijent u poređenju sa kupi i drži.'
     ]
   },
   '2-5/c3': {
@@ -363,7 +363,7 @@ Object.assign(dopuna, {
       zakljucak: 'Uspešnost bez odnosa prosečnog dobitka i gubitka ne govori ništa o profitabilnosti.'
     },
     citanje: [
-      'Prikaz pet pravila poredi Šarpov racio svakog pravila, a isprekidana linija je nivo kupi i drži. Istaknuto pravilo je izdvojeno u legendi, a brojevi ispod se odnose na njega.',
+      'Prikaz pet pravila poredi Šarpov koeficijent svakog pravila, a isprekidana linija je nivo kupi i drži. Istaknuto pravilo je izdvojeno u legendi, a brojevi ispod se odnose na njega.',
       'Prikaz po godinama poredi isto pravilo RSI(2) sa filterom SMA(200) i bez njega, uz broj dana u kojima je cena bila ispod dugog proseka.',
       'U prikazu naloga gornji panel je stanje računa posle svakog naloga, a donji pad od prethodnog vrha. Najveći pad je najdublja tačka donjeg panela. Seme menja samo redosled naloga.'
     ]
@@ -425,7 +425,7 @@ Object.assign(koraci, {
   'v4-statistika': {
     theory: [
       '**Devet pravila** meri se na istim podacima. To su dnevne cene zatvaranja SPY, NVIDIA, Bitcoina i evra od januara 2015. do novembra 2024., samo za dane kada se trguje svim sredstvima, a prinosi se mere od 2016. godine (2240 dana). Svako pravilo daje poziciju, to jest deo novca u sredstvu za svaki dan, a prinos strategije je pozicija puta prinos sredstva umanjen za trošak od 0.1% po promeni pozicije.',
-      'Signal izračunat na zatvaranju dana t određuje poziciju za dan t + 1, što se u pandas-u piše **shift(1)**. Bez toga bi pravilo koristilo cenu koju još ne zna. Sve strategije se mere istim četirima merilima. Godišnji prinos je v^(252 / n) − 1, gde je v vrednost jednog uloženog dolara, a n broj dana. Volatilnost je dnevna standardna devijacija puta √252. Šarpov koeficijent je prosečan dnevni prinos podeljen standardnom devijacijom puta √252, bez bezrizične stope. Najveći pad je najgori pad od prethodnog vrha vrednosti.',
+      'Signal izračunat na zatvaranju dana t određuje poziciju za dan t + 1, što se u pandas-u piše **shift(1)**. Pozicija tada zarađuje prinos od zatvaranja dana t do zatvaranja dana t + 1, dakle model izvršava nalog po ceni zatvaranja signala, a ne na narednom otvaranju. Bez pomeranja bi pravilo koristilo cenu koju još ne zna. Sve strategije se mere istim četirima merilima. Godišnji prinos je v^(252 / n) − 1, gde je v vrednost jednog uloženog dolara, a n broj dana. Volatilnost je dnevna standardna devijacija puta √252. Šarpov koeficijent je prosečan dnevni prinos podeljen standardnom devijacijom puta √252, bez bezrizične stope. Množenje sa √252 važi ako su dnevni prinosi približno nezavisni i iste raspodele, a to kod kolebanja koje se grupiše važi samo okvirno. Najveći pad je najgori pad od prethodnog vrha vrednosti.',
       '**Kupi i drži** je osnova sa kojom se poredi sve ostalo. SPY ima godišnji prinos 14.9%, volatilnost 17.9%, Šarp 0.87 i najveći pad −33.7%. NVIDIA ima 78.4%, 50.1%, 1.41 i −66.3%, Bitcoin 84.0%, 69.3%, 1.23 i −83.0%, a evro −0.4%, 7.4%, −0.02 i −23.3%.',
       'Strategija 1 drži sredstvo kada je cena iznad proseka poslednjih **200 dana**, a inače je u gotovini. Strategija 2 drži sredstvo kada je prosek 50 dana iznad proseka 200 dana. Strategija 4, ciljana volatilnost, drži deo novca jednak 15% podeljeno sa godišnjom volatilnošću poslednjih 21 dana, najviše 100%, pa se ulog smanjuje kada tržište postane nemirno. Strategija 5 kupuje kada je cena više od dve standardne devijacije ispod proseka poslednjih 20 dana (z < −2). Strategija 6 drži sredstvo dan posle dana pada. Strategija 7 drži sredstvo kada je prinos poslednjih 252 dana pozitivan.',
       'Tri strategije koriste **više sredstava** odjednom. Strategija 3 svakog dana drži samo sredstvo sa najvećim Šarpovim koeficijentom poslednjih 126 dana. Daje 74.0% godišnje uz volatilnost 56.8%, Šarp 1.26 i najveći pad −63.7%, a novac je bio 47% dana u NVIDIA, 27% u Bitcoinu, 23% u SPY i 3% u evru. Strategija 8 drži po 25% u svakom sredstvu i daje 48.2%, 26.0%, Šarp 1.64 i pad −46.3%, a korelacije dnevnih prinosa su 0.64 za SPY i NVIDIA, oko 0.2 za Bitcoin sa akcijama i oko 0 za evro. Strategija 9 daje svakom sredstvu težinu srazmernu 1 / volatilnost poslednjih 63 dana. Prosečne težine su SPY 0.29, NVIDIA 0.09, Bitcoin 0.07 i evro 0.56, a rezultat je 16.1%, 10.7%, Šarp 1.45 i pad −26.8%.',
@@ -492,7 +492,7 @@ Object.assign(raspored, {
     ['Pretpostavke testa', 'p4']
   ],
   'p11-merila': [
-    ['Prinos, volatilnost i Šarpov racio', 'p0', 'f0 f1'],
+    ['Prinos, volatilnost i Šarpov koeficijent', 'p0', 'f0 f1'],
     ['Najveći pad', 'p1', 'f2 f3'],
     ['Pokazatelji po nalozima', 'p2', 'f4 f5', 'p3'],
     ['Da li je razlika stvarna', 'p4', 'f6', 'p5'],

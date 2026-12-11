@@ -331,3 +331,5 @@ body[data-modul] .lesson-content{border-top:4px solid var(--mod)}
 
 .pg-skrol { max-height: 360px; overflow: auto; }
 .pg-skrol thead th { position: sticky; top: 0; background: var(--bg, #fff); }
+
+.napomena-tabele{font-size:.88rem;color:var(--muted);margin-top:6px}

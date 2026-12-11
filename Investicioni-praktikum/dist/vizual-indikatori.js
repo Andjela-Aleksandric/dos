@@ -1,4 +1,4 @@
-/* Interaktivni MACD i Bollinger trake na sintetičkoj seriji. Zamenjuju ranije statične slike. */
+/* Interaktivni MACD i Bolindžerove trake na sintetičkoj seriji. Zamenjuju ranije statične slike. */
 (function () {
   const put = n => n % 10 === 1 && n % 100 !== 11 ? 'put' : 'puta';
   const {fx, pc, figure} = lk;
@@ -73,7 +73,7 @@
   function bbSpec() {
     const id = 'ind-bb-' + (++seq);
     return {
-      id, title: 'Bollinger trake i debeli repovi', tag: 'sintetička serija', height: 330,
+      id, title: 'Bolindžerove trake i debeli repovi', tag: 'sintetička serija', height: 330,
       params: [
         {k: 'win', label: 'Isečak', type: 'seg', value: 'pad', options: WIN},
         {k: 'n', label: 'Prozor N', type: 'range', min: 10, max: 60, step: 5, value: 20, fmt: v => String(v)},

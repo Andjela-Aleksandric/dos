@@ -6,7 +6,7 @@
   const R = String.raw;
   const ppt = v => fx(v * 100, 2).replace(/^(?!−)/, v > 0 ? '+' : '') + ' p.p.';
 
-  const RULE_NAMES = {bh: 'Kupi i drži', macd: 'MACD > signal', rsi14: 'RSI(14) 30/50', rsi2: 'RSI(2) bez filtera', rsi2t: 'RSI(2) uz SMA(200)', bb: 'Bollinger 20/2'};
+  const RULE_NAMES = {bh: 'Kupi i drži', macd: 'MACD > signal', rsi14: 'RSI(14) 30/50', rsi2: 'RSI(2) bez filtera', rsi2t: 'RSI(2) uz SMA(200)', bb: 'Bolindžerove trake 20/2'};
   const PERIODS = {trening: ['2016-01-01', '2022-01-01', 'treningu (2016-2021)'], test: ['2022-01-01', '9999', 'testu (od 2022)'], ceo: ['2016-01-01', '9999', 'celom periodu']};
 
   /* ---------- sintetička serija ---------- */
@@ -225,7 +225,7 @@
     legend: (p, r, C) => [[RULE_NAMES[p.rule], C.green], ['Kupi i drži', C.muted, true], ['Dani u poziciji', 'rgba(182,141,64,.45)']],
     readout: (p, r) => [
       ['Godišnji prinos', pc(r.m.god, 1)], ['Kupi i drži', pc(r.mb.god, 1)],
-      ['Šarpov racio', fx(r.m.sharpe, 2), r.m.sharpe >= r.mb.sharpe ? 'dobar' : 'los'], ['Šarpov racio, Kupi i drži', fx(r.mb.sharpe, 2)],
+      ['Šarpov koeficijent', fx(r.m.sharpe, 2), r.m.sharpe >= r.mb.sharpe ? 'dobar' : 'los'], ['Šarpov koeficijent, Kupi i drži', fx(r.mb.sharpe, 2)],
       ['Najveći pad', pc(r.m.pad, 1)], ['Dana u tržištu', pc(r.m.ulozeno, 1)], ['Promena godišnje', fx(r.m.promene, 1)],
       ['Nalozi i uspešnost', `${r.m.trades.n} · ${pc(r.m.trades.uspesnost, 0)}`], ['Profitni faktor', Number.isFinite(r.m.trades.pf) ? fx(r.m.trades.pf, 2) : '·'],
       ['t i p naspram Kupi i drži', `${fx(r.m.t, 2)} · ${pp(r.m.p)}`, r.m.p < 0.05 ? (r.m.dif < 0 ? 'los' : 'dobar') : '']
@@ -238,22 +238,22 @@
       out.push(`Na ${per} pravilo ${name} je u tržištu ${pc(r.m.ulozeno, 1)} dana i menja poziciju ${fx(r.m.promene, 1)} puta godišnje, pa trošak od ${fx(c, 2)}% po promeni odnosi ${fx(drag * 100, 2)} procentnih poena godišnjeg prinosa, blizu procene ${fx(r.m.promene, 1)} · ${fx(c, 2)}% = ${fx(r.m.promene * c, 2)} p.p.`);
       const a = r.m.sharpe * r.m.vol, ab = r.mb.sharpe * r.mb.vol;
       if (ab > 0 && a > 0) {
-        out.push(`Prosečan godišnji prinos pravila je ${fx(a / ab * 100, 0)}% prosečnog prinosa Kupi i drži, a volatilnost ${fx(r.m.vol / r.mb.vol * 100, 0)}% njene volatilnosti, pa je Šarpov racio ${r.m.sharpe >= r.mb.sharpe ? 'viši' : 'niži'}, ${fx(r.m.sharpe, 2)} naspram ${fx(r.mb.sharpe, 2)}.`);
+        out.push(`Prosečan godišnji prinos pravila je ${fx(a / ab * 100, 0)}% prosečnog prinosa Kupi i drži, a volatilnost ${fx(r.m.vol / r.mb.vol * 100, 0)}% njene volatilnosti, pa je Šarpov koeficijent ${r.m.sharpe >= r.mb.sharpe ? 'viši' : 'niži'}, ${fx(r.m.sharpe, 2)} naspram ${fx(r.mb.sharpe, 2)}.`);
       } else {
-        out.push(`Šarpov racio pravila je ${fx(r.m.sharpe, 2)}, a Kupi i drži ${fx(r.mb.sharpe, 2)}, uz prosečan godišnji prinos od ${pc(a, 1)} naspram ${pc(ab, 1)}.`);
+        out.push(`Šarpov koeficijent pravila je ${fx(r.m.sharpe, 2)}, a Kupi i drži ${fx(r.mb.sharpe, 2)}, uz prosečan godišnji prinos od ${pc(a, 1)} naspram ${pc(ab, 1)}.`);
       }
       out.push(`Prosečna razlika prema Kupi i drži iznosi ${pc(r.m.dif, 1)} godišnje, t = ${fx(r.m.t, 2)} i p = ${pp(r.m.p)}, pa ${r.m.p < 0.05 ? (r.m.dif < 0 ? 'je pravilo na nivou od 5% značajno slabije od Kupi i drži' : 'je pravilo na nivou od 5% značajno bolje od Kupi i drži') : 'razliku na nivou od 5% ne možemo da odvojimo od slučajnosti'}.`);
       return out;
     },
     predict: {
-      q: 'Pre sledeće promene izaberite šta očekujete da će se desiti sa Šarpovim raciom pravila.',
+      q: 'Pre sledeće promene izaberite šta očekujete da će se desiti sa Šarpovim koeficijentom pravila.',
       options: [['raste', 'Raste'], ['pada', 'Opada'], ['isto', 'Ostaje skoro isti']],
       outcome(p0, r0, p1, r1) {
         const d = r1.m.sharpe - r0.m.sharpe, id = Math.abs(d) < 0.02 ? 'isto' : d > 0 ? 'raste' : 'pada';
         let why = '';
         if (p0.rule === p1.rule && p0.period === p1.period && p0.cost !== p1.cost) why = ` Promenio se samo trošak, a efekat je srazmeran broju promena pozicije, kojih ovo pravilo ima ${fx(r1.m.promene, 1)} godišnje.`;
         else if (p0.rule === p1.rule && p0.period !== p1.period) why = ' Promenio se period, pa isto pravilo radi u drugom tržišnom režimu.';
-        return {id, text: `Šarpov racio promenio se sa ${fx(r0.m.sharpe, 2)} na ${fx(r1.m.sharpe, 2)}.${why}`};
+        return {id, text: `Šarpov koeficijent promenio se sa ${fx(r0.m.sharpe, 2)} na ${fx(r1.m.sharpe, 2)}.${why}`};
       }
     },
     table: (p, r) => {
@@ -334,35 +334,35 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
       return {all, sel: all[p.rule], bh: all.bh, sig, bonf, rTr: rank('trening'), rTe: rank('test')};
     },
     draw(cv, r, p, {chart, C}) {
-      chart(cv, {n: SR.length, cat: true, height: 300, xTick: i => ['Kupi i drži', 'MACD', 'RSI(14)', 'RSI(2)', 'RSI(2)+SMA', 'Bollinger'][i], xTicks: SR.map((_, i) => i),
-        panels: [{label: 'Šarpov racio', fmt: v => fx(v, 1),
+      chart(cv, {n: SR.length, cat: true, height: 300, xTick: i => ['Kupi i drži', 'MACD', 'RSI(14)', 'RSI(2)', 'RSI(2)+SMA', 'Bolindžer'][i], xTicks: SR.map((_, i) => i),
+        panels: [{label: 'Šarpov koeficijent', fmt: v => fx(v, 1),
           bars: [{values: SR.map(k => r.all[k].sharpe), color: (v, i) => SR[i] === p.rule ? C.gold : SR[i] === 'bh' ? C.muted : C.green}],
           hlines: [{y: r.bh.sharpe, color: C.muted, label: 'Kupi i drži'}]}],
-        hover: {title: i => RULE_NAMES[SR[i]], rows: i => [{label: 'Šarpov racio', value: fx(r.all[SR[i]].sharpe, 2), color: C.green}, {label: 'Godišnji prinos', value: pc(r.all[SR[i]].god, 1), color: C.green}, {label: 'p naspram Kupi i drži', value: SR[i] === 'bh' ? '·' : pp(r.all[SR[i]].p), color: C.gold}]}});
+        hover: {title: i => RULE_NAMES[SR[i]], rows: i => [{label: 'Šarpov koeficijent', value: fx(r.all[SR[i]].sharpe, 2), color: C.green}, {label: 'Godišnji prinos', value: pc(r.all[SR[i]].god, 1), color: C.green}, {label: 'p naspram Kupi i drži', value: SR[i] === 'bh' ? '·' : pp(r.all[SR[i]].p), color: C.gold}]}});
     },
     legend: (p, r, C) => [['Istaknuto pravilo', C.gold], ['Ostala pravila', C.green], ['Kupi i drži', C.muted]],
     readout: (p, r) => {
       const s = r.sel;
-      return [['Godišnji prinos', pc(s.god, 1)], ['Volatilnost', pc(s.vol, 1)], ['Šarpov racio', fx(s.sharpe, 2), s.sharpe >= r.bh.sharpe ? 'dobar' : 'los'],
+      return [['Godišnji prinos', pc(s.god, 1)], ['Volatilnost', pc(s.vol, 1)], ['Šarpov koeficijent', fx(s.sharpe, 2), s.sharpe >= r.bh.sharpe ? 'dobar' : 'los'],
         ['Najveći pad', pc(s.pad, 1)], ['Kalmarov racio', fx(s.god / -s.pad, 2)], ['Dana u tržištu', pc(s.ulozeno, 1)], ['Promena godišnje', fx(s.promene, 1)],
         ['Nalozi i uspešnost', `${s.nalozi} · ${pc(s.uspesnost, 0)}`], ['Profitni faktor', s.pf === null ? '·' : fx(s.pf, 2)],
         ['Razlika naspram Kupi i drži', pc(s.dif, 1) + ' god.'], ['t i p', `${fx(s.t, 2)} · ${pp(s.p)}`, s.p < 0.05 ? (s.dif < 0 ? 'los' : 'dobar') : '']];
     },
     explain(p, r) {
       const s = r.sel, b = r.bh, per = PERIODS[p.period][2], name = RULE_NAMES[p.rule];
-      const out = [`${name} na ${per} ima Šarpov racio ${fx(s.sharpe, 2)} naspram ${fx(b.sharpe, 2)} kod Kupi i drži, uz godišnji prinos ${pc(s.god, 1)} prema ${pc(b.god, 1)} i najveći pad ${pc(s.pad, 1)} prema ${pc(b.pad, 1)}.`];
+      const out = [`${name} na ${per} ima Šarpov koeficijent ${fx(s.sharpe, 2)} naspram ${fx(b.sharpe, 2)} kod Kupi i drži, uz godišnji prinos ${pc(s.god, 1)} prema ${pc(b.god, 1)} i najveći pad ${pc(s.pad, 1)} prema ${pc(b.pad, 1)}.`];
       out.push(`Prosečna dnevna razlika, preračunata na godinu, iznosi ${pc(s.dif, 1)}, a t-test daje t = ${fx(s.t, 2)} i p = ${pp(s.p)}, pa ${s.p < 0.05 ? (s.dif < 0 ? 'je pravilo na nivou od 5% značajno slabije od Kupi i drži' : 'je pravilo na nivou od 5% značajno bolje') : 'razlika nije značajna na nivou od 5%'}.`);
       const k = r.sig.length;
       out.push(`Od pet pravila ${k === 0 ? 'nijedno nema' : k === 1 ? 'jedno ima' : k + ' imaju'} p ispod 0.05${k ? ` i ${k === 1 ? 'njegova razlika je' : 'sve razlike su'} ${r.sig.every(x => r.all[x].dif < 0) ? 'negativne' : 'različitog znaka'}` : ''}. Kada se testira pet pravila, verovatnoća da bar jedno slučajno pređe prag od 0.05 iznosi 1 − 0.95⁵ ≈ 22.6%, pa Bonferonijeva korekcija spušta prag na 0.01, a ispod njega je ${r.bonf.length === 0 ? 'nijedno pravilo' : r.bonf.length === 1 ? 'jedno pravilo' : r.bonf.length + ' pravila'}.`);
-      out.push(`Po Šarpovom raciju ovo pravilo je ${r.rTr}. od pet na treningu i ${r.rTe}. na testu${r.rTr === r.rTe ? ', pa je poredak ostao isti' : ', pa se poredak promenio sa promenom režima tržišta'}.`);
+      out.push(`Po Šarpovom koeficijentu ovo pravilo je ${r.rTr}. od pet na treningu i ${r.rTe}. na testu${r.rTr === r.rTe ? ', pa je poredak ostao isti' : ', pa se poredak promenio sa promenom režima tržišta'}.`);
       return out;
     },
     predict: {
-      q: 'Pre sledeće promene izaberite šta očekujete za Šarpov racio istaknutog pravila.',
+      q: 'Pre sledeće promene izaberite šta očekujete za Šarpov koeficijent istaknutog pravila.',
       options: [['raste', 'Raste'], ['pada', 'Opada'], ['isto', 'Ostaje skoro isti']],
       outcome(p0, r0, p1, r1) {
         const d = r1.sel.sharpe - r0.sel.sharpe, id = Math.abs(d) < 0.02 ? 'isto' : d > 0 ? 'raste' : 'pada';
-        return {id, text: `Šarpov racio promenio se sa ${fx(r0.sel.sharpe, 2)} na ${fx(r1.sel.sharpe, 2)}.`};
+        return {id, text: `Šarpov koeficijent promenio se sa ${fx(r0.sel.sharpe, 2)} na ${fx(r1.sel.sharpe, 2)}.`};
       }
     },
     table: (p, r) => ({
@@ -556,7 +556,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
   function renderA() {
     return `<div class="lk">
       <div class="lk-problem"><p>Na grafiku RSI(14) za SPY lako je pronaći trenutke kada je indikator pao ispod 30, a cena se zatim oporavila. Taj utisak ipak ne odgovara na pravo pitanje, a to je da li pravilo „kupi ispod 30, prodaj iznad 50“ posle troškova donosi više od pukog držanja SPY.</p></div>
-      <p>U lekciji o tehničkim indikatorima MACD, RSI i Bollinger trake posmatrali ste kao signale na grafiku, a u prethodnom delu ove lekcije ideju ste zapisali kao pravilo ulaza i izlaza. Sada isto pravilo pišemo u pandas-u i proveravamo ga na podacima. Da bi provera imala smisla, indikator mora da postane niz pozicija u kome svaki dan sadrži samo ono što je u trenutku odluke bilo poznato.</p>
+      <p>U lekciji o tehničkim indikatorima MACD, RSI i Bolindžerove trake posmatrali ste kao signale na grafiku, a u prethodnom delu ove lekcije ideju ste zapisali kao pravilo ulaza i izlaza. Sada isto pravilo pišemo u pandas-u i proveravamo ga na podacima. Da bi provera imala smisla, indikator mora da postane niz pozicija u kome svaki dan sadrži samo ono što je u trenutku odluke bilo poznato.</p>
 
       <h3>Od signala do pozicije</h3>
       <p>Neka je ${tex('c_t')} cena zatvaranja dana ${tex('t')}, a ${tex(R`r_t = c_t / c_{t-1} - 1`)} dnevni prost prinos. Pravilo daje dva logička niza, uslov ulaza ${tex('u_t')} i uslov izlaza ${tex('z_t')}, koji zavise samo od cena do dana ${tex('t')}. Stanje pozicije ${tex(R`s_t \in \{0, 1\}`)} određuje funkcija drzi.</p>
@@ -564,7 +564,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <p>U pandas-u se ovo dobija bez petlje. Izraz <code>ulaz.astype(float).where(ulaz | izlaz)</code> upisuje 1 na dan ulaza, 0 na dan izlaza i NaN u sve ostale dane, metoda <code>ffill()</code> prenosi poslednje poznato stanje unapred, a <code>fillna(0)</code> popunjava dane pre prvog signala. Kada su istog dana ispunjena oba uslova, prednost ima ulaz, jer <code>where</code> zadržava vrednost iz niza ulaz.</p>
       <p>Dnevni prinos ${tex('r_t')} zarađuje pozicija sa prethodnog zatvaranja, ${tex(R`p_t = s_{t-1}`)}, što u kodu radi <code>shift(1)</code>. Prinos strategije posle troškova je</p>
       ${tex(R`r^{s}_t = p_t\, r_t - c\,\lvert p_t - p_{t-1} \rvert`, true)}
-      <p>gde je ${tex('c')} trošak po promeni pozicije, ovde 0.1%. Ova postavka podrazumeva da nalog izvršavate po ceni zatvaranja dana na kome je signal izračunat, što je u praksi približno moguće nalogom pred zatvaranje berze (market on close). Strožija varijanta izvršava nalog po otvaranju narednog dana.</p>
+      <p>gde je ${tex('c')} trošak po promeni pozicije, ovde 0.1%. Ovo je model od zatvaranja do zatvaranja. On podrazumeva da nalog izvršavate po ceni zatvaranja dana na kome je signal izračunat, što je pojednostavljenje, jer se konačna cena zatvaranja zna tek kad berza zatvori. Strožiji model, koji koristi simulator pravila, izvršava nalog po otvaranju narednog dana.</p>
 
       <h4>Četiri pravila</h4>
       <ul>
@@ -591,7 +591,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       ${figure(fig2)}
 
       <h3>Tumačenje i zamke</h3>
-      <div class="lk-zamka"><p><strong>Podatak iz budućnosti.</strong> Bez <code>shift(1)</code> MACD &gt; signal na SPY daje ${pc(bs.macd[0], 1)} godišnje i Šarpov racio ${fx(bs.macd[1], 2)}, a RSI(2) bez filtera ${pc(bs.rsi2[0], 1)}. Oba broja su neostvariva i suprotnog su znaka, pa vas ova greška može zavarati i optimizmom i pesimizmom.</p></div>
+      <div class="lk-zamka"><p><strong>Podatak iz budućnosti.</strong> Bez <code>shift(1)</code> MACD &gt; signal na SPY daje ${pc(bs.macd[0], 1)} godišnje i Šarpov koeficijent ${fx(bs.macd[1], 2)}, a RSI(2) bez filtera ${pc(bs.rsi2[0], 1)}. Oba broja su neostvariva i suprotnog su znaka, pa vas ova greška može zavarati i optimizmom i pesimizmom.</p></div>
       <div class="lk-zamka"><p><strong>Troškovi su linearni u broju promena.</strong> Gubitak godišnjeg prinosa približno je jednak proizvodu broja promena pozicije godišnje i troška po promeni. Pravilo sa 20 promena godišnje gubi oko 2 procentna poena za svakih 0.1% troška.</p></div>
       <div class="lk-zamka"><p><strong>Sintetička serija nije SPY.</strong> Ona ima iste prve momente i debele repove, ali ne i iste tržišne događaje. Služi da vidite mehanizam pravila, a brojeve za SPY čitate u sledećem delu, iz izvedenih rezultata.</p></div>
 
@@ -606,7 +606,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <h3>Pokazatelji</h3>
       <p>Neka je ${tex(R`V_t = \prod_{\tau \le t} (1 + r^{s}_\tau)`)} vrednost jedne uložene jedinice i ${tex('n')} broj dana. Notebook koristi 252 dana trgovanja u godini.</p>
       ${tex(R`\text{godišnji prinos} = V_n^{252/n} - 1 \qquad \sigma_{\text{god}} = s\,\sqrt{252} \qquad \text{Sharpe} = \frac{\bar r^{s}}{s}\,\sqrt{252}`, true)}
-      <p>Šarpov racio (Sharpe ratio) računamo uz bezrizičnu stopu nula, pa je to prosečan prinos po jedinici volatilnosti. Najveći pad (maximum drawdown) meri najdublji pad vrednosti ispod prethodnog vrha.</p>
+      <p>Šarpov koeficijent (Sharpe ratio) računamo uz bezrizičnu stopu nula, pa je to prosečan prinos po jedinici volatilnosti. Najveći pad (maximum drawdown) meri najdublji pad vrednosti ispod prethodnog vrha.</p>
       ${tex(R`\mathrm{MDD} = \min_t \left( \frac{V_t}{\max_{\tau \le t} V_\tau} - 1 \right)`, true)}
       <p>Za pojedinačne naloge, odnosno za nizove uzastopnih dana u poziciji, računamo uspešnost kao udeo dobitnih naloga i profitni faktor (profit factor) kao odnos zbira dobitaka i apsolutnog zbira gubitaka. Broj promena pozicije godišnje je ${tex(R`\sum_t \lvert p_t - p_{t-1} \rvert / (n/252)`)}, a udeo dana u tržištu je prosek pozicije.</p>
       ${tex(R`\mathrm{PF} = \frac{\sum_{k:\,R_k>0} R_k}{\left\lvert \sum_{k:\,R_k \le 0} R_k \right\rvert}`, true)}
@@ -618,7 +618,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <h4>Da li je razlika stvarna</h4>
       <p>Za svaki dan posmatramo razliku ${tex(R`d_t = r^{s}_t - r_t`)} i testiramo nultu hipotezu da je njena očekivana vrednost nula. Funkcija <code>stats.ttest_1samp(d, 0)</code> računa</p>
       ${tex(R`t = \frac{\bar d}{s_d / \sqrt{n}}, \qquad df = n - 1`, true)}
-      <p>Test pretpostavlja da su dnevne razlike približno nezavisne i iz iste raspodele. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška ili blok bootstrap. Test poredi prosečne prinose, a ne Šarpov racio, pa pravilo sa manjom volatilnošću može imati viši Šarpov racio i istovremeno negativnu prosečnu razliku.</p>
+      <p>Test pretpostavlja da su dnevne razlike približno nezavisne i iz iste raspodele. Pozicija traje više dana i volatilnost se grupiše, pa je standardna greška u praksi potcenjena, a otpornije varijante su Newey-West standardna greška ili blok bootstrap. Test poredi prosečne prinose, a ne Šarpov koeficijent, pa pravilo sa manjom volatilnošću može imati viši Šarpov koeficijent i istovremeno negativnu prosečnu razliku.</p>
       <p>Kada isto pitanje postavimo za ${tex('m')} pravila, verovatnoća bar jednog lažnog nalaza na nivou ${tex(R`\alpha`)} raste na ${tex(R`1 - (1-\alpha)^m`)}, što je za pet pravila i ${tex(R`\alpha = 0.05`)} oko 22.6%. Bonferonijeva korekcija zato traži ${tex(R`p < \alpha / m`)}, odnosno 0.01.</p>
 
       <h3>Pet pravila na SPY</h3>
@@ -634,13 +634,13 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       ${figure(fig5)}
 
       <h3>Tumačenje i zamke</h3>
-      <div class="lk-zamka"><p><strong>Viši Šarpov racio nije isto što i veći prinos.</strong> Pravilo koje je u tržištu 5% dana ima malu volatilnost, pa i skroman prinos daje visok Šarpov racio. Za ulagača koji ne može da uloži više kapitala, odnosno ne koristi polugu, viši Šarpov racio ne znači i više novca na kraju.</p></div>
+      <div class="lk-zamka"><p><strong>Viši Šarpov koeficijent nije isto što i veći prinos.</strong> Pravilo koje je u tržištu 5% dana ima malu volatilnost, pa i skroman prinos daje visok Šarpov koeficijent. Za ulagača koji ne može da uloži više kapitala, odnosno ne koristi polugu, viši Šarpov koeficijent ne znači i više novca na kraju.</p></div>
       <div class="lk-zamka"><p><strong>Višestruko testiranje (multiple testing).</strong> Kada isprobate pet pravila i izdvojite ono sa najboljim p, prag od 0.05 više ne važi. Prijavite koliko pravila ste ispitali i koristite korigovan prag.</p></div>
       <div class="lk-zamka"><p><strong>Visoka uspešnost uz gubitak.</strong> Pravilo koje dobija 80% naloga, sa prosečnim dobitkom od 50 USD i prosečnim gubitkom od 250 USD, ima očekivanje 0.8 · 50 − 0.2 · 250 = −10 USD po nalogu i profitni faktor 0.8. Pri takvom odnosu dobitka i gubitka uspešnost mora biti iznad 250 / 300 ≈ 83.3%. Obrnuto, pravilo praćenja trenda sa uspešnošću od 35% i dobicima tri puta većim od gubitaka ima pozitivno očekivanje.</p></div>
       <div class="lk-zamka"><p><strong>Najveći pad je slučajna veličina.</strong> Isti nalozi u drugom redosledu daju isti neto profit i profitni faktor, ali drugi najveći pad i drugi najduži niz gubitaka. Jedna istorijska putanja zato ne pokazuje koliki pad treba očekivati ubuduće.</p></div>
       <div class="lk-zamka"><p><strong>Mali broj naloga.</strong> Profitni faktor 4 na pet naloga menja se drastično sa ishodom jednog naloga. Uz svaki zbirni pokazatelj navedite broj naloga. RSI(14) 30/50 na celom periodu ima samo ${get('rsi14', '0.001', 'ceo').nalozi} naloga.</p></div>
-      <div class="lk-zamka"><p><strong>Pet pravila nije pet nezavisnih ideja.</strong> Dnevni prinosi RSI(14) 30/50 i Bollinger pravila imaju korelaciju ${fx(D.korelacija.r[2][5], 2)}, jer oba kupuju posle pada ispod proseka, dok MACD &gt; signal i RSI(2) bez filtera imaju korelaciju ${fx(D.korelacija.r[1][3], 2)}. Kombinacija pravila sa visokom korelacijom ne donosi diversifikaciju.</p></div>
-      <div class="lk-zamka"><p><strong>Režim tržišta.</strong> RSI(14) 30/50 je po Šarpovom raciju najslabiji na treningu, a najbolji na testu. Poredak pravila na jednom periodu zato nije dokaz da će isti poredak važiti i na sledećem.</p></div>
+      <div class="lk-zamka"><p><strong>Pet pravila nije pet nezavisnih ideja.</strong> Dnevni prinosi RSI(14) 30/50 i pravila sa Bolindžerovim trakama imaju korelaciju ${fx(D.korelacija.r[2][5], 2)}, jer oba kupuju posle pada ispod proseka, dok MACD &gt; signal i RSI(2) bez filtera imaju korelaciju ${fx(D.korelacija.r[1][3], 2)}. Kombinacija pravila sa visokom korelacijom ne donosi diversifikaciju.</p></div>
+      <div class="lk-zamka"><p><strong>Režim tržišta.</strong> RSI(14) 30/50 je po Šarpovom koeficijentu najslabiji na treningu, a najbolji na testu. Poredak pravila na jednom periodu zato nije dokaz da će isti poredak važiti i na sledećem.</p></div>
 
       ${renderSveska(11)}
     </div>`;

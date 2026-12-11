@@ -115,11 +115,11 @@ Object.assign(dopuna, {
 Object.assign(koraci, {
   'p12-tok': {
     theory: [
-      "**Strategija trgovanja** je skup pravila koji unapred određuje kada se hartija kupuje, kada se prodaje i koliko se novca ulaže. Pravila moraju biti toliko određena da dve osobe, polazeći od istih podataka, dobiju iste trgovine. Rečenica „kupujem kada cena mnogo padne“ to ne ispunjava, jer ne kaže koliki je pad veliki ni kada se prodaje. Rečenica „kupujem narednog dana pošto RSI(14) na zatvaranju padne ispod 30, a prodajem narednog dana pošto pređe 70“ može se proveriti.",
+      "**Strategija trgovanja** je skup pravila koji unapred određuje kada se hartija kupuje, kada se prodaje i koliko se novca ulaže. Pravila moraju biti toliko određena da dve osobe, polazeći od istih podataka, dobiju iste trgovine. Rečenica „kupujem kada cena mnogo padne“ to ne ispunjava, jer ne kaže koliki je pad veliki ni kada se prodaje. Rečenica „kupujem kada RSI(14) na zatvaranju padne ispod 30, a prodajem kada na zatvaranju pređe 70“ može se proveriti.",
       "Potpuno zapisana strategija ima pet delova. To su tržište na kome se primenjuje, uslov za ulaz, uslov za izlaz, brojevi koje je autor sam izabrao i koji se nazivaju **parametri**, i **trošak** svake promene pozicije.",
       "Većina tehničkih pravila polazi od jedne od dve pretpostavke. **Praćenje trenda** pretpostavlja da će se započeto kretanje cene još neko vreme nastaviti, pa se kupuje pošto je rast već počeo. **Povratak ka proseku** pretpostavlja da je veliko udaljavanje cene od uobičajenog nivoa privremeno, pa se kupuje posle pada. Pre izbora indikatora treba reći koju od te dve tvrdnje proveravate.",
       "Prema **hipotezi o efikasnom tržištu**, u njenom slabom obliku, podaci o prošlim cenama već su ugrađeni u sadašnju cenu, pa pravilo zasnovano samo na njima ne bi trebalo da donosi prinos veći od onoga koji odgovara preuzetom riziku. Istraživanja nisu saglasna. Jedna nalaze da jednostavna pravila imaju izvesnu moć predviđanja, a druga da ta prednost nestaje kada se uzme u obzir koliko je pravila isprobano. Zato se nijedna strategija ne prihvata bez provere.",
-      "U ovoj lekciji sve strategije proveravaju se na **dnevnim cenama fonda SPY**, koji prati indeks S&P 500. Period od 2016. do 2021. služi za razvoj i izbor parametara, a period od 2022. do novembra 2024. za nezavisnu proveru. Svaka promena pozicije košta 0.1%, a signal izračunat na zatvaranju dana t izvršava se narednog dana, jer se u trenutku zatvaranja po toj ceni više ne može trgovati."
+      "U ovoj lekciji sve strategije proveravaju se na **dnevnim cenama fonda SPY**, koji prati indeks S&P 500. Period od 2016. do 2021. služi za razvoj i izbor parametara, a period od 2022. do novembra 2024. za nezavisnu proveru. Svaka promena pozicije košta 0.1%. Signal znamo na zatvaranju dana t, a pozicija zarađuje prinos od tog zatvaranja do zatvaranja dana t + 1. Račun dakle pretpostavlja da je nalog izvršen po ceni zatvaranja na kojoj je signal nastao. To je pojednostavljenje, jer se konačna cena zatvaranja zna tek kad berza zatvori, a strožiji model izvršava nalog na narednom otvaranju."
     ]
   },
   'p12-s2': {
@@ -190,30 +190,13 @@ Object.assign(koraci, {
       ['Izlaz', 'RSI > 65  ∨  σ > 25%']
     ],
     experiment: ["Pomerajte izabrani dan i pročitajte ispod grafikona koji uslov nije ispunjen."],
-    practice: ["Od 2016. do novembra 2024. bilo je 27 trgovina, od kojih 24 dobitne, sa prosečnim prinosom od 3.0% i najvećim padom od 18.1%. Pragovi su birani na podacima do 2021, pa je Šarpov racio tada 1.16, a na testu 0.50."]
-  },
-  'p12-s5': {
-    theory: [
-      "Strategije se porede **na istim podacima, u istom periodu i sa istim troškom**, i to sa početnim parametrima. Uz njih stoji i **Kupi i drži** (eng. buy and hold), odnosno jedna kupovina na početku perioda bez daljeg trgovanja, kao osnova za poređenje.",
-      "Jedno merilo nije dovoljno. **Godišnji prinos** pokazuje koliko je uloženi novac rastao, **Šarpov racio** koliki je prinos u odnosu na kolebanje, **najveći pad** koliko je vrednost uloga najviše pala od prethodnog vrha, a **broj kupovina** koliko je opservacija iza zaključka i koliko se troška plaća.",
-      "U ovom periodu **nijedna strategija nije imala veći godišnji prinos od Kupi i drži**, a sve četiri imale su manji najveći pad. Manji pad delom potiče od toga što strategije dobar deo vremena provode u gotovini, pa ga ne treba tumačiti kao dokaz da pravilo bira dobre trenutke."
-    ],
-    table: {
-      headers: ['Strategija, 2022. do novembra 2024.', 'Godišnji prinos', 'Šarpov racio', 'Najveći pad', 'Kupovina'],
-      rows: [
-        ['RSI(14)', '8.0%', '0.60', '−20.6%', '3'],
-        ['MACD', '3.7%', '0.37', '−15.2%', '30'],
-        ['Bolindžerove trake', '7.5%', '0.71', '−9.2%', '14'],
-        ['Trend, RSI i volatilnost', '4.4%', '0.50', '−13.8%', '6'],
-        ['Kupi i drži', '10.1%', '0.63', '−24.5%', '1']
-      ]
-    }
+    practice: ["Od 2016. do novembra 2024. bilo je 27 trgovina, od kojih 24 dobitne, sa prosečnim prinosom od 3.0% i najvećim padom od 18.1%. Pragovi su birani na podacima do 2021, pa je Šarpov koeficijent tada 1.16, a na testu 0.50. Brojevi 27 i 1.16 nisu potvrđeni ponovljenim računom. Računati su na cenama od 2005, a sveska sa cenama od 2015 daje 1.09 na treningu, jer se jedna pozicija otvorena krajem 2015. prenosi u 2016."]
   },
   'op-trazenje': {
     theory: [
       "**Optimizacija** je traženje vrednosti parametara koje po unapred izabranom merilu daju najbolji rezultat na periodu za razvoj. Test period se pri tom izboru ne koristi.",
-      "Pre pretrage određuju se tri stvari, a to su parametri koji se menjaju, opseg i korak njihovih vrednosti i merilo izbora. Ovde je merilo Šarpov racio posle troškova, jer bi izbor samo po prinosu vodio ka najrizičnijim rešenjima.",
-      "Kod **pretrage po mreži** računar proba svaku kombinaciju. Za parametre sa 6 i 7 vrednosti to su 42 kombinacije, koje se prikazuju kao mapa. Svako polje je jedna kombinacija, a tamnija boja znači veći Šarpov racio.",
+      "Pre pretrage određuju se tri stvari, a to su parametri koji se menjaju, opseg i korak njihovih vrednosti i merilo izbora. Ovde je merilo Šarpov koeficijent posle troškova, jer bi izbor samo po prinosu vodio ka najrizičnijim rešenjima.",
+      "Kod **pretrage po mreži** računar proba svaku kombinaciju. Za parametre sa 6 i 7 vrednosti to su 42 kombinacije, koje se prikazuju kao mapa. Svako polje je jedna kombinacija, a tamnija boja znači veći Šarpov koeficijent.",
       "Na mapi se traži **stabilna oblast**, deo u kome i susedna polja daju dobar rezultat. Usamljeno dobro polje često je posledica nekoliko srećnih trgovina, pa se pri maloj promeni parametra gubi.",
       "Broj kombinacija množi se sa svakim novim parametrom. Pet parametara sa po deset vrednosti daje 100 000 kombinacija, pa se tada koriste postupci koji ne obilaze sve.",
       "Najpre prebrojte kombinacije i izmerite koliko traje jedno testiranje. Ako se sve mogu izračunati za prihvatljivo vreme, koristite mrežu, a ako ne mogu, neki od ostala tri postupka. Nijedan algoritam ne štiti od preteranog prilagođavanja podacima, pa je provera na testu potrebna uz svaki od njih."
@@ -224,7 +207,7 @@ Object.assign(koraci, {
     ],
     table: {"headers": ["Algoritam", "Koraci", "Karakteristike", "Kada se koristi"], "rows": [["Pretraga po mreži", "1. Za svaki parametar zadajte spisak vrednosti.\n2. Izračunajte merilo za svaku kombinaciju.\n3. Rezultate prikažite na mapi.\n4. Izaberite kombinaciju iz stabilne oblasti.", "Proverava sve zadate kombinacije i daje potpunu sliku. Isti ulaz uvek daje isti ishod. Broj kombinacija brzo raste.", "dva ili tri parametra sa malim brojem vrednosti"], ["Nasumična pretraga", "1. Zadajte opseg svakog parametra.\n2. Odredite broj pokušaja.\n3. Nasumično izvucite kombinacije i izračunajte merilo.\n4. Zadržite najbolju.", "Broj pokušaja ne zavisi od broja parametara. Uz 60 pokušaja verovatnoća da bar jedan bude među najboljih 5% iznosi oko 95%. Može da preskoči usku dobru oblast.", "više parametara, od kojih samo neki bitno utiču na rezultat"], ["Genetski algoritam", "1. Napravite početnu populaciju slučajnih kombinacija.\n2. Ocenite svaku merilom.\n3. Izaberite bolje.\n4. Ukrstite njihove vrednosti.\n5. Poneku nasumično promenite (mutacija).\n6. Ponavljajte kroz generacije.", "Pretražuje oko dobrih rešenja i može da menja i strukturu pravila. Ishod zavisi od slučajnog semena, veličine populacije i učestalosti mutacije.", "veliki prostor, kada se uz parametre biraju i pravila"], ["Bajesova optimizacija", "1. Izračunajte merilo za nekoliko početnih kombinacija.\n2. Procenite kako merilo zavisi od parametara.\n3. Izaberite sledeću kombinaciju tamo gde se očekuje dobar rezultat ili je procena nesigurna.\n4. Obnovite procenu i ponovite.", "Uči iz prethodnih pokušaja, pa ih zahteva manje. Kod merila sa mnogo šuma procena može da zavede.", "kada jedno testiranje traje dugo"]]},
     experiment: [
-      "Na prvoj mapi izaberite strategiju i prikaz Šarpovog racija u periodu za razvoj, pa pronađite najbolje polje i pogledajte susedna. Zapišite koju biste kombinaciju izabrali pre nego što otvorite test.",
+      "Na prvoj mapi izaberite strategiju i prikaz Šarpovog koeficijenta u periodu za razvoj, pa pronađite najbolje polje i pogledajte susedna. Zapišite koju biste kombinaciju izabrali pre nego što otvorite test.",
       "Druga simulacija pokazuje kako genetski algoritam kroz generacije dolazi do izbora na veštački napravljenoj seriji. Promenite seme i proverite da li bira iste parametre."
     ]
   },
@@ -237,14 +220,14 @@ Object.assign(koraci, {
       "Ako većina provera ne podrži izbor, **zadržavaju se početni parametri**. To je potpun rezultat istraživanja, koji se navodi zajedno sa brojem isprobanih kombinacija."
     ],
     formulas: [
-      ['Pad rezultata', 'D = 1 − S_test / S_razvoj', 'S je Šarpov racio'],
-      ['Spirmanov koeficijent', 'ρ = 1 − 6 Σ dᵢ² / (m (m² − 1))', 'dᵢ je razlika dva ranga, a m broj kombinacija']
+      ['Pad rezultata', 'D = 1 − S_test / S_razvoj', 'S je Šarpov koeficijent'],
+      ['Spirmanov koeficijent', 'ρ = 1 − 6 Σ dᵢ² / (m (m² − 1))', 'dᵢ je razlika dva ranga, a m broj kombinacija. Skraćeni oblik važi bez izjednačenih rangova, a u kodu se računa korelacija rangova']
     ],
     table: {
       headers: ['Provera', 'RSI(14)', 'MACD', 'Bolindžer', 'Tri uslova'],
       rows: [
         ['Izabrano u periodu za razvoj', '40 i 75', '8 i 40', '50 i 1', '45 i 65'],
-        ['Šarpov racio, razvoj pa test', '0.87 pa 0.52', '0.99 pa 0.27', '0.36 pa 0.13', '1.16 pa 0.50'],
+        ['Šarpov koeficijent, razvoj pa test', '0.87 pa 0.52', '0.99 pa 0.27', '0.36 pa 0.13', '1.16 pa 0.50'],
         ['1. Bolje od početnih na testu', 'ne (0.60)', 'ne (0.37)', 'ne (0.71)', 'isto kao početni'],
         ['2. Od kolikog dela kombinacija je bolje na testu', '63%', '45%', '29%', '60%'],
         ['3. Spirmanov koeficijent', '0.20', '−0.08', '0.44', '0.25'],
@@ -266,7 +249,7 @@ stepWidgets.pocetneStrategije = {
   render: key => pgShell(key, 'Mapa parametara četiri početne strategije', 'SPY, trening 2016 do 2021, test 2022 do 2024', [
     ['select', 'st', 'Strategija', [['s2', 'RSI(14)'], ['s3', 'MACD i signalna linija'], ['s4', 'Bolindžerove trake'], ['s5', 'Trend, RSI i volatilnost']], 's3'],
     ['select', 'pr', 'Prikaz', [['trening', 'Šarp na treningu'], ['test', 'Šarp na testu'], ['razlika', 'Pad Šarpa, trening minus test']], 'trening']
-  ], `<div class="pg-heatwrap"><div class="pg-heat" data-heat role="grid" aria-label="Šarpov racio po kombinacijama parametara"></div></div>
+  ], `<div class="pg-heatwrap"><div class="pg-heat" data-heat role="grid" aria-label="Šarpov koeficijent po kombinacijama parametara"></div></div>
      <p class="micro" data-mikro></p>
      <div class="table-wrap" data-t></div>
      <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
@@ -568,15 +551,29 @@ Object.assign(koraci, {
     table: {
       headers: ['Strategija', 'Pretpostavka', 'Kupuje kada', 'Prodaje kada'],
       rows: [
-        ['RSI', 'povratak posle pada', 'RSI padne ispod 30', 'RSI pređe 70'],
-        ['MACD', 'nastavak trenda', 'MACD pređe iznad signalne linije', 'MACD siđe na nju ili ispod nje'],
-        ['Bolindžerove trake', 'povratak ka proseku', 'cena padne ispod donje trake', 'cena pređe prosek'],
-        ['Trend, RSI i volatilnost', 'kratak pad u mirnom rastu', 'ispunjena su sva tri uslova', 'RSI pređe 65 ili volatilnost 25%']
+        ['RSI(14) 30 i 70', 'povratak posle pada', 'RSI padne ispod 30', 'RSI pređe 70'],
+        ['MACD 12, 26, 9', 'nastavak trenda', 'MACD pređe iznad signalne linije', 'MACD siđe na nju ili ispod nje'],
+        ['Bolindžerove trake 20 i 2', 'povratak ka proseku', 'cena padne ispod donje trake', 'cena pređe prosek'],
+        ['Trend, RSI i volatilnost 45 i 65', 'kratak pad u mirnom rastu', 'ispunjena su sva tri uslova', 'RSI pređe 65 ili volatilnost 25%']
       ]
+    },
+    rezultati: {
+      tekst: "Na test periodu **nijedna strategija nije imala veći godišnji prinos od strategije kupi i drži**, a sve četiri imale su manji najveći pad. Manji pad delom potiče od toga što strategije dobar deo vremena provode u gotovini, pa ga ne treba tumačiti kao dokaz da pravilo bira dobre trenutke.",
+      table: {
+        headers: ['Strategija', 'Godišnji prinos', 'Šarpov koeficijent', 'Najveći pad', 'Kupovina'],
+        rows: [
+          ['RSI(14) 30 i 70', '8.0%', '0.60', '−20.6%', '3'],
+          ['MACD 12, 26, 9', '3.7%', '0.37', '−15.2%', '30'],
+          ['Bolindžerove trake 20 i 2', '7.5%', '0.71', '−9.2%', '14'],
+          ['Trend, RSI i volatilnost 45 i 65', '4.4%', '0.50', '−13.8%', '6'],
+          ['Kupi i drži', '10.1%', '0.63', '−24.5%', '1']
+        ]
+      },
+      napomena: "SPY, dnevne cene prilagođene za dividende. Ocenjuje se test od 2022. do 29. novembra 2024, a parametri su početni. Trošak je 0.1% po promeni pozicije, a pozicija zarađuje prinos od zatvaranja signala do narednog zatvaranja. Kupovina je broj ulaza u poziciju samo u test periodu. Šarpov koeficijent je godišnji, bez bezrizične stope."
     }
   }
 });
-Object.assign(raspored, {'p12-pregled': [['Šta im je zajedničko', 'p0'], ['Po čemu se razlikuju', 'p1', 'o0']]});
+Object.assign(raspored, {'p12-pregled': [['Šta im je zajedničko', 'p0'], ['Po čemu se razlikuju', 'p1', 'o0'], ['Kako su prošle na testu', 'p2', 'o1', 'p3']]});
 
 /* Sve četiri strategije izlažu se istim redom, od ideje do formula. */
 Object.assign(raspored, {
@@ -610,7 +607,6 @@ Object.assign(raspored, {
     ['Koraci', '#p1 p2 p3 p4 p5'],
     ['Formule', 'f0 f1 f2']
   ],
-  'p12-s5': [['Kako se porede strategije', 'p0'], ['Šta pokazuje svako merilo', 'p1'], ['Rezultati sa početnim parametrima', 'o0', 'p2']],
   'op-trazenje': [
     ['Šta je optimizacija', 'p0'],
     ['Šta se određuje pre pretrage', 'p1', 'f0 f1'],

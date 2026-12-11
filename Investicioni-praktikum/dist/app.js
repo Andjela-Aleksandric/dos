@@ -10,7 +10,7 @@ function readProgress() {
   const empty = {answers:{},passed:{},notes:{},last:null};
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved?.answers && saved.passed && saved.notes) return saved;
+    if (saved?.answers && saved.passed && saved.notes) { migrirajAdrese(saved.notes, 'tekst'); return saved; }
     const old = JSON.parse(localStorage.getItem('investicioni-praktikum-lekcija-1-v1') || '{}');
     const draft = [old.cfo,old.cash,old.analysis].filter(value => typeof value === 'string' && value.trim());
     if (draft.length) empty.notes['1-1/c4'] = draft.join('\n\n');
@@ -28,7 +28,7 @@ function saveProgress() {
   }
 }
 function sectionKey(lesson,i) {
-  return lesson.id + '/c' + (i+1);
+  return lesson.id + '/' + (lesson.sections[i].slug || 'c' + (i+1));
 }
 function sectionCount(lesson) {
   return lesson.sections.filter(item=>progress.passed[item.sourceKey]===true).length;
@@ -40,6 +40,8 @@ function route() {
   const hash=coursePath(location.hash.slice(1));
   const [lessonId,sectionId,anchor]=hash.split('/');
   const lesson=course.find(item=>item.id===lessonId);
+  // stara adresa se zamenjuje stabilnom, bez novog zapisa u istoriji
+  if (lesson && hash!==location.hash.slice(1) && staraAdresa[location.hash.slice(1).split('/').slice(0,2).join('/')]) history.replaceState(null,'','#'+hash);
   return {lesson,sectionId,anchor,hash};
 }
 function renderSidebar(activeTopic,hash) {
@@ -64,7 +66,7 @@ function renderSidebar(activeTopic,hash) {
               const part=hash.split('/')[1]||'c1';
               const parts=active&&lesson.sections.length>1?`<ul class="pg-side-parts">${lesson.sections.map((item,i)=>{
                 const done=progress.passed[item.sourceKey]===true;
-                return `<li><a href="#${sectionKey(lesson,i)}" ${part==='c'+(i+1)?'aria-current="step"':''}>${esc(item.title)}</a></li>`;
+                return `<li><a href="#${sectionKey(lesson,i)}" ${part===sectionKey(lesson,i).split('/')[1]?'aria-current="step"':''}>${esc(item.title)}</a></li>`;
               }).join('')}</ul>`:'';
               return `<li class="${active?'is-active':''}"><a href="#${id}" ${active?'aria-current="page"':''}>${esc(lesson.title)}</a>${parts}</li>`;
             }).join('')}

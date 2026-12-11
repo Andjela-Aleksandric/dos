@@ -149,7 +149,7 @@ const interactiveFormulas = {
   rsi:{name:'RSI',expression:'RSI = 100 − 100 / (1 + RS)',fixed:['Odnos prosečnog dobitka i prosečnog gubitka','RS'],
     label:['Odnos','RS'],min:0,max:6,step:0.1,initial:3,
     work:x=>`100-\\dfrac{100}{1+${num(x)}}=${num(100-100/(1+x))}`},
-  bands:{name:'Bollinger trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:['Prosek i standardna devijacija','SMA=100,\\ s=2'],
+  bands:{name:'Bolindžerove trake',expression:'Donja / gornja traka = SMA ± k × s',fixed:['Prosek i standardna devijacija','SMA=100,\\ s=2'],
     label:['Multiplikator','k'],min:0.5,max:4,step:0.1,initial:2,
     work:x=>`100\\pm ${num(x)}\\cdot 2\\ \\Rightarrow\\ ${num(100-x*2)}\\ \\text{i}\\ ${num(100+x*2)}`},
   drawdown:{name:'Pad od prethodnog vrha',expression:'Pad = trenutna vrednost / prethodni vrh − 1',
@@ -172,7 +172,7 @@ function renderLessonFormula(section,key) {
   if (section==='2-2/c4') return renderFormulaCalculator('bands','formula-'+key+'/formule');
   if (section==='2-5/c3') {
     return `<nav class="step-nav" aria-label="Formule za simulaciju">
-      <a href="#indikatori/c4/formule">Formula za Bollinger trake</a>
+      <a href="#indikatori/c4/formule">Formula za Bolindžerove trake</a>
       <a href="#backtest/c3/formule">Formula za pad od vrha</a>
     </nav>`;
   }

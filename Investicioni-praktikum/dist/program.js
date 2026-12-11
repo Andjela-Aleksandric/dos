@@ -498,7 +498,7 @@ function renderSteps(item, key) {
   /* Dodatni tekst iz prakse ulazi u objašnjenje, a samo kod strategija ostaje kao zaseban deo sa rezultatima. */
   const praksa = !postupak ? paras(st.practice) : '';
   return pgStepList([
-    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
+    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.rezultati ? `<p>${akcent(st.rezultati.tekst)}</p>` + renderTable(st.rezultati.table, item.title + ', rezultati') + `<p class="napomena-tabele">${fmt(st.rezultati.napomena)}</p>` : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
     ['Primer', (primeri[item.sourceKey] ? renderPrimer(item.sourceKey, '') : '') + (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
     ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);

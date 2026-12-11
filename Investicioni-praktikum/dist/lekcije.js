@@ -30,7 +30,7 @@ function combinedLesson(id,title,intro,sections,project) {
     sentiment:[
       ['University of California, Berkeley · Efekat dispozicije (engleski)','https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/areinvestorsreluctant.pdf']],
     svece:[SUPPORT,HEADSHOULDERS],
-    backtest:[['Stanford · Šarpov racio (engleski)','https://web.stanford.edu/~wfsharpe/art/sr/sr.htm'],OVERFIT,SNOOP],optimizacija:[DEFLATED,OVERFIT]
+    backtest:[['Stanford · Šarpov koeficijent (engleski)','https://web.stanford.edu/~wfsharpe/art/sr/sr.htm'],OVERFIT,SNOOP],optimizacija:[DEFLATED,OVERFIT]
   };
   const refs=id==='uvod'?[]:[...new Map([...sections.flatMap(item=>item.refs),...(references[id]||[])].map(ref=>[ref[1],ref])).values()];
   return {id,title,intro,sections,refs,project};
@@ -114,12 +114,35 @@ const course = [
     dokumentacijaSections, 'Predajte dokumentaciju svoje strategije sa šest poglavlja opisanih u lekciji.')
 ];
 
+/* Stare numerisane adrese. Sa celinom 'Četiri strategije uporedo' c6 i c7 postale su jedna, pa c8 i c9 nose nove nazive. */
+const staraAdresa = {
+  'optimizacija/c6':'optimizacija/pregled', 'optimizacija/c7':'optimizacija/pregled',
+  'optimizacija/c8':'optimizacija/trazenje', 'optimizacija/c9':'optimizacija/provera'
+};
+
+/* Prelazak sačuvanog napretka i beleški sa starih numerisanih adresa na nazive celina. Radi bezbedno više puta,
+   jer nove adrese nisu u spisku starih. Vrsta je 'tekst' za beleške, 'gotovo' za pročitano i 'otvoreno' za započeto. */
+function migrirajAdrese(obj, vrsta) {
+  if (!obj || typeof obj !== 'object') return obj;
+  const c6 = obj['optimizacija/c6'], c7 = obj['optimizacija/c7'], n = 'optimizacija/pregled';
+  if (c6 !== undefined || c7 !== undefined) {
+    if (vrsta === 'tekst') obj[n] = [obj[n], c6, c7].filter(Boolean).join('\n\n');
+    else if (vrsta === 'gotovo') { if (c6 && c7) obj[n] = obj[n] || c6; }   // spojena celina je pročitana tek kad su pročitane obe stare
+    else obj[n] = obj[n] || c6 || c7;
+    delete obj['optimizacija/c6']; delete obj['optimizacija/c7'];
+  }
+  for (const [stari, novi] of [['optimizacija/c8', 'optimizacija/trazenje'], ['optimizacija/c9', 'optimizacija/provera']]) {
+    if (obj[stari] !== undefined) { if (obj[novi] === undefined) obj[novi] = obj[stari]; delete obj[stari]; }
+  }
+  return obj;
+}
+
 const legacyDestinations = {
   '1-1':'izvestaji', '1-2':'izvestaji/c4', '1-3':'izvestaji', '1-4':'izvestaji/c6',
-  '2-1':'svece', '2-2':'indikatori', '2-3':'svece/c3', '2-4':'optimizacija/c8',
+  '2-1':'svece', '2-2':'indikatori', '2-3':'svece/c3', '2-4':'optimizacija/trazenje',
   '2-5':'svece/c6', '3-1':'izvestaji/c7', '3-2':'rizik', '3-3':'sentiment/c3',
   'termin-1':'uvod', 'termin-5':'trzista/c3', 'termin-6':'algoritamsko', 'termin-7':'svece',
-  'termin-8':'indikatori', 'termin-9':'izvestaji', 'termin-10':'sentiment', 'termin-13':'dokumentacija',
+  'termin-8':'indikatori', 'termin-9':'izvestaji', 'termin-10':'sentiment', 'termin-13':'dokumentacija', 'p12-s5':'optimizacija/pregled',
   'povezivanje':'izvestaji/c1', 'simulacija':'izvestaji/c1', 'apple':'izvestaji/c3', 'vezba':'izvestaji/c3', 'lekcija':'izvestaji'
 };
 
@@ -138,7 +161,7 @@ const mergedLessons = {
 };
 
 const retainedChapters = new Map(course.flatMap(lesson=>lesson.sections.map((section,i)=>
-  [section.sourceKey,lesson.id+'/c'+(i+1)])));
+  [section.sourceKey,lesson.id+'/'+(section.slug||'c'+(i+1))])));
 
 function coursePath(hash) {
   if (hash==='modul-programiranje') return 'statistika';
@@ -147,6 +170,9 @@ function coursePath(hash) {
   const previousModule=materialTopics.find(topic=>hash==='modul-'+topic.id);
   if (previousModule) return previousModule.lessons[0];
   const [base,part]=hash.split('/');
+  // stare numerisane adrese lekcije o strategiji i optimizaciji vode na iste teme pod stabilnim nazivom
+  const stara=staraAdresa[base+'/'+part];
+  if (stara) return [stara,...hash.split('/').slice(2)].join('/');
   if (course.some(lesson=>lesson.id===base)) return hash;
   if (mergedLessons[base]) {
     const key=/^c\d+$/.test(part||'')?mergedLessons[base].keys[Number(part.slice(1))-1]:mergedLessons[base].keys[0];

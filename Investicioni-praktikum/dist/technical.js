@@ -21,7 +21,7 @@ const technical = [
  ],{chart:bars('Simulirani obim i bazna linija',[['Referentni prosek',0.9],['Dan proboja',1.8]],'mil. akcija')})
  ]},
 {
- module:2,id:'2-2',title:'SMA, EMA, RSI, MACD, Bollinger trake i ATR',
+ module:2,id:'2-2',title:'SMA, EMA, RSI, MACD, Bolindžerove trake i ATR',
  intro:'Razumi šta svaki indikator računa, koju informaciju sažima i kada više indikatora samo ponavlja istu informaciju o ceni.',
  refs:[TECH,SNOOP],
  sections:[
@@ -42,7 +42,7 @@ const technical = [
  'Znak MACD-a i njegovu promenu treba čitati odvojeno. Pozitivan MACD uz histogram koji opada znači da je brzi EMA i dalje iznad sporog, ali da se razlika između njih smanjuje u odnosu na svoju izglađenu vrednost, odnosno da momentum slabi. Pošto je MACD izražen u jedinicama cene, njegove vrednosti nisu direktno uporedive između dve akcije sa različitim nivoom cene.'
  ],'Neka je EMA12 = 105, EMA26 = 102, a signalna linija 3.5. Tada je MACD = 3, a histogram −0.5, što znači da je kratki prosek i dalje iznad dugog, ali je MACD već pao ispod signalne linije, pa momentum uzlaznog kretanja slabi iako trend formalno i dalje traje.','U bočnom tržištu česti preseci mogu doneti više troškova nego dobiti. Takođe imajte na umu da MACD i presek pokretnih proseka počivaju na istoj osnovi, pa njihovo slaganje predstavlja manje nezavisnih dokaza nego što na prvi pogled deluje.',[
  ],{chart:line('MACD i signalna linija',[{name:'MACD',values:[-1,0.5,1.8,3.2,3.9,3]},{name:'Signal',values:[-0.8,0.1,0.9,2.1,3.2,3.5]}],[{name:'Nula',value:0}],'Period','Vrednost')}),
- s('Širenje i sužavanje Bollinger traka',[
+ s('Širenje i sužavanje Bolindžerovih traka',[
  'U tipičnoj postavci Bollinger pojasevi se crtaju kao SMA(20) ± 2 standardne devijacije cena u istom prozoru, a relativna širina pojasa računa se kao (gornji − donji pojas) / srednji pojas. Kada poredite rezultate sa različitih platformi, proverite period, multiplikator i način računanja standardne devijacije, jer se upravo tu najčešće razlikuju.',
  'Sužavanje pojaseva ukazuje na manju varijabilnost cene u posmatranom prozoru, a širenje na veću. U snažnom trendu cena se može duže vreme kretati uz jedan pojas, pa njegovo dodirivanje nije automatski signal za suprotan ulaz. Pojasevi su, dakle, pokretni deskriptivni nivoi izračunati na istorijskim cenama i nemaju automatsko značenje verovatnoće.'
  ],'Ako je SMA 100, standardna devijacija 2, a multiplikator 2, pojasevi se nalaze na 96 i 104, pa relativna širina iznosi 8%. Dodir gornjeg pojasa na 104 uz rast i novi vrh ima sasvim drugačiji kontekst od istog dodira unutar stabilnog raspona, jer u prvom slučaju on potvrđuje snagu trenda, dok u drugom može najaviti povratak ka sredini.','Suženje pojaseva ne određuje smer u kome će cena izaći iz raspona. Osim toga, za kretanje cena ne važi opšte pravilo da će 95% budućih cena ležati unutar dva pokretna pojasa, jer raspodela prinosa nije normalna i menja se kroz vreme.',[

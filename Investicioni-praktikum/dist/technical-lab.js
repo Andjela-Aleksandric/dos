@@ -13,15 +13,15 @@ const technicalLabLesson = {
       'SMA je aritmetička sredina poslednjih N zatvaranja, dok se EMA ažurira kao α × Cₜ + (1 − α) × EMAₜ₋₁, gde je α = 2/(N + 1). Pri oporavku cena po pravilu najpre prelazi brži, a zatim sporiji prosek, što je posledica različitog stepena izglađivanja. Presek proseka, međutim, može znatno kasniti za cenom i višestruko se ponavljati u bočnom kretanju.',
       'MACD se računa kao EMA(12) − EMA(26), signalna linija kao EMA(9) MACD-a, a histogram kao razlika MACD-a i signalne linije. Tokom pada histogram može postati manje negativan dok je MACD i dalje ispod nule. Negativan MACD znači da je EMA(12) ispod EMA(26), a rast histograma pokazuje da MACD brže raste od signalne linije. Na grafikonu proverite da li je histogram prešao nulu pre samog MACD-a.',
       'RSI se računa kao 100 − 100/(1 + RS), gde je RS odnos izglađenih pozitivnih i izglađenih apsolutnih negativnih promena zatvaranja. Koristimo Wilderovo izglađivanje sa α = 1/N i inicijalizaciju kao u Python primeru, počevši od prve promene. RSI(2) je znatno osetljiviji od RSI(14), pa u padu treba razlikovati tri događaja, a to su pad ispod 30, povratak iznad 30 i prelazak preko 50, imajući na umu da RSI može ostati ispod 30 tokom više sveća. Ako cena napravi niže dno, a RSI više dno, reč je o kandidatu za divergenciju, pa za potrebe testa odredite kako se dna uparuju i kada postaju poznata.',
-      'Bollinger trake se računaju kao SMA(N) ± k × standardna devijacija uzorka zatvaranja u istom prozoru, a u laboratoriji su postavljene vrednosti N = 20 i k = 2. Cena ispod donje trake može označavati ekstrem u odnosu na prozor, ali i nastavak snažnog pada, dok su povratak unutar traka i dostizanje srednje linije dva različita događaja. Procenat probijanja traka izračunajte na samim podacima, jer granice izvedene iz normalne raspodele ovde nemaju automatsko važenje.',
+      'Bolindžerove trake se računaju kao SMA(N) ± k × standardna devijacija uzorka zatvaranja u istom prozoru, a u laboratoriji su postavljene vrednosti N = 20 i k = 2. Cena ispod donje trake može označavati ekstrem u odnosu na prozor, ali i nastavak snažnog pada, dok su povratak unutar traka i dostizanje srednje linije dva različita događaja. Procenat probijanja traka izračunajte na samim podacima, jer granice izvedene iz normalne raspodele ovde nemaju automatsko važenje.',
       'ATR meri veličinu raspona, uključujući i jaz u odnosu na prethodno zatvaranje, preko izraza TR = max(H − L, |H − Cₜ₋₁|, |L − Cₜ₋₁|), dok ATR(14) izglađuje TR sa α = 1/14 nakon početnog proseka prvih 14 raspona. Relativni obim računa se kao RVOL = Vₜ / prosečan obim prethodnih 20 sveća. ATR, dakle, pruža meru veličine kretanja, a RVOL meru aktivnosti, dok se smer i potvrda čitaju iz same cene.'
-    ], 'Ako je MACD −2, a signalna linija −2.4, histogram iznosi +0.4, što znači da je brzi EMA i dalje ispod sporog, ali je MACD već iznad signalne linije. Ako RVOL istovremeno iznosi 1.6, obim trgovanja je 60% veći od prethodnog proseka, što ukazuje na pojačano interesovanje učesnika.', 'RSI, MACD, pokretni proseci i Bollinger trake koriste istu seriju zatvaranja, pa njihova saglasnost često odražava zajednički ulaz, a ne nezavisne dokaze. Kada obrazlažete signal, zato jasno razdvojite kontekst cene, momentum, volatilnost i obim.', [
+    ], 'Ako je MACD −2, a signalna linija −2.4, histogram iznosi +0.4, što znači da je brzi EMA i dalje ispod sporog, ali je MACD već iznad signalne linije. Ako RVOL istovremeno iznosi 1.6, obim trgovanja je 60% veći od prethodnog proseka, što ukazuje na pojačano interesovanje učesnika.', 'RSI, MACD, pokretni proseci i Bolindžerove trake koriste istu seriju zatvaranja, pa njihova saglasnost često odražava zajednički ulaz, a ne nezavisne dokaze. Kada obrazlažete signal, zato jasno razdvojite kontekst cene, momentum, volatilnost i obim.', [
     ], {sourceVisuals:true}),
     s('Pretvorite ideju u pravilo i testirajte je', [
-      'Strategija praćenja trenda zasniva se na stanju „MACD iznad signalne linije“ ili na preseku brzog i sporog proseka. Strategija povratka ka proseku, nasuprot tome, definiše odvojen uslov ulaza i uslov izlaza i između njih pamti otvorenu poziciju, tako da RSI može otvoriti poziciju posle pada ispod praga i zatvoriti je kada pređe 50, dok kod Bollinger traka ulaz može biti zatvaranje ispod donje trake, a izlaz zatvaranje iznad SMA(20). Kombinacija RSI(2) i SMA(200) spaja kratkoročni pad sa dugoročnim filterom trenda, kao u sledećem odeljku.',
+      'Strategija praćenja trenda zasniva se na stanju „MACD iznad signalne linije“ ili na preseku brzog i sporog proseka. Strategija povratka ka proseku, nasuprot tome, definiše odvojen uslov ulaza i uslov izlaza i između njih pamti otvorenu poziciju, tako da RSI može otvoriti poziciju posle pada ispod praga i zatvoriti je kada pređe 50, dok kod Bolindžerovih traka ulaz može biti zatvaranje ispod donje trake, a izlaz zatvaranje iznad SMA(20). Kombinacija RSI(2) i SMA(200) spaja kratkoročni pad sa dugoročnim filterom trenda, kao u sledećem odeljku.',
       'Signal se računa na osnovu zatvorene sveće t, a izvršenje se modelira na otvaranju sveće t+1. Na raspolaganju su samo duga pozicija i gotovina, a procenat troška naplaćuje se pri svakoj promeni pozicije. U prozoru za procenu obe serije počinju od 100, a strategija „kupi i drži“ kupuje na prvom otvaranju. Otvorene pozicije na kraju vrednujemo po poslednjem zatvaranju, bez prinudne prodaje, najveći pad merimo na zatvaranjima, a udeo vremena u tržištu po sesijama u kojima je pozicija bila otvorena.',
       'Ovde parametre biramo na ranijem periodu, a zatim zamrzavamo pravila. Razvojni i test prozor koriste različite delove iste serije, sa zajedničkom istorijom potrebnom za izračunavanje indikatora, a evaluacija u oba prozora počinje iz gotovine, uz mogućnost naloga formiranog na prethodnom zatvaranju. Uporedite prinos, najveći pad i broj naloga, imajući na umu da manji broj naloga ili dana u tržištu može objasniti razliku. Ako parametre promenite nakon što ste videli rezultat testa, taj prozor je postao deo izbora, pa je za nezavisnu proveru potreban novi period.'
-    ], 'Na razvojnom periodu uporedite MACD i Bollinger trake, izaberite jedno pravilo, zamrznite njegove parametre i tek tada otkrijte test. Kada zatim povećate trošak, veći efekat trpi pravilo sa više naloga, jer se trošak naplaćuje pri svakoj promeni pozicije.', 'Ovi OHLCV scenariji namerno su konstruisani za potrebe učenja, pa njihovi prinosi i učestalost obrazaca ne predstavljaju procenu ponašanja stvarnih akcija. Za empirijsku proveru ista pravila primenite na više istorijskih instrumenata, uz dosledne korekcije OHLC podataka za korporativne događaje.', [
+    ], 'Na razvojnom periodu uporedite MACD i Bolindžerove trake, izaberite jedno pravilo, zamrznite njegove parametre i tek tada otkrijte test. Kada zatim povećate trošak, veći efekat trpi pravilo sa više naloga, jer se trošak naplaćuje pri svakoj promeni pozicije.', 'Ovi OHLCV scenariji namerno su konstruisani za potrebe učenja, pa njihovi prinosi i učestalost obrazaca ne predstavljaju procenu ponašanja stvarnih akcija. Za empirijsku proveru ista pravila primenite na više istorijskih instrumenata, uz dosledne korekcije OHLC podataka za korporativne događaje.', [
     ], {strategyLab:true})
   ]
 };
@@ -119,7 +119,7 @@ function renderMarketLab() {
       <label>Donji panel<select data-market="panel"><option value="macd">MACD (12, 26, 9)</option><option value="rsi">RSI (14 i 2)</option><option value="volume">Obim i RVOL</option><option value="atr">ATR (14)</option></select></label>
     </div>
     <fieldset class="ta-toggles"><legend>Slojevi grafikona cene</legend>
-      <label><input type="checkbox" data-market="bands" checked> Bollinger trake</label>
+      <label><input type="checkbox" data-market="bands" checked> Bolindžerove trake</label>
       <label><input type="checkbox" data-market="ema" checked> EMA 12 / 26</label>
       <label><input type="checkbox" data-market="ma"> SMA 50 / 200</label>
       <label><input type="checkbox" data-market="zone" checked> Granice potvrde</label>
@@ -244,7 +244,7 @@ function drawMarket(canvas, rows, indicators, index, settings) {
     ctx.textAlign='center';
     for(let i=0;i<=end-start;i+=w<500?8:5) ctx.fillText(String(start+i+1),x(i),356);
     if (window.chartHover) {
-      const names={upper:'Gornja Bollinger traka',lower:'Donja Bollinger traka',mid:'Srednja traka (SMA 20)',fast:'Brza EMA',slow:'Spora EMA',sma50:'SMA 50',sma200:'SMA 200'};
+      const names={upper:'Gornja Bolindžerova traka',lower:'Donja Bolindžerova traka',mid:'Srednja traka (SMA 20)',fast:'Brza EMA',slow:'Spora EMA',sma50:'SMA 50',sma200:'SMA 200'};
       const panelNames={m:'MACD linija',signal:'Signalna linija',hist:'MACD histogram',rsi14:'RSI 14',rsi2:'RSI 2',atr:'ATR'};
       chartHover(canvas,{n:visible.length,xAt:x,left,right,top:20,bottom:335,band:step,
         title:i=>'Sveća '+(start+i+1),
@@ -310,7 +310,7 @@ function bindMarketLab() {
     settings.panel=get('panel').value;
     Object.assign(settings,{upper,lower});
     get('legend').textContent=[
-      settings.bands?'Sive · Bollinger trake':null,settings.ema?'Narandžasta i ljubičasta · EMA 12 / 26':null,
+      settings.bands?'Sive · Bolindžerove trake':null,settings.ema?'Narandžasta i ljubičasta · EMA 12 / 26':null,
       settings.ma?'Plava i smeđa · SMA 50 / 200':null,
       {macd:'Donji panel · MACD plavo, signal narandžasto, histogram stubići',rsi:'Donji panel · RSI 14 plavo, RSI 2 narandžasto',volume:'Donji panel · obim',atr:'Donji panel · ATR 14'}[settings.panel]
     ].filter(Boolean).join('  /  ');
@@ -343,7 +343,7 @@ const strategyRules = {
   macd:{label:'MACD · praćenje trenda', description:'Ulaz kada je MACD iznad signalne linije, a izlaz kada se MACD vrati na signalnu liniju ili ispod nje.'},
   ma:{label:'SMA 5 / 20 · praćenje trenda', description:'Ulaz kada je SMA(5) iznad SMA(20), a izlaz kada se vrati na SMA(20) ili ispod nje.'},
   rsi:{label:'RSI(14) · povratak ka proseku', description:'Ulaz kada RSI(14) padne ispod praga za ulaz, a izlaz kada poraste iznad praga za izlaz.'},
-  bands:{label:'Bollinger trake · povratak ka proseku', description:'Ulaz kada cena zatvori ispod donje trake SMA(20) − k × s, a izlaz pri zatvaranju iznad SMA(20).'},
+  bands:{label:'Bolindžerove trake · povratak ka proseku', description:'Ulaz kada cena zatvori ispod donje trake SMA(20) − k × s, a izlaz pri zatvaranju iznad SMA(20).'},
   rsi2:{label:'RSI(2) · kratkoročni pad', description:'Ulaz kada RSI(2) padne ispod praga, a izlaz pri zatvaranju iznad SMA(5), uz početno uključen trend filter SMA(200).'},
   candle:{label:'Sveće · hammer ili engulfing uz potvrdu', description:'Ulaz kada sveća koja sledi posle hammer sveće ili rastućeg engulfing obrasca zatvori iznad maksimuma formacije, a izlaz pri zatvaranju ispod njenog minimuma ili iznad SMA(20).'}
 };

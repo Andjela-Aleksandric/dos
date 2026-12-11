@@ -2,7 +2,7 @@
 const SUPPORT=['Federalne rezerve Njujorka · Podrška i otpor na deviznom tržištu (engleski)','https://www.newyorkfed.org/medialibrary/media/research/epr/00v06n2/0007osle.pdf'];
 const HEADSHOULDERS=['Federalne rezerve Njujorka · Obrazac glava i ramena (engleski)','https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr4.pdf'];
 const OVERFIT=['Verovatnoća preprilagođavanja istorijskim podacima (engleski)','https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf'];
-const DEFLATED=['Šarpov racio korigovan za broj isprobanih strategija (engleski)','https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf'];
+const DEFLATED=['Šarpov koeficijent korigovan za broj isprobanih strategija (engleski)','https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf'];
 
 const sentimentChapter=s('Tržišne informacije i sentiment',[
   'U analizi tržišnih informacija potrebno je razdvojiti tri stvari, a to su činjenica, očekivanje i reakcija cene. Pozitivan naslov o rastu dobiti ima ograničenu vrednost ako je tržište unapred očekivalo još veći rast. Pri pripremi podataka zato čuvajte i vreme objave i vreme prijema u vašem sistemu, uz vremensku zonu, grupišite agencijske naslove koji izveštavaju o istom događaju i posebno beležite neutralnu ocenu teksta, kao i dane u kojima nijedna vest nije pristigla.',

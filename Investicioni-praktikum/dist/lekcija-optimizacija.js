@@ -25,7 +25,7 @@
   const KNJ = [P.indexOf(20), K.indexOf(2)];
   const udeoIspod = (g, i, j) => { const v = g[i][j], svi = g.flat(); return svi.filter(x => x < v).length / svi.length; };
 
-  // boja polja: zelena za pozitivan, crvena za negativan Šarpov racio, jačina raste do |1|
+  // boja polja: zelena za pozitivan, crvena za negativan Šarpov koeficijent, jačina raste do |1|
   function rgba(c, a) {
     const m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
     if (m) { let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; }
@@ -71,10 +71,10 @@
   const PERIOD = {trening: 'treningu (2016-2021)', test: 'testu (od 2022)', ceo: 'celom periodu'};
 
   /* =========================================================
-     Prikaz 1. Mapa Šarpovih racija za Bollinger trake na SPY
+     Prikaz 1. Mapa Šarpovih koeficijenata za Bolindžerove trake na SPY
      ========================================================= */
   const fig1 = {
-    id: 'op-mapa', title: 'Šarpov racio za 77 kombinacija Bollinger traka', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 330, strip: [1, 2, 3],
+    id: 'op-mapa', title: 'Šarpov koeficijent za 77 kombinacija Bolindžerovih traka', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 330, strip: [1, 2, 3],
     dataSwitch: () => `<button type="button" class="lk-btn" data-zamrzni>Zamrznite izbor i otključajte test</button><p class="drzi-help" data-zamrznuto>Test i ceo period se prikazuju tek kada zamrznete izabranu kombinaciju.</p>`,
     bindExtra(st) {
       st.root.querySelector('[data-zamrzni]').addEventListener('click', () => {
@@ -126,18 +126,18 @@
       if (p.prikaz === 'glatko') oz.push([PLATO[0], PLATO[1], 'P']);
       mapa(cv, r.g, [r.i, r.j], oz, C);
     },
-    legend: (p, r, C) => [['pozitivan Šarpov racio', C.green], ['negativan Šarpov racio', C.red], ['izabrana kombinacija', C.gold],
+    legend: (p, r, C) => [['pozitivan Šarpov koeficijent', C.green], ['negativan Šarpov koeficijent', C.red], ['izabrana kombinacija', C.gold],
       ['N najbolja na treningu, K iz knjige 20/2' + (p.prikaz === 'glatko' ? ', P plato' : '') + (r.z ? ', Z zamrznut izbor' : ''), C.ink]],
     readout: (p, r) => [
-      ['Izabrano, prozor/k', par(p.p, p.kk)], ['Šarpov racio na treningu', f2(r.tr)], ['Šarpov racio na testu', r.z ? f2(r.te) : 'posle zamrzavanja'],
+      ['Izabrano, prozor/k', par(p.p, p.kk)], ['Šarpov koeficijent na treningu', f2(r.tr)], ['Šarpov koeficijent na testu', r.z ? f2(r.te) : 'posle zamrzavanja'],
       ['Na testu bolja od', r.z ? procenat(r.u) : 'posle zamrzavanja'], ['Najbolja na treningu', `${par(P[NAJ[0]], K[NAJ[1]])} · ${f2(D.mreza.trening[NAJ[0]][NAJ[1]])}`],
       ['Kupi i drži, trening · test', `${f2(D.bh.trening)} · ${f2(D.bh.test)}`]],
     explain(p, r) {
       const out = [];
       const gl = p.prikaz === 'glatko';
-      if (r.skriveno) return [`Test još nije otključan. Na treningu kombinacija ${par(p.p, p.kk)} ima Šarpov racio ${f2(r.tr)}, a najbolja ${par(P[NAJ[0]], K[NAJ[1]])} ima ${f2(D.mreza.trening[NAJ[0]][NAJ[1]])}. Izaberite kombinaciju, zapišite šta očekujete i zamrznite izbor.`];
+      if (r.skriveno) return [`Test još nije otključan. Na treningu kombinacija ${par(p.p, p.kk)} ima Šarpov koeficijent ${f2(r.tr)}, a najbolja ${par(P[NAJ[0]], K[NAJ[1]])} ima ${f2(D.mreza.trening[NAJ[0]][NAJ[1]])}. Izaberite kombinaciju, zapišite šta očekujete i zamrznite izbor.`];
       if (!r.z) return [`Na treningu najveća vrednost je u polju ${par(P[NAJ[0]], K[NAJ[1]])}, ${f2(D.mreza.trening[NAJ[0]][NAJ[1]])}, a kombinacija ${par(p.p, p.kk)} ima ${f2(r.tr)}. ${gl ? `Uglačana mapa ima plato u polju ${par(P[PLATO[0]], K[PLATO[1]])}. ` : ''}Nijedno polje ne dostiže ${f2(D.bh.trening)}, koliko na istom periodu ima Kupi i drži. Kada izaberete kombinaciju, zamrznite izbor da biste otključali test.`];
-      out.push(`Na ${PERIOD[p.period]} ${gl ? 'uglačana mapa' : 'mapa'} ima najveću vrednost u polju ${par(P[r.best[0]], K[r.best[1]])}, ${f2(r.g[r.best[0]][r.best[1]])}. Kombinacija ${par(p.p, p.kk)} ima Šarpov racio ${f2(r.tr)} na treningu i ${f2(r.te)} na testu i na testu je bolja od ${procenat(r.u)} od 77 kombinacija.`);
+      out.push(`Na ${PERIOD[p.period]} ${gl ? 'uglačana mapa' : 'mapa'} ima najveću vrednost u polju ${par(P[r.best[0]], K[r.best[1]])}, ${f2(r.g[r.best[0]][r.best[1]])}. Kombinacija ${par(p.p, p.kk)} ima Šarpov koeficijent ${f2(r.tr)} na treningu i ${f2(r.te)} na testu i na testu je bolja od ${procenat(r.u)} od 77 kombinacija.`);
       if (p.period === 'trening' && !gl) out.push(`Nijedno polje ne dostiže ${f2(D.bh.trening)}, koliko na istom periodu ima Kupi i drži. Pravilo je u tržištu samo posle pada ispod donje trake, pa izbor parametara ovde bira najmanje loš način da se propusti rast.`);
       else if (p.period === 'test') out.push(`Na testu se poredak menja. Spirmanova korelacija ranga na treningu i ranga na testu za svih 77 polja je ${f2(D.spirman)}, pa dobro polje na treningu samo slabo najavljuje dobro polje na testu.`);
       else if (gl) out.push(`Uglačana vrednost je prosek polja i njegovih suseda. Plato je u polju ${par(P[PLATO[0]], K[PLATO[1]])}, daleko od najboljeg pojedinačnog polja ${par(P[NAJ[0]], K[NAJ[1]])}, što znači da je najbolje polje usamljen vrh.`);
@@ -152,7 +152,7 @@
         ['    tabela = pd.DataFrame(index=list(vrednosti1), columns=list(vrednosti2), dtype=float)', 'Prazna tabela, redovi su vrednosti prvog, a kolone drugog parametra.'],
         ['    for a in vrednosti1:', ''],
         ['        for b in vrednosti2:', 'Svaka kombinacija je jedno pokretanje strategije.'],
-        ['            tabela.loc[a, b] = ____  # TODO(ti): ocena strategije sa parametrima a i b na zadatom periodu', 'U polje se upisuje Šarpov racio posle troškova, izmeren samo na zadatom periodu.'],
+        ['            tabela.loc[a, b] = ____  # TODO(ti): ocena strategije sa parametrima a i b na zadatom periodu', 'U polje se upisuje Šarpov koeficijent posle troškova, izmeren samo na zadatom periodu.'],
         ['    tabela.index.name, tabela.columns.name = ime1, ime2', ''],
         ['    return tabela', ''],
         ['', ''],
@@ -185,7 +185,7 @@ plato (prozor, k): (${D.plato[0]}, ${D.plato[1].toFixed(1)})   Sharpe na trening
     },
     draw(cv, r, p, {chart, C}) {
       chart(cv, {n: P.length, height: 280, xTick: i => String(P[i]), xTicks: P.map((_, i) => i),
-        panels: [{label: 'Šarpov racio, prozor na osi x', fmt: v => fx(v, 1),
+        panels: [{label: 'Šarpov koeficijent, prozor na osi x', fmt: v => fx(v, 1),
           lines: [{values: r.tr, color: C.green, width: 2.2}, {values: r.te, color: C.red, width: 2.2}, {values: r.ce, color: C.muted, dash: [5, 4]}],
           marks: [{i: r.ip, y: r.tr[r.ip], color: C.green, r: 5}, {i: r.ic, y: r.ce[r.ic], color: C.muted, r: 5}],
           hlines: [{y: 0, color: C.muted, dash: []}]}],
@@ -207,15 +207,15 @@ plato (prozor, k): (${D.plato[0]}, ${D.plato[1].toFixed(1)})   Sharpe na trening
       title: 'Izbor prozora, k = 2',
       lines: [
         ['prozori = range(10, 65, 5)', 'Jedanaest prozora, od 10 do 60 dana.'],
-        ['po_prozoru = pd.DataFrame({p: {"trening": ocena(pozicija_bb(c, p), TRENING),', 'Za svaki prozor isti Šarpov racio na tri perioda.'],
+        ['po_prozoru = pd.DataFrame({p: {"trening": ocena(pozicija_bb(c, p), TRENING),', 'Za svaki prozor isti Šarpov koeficijent na tri perioda.'],
         ['                               "test": ocena(pozicija_bb(c, p), TEST),', ''],
         ['                               "ceo period": ocena(pozicija_bb(c, p), slice("2016", None))}', 'Ceo period sadrži i test.'],
         ['                           for p in prozori}).T', ''],
         ['', ''],
-        ['posteno = ____  # TODO(ti): prozor sa najvećim Šarpovim raciom na treningu', 'Pošten izbor gleda samo trening.'],
+        ['posteno = ____  # TODO(ti): prozor sa najvećim Šarpovim koeficijentom na treningu', 'Pošten izbor gleda samo trening.'],
         ['curenje = po_prozoru["ceo period"].idxmax()', 'Izbor sa curenjem gleda i test.']
       ],
-      todo: {line: 6, placeholder: 'posteno = ____  # TODO(ti): prozor sa najvećim Šarpovim raciom na treningu',
+      todo: {line: 6, placeholder: 'posteno = ____  # TODO(ti): prozor sa najvećim Šarpovim koeficijentom na treningu',
         hint: 'Pošten izbor gleda samo kolonu za trening. Metoda koja vraća indeks najveće vrednosti koristi se i u redu ispod.'},
       resultLabel: 'Rezultat na SPY',
       result: `pošten izbor (trening):   ${D.posteno}  Sharpe na testu: ${D.poProzoru.test[P.indexOf(D.posteno)].toFixed(3)}
@@ -245,18 +245,18 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     return {tr: sumTr / M, te: sumTe / M, pravo: pravo / M, ispod: ispod / M, hTr: hTr.map(x => x / M), hTe: hTe.map(x => x / M), sd: sd(0)};
   }
   const fig3 = {
-    id: 'op-sreca', title: 'Najbolje od K pravila na treningu i isto pravilo na testu', tag: 'simulacija sa poznatim Šarpovim raciom', height: 300, strip: [1, 2, 3],
+    id: 'op-sreca', title: 'Najbolje od K pravila na treningu i isto pravilo na testu', tag: 'simulacija sa poznatim Šarpovim koeficijentom', height: 300, strip: [1, 2, 3],
     params: [
       {k: 'K', label: 'Broj isprobanih pravila K', type: 'select', value: 77, options: KS.map(k => [k, String(k)])},
       {k: 'Y', label: 'Dužina treninga', type: 'range', min: 1, max: 10, step: 1, value: 6, fmt: v => v + ' god.'},
-      {k: 's', label: 'Pravi Šarpov racio jednog pravila', type: 'range', min: 0, max: 1, step: 0.1, value: 0, fmt: v => fx(v, 1)}
+      {k: 's', label: 'Pravi Šarpov koeficijent jednog pravila', type: 'range', min: 0, max: 1, step: 0.1, value: 0, fmt: v => fx(v, 1)}
     ],
-    predict: {q: 'Šta očekujete za najbolji Šarpov racio na treningu kada povećate K?',
+    predict: {q: 'Šta očekujete za najbolji Šarpov koeficijent na treningu kada povećate K?',
       options: [['raste', 'Raste'], ['isto', 'Ostaje isti'], ['pada', 'Opada']],
       outcome(p0, r0, p, r) {
         if (p.K === p0.K) return null;
         const id = Math.abs(r.tr - r0.tr) < 0.02 ? 'isto' : r.tr > r0.tr ? 'raste' : 'pada';
-        return {id, text: `Prosečan najbolji Šarpov racio na treningu promenio se sa ${f2(r0.tr)} na ${f2(r.tr)}, a prosečan rezultat istog pravila na testu sa ${f2(r0.te)} na ${f2(r.te)}.`};
+        return {id, text: `Prosečan najbolji Šarpov koeficijent na treningu promenio se sa ${f2(r0.tr)} na ${f2(r.tr)}, a prosečan rezultat istog pravila na testu sa ${f2(r0.te)} na ${f2(r.te)}.`};
       }},
     compute: p => izbor(p.K, p.Y, p.s),
     draw(cv, r, p, {chart, C}) {
@@ -265,17 +265,17 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
           {label: 'Najbolji na treningu', fmt: v => procenat(v), bars: [{values: r.hTr, color: C.green}], min: 0},
           {label: 'Isto pravilo na testu', fmt: v => procenat(v), bars: [{values: r.hTe, color: C.red}], min: 0}]});
     },
-    legend: (p, r, C) => [['udeo ponavljanja, najbolji Šarpov racio na treningu', C.green], ['udeo ponavljanja, isto pravilo na testu', C.red]],
+    legend: (p, r, C) => [['udeo ponavljanja, najbolji Šarpov koeficijent na treningu', C.green], ['udeo ponavljanja, isto pravilo na testu', C.red]],
     readout: (p, r) => [['Standardna greška na treningu', f2(r.sd)], ['Prosečan najbolji na treningu', f2(r.tr)], ['Isto pravilo na testu', f2(r.te)],
       ['Izabrano je pravo pravilo', p.s > 0 ? procenat(r.pravo) : 'nema ga'], ['Test ispod nule', procenat(r.ispod)]],
     explain(p, r) {
-      const out = [`${p.K === 1 ? 'Jedino pravilo' : `Svako od ${p.K} pravila`} na ${p.Y} ${nal(p.Y, 'godini', 'godine', 'godina')} treninga daje procenu Šarpovog racija sa standardnom greškom oko ${f2(r.sd)}. ${p.K === 1 ? 'Ta procena' : 'Najveća od tih procena'} u proseku iznosi ${f2(r.tr)}, a isto pravilo na testu od ${fx(TEST_GOD, 1)} godina daje u proseku ${f2(r.te)}.`];
+      const out = [`${p.K === 1 ? 'Jedino pravilo' : `Svako od ${p.K} pravila`} na ${p.Y} ${nal(p.Y, 'godini', 'godine', 'godina')} treninga daje procenu Šarpovog koeficijenta sa standardnom greškom oko ${f2(r.sd)}. ${p.K === 1 ? 'Ta procena' : 'Najveća od tih procena'} u proseku iznosi ${f2(r.tr)}, a isto pravilo na testu od ${fx(TEST_GOD, 1)} godina daje u proseku ${f2(r.te)}.`];
       if (p.s === 0) out.push('Nijedno pravilo nema stvarnu prednost, pa je ceo rezultat na treningu posledica izbora najveće od slučajnih procena. Na testu se izbor vraća na nulu.');
-      else out.push(`Jedno pravilo ima pravi Šarpov racio ${fx(p.s, 1)}, a izbor ga pronalazi u ${procenat(r.pravo)} ponavljanja. U ostalim ponavljanjima pobeđuje pravilo bez prednosti koje je na treningu imalo više sreće.`);
+      else out.push(`Jedno pravilo ima pravi Šarpov koeficijent ${fx(p.s, 1)}, a izbor ga pronalazi u ${procenat(r.pravo)} ponavljanja. U ostalim ponavljanjima pobeđuje pravilo bez prednosti koje je na treningu imalo više sreće.`);
       if (p.K >= 50 && p.Y <= 3) out.push('Sa mnogo pravila i kratkim treningom razlika između treninga i testa je najveća, jer je šum procene velik, a izbor uzima njegov najveći deo.');
       return out;
     },
-    table: (p, r) => ({head: ['Šarpov racio', 'Najbolji na treningu', 'Isto pravilo na testu'], rows: BINS.map((b, i) => [fx(b, 1), procenat(r.hTr[i]), procenat(r.hTe[i])]).filter((_, i) => r.hTr[i] > 0 || r.hTe[i] > 0)})
+    table: (p, r) => ({head: ['Šarpov koeficijent', 'Najbolji na treningu', 'Isto pravilo na testu'], rows: BINS.map((b, i) => [fx(b, 1), procenat(r.hTr[i]), procenat(r.hTe[i])]).filter((_, i) => r.hTr[i] > 0 || r.hTe[i] > 0)})
   };
 
   /* =========================================================
@@ -342,16 +342,16 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
     compute: p => genetski(p.pop, p.gen, p.mut, p.seed),
     draw(cv, r, p, {chart, C}) {
       chart(cv, {n: r.najbolji.length, height: 280, xTick: i => String(i + 1),
-        panels: [{label: 'Šarpov racio po generaciji', fmt: v => fx(v, 2),
+        panels: [{label: 'Šarpov koeficijent po generaciji', fmt: v => fx(v, 2),
           lines: [{values: r.najbolji, color: C.green, width: 2.2}, {values: r.prosek, color: C.red, width: 2.2}],
           hlines: [{y: r.knjiga.tr, color: C.gold, label: 'knjiga 12/26/9, trening'}]}],
         hover: {title: i => `Generacija ${i + 1}`, rows: i => [{label: 'Najbolja jedinka na treningu', value: f2(r.najbolji[i]), color: C.green}, {label: 'Ista jedinka na testu', value: f2(r.prosek[i]), color: C.red}]}});
     },
     legend: (p, r, C) => [['najbolja jedinka na treningu', C.green], ['ista jedinka na testu', C.red], ['MACD 12/26/9 na treningu', C.gold]],
-    readout: (p, r) => [['Najbolja jedinka', `${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig}`], ['Šarpov racio na treningu', f2(r.tr)],
-      ['Šarpov racio na testu', f2(r.te)], ['Isprobanih kombinacija', `${r.pokretanja} od 76 531`], ['Knjiga 12/26/9, trening · test', `${f2(r.knjiga.tr)} · ${f2(r.knjiga.te)}`]],
+    readout: (p, r) => [['Najbolja jedinka', `${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig}`], ['Šarpov koeficijent na treningu', f2(r.tr)],
+      ['Šarpov koeficijent na testu', f2(r.te)], ['Isprobanih kombinacija', `${r.pokretanja} od 76 531`], ['Knjiga 12/26/9, trening · test', `${f2(r.knjiga.tr)} · ${f2(r.knjiga.te)}`]],
     explain(p, r) {
-      const out = [`Algoritam je isprobao ${r.pokretanja} ${nal(r.pokretanja, 'različitu kombinaciju', 'različite kombinacije', 'različitih kombinacija')}, ${fx(r.pokretanja / 76531 * 100, 2)}% punog prostora, i našao MACD ${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig} sa Šarpovim raciom ${f2(r.tr)} na treningu, prema ${f2(r.knjiga.tr)} za 12/26/9.`];
+      const out = [`Algoritam je isprobao ${r.pokretanja} ${nal(r.pokretanja, 'različitu kombinaciju', 'različite kombinacije', 'različitih kombinacija')}, ${fx(r.pokretanja / 76531 * 100, 2)}% punog prostora, i našao MACD ${r.pobednik.brzi}/${r.pobednik.spori}/${r.pobednik.sig} sa Šarpovim koeficijentom ${f2(r.tr)} na treningu, prema ${f2(r.knjiga.tr)} za 12/26/9.`];
       let promena = 0, boljiTest = 0;
       for (let g = 1; g < r.najbolji.length; g++) if (r.najbolji[g] > r.najbolji[g - 1]) { promena++; if (r.prosek[g] > r.prosek[g - 1]) boljiTest++; }
       out.push(r.knjiga.te > r.knjiga.tr
@@ -369,7 +369,7 @@ izbor sa curenjem:        ${D.curenje}  Sharpe na testu: ${D.poProzoru.test[P.in
         ['populacija = [nasumicna() for _ in range(20)]', 'Dvadeset nasumičnih kombinacija (brzi, spori, sig).'],
         ['najbolji_po_gen = []', ''],
         ['for generacija in range(15):', ''],
-        ['    ocene = [fitnes(j) for j in populacija]', 'Fitnes je Šarpov racio na treningu, a nedozvoljena kombinacija dobija −9.'],
+        ['    ocene = [fitnes(j) for j in populacija]', 'Fitnes je Šarpov koeficijent na treningu, a nedozvoljena kombinacija dobija −9.'],
         ['    redosled = np.argsort(ocene)[::-1]', 'Indeksi jedinki od najbolje ka najgoroj.'],
         ['    elita = ____  # TODO(ti): selekcija, 10 najboljih jedinki', 'Bolja polovina prelazi u sledeću generaciju.'],
         ['    najbolji_po_gen.append(max(ocene))', ''],
@@ -392,7 +392,7 @@ pokretanja strategije: 300  umesto 76531`
      ========================================================= */
   const YW = ['2019', '2020', '2021', '2022', '2023', '2024'];
   const fig5 = {
-    id: 'op-wf', title: 'Walk-forward za Bollinger trake, 2019-2024', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 300, strip: [0, 1, 3],
+    id: 'op-wf', title: 'Walk-forward za Bolindžerove trake, 2019-2024', tag: 'izvedeni rezultati za SPY, trošak 0.1%', height: 300, strip: [0, 1, 3],
     params: [
       {k: 'skup', label: 'Kandidati', type: 'seg', value: 'uzi', options: [['uzi', '33'], ['siri', 'svih 77']]},
       {k: 'L', label: 'Godina za izbor', type: 'seg', value: 3, options: [[1, '1'], [2, '2'], [3, '3']]}
@@ -413,11 +413,11 @@ pokretanja strategije: 300  umesto 76531`
           {label: 'Uvek 20/2', value: pc(r.kn.godine[y], 1), color: C.gold}, {label: 'Kupi i drži', value: pc(r.bh.godine[y], 1), color: C.muted}]; }}});
     },
     legend: (p, r, C) => [['walk-forward', C.green], ['uvek 20/2', C.gold], ['Kupi i drži', C.muted]],
-    readout: (p, r) => [['Walk-forward, Šarpov racio', f2(r.w.metrike.sharpe)], ['Uvek 20/2, Šarpov racio', f2(r.kn.metrike.sharpe)],
-      ['Kupi i drži, Šarpov racio', f2(r.bh.metrike.sharpe)], ['Godine bolje od 20/2', `${r.bolje} od 6`], ['Različitih izbora', `${r.razl} od 6`]],
+    readout: (p, r) => [['Walk-forward, Šarpov koeficijent', f2(r.w.metrike.sharpe)], ['Uvek 20/2, Šarpov koeficijent', f2(r.kn.metrike.sharpe)],
+      ['Kupi i drži, Šarpov koeficijent', f2(r.bh.metrike.sharpe)], ['Godine bolje od 20/2', `${r.bolje} od 6`], ['Različitih izbora', `${r.razl} od 6`]],
     explain(p, r) {
       const out = [`Svake godine parametri se biraju na ${p.L} ${nal(p.L, 'prethodnoj godini', 'prethodne godine', 'prethodnih godina')} među ${p.skup === 'uzi' ? 33 : 77} kandidata. Izbori su ${YW.map(y => r.w.izbori[y]).join(', ')}, pa se za šest godina pojavljuje ${r.razl} ${nal(r.razl, 'različit izbor', 'različita izbora', 'različitih izbora')}.`];
-      out.push(`Spojene godine daju Šarpov racio ${f2(r.w.metrike.sharpe)} i godišnji prinos ${pc(r.w.metrike.god, 1)}, prema ${f2(r.kn.metrike.sharpe)} i ${pc(r.kn.metrike.god, 1)} za pravilo koje sve vreme koristi 20/2. Walk-forward je bolji u ${r.bolje} od 6 godina.`);
+      out.push(`Spojene godine daju Šarpov koeficijent ${f2(r.w.metrike.sharpe)} i godišnji prinos ${pc(r.w.metrike.god, 1)}, prema ${f2(r.kn.metrike.sharpe)} i ${pc(r.kn.metrike.god, 1)} za pravilo koje sve vreme koristi 20/2. Walk-forward je bolji u ${r.bolje} od 6 godina.`);
       out.push(r.w.metrike.sharpe < r.kn.metrike.sharpe ? 'Ponovljena optimizacija ovde ne donosi ništa, jer najbolji parametar prošlih godina ne najavljuje najbolji parametar sledeće.' : 'Ponovljena optimizacija je ovde bolja od fiksnih parametara, ali na šest godina to može biti i slučaj.');
       return out;
     },
@@ -433,13 +433,13 @@ pokretanja strategije: 300  umesto 76531`
         ['van_uzorka = []', ''],
         ['for godina in range(2019, 2025):', ''],
         ['    trening_god = svi_prinosi.loc[str(godina - 3):str(godina - 1)]', 'Samo tri prethodne godine.'],
-        ['    najbolja = ____  # TODO(ti): kombinacija sa najvećim Šarpovim raciom na tri prethodne godine', 'Izbor ne zna ništa o godini kojom se trguje.'],
+        ['    najbolja = ____  # TODO(ti): kombinacija sa najvećim Šarpovim koeficijentom na tri prethodne godine', 'Izbor ne zna ništa o godini kojom se trguje.'],
         ['    izbori[godina] = najbolja', ''],
         ['    van_uzorka.append(svi_prinosi.loc[str(godina), najbolja])', 'Godina se trguje izabranom kombinacijom.'],
         ['', ''],
         ['walk_forward = pd.concat(van_uzorka)', 'Svaki dan je van uzorka na kome je izbor napravljen.']
       ],
-      todo: {line: 7, placeholder: '    najbolja = ____  # TODO(ti): kombinacija sa najvećim Šarpovim raciom na tri prethodne godine',
+      todo: {line: 7, placeholder: '    najbolja = ____  # TODO(ti): kombinacija sa najvećim Šarpovim koeficijentom na tri prethodne godine',
         hint: 'Funkciju sharpe primenite na svaku kolonu tabele trening_god, pa izaberite kolonu sa najvećom vrednošću.'},
       resultLabel: 'Rezultat na SPY, od 2019',
       result: `             walk-forward  uvek 20/2  kupi i drži
@@ -463,11 +463,11 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
      ========================================================= */
   function renderA() {
     return `<div class="lk">
-      <div class="lk-problem"><p>U lekciji o testiranju parametri su uzeti iz literature, 20 dana i dve standardne devijacije za Bollinger trake. Na treningu od 2016. do 2021. to pravilo ima Šarpov racio ${f2(kb.trening)}, a pretraga 77 kombinacija nalazi ${par(...D.najbolji)} sa ${f2(nj.trening)}. Da li je to bolje pravilo ili samo najveća od 77 slučajnih procena?</p></div>
+      <div class="lk-problem"><p>U lekciji o testiranju parametri su uzeti iz literature, 20 dana i dve standardne devijacije za Bolindžerove trake. Na treningu od 2016. do 2021. to pravilo ima Šarpov koeficijent ${f2(kb.trening)}, a pretraga 77 kombinacija nalazi ${par(...D.najbolji)} sa ${f2(nj.trening)}. Da li je to bolje pravilo ili samo najveća od 77 slučajnih procena?</p></div>
       <p>Na terminu o pretprocesiranju podatke ste delili na trening, na kome model uči, i test, na kome se proverava. Izbor parametara strategije je takođe učenje, pa za njega važi isto pravilo. Parametri se biraju samo na treningu, a test se gleda tek kada je izbor zamrznut.</p>
 
       <h3>Funkcija cilja i izbor</h3>
-      <p>Neka je ${tex(R`\theta`)} vektor parametara, za Bollinger trake ${tex(R`\theta = (n, k)`)}, a ${tex(R`r^{s}_t(\theta)`)} dnevni prinos strategije posle troškova. Funkcija cilja (objective function) je Šarpov racio na skupu dana ${tex('T')}.</p>
+      <p>Neka je ${tex(R`\theta`)} vektor parametara, za Bolindžerove trake ${tex(R`\theta = (n, k)`)}, a ${tex(R`r^{s}_t(\theta)`)} dnevni prinos strategije posle troškova. Funkcija cilja (objective function) je Šarpov koeficijent na skupu dana ${tex('T')}.</p>
       ${tex(R`\hat S(\theta; T) = \sqrt{252}\,\frac{\bar r^{s}(\theta; T)}{s(\theta; T)}`, true)}
       <p>Pretraga po mreži (grid search) računa ${tex(R`\hat S`)} za svaku kombinaciju iz konačnog skupa ${tex(R`\Theta`)} i bira najveću vrednost. Za prozor od 10 do 60 dana sa korakom 5 i ${tex('k')} od 1 do 2.5 sa korakom 0.25 to je ${tex(R`|\Theta| = 11 \cdot 7 = 77`)} pokretanja.</p>
       ${tex(R`\theta^{*} = \arg\max_{\theta \in \Theta} \hat S(\theta; T_{\text{trening}}), \qquad \text{ocena izbora} = \hat S(\theta^{*}; T_{\text{test}})`, true)}
@@ -479,14 +479,14 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       ${figure(fig2)}
 
       <h3>Koliko sreće donosi izbor najboljeg</h3>
-      <p>Procena Šarpovog racija na ${tex('Y')} godina dnevnih podataka je slučajna veličina. Kada su prinosi nezavisni, njena standardna greška je približno</p>
+      <p>Procena Šarpovog koeficijenta na ${tex('Y')} godina dnevnih podataka je slučajna veličina. Kada su prinosi nezavisni, njena standardna greška je približno</p>
       ${tex(R`\sigma(\hat S) \approx \sqrt{\frac{1 + S^{2}/2}{Y}}`, true)}
-      <p>pa je na šest godina treninga oko 0.4. Ako se bira najveća od ${tex('K')} procena pravila bez prednosti, izabrana vrednost je pozitivna čak i kada je pravi Šarpov racio svih pravila nula. Za ${tex('K')} nezavisnih standardnih normalnih promenljivih važi ${tex(R`\mathbb{E}[\max_j Z_j] \le \sqrt{2 \ln K}`)}, pa očekivani maksimum raste sporo, ali stalno. Polja jedne mape nisu nezavisna, jer se susedni parametri malo razlikuju, pa je efektivan broj pokušaja manji od 77, ali veći od jedan.</p>
+      <p>pa je na šest godina treninga oko 0.4. Ako se bira najveća od ${tex('K')} procena pravila bez prednosti, izabrana vrednost je pozitivna čak i kada je pravi Šarpov koeficijent svih pravila nula. Za ${tex('K')} nezavisnih standardnih normalnih promenljivih važi ${tex(R`\mathbb{E}[\max_j Z_j] \le \sqrt{2 \ln K}`)}, pa očekivani maksimum raste sporo, ali stalno. Polja jedne mape nisu nezavisna, jer se susedni parametri malo razlikuju, pa je efektivan broj pokušaja manji od 77, ali veći od jedan.</p>
       ${figure(fig3)}
 
       <h3>Tumačenje i zamke</h3>
       <div class="lk-zamka"><p><strong>Test se gleda jednom.</strong> Ako posle pogleda na test promenite mrežu, merilo ili period, test je postao deo treninga. Svaki takav krug povećava broj pokušaja, a rezultat na testu postaje sve manje pošten.</p></div>
-      <div class="lk-zamka"><p><strong>Šarpov racio umesto prinosa.</strong> Kada bi funkcija cilja bila samo prinos, optimizacija bi birala najrizičnija pravila. Šarpov racio meri prinos po jedinici rizika, ali i on ima standardnu grešku, pa razlike manje od nje ne razlikuju pravila.</p></div>
+      <div class="lk-zamka"><p><strong>Šarpov koeficijent umesto prinosa.</strong> Kada bi funkcija cilja bila samo prinos, optimizacija bi birala najrizičnija pravila. Šarpov koeficijent meri prinos po jedinici rizika, ali i on ima standardnu grešku, pa razlike manje od nje ne razlikuju pravila.</p></div>
       <div class="lk-zamka"><p><strong>Nedozvoljene kombinacije.</strong> Kod MACD brzi prosek mora biti kraći od sporog. Takve kombinacije dobijaju NaN ili −9, a ne nulu, da ih izbor nikada ne bi proglasio najboljim.</p></div>
 
       ${renderSveska(12)}
@@ -498,7 +498,7 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
     ['Mesto na testu', `bolja od ${procenat(D.boljaOd)} od 77 kombinacija`, D.boljaOd >= 0.7 ? 'da' : 'ne'],
     ['Spirmanova korelacija ranga', `${f2(D.spirman)} za svih 77 polja`, D.spirman >= 0.4 ? 'da' : 'ne'],
     ['Plato ili usamljeni vrh', `plato je u ${par(...D.plato)}, daleko od ${par(...D.najbolji)}`, 'ne'],
-    ['Walk-forward', `Šarpov racio ${f2(wf3.metrike.sharpe)} prema ${f2(wk.metrike.sharpe)} za uvek 20/2`, wf3.metrike.sharpe > wk.metrike.sharpe ? 'da' : 'ne']
+    ['Walk-forward', `Šarpov koeficijent ${f2(wf3.metrike.sharpe)} prema ${f2(wk.metrike.sharpe)} za uvek 20/2`, wf3.metrike.sharpe > wk.metrike.sharpe ? 'da' : 'ne']
   ];
 
   function renderB() {
@@ -510,19 +510,19 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <p>MACD ima tri parametra. Za brzi prosek od 2 do 30, spori od 10 do 100 i signalni od 2 do 30 puna mreža ima ${tex(R`29 \cdot 91 \cdot 29 = 76 531`)} kombinaciju. Genetski algoritam pretražuje taj prostor populacijom od ${tex('N')} jedinki. U svakoj generaciji računa fitnes ${tex(R`\hat S(\theta_i; T_{\text{trening}})`)}, zadržava bolju polovinu, a drugu polovinu popunjava decom. Dete svaki parametar uzima od jednog od dva roditelja sa verovatnoćom 1/2 i zatim ga sa verovatnoćom ${tex(R`p_m`)} zamenjuje nasumičnom vrednošću. Posle ${tex('G')} generacija broj pokretanja je najviše ${tex(R`N \cdot G`)}, na primer ${tex(R`20 \cdot 15 = 300`)}.</p>
       <p>Bajesova optimizacija, na primer biblioteka Optuna, pamti sve dosadašnje pokušaje i sledeći postavlja tamo gde očekuje dobar rezultat ili gde još malo zna. Svi postupci pretrage rade samo na treningu i zato svi nose istu pristrasnost izbora, koja raste sa brojem isprobanih kombinacija.</p>
       ${figure(fig4)}
-      <p>Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi 19/60/16, 26/36/30 i 24/89/24, sa Šarpovim raciom na treningu od 0.80 u sva tri slučaja. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.</p>
-      <p>Na SPY isti postupak sa semenom 0 nalazi MACD ${D.ga.jedinka.brzi}/${D.ga.jedinka.spori}/${D.ga.jedinka.sig} sa Šarpovim raciom ${f2(D.ga.trening)} na treningu i ${f2(D.ga.test)} na testu, dok 12/26/9 ima ${f2(D.knjiga.macd.trening)} i ${f2(D.knjiga.macd.test)}.</p>
+      <p>Sa podrazumevanim podešavanjima i semenom 1, 2 i 3 algoritam na istoj seriji nalazi 19/60/16, 26/36/30 i 24/89/24, sa Šarpovim koeficijentom na treningu od 0.80 u sva tri slučaja. Vrlo različiti parametri daju skoro isti rezultat, pa funkcija cilja ima široku ravnu oblast, a tačne vrednosti izabrane u njoj nemaju posebno značenje.</p>
+      <p>Na SPY isti postupak sa semenom 0 nalazi MACD ${D.ga.jedinka.brzi}/${D.ga.jedinka.spori}/${D.ga.jedinka.sig} sa Šarpovim koeficijentom ${f2(D.ga.trening)} na treningu i ${f2(D.ga.test)} na testu, dok 12/26/9 ima ${f2(D.knjiga.macd.trening)} i ${f2(D.knjiga.macd.test)}.</p>
 
       <h3>Četiri provere i provera kroz vreme</h3>
       <p>Rang korelacija meri da li se poredak kombinacija čuva između treninga i testa. Ako su ${tex(R`R_i`)} i ${tex(R`Q_i`)} rangovi polja ${tex('i')} na treningu i na testu, Spirmanov koeficijent je</p>
       ${tex(R`\rho_S = 1 - \frac{6 \sum_{i} (R_i - Q_i)^{2}}{m (m^{2} - 1)}, \qquad m = 77`, true)}
-      <p>Mesto izabrane kombinacije na testu je udeo polja sa manjim Šarpovim raciom, ${tex(R`u = \frac{1}{m} \sum_{i} \mathbf{1}\{\hat S_i^{\text{test}} < \hat S_{\theta^{*}}^{\text{test}}\}`)}. Uglačana mapa svakom polju dodeljuje prosek polja i njegovih suseda u okolini 3 × 3, a plato je najveća vrednost uglačane mape.</p>
+      <p>Mesto izabrane kombinacije na testu je udeo polja sa manjim Šarpovim koeficijentom, ${tex(R`u = \frac{1}{m} \sum_{i} \mathbf{1}\{\hat S_i^{\text{test}} < \hat S_{\theta^{*}}^{\text{test}}\}`)}. Uglačana mapa svakom polju dodeljuje prosek polja i njegovih suseda u okolini 3 × 3, a plato je najveća vrednost uglačane mape.</p>
       <p>Provera kroz vreme (walk-forward) ponavlja podelu svake godine. Za godinu ${tex('y')} parametri se biraju na ${tex('L')} prethodnih godina, a zatim se godinom ${tex('y')} trguje tim parametrima.</p>
       ${tex(R`\theta^{*}_y = \arg\max_{\theta \in \Theta} \hat S\big(\theta; [\,y - L,\ y - 1\,]\big), \qquad r^{\text{wf}}_t = r^{s}_t(\theta^{*}_{y(t)})`, true)}
       <p>Svaki dan spojene serije trgovan je parametrima izabranim bez znanja o tom danu. Poređenje sa fiksnim parametrima na istim godinama zato odgovara na pitanje da li postupak izbora donosi nešto.</p>
       ${figure(fig5)}
 
-      <table class="lk-table lk-table-tekst"><caption>Provere za Bollinger trake na SPY</caption>
+      <table class="lk-table lk-table-tekst"><caption>Provere za Bolindžerove trake na SPY</caption>
         <thead><tr><th scope="col">Provera</th><th scope="col">Rezultat</th><th scope="col">Optimizacija ima smisla</th></tr></thead>
         <tbody>${prov.map(([a, b, c]) => `<tr><th scope="row">${H(a)}</th><td>${H(b)}</td><td>${c}</td></tr>`).join('')}</tbody></table>
       <p>Dve provere koje gledaju samo jednu izabranu kombinaciju su prošle, a tri koje gledaju ceo poredak, oblik mape i ponovljeni izbor nisu. Zaključak je da se za ovo pravilo na SPY koriste parametri iz knjige, a dobar rezultat ${par(...D.najbolji)} na testu tumači kao ishod jedne podele.</p>
@@ -535,12 +535,12 @@ najveći pad       ${D.wf['uzi-3'].metrike.pad.toFixed(3).padStart(8)}  ${D.wfRe
       <div class="lk-zamka"><p><strong>Ne kao rezultat.</strong> Kada većina provera kaže ne, to je takođe nalaz. Parametri iz literature, izabrani bez pogleda na vaše podatke, tada su pošten izbor, a vreme se ne troši na traženje šuma. Iste provere važe za hiperparametre bilo kog modela mašinskog učenja.</p></div>
 
       <h3>Zapis jednog testa</h3>
-      <p>Zapis koji kolega može da ponovi za Bollinger pravilo iz ove lekcije izgleda ovako.</p>
+      <p>Zapis koji kolega može da ponovi za pravilo sa Bolindžerovim trakama iz ove lekcije izgleda ovako.</p>
       <ul>
         <li><strong>Podaci.</strong> SPY, dnevne cene zatvaranja prilagođene za dividende i podele (auto_adjust), preuzete paketom yfinance, sa datumom preuzimanja i kontrolnim zbirom fajla.</li>
-        <li><strong>Pravilo.</strong> Ulaz kada je zatvaranje ispod donje Bollinger trake, izlaz kada pređe srednju traku, pozicija od narednog dana, trošak 0.1% po promeni pozicije.</li>
+        <li><strong>Pravilo.</strong> Ulaz kada je zatvaranje ispod donje Bolindžerove trake, izlaz kada pređe srednju traku, pozicija od narednog dana, trošak 0.1% po promeni pozicije.</li>
         <li><strong>Periodi.</strong> Trening od 2016. do 2021, test od 2022. do 29. novembra 2024, bez ikakve izmene parametara posle otvaranja testa.</li>
-        <li><strong>Isprobano.</strong> Mreža od 77 kombinacija, merilo izbora Šarpov racio na treningu, rezultati svih 77 kombinacija u prilogu, seme 0 za genetski algoritam.</li>
+        <li><strong>Isprobano.</strong> Mreža od 77 kombinacija, merilo izbora Šarpov koeficijent na treningu, rezultati svih 77 kombinacija u prilogu, seme 0 za genetski algoritam.</li>
       </ul>
     </div>`;
   }

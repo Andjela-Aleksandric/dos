@@ -4,7 +4,7 @@ Object.assign(koraci, {
     theory: [
       "U automatskim strategijama često se koriste **presek dva pokretna proseka** za praćenje trenda, Envelope za merenje odstupanja od proseka i stohastički oscilator za položaj zatvaranja unutar skorijeg raspona.",
       "Kod preseka pokretnih proseka **kraći MA brže reaguje** na promenu cene, pa BUY signal nastaje kada kraći prosek pređe iznad dužeg, odnosno kada je na prethodnom baru MA₁ ≤ MA₂, a na tekućem MA₁ > MA₂, dok SELL nastaje simetrično. Uslov mora obuhvatiti oba bara, jer bi samo MA₁ > MA₂ opisivalo stanje režima, a ne trenutak preseka.",
-      "**Envelope** postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bollinger traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog momentuma.",
+      "**Envelope** postavlja dve trake na fiksnom procentualnom rastojanju p iznad i ispod pokretnog proseka. Za razliku od Bolindžerovih traka, širina ne zavisi od volatilnosti, pa proboj trake u bočnom tržištu može predstavljati kontra-trend signal povratka ka proseku, a u trendu početak snažnog momentuma.",
       "**Stohastički oscilator** ima dve linije. Linija %K pokazuje gde se zatvaranje nalazi unutar raspona poslednjih n barova (0 je minimum, 100 maksimum), dok je %D pokretni prosek linije %K. Prelazak iznad 80 označava zonu prekupljenosti, a ispod 20 zonu preprodatosti, ali u snažnom trendu oscilator može dugo ostati u ekstremnoj zoni, pa sam prag nije dovoljan razlog za suprotan nalog."
     ],
     formulas: [
@@ -71,7 +71,7 @@ stepWidgets.oscilatori = {
       panels[0].bands = [{upper: up, lower: dn, color: 'rgba(100,75,138,.07)'}]; panels[0].markers = marks;
       legend = [['MA(' + s.fast + ')', pgPalette.a], ['Envelope ± ' + pgFix(s.env, 2) + '%', pgPalette.c], ['Zatvaranje ispod donje (kontra-trend BUY)', pgPalette.up], ['Zatvaranje iznad gornje (SELL)', pgPalette.down]];
       read = [['Zatvaranja iznad gornje', String(marks.filter(m => m.type === 'down').length)], ['Zatvaranja ispod donje', String(marks.filter(m => m.type === 'up').length)]];
-      note = 'Envelope je pokretni prosek pomeren za fiksni procenat naviše i naniže. Za razliku od Bollinger traka, njegova širina ne zavisi od volatilnosti, pa u mirnom periodu cena retko dodiruje trake, a u burnom gotovo stalno. Proboj trake može se tumačiti kontra-trend, kao najava povratka ka proseku, ili kao početak novog trenda, pa pravilo mora unapred precizirati koje tumačenje testiramo.';
+      note = 'Envelope je pokretni prosek pomeren za fiksni procenat naviše i naniže. Za razliku od Bolindžerovih traka, njegova širina ne zavisi od volatilnosti, pa u mirnom periodu cena retko dodiruje trake, a u burnom gotovo stalno. Proboj trake može se tumačiti kontra-trend, kao najava povratka ka proseku, ili kao početak novog trenda, pa pravilo mora unapred precizirati koje tumačenje testiramo.';
     } else {
       const st = pgStochastic(rows, s.kN, s.dN, 3), marks = [];
       for (let i = 1; i < rows.length; i++) if ([st.k[i], st.d[i], st.k[i - 1], st.d[i - 1]].every(v => v !== null)) {
@@ -174,7 +174,7 @@ Object.assign(dopuna, {
   },
   '2-2/c4': {
     teorija: [
-      'Bollinger trake postavljaju se na rastojanju od k standardnih devijacija iznad i ispod pokretnog proseka. Pošto se standardna devijacija računa na istom prozoru, trake se šire kada volatilnost raste i sužavaju kada opada. Pravilo od oko 95% važi za normalnu raspodelu oko poznate sredine i standardne devijacije. Kod Bollinger traka parametri se procenjuju u pokretnom prozoru koji može uključivati i trenutno zatvaranje. Zato udeo dodira i proboja merimo na datoj seriji, bez očekivanja da mora iznositi 5%.',
+      'Bolindžerove trake postavljaju se na rastojanju od k standardnih devijacija iznad i ispod pokretnog proseka. Pošto se standardna devijacija računa na istom prozoru, trake se šire kada volatilnost raste i sužavaju kada opada. Pravilo od oko 95% važi za normalnu raspodelu oko poznate sredine i standardne devijacije. Kod Bolindžerovih traka parametri se procenjuju u pokretnom prozoru koji može uključivati i trenutno zatvaranje. Zato udeo dodira i proboja merimo na datoj seriji, bez očekivanja da mora iznositi 5%.',
       'Sužavanje traka označava period niske volatilnosti, koji često prethodi snažnijem pomeranju cene, ali ne govori u kom smeru. Dodir gornje trake u trendu ne znači da je cena previsoka, već da je trend snažan, dok u bočnom kretanju dodir trake češće prethodi povratku ka proseku. Tumačenje zato zavisi od režima tržišta.'
     ],
     formule: [
@@ -284,7 +284,7 @@ Object.assign(academicNotes, {
   ['Dva različita preseka','MACD prelazi nulu kada se dva EMA izjednače, a histogram prelazi nulu kada se izjednače MACD i signalna linija. Histogram, prema tome, može rasti i dok je brzi EMA još ispod sporog, što znači da pad gubi momentum. Uporedite broj naloga i neto učinak strategije zasnovane na MACD-u i strategije preseka SMA u istom scenariju.']
  ],
  '2-2/c4':[
-  ['Trake kao standardizovano odstupanje','Kada je standardna devijacija pozitivna, zatvaranje ispod donje trake ekvivalentno je uslovu z = (C − SMA)/s < −k, pa se Bollinger trake mogu tumačiti kao standardizovano odstupanje od proseka. Unapred zapišite i kako se pravilo ponaša kada je s = 0, i imajte na umu da isto odstupanje u rasponu i u ubrzanom padu nosi sasvim različit kontekst.'],
+  ['Trake kao standardizovano odstupanje','Kada je standardna devijacija pozitivna, zatvaranje ispod donje trake ekvivalentno je uslovu z = (C − SMA)/s < −k, pa se Bolindžerove trake mogu tumačiti kao standardizovano odstupanje od proseka. Unapred zapišite i kako se pravilo ponaša kada je s = 0, i imajte na umu da isto odstupanje u rasponu i u ubrzanom padu nosi sasvim različit kontekst.'],
   ['ATR uključuje jaz','Ako je jučerašnje zatvaranje bilo 100, a današnji minimum i maksimum 104 i 109, dnevni raspon iznosi 5, dok je true range 9, jer obuhvata i jaz na otvaranju. ATR izglađuje takve raspone i omogućava da planiranu udaljenost do stopa uporedite sa uobičajenim kretanjem cene, dok se smer kretanja procenjuje zasebno.']
  ]
 });
@@ -331,7 +331,7 @@ Object.assign(appliedNotes, {
     'Ako je EMA(12) = 105, a EMA(26) = 103, MACD je 2, dok je signalna linija EMA(9) samog MACD-a, a histogram razlika između njih. Histogram se okreće prvi, presek MACD i signala posle njega, a promena znaka MACD linije poslednja, pa je svaka naredna faza pouzdanija, ali i kasnija.'
   ]);
   pre('2-2/c4', [
-    'Bollinger trake dodaju pokretnom proseku meru toga koliko cena obično odstupa od njega, a to je standardna devijacija. Primer sa tri cene 48, 50 i 52. Prosek je 50, odstupanja su −2, 0 i 2, kvadrati 4, 0 i 4, zbir 8, podeljen sa 3 daje 2.67, a koren je 1.63. Trake sa k = 2 su 50 ± 2 · 1.63, odnosno 46.73 i 53.27. Cena 52 daje %B = (52 − 46.73)/(53.27 − 46.73) = 0.81, što znači da je cena na 81% raspona između donje i gornje trake.',
+    'Bolindžerove trake dodaju pokretnom proseku meru toga koliko cena obično odstupa od njega, a to je standardna devijacija. Primer sa tri cene 48, 50 i 52. Prosek je 50, odstupanja su −2, 0 i 2, kvadrati 4, 0 i 4, zbir 8, podeljen sa 3 daje 2.67, a koren je 1.63. Trake sa k = 2 su 50 ± 2 · 1.63, odnosno 46.73 i 53.27. Cena 52 daje %B = (52 − 46.73)/(53.27 − 46.73) = 0.81, što znači da je cena na 81% raspona između donje i gornje trake.',
     'Podrazumevane vrednosti su period 20 i k = 2, a Bolindžer je za duže proseke predlagao nešto veće k (2.1 za 50), a za kraće manje (1.9 za 10). U većini izvora se devijacija računa deljenjem sa n, a ne sa n − 1, što pri n = 20 menja trake za oko 2.6%.'
   ]);
   if (dopuna['2-2/c4']) dopuna['2-2/c4'].teorija.splice(2, 0, 'Isti račun može da se zapiše kao z-skor, z = (C − SMA) / σ. Donja traka odgovara vrednosti z = −2, a gornja z = +2. Ako bi dnevna odstupanja bila normalna, ispod donje trake nalazilo bi se oko 2.3% dana (z < −2 ima verovatnoću 0.0228), ali na stvarnim podacima taj udeo je veći zbog debelih repova.');
@@ -390,7 +390,7 @@ Object.assign(raspored, {
     ['Koje pitanje indikator postavlja', 'p5'],
     ['Redosled reakcije', 'p6', 'f0'],
     ['Pokretni proseci i MACD', 'p0 p1'],
-    ['RSI i Bollinger trake', 'p2 p3'],
+    ['RSI i Bolindžerove trake', 'p2 p3'],
     ['Raspon i obim', 'p4'],
     ['Niz upozorenja i potvrda', 'p7', 'f1']
   ],

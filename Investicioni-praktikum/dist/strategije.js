@@ -69,7 +69,7 @@
       const r = rsi(c, 2), p5 = sma(c, 5), p200 = sma(c, 200), t = o.prag ?? 10;
       return {pos: shift1(drzi(r.map((x, i) => x < t && c[i] > p200[i]), c.map((x, i) => x > p5[i]))), lines: {rsi: r, sma200: p200}};
     }},
-    bb: {name: 'Bollinger 20/2', make(c, o) {
+    bb: {name: 'Bolindžerove trake 20/2', make(c, o) {
       const n = o.n ?? 20, k = o.k ?? 2, m = sma(c, n), s = rstd(c, n);
       return {pos: shift1(drzi(c.map((x, i) => x < m[i] - k * s[i]), c.map((x, i) => x > m[i]))), lines: {mid: m}};
     }},

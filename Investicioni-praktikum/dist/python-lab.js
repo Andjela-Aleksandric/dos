@@ -39,11 +39,11 @@ const pyLabs = {
     steps:'Uporedite sva četiri pravila pri istom scenariju i trošku, izaberite strategiju za detaljan grafikon i pregled izvršenja, a zatim promenite tržišni režim i proverite da li se menja redosled pravila.',
     controls:[
       ['scenario','Scenario',[[0,'Oporavak'],[1,'Nastavak pada'],[2,'Zaokret naniže'],[3,'Bočni raspon']]],
-      ['rule','Detaljan prikaz',[['rsi','RSI(2)'],['sma','Presek SMA'],['macd','MACD'],['bands','Bollinger trake']]],
+      ['rule','Detaljan prikaz',[['rsi','RSI(2)'],['sma','Presek SMA'],['macd','MACD'],['bands','Bolindžerove trake']]],
       ['threshold','RSI prag ulaza',[5,10,15,25],10],
       ['trend','RSI filter trenda',[['on','Iznad SMA(200)'],['off','Isključen']]],
       ['fast','Kraći SMA',[5,10,15],10],['slow','Duži SMA',[20,30,50],30],
-      ['window','Prozor Bollinger traka',[10,15,20,30],20],['band','Širina Bollinger traka (k)',[1,1.5,2,2.5],2],
+      ['window','Prozor Bolindžerovih traka',[10,15,20,30],20],['band','Širina Bolindžerovih traka (k)',[1,1.5,2,2.5],2],
       ['fee','Trošak po nalogu · bp',[0,5,10,25],10]
     ],
   },
@@ -51,7 +51,7 @@ const pyLabs = {
     title:'Pretraga po mreži i pošten test',
     question:'Koji prozor i koja širina traka daju najbolji Šarpov koeficijent na ranijim podacima?',
     theory:[
-      'Menjamo dva parametra Bollinger traka, broj sesija u prozoru i koeficijent k. Za svaku kombinaciju simuliramo pravilo i računamo Šarpov koeficijent nakon troškova. Bezrizičnu stopu u ovom primeru postavljamo na nulu, a dnevni količnik sredine i standardne devijacije anualizujemo množenjem sa √252.',
+      'Menjamo dva parametra Bolindžerovih traka, broj sesija u prozoru i koeficijent k. Za svaku kombinaciju simuliramo pravilo i računamo Šarpov koeficijent nakon troškova. Bezrizičnu stopu u ovom primeru postavljamo na nulu, a dnevni količnik sredine i standardne devijacije anualizujemo množenjem sa √252.',
       'Cene pre početka testa smemo koristiti za računanje prozora, jer su u tom trenutku već poznate, ali poslednji interval treninga mora se završiti pre otvaranja kojim počinje test. Parametre biramo isključivo na treningu, zamrzavamo najbolju kombinaciju i tek tada merimo rezultat na testu. Obratite pažnju i na susedne ćelije mreže, jer slične ocene oko maksimuma ukazuju na stabilan izbor, dok jedan usamljen vrh ukazuje na slučajnost.'
     ],
     steps:'Pokrenite pretragu i pronađite najbolju kombinaciju i dve susedne, zapišite šta očekujete na testu, a zatim ga otkrijte. Svaka promena postavki predstavlja novi eksperiment, a ako ste isti test već videli, za novu nezavisnu proveru potreban vam je kasniji period.',
@@ -61,7 +61,7 @@ const pyLabs = {
 
 const pyWindows=[10,15,20,30];
 const pyWidths=[1,1.5,2,2.5];
-const pyRuleNames={rsi:'RSI(2)',sma:'Presek SMA',macd:'MACD',bands:'Bollinger trake'};
+const pyRuleNames={rsi:'RSI(2)',sma:'Presek SMA',macd:'MACD',bands:'Bolindžerove trake'};
 const pyWalkBounds=[[285,311],[311,337],[337,364]];
 const pyMean=xs=>xs.length?xs.reduce((sum,x)=>sum+x,0)/xs.length:null;
 function pyStd(xs) {
