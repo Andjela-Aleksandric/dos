@@ -303,5 +303,6 @@ window.formuleTex = {
 "z_t = (C_t − M_t) / σ_t,  W_t = 2kσ_t / M_t": "\\begin{gathered}z_t=\\dfrac{C_t-M_t}{\\sigma_t}\\\\ W_t=\\dfrac{2k\\sigma_t}{M_t}\\end{gathered}",
 "EI(θ) = (μ − f* − ξ) Φ(z) + σ φ(z)": "\\text{EI}(\\theta)=(\\mu-f^{*}-\\xi)\\,\\Phi(z)+\\sigma\\,\\varphi(z),\\quad z=\\dfrac{\\mu-f^{*}-\\xi}{\\sigma}",
 "θ_dete = θ_roditelj sa verovatnoćom 1/2 po parametru": "\\theta^{\\text{dete}}_j=\\begin{cases}\\theta^{A}_j&\\text{sa verovatnoćom }1/2\\\\ \\theta^{B}_j&\\text{inače}\\end{cases}",
-"P = 1 − (1 − q)^B": "P=1-(1-q)^{B}"
+"P = 1 − (1 − q)^B": "P=1-(1-q)^{B}",
+"P = 1 − C(M − K, B) / C(M, B)": "P=1-\\dfrac{\\dbinom{M-K}{B}}{\\dbinom{M}{B}}"
 };

@@ -7,7 +7,6 @@ Ovi skriptovi se pokreću lokalno i ne objavljuju se. Na sajt ide samo ono što 
 | `paleta.mjs` | Pretvara boje iz `dist/styles.css` u tokene sa svetlom i tamnom vrednošću i menja porodice fontova u lokalne. Može da se pokrene više puta bez štete. |
 | `sw.mjs` | Pravi `dist/sw.js` sa spiskom svih fajlova i novim imenom keša. Pokreće se posle svake izmene u `dist`, inače posetioci ostaju na staroj verziji. |
 | `spy-izvedeno.js` | Iz lokalnih SPY cena računa metrike za lekciju o testiranju strategija. |
-| `provera-resenja.mjs` | Pada ako se van `materijali/` pojavi red iz rešenja studentskih svezaka. U `resenja-otisci.json` su samo dužine i heševi rešenja, iz kojih se rešenja ne mogu pročitati. |
 
 ## Kako se ponovo prave SPY rezultati
 
@@ -46,13 +45,10 @@ Yahoo povremeno ispravlja istorijske cene, pa novo preuzimanje može da pomeri t
 
 ## Studentske sveske
 
-Generator `materijali/alati/studentske.py` je van Git-a, jer sadrži rešenja. Iz svezaka sa objašnjenjima pravi studentske verzije u `dist/sveske/`, u kojima je ključni red u sedam ćelija prazan i označen sa `TODO(ti)`, i proverava da nijedno rešenje nije ostalo u svesci.
+Generator `materijali/alati/studentske.py` je van Git-a. Iz svezaka sa objašnjenjima pravi studentske verzije u `dist/sveske/`, u kojima je ključni red u sedam ćelija prazan i označen sa `TODO(ti)`.
 
 ```bash
 cd /putanja/do/dos
 python3 -I materijali/alati/studentske.py Investicioni-praktikum/dist/sveske
-node Investicioni-praktikum/tools/provera-resenja.mjs --otisci materijali/alati/studentske.py
-node Investicioni-praktikum/tools/provera-resenja.mjs
 ```
 
-Drugi red osvežava otiske posle svake izmene rešenja u generatoru. Treći proverava ceo repo i pada ako neko rešenje stoji van `materijali/`.

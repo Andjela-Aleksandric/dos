@@ -74,10 +74,8 @@ const sentimentStep = stepSection('p10-sentiment', 'Merenje sentimenta i kontrar
 const backtestSections = [
   stepSection('termin-4', 'Hipoteza i pravilo posle pada', null, 'poslePada', []),
   stepSection('2-5/c3', 'Pretvorite ideju u pravilo i testirajte je', null, 'pravilaTest', []),
-  stepSection('termin-11', 'Od indikatora do pozicije uz funkciju drzi', null, ['btDrzi', 'btPravilo'], [], [],
-    () => lk.questions('bt-a', window.lekcijaBacktest.qA)),
-  stepSection('p11-merila', 'Merenje performansi i poređenje sa Kupi i drži', null, ['btSpy', 'btGodine', 'btNalozi'], [], [],
-    () => lk.questions('bt-b', window.lekcijaBacktest.qB) + renderSveska(11)),
+  stepSection('termin-11', 'Od indikatora do pozicije uz funkciju drzi', null, ['btDrzi', 'btPravilo'], []),
+  stepSection('p11-merila', 'Merenje performansi i poređenje sa Kupi i drži', null, ['btSpy', 'btGodine', 'btNalozi'], []),
   stepSection('v4-statistika', 'Strategije zasnovane na statistici, devet pravila', null, 'statStrategije', [])
 ];
 

@@ -1,4 +1,10 @@
-/* Pravila iz vežbe sa tehničkim indikatorima, prevedena iz pandas koda u JS.
+/* Dve porodice implementacija, namerno razdvojene.
+   1) rsiWilder, drziIzlaz, sma i ručno računata standardna devijacija sa deljenjem sa n prate sveske DOS_strategije i
+      DOS_optimizacija. Koriste ih samo lekcije o strategijama i optimizaciji. Prvi prosek RSI je prost, a izlaz ima prednost.
+   2) rsi (eksponencijalni prosek od prve promene), rstd (deljenje sa n − 1), drzi (prednost ulaza) i run (aditivni trošak)
+      prate starije sveske za lekciju o testiranju. Koristi ih samo ta lekcija, pa se njeni brojevi malo razlikuju od brojeva
+      u lekcijama o strategijama.
+   Pravila iz vežbe sa tehničkim indikatorima, prevedena iz pandas koda u JS.
    Svaka funkcija prati istoimeni korak iz notebook-a, uključujući ewm(adjust=False),
    rolling().std() sa ddof = 1 i pomeranje pozicije za jedan dan. */
 (function (root) {

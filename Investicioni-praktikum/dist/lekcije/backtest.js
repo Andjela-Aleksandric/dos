@@ -27,9 +27,6 @@ Object.assign(koraci, {
       ['Uračunajte troškove.', 'Pravilo menja poziciju 1 136 puta. Uz 0.1% po promeni Šarpov koeficijent pada na −0.224, a godišnji prinos na −3.9%, dok kupi i drži donosi 14.9% godišnje.'],
       ['Zapišite zaključak.', 'Uslovni prosek ide u smeru hipoteze, ali je razlika premala da pokrije troškove čestih promena. Hipoteza ima osnova, a strategija ne.']
     ],
-    experiment: [
-      'Simulacija koristi sintetičku seriju od 2 231 dana sa istim prosekom i volatilnošću kao dnevni prinosi SPY i sa blagom negativnom autokorelacijom, pa je efekat oporavka u njoj izraženiji nego u stvarnim podacima. Pri trošku 0 pomerajte prag od 0.5% do 3% i zapišite pri kom pragu je razlika proseka najveća, a pri kom je t vrednost najveća. Zatim postavite prag na 1% i povećavajte trošak dok Šarpov koeficijent pravila ne padne ispod Šarpovog koeficijenta kupi i drži.'
-    ],
     practice: [
       "Uslovni prosek je **prvi filter za svaku ideju**. Zato pre pisanja strategije proverite da li efekat postoji i koliko je velik u odnosu na troškove, pa tek onda gradite pravilo."
     ]
@@ -57,9 +54,6 @@ Object.assign(koraci, {
       ['Obračunajte prvi dan u poziciji.', 'Od otvaranja do zatvaranja cena raste sa 103 na 105, odnosno za 1.94%. Kapital je 99.9 · 105 / 103 ≈ 101.84.'],
       ['Pratite naredne dane.', 'Dok uslov važi, pozicija ostaje otvorena bez novog troška. Prvi dan kada MACD padne na signalnu liniju ili ispod nje daje nalog za prodaju na sledećem otvaranju i još jedan trošak od 0.1%.'],
       ['Uporedite sa osnovom.', 'Kupi i drži kupuje na prvom otvaranju perioda i trošak plaća jednom. Rezultat pravila čitate samo u odnosu na tu liniju, na istim sesijama.']
-    ],
-    experiment: [
-      'Izaberite seriju Bočno kretanje · lažni prelazi i trošak od 10 baznih poena. Na razvojnom periodu uporedite MACD i Bolindžerove trake i zapišite prinos i broj naloga za oba pravila. Zatim podignite trošak na 50 baznih poena i proverite koje pravilo gubi više i zašto. Na kraju izaberite bolje pravilo, zamrznite parametre, otkrijte test i zapišite da li je prednost opstala.'
     ],
     practice: [
       "Pre nego što strategiju pustite u rad sa stvarnim novcem, **testirajte je na istorijskim** podacima sa realnim troškovima, a zatim je neko vreme pratite na demo računu ili sa malim iznosom. Ulog povećavajte tek kada se rezultati uživo slažu sa testom."
@@ -90,9 +84,6 @@ Object.assign(koraci, {
       ['Obračunajte troškove.', 'Pozicija se menja četiri puta, na dane 4, 7, 10 i 12, pa se četiri puta oduzima po 0.1%.'],
       ['Saberite rezultat.', 'Pet dana u poziciji daje strategiji 6.15% posle troškova, dok kupi i drži u istih dvanaest dana donosi 1.40%.'],
       ['Uklonite pomeranje.', 'Bez shift(1) pozicija dobija i prinos dana na koji je signal nastao, pa rezultat pada na 0.61%. Pravilo je isto, a razlika od 5.54 procentna poena potiče samo od toga koji dan pozicija zarađuje.']
-    ],
-    experiment: [
-      'U prvom grafikonu uključite izlaz i na dan 3, tako da je taj dan istovremeno i ulaz i izlaz, i proverite da li se stanje menja. Zatim prebacite na Bez shift(1) i objasnite zašto se rezultat menja. U drugom grafikonu, na sintetičkoj seriji i periodu Ceo period, nađite pravilo sa najviše promena pozicije godišnje i zapišite koliko godišnjeg prinosa ono izgubi kada trošak poraste sa 0 na 0.5%.'
     ],
     practice: [
       "Pretvaranje signala u pozicije je mesto na kome nastaje **najveći broj grešaka** u testovima. Zato pre bilo kakvog zbirnog rezultata ispišite tabelu sa signalom, stanjem i pozicijom za nekoliko dana i ručno proverite prvi nalog."
@@ -126,9 +117,6 @@ Object.assign(koraci, {
       ['Pogledajte naloge.', 'Pravilo je imalo 96 naloga, uspešnost od 49.0% i profitni faktor 1.86. Dobici su u proseku veći od gubitaka, pa pravilo zarađuje iako dobija manje od polovine naloga.'],
       ['Testirajte razliku.', 'Prosečna dnevna razlika prema kupi i drži, preračunata na godinu, iznosi −8.39%, uz t = −1.71 i p = 0.087. Na nivou od 5% ovu razliku ne možete odvojiti od slučaja.'],
       ['Zapišite zaključak.', 'Pravilo prepolovljava najveći pad, ali po svakom merilu prinosa zaostaje. Ono ima smisla samo za ulagača kome je dubina pada važnija od prinosa, i to bez dokaza da razlika nije slučajna.']
-    ],
-    experiment: [
-      'U prikazu pet pravila izaberite trening period i trošak od 0.1% i nađite pravilo sa najvišim Šarpovim koeficijentom. Zatim prebacite na test i zapišite na kom je mestu isto pravilo. U prikazu naloga ostavite prosečan dobitak od 1 500 i gubitak od 1 000 USD, menjajte samo seme i zapišite koji pokazatelji ostaju isti, a koji se menjaju. Na kraju smanjujte uspešnost i nađite najvišu uspešnost pri kojoj je očekivanje po nalogu negativno.'
     ],
     practice: [
       "Kada prijavljujete rezultat strategije, uz njega navedite **najveći pad, broj naloga**, period testa i broj isprobanih varijanti."
@@ -458,9 +446,6 @@ Object.assign(koraci, {
       ['Izračunajte težine inverzne volatilnosti.', 'Sredstvo A ima volatilnost 10%, a B 40%. Dobija se 1 / 0.10 = 10 i 1 / 0.40 = 2.5, pa su težine 10 / 12.5 = 0.8 i 2.5 / 12.5 = 0.2. Mirnije sredstvo dobija veću težinu.'],
       ['Izračunajte trošak promena.', 'Pravilo koje menja poziciju 47 puta uz 0.1% po promeni gubi oko 47 · 0.1% = 4.7% ukupno za devet godina, odnosno oko 0.5 procentnih poena godišnje. Pravilo koje menja poziciju 1140 puta gubi zbirno oko 114% uloga na troškovima, što je mnogo više od svake zarade koju pravilo ostvari.'],
       ['Poredite pravilo sa kupi i drži.', 'Ne gledajte samo prinos. Pravilo sa nižim prinosom i mnogo manjim padom može imati viši Šarp, ali ga morate porediti i sa kupi i drži na istom sredstvu.']
-    ],
-    experiment: [
-      'U simulaciji izaberite pravilo i povećavajte trošak sa 0 na 0.5%. Zapišite za koje pravilo Šarp posle troškova prvo postane manji od Šarpa kupi i drži. Zatim vratite trošak na 0.1% i za svako pravilo uporedite najveći pad sa kupi i drži.'
     ],
     practice: [
       'Uz svako pravilo treba prikazati **uloženi deo, broj promena**, Šarp sa troškovima i bez njih i najveći pad, a ne samo prinos. Pravilo koje je retko u tržištu ili koje često menja poziciju mora se meriti uz troškove. Za strategije sa više sredstava treba obrazložiti zašto je izabran upravo taj skup sredstava, jer izbor unapred poznatih pobednika preuveličava rezultat.'

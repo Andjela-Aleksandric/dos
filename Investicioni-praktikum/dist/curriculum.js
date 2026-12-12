@@ -177,7 +177,8 @@ function renderPythonPractice(number,key) {
 }
 
 // Studentske sveske za Colab. Ključni red u nekoliko ćelija je prazan i označen sa TODO(ti).
-const sveske = {11: 'DOS_termin_11_studentska_verzija.ipynb', 12: 'DOS_termin_12_studentska_verzija.ipynb'};
+// Kartice sa studentskim sveskama (TODO polja) više se ne prikazuju na sajtu, fajlovi ostaju u folderu sveske.
+const sveske = {};
 function renderSveska(number) {
   const fajl = sveske[number];
   if (!fajl) return '';

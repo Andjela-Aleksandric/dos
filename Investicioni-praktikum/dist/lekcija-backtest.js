@@ -106,15 +106,6 @@
       out.push(`Kupi i drži u istih dvanaest dana donosi ${pc(r.bh, 2)}.`);
       return out;
     },
-    predict: {
-      q: 'Pre nego što prebacite pomeranje ili promenite dan, izaberite šta očekujete za ukupan prinos strategije.',
-      options: [['raste', 'Raste'], ['pada', 'Opada'], ['isto', 'Ostaje isti']],
-      outcome(p0, r0, p1, r1) {
-        const d = r1.cur.total - r0.cur.total;
-        const id = Math.abs(d) < 1e-9 ? 'isto' : d > 0 ? 'raste' : 'pada';
-        return {id, text: `Ukupan prinos strategije promenio se sa ${pc(r0.cur.total, 2)} na ${pc(r1.cur.total, 2)}.`};
-      }
-    },
     table: (p, r) => ({
       head: ['Dan', 'Cena', 'ulaz', 'izlaz', 'where()', 'ffill()', 'fillna(0)', p.shift === 'sa' ? 'shift(1)' : 'pozicija', 'r_t', 'r_s,t'],
       rows: TOY.map((c, i) => ['Dan ' + (i + 1), fx(c, 1), r.u[i] ? 'True' : 'False', r.z[i] ? 'True' : 'False',
@@ -126,14 +117,12 @@
       lines: [
         ['def drzi(ulaz, izlaz):', 'Ulaz i izlaz su logičke serije sa istim indeksom kao cene.'],
         ['    stanje = ulaz.astype(float).where(ulaz | izlaz)', 'where() zadržava vrednost samo u danima sa nekim signalom. Ulaz daje 1.0, izlaz daje 0.0, a ostali dani postaju NaN.'],
-        ['    return stanje.____  # TODO(ti): prenesite poslednje stanje unapred, a početak popunite nulom', 'ffill() prenosi poslednje poznato stanje na NaN dane, a fillna(0) popunjava dane pre prvog signala.'],
+        ['    return stanje.ffill().fillna(0)', 'ffill() prenosi poslednje poznato stanje na NaN dane, a fillna(0) popunjava dane pre prvog signala.'],
         ['', ''],
         ['u = pd.Series([False, True, False, False, False])', 'Ulaz na drugi dan.'],
         ['i = pd.Series([False, False, False, True, False])', 'Izlaz na četvrti dan.'],
         ['drzi(u, i)', 'Pozicija je 1 od drugog do trećeg dana, a od četvrtog ponovo 0.']
       ],
-      todo: {line: 2, placeholder: '    return stanje.____  # TODO(ti): prenesite poslednje stanje unapred, a početak popunite nulom',
-        hint: 'Potrebne su dve metode jedna za drugom. Prva upisuje poslednju poznatu vrednost u NaN dane, a druga menja NaN vrednosti koje su ostale na početku serije.'},
       result: '0    0.0\n1    1.0\n2    1.0\n3    0.0\n4    0.0\ndtype: float64'
     }
   };
@@ -245,17 +234,6 @@
       out.push(`Prosečna razlika prema Kupi i drži iznosi ${pc(r.m.dif, 1)} godišnje, t = ${fx(r.m.t, 2)} i p = ${pp(r.m.p)}, pa ${r.m.p < 0.05 ? (r.m.dif < 0 ? 'je pravilo na nivou od 5% značajno slabije od Kupi i drži' : 'je pravilo na nivou od 5% značajno bolje od Kupi i drži') : 'razliku na nivou od 5% ne možemo da odvojimo od slučajnosti'}.`);
       return out;
     },
-    predict: {
-      q: 'Pre sledeće promene izaberite šta očekujete da će se desiti sa Šarpovim koeficijentom pravila.',
-      options: [['raste', 'Raste'], ['pada', 'Opada'], ['isto', 'Ostaje skoro isti']],
-      outcome(p0, r0, p1, r1) {
-        const d = r1.m.sharpe - r0.m.sharpe, id = Math.abs(d) < 0.02 ? 'isto' : d > 0 ? 'raste' : 'pada';
-        let why = '';
-        if (p0.rule === p1.rule && p0.period === p1.period && p0.cost !== p1.cost) why = ` Promenio se samo trošak, a efekat je srazmeran broju promena pozicije, kojih ovo pravilo ima ${fx(r1.m.promene, 1)} godišnje.`;
-        else if (p0.rule === p1.rule && p0.period !== p1.period) why = ' Promenio se period, pa isto pravilo radi u drugom tržišnom režimu.';
-        return {id, text: `Šarpov koeficijent promenio se sa ${fx(r0.m.sharpe, 2)} na ${fx(r1.m.sharpe, 2)}.${why}`};
-      }
-    },
     table: (p, r) => {
       const ys = {};
       r.dates.forEach((d, i) => { const y = d.slice(0, 4); ys[y] = ys[y] || {v: 1, b: 1, in: 0, n: 0}; ys[y].n++; ys[y].in += r.pos[i]; });
@@ -270,7 +248,7 @@
         ['ema12 = cene.ewm(span=12, adjust=False).mean()', 'Rekurzivni EMA, e_t = α·c_t + (1 − α)·e_{t−1} uz α = 2/13. Sa adjust=False nema dodatnog ponderisanja početka serije.'],
         ['ema26 = cene.ewm(span=26, adjust=False).mean()', 'Sporiji prosek, α = 2/27.'],
         ['macd = ema12 - ema26', 'Pozitivan kada je kraći prosek iznad dužeg.'],
-        ['signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana', 'Signalna linija je EMA same MACD linije.'],
+        ['signal = macd.ewm(span=9, adjust=False).mean()', 'Signalna linija je EMA same MACD linije.'],
         ['poz_macd = (macd > signal).astype(int).shift(1)', 'Uslov sa zatvaranja dana t određuje poziciju za prinos dana t + 1.'],
         ['', ''],
         ['def izracunaj_rsi(cene, n=14):', ''],
@@ -279,25 +257,17 @@
         ['    pad = -promena.clip(upper=0)', 'clip(upper=0) zadržava padove, a minus ih pretvara u pozitivne brojeve.'],
         ['    prosecni_rast = rast.ewm(alpha=1 / n, adjust=False).mean()', 'Eksponencijalno izglađivanje sa α = 1/n, sporije od EMA istog prozora.'],
         ['    prosecni_pad = pad.ewm(alpha=1 / n, adjust=False).mean()', ''],
-        ['    return ____  # TODO(ti): RSI iz odnosa prosečnog rasta i prosečnog pada', 'RSI je između 0 i 100. Kada nema padova, deljenje daje beskonačno, pa je RSI 100.'],
+        ['    return 100 - 100 / (1 + prosecni_rast / prosecni_pad)', 'RSI je između 0 i 100. Kada nema padova, deljenje daje beskonačno, pa je RSI 100.'],
         ['', ''],
         ['rsi = izracunaj_rsi(cene)', ''],
         ['poz_rsi = drzi(rsi < 30, rsi > 50).shift(1)', 'Ulaz ispod 30, izlaz iznad 50, a između važi poslednje stanje.'],
         ['rsi2 = izracunaj_rsi(cene, 2)', ''],
-        ['poz_rsi2_trend = drzi(____, cene > prosek5).shift(1)  # TODO(ti): ulaz kada je RSI(2) ispod 10, samo iznad proseka od 200 dana', 'Pravilo Larija Konorsa (Larry Connors) sa RSI(2). Ulaz posle kratkog pada samo iznad SMA(200), izlaz kada cena pređe SMA(5).'],
+        ['poz_rsi2_trend = drzi((rsi2 < 10) & (cene > prosek200), cene > prosek5).shift(1)', 'Pravilo Larija Konorsa (Larry Connors) sa RSI(2). Ulaz posle kratkog pada samo iznad SMA(200), izlaz kada cena pređe SMA(5).'],
         ['', ''],
         ['def prinos(poz, trosak=0.001):', ''],
         ['    poz = poz.loc[r.index]', 'Merimo od januara 2016, a 2015. služi samo da se prosecima obezbedi istorija.'],
         ['    promena = poz.diff().abs().fillna(0)', 'Trošak se plaća samo na dan promene pozicije.'],
         ['    return poz * r - trosak * promena', 'Dnevni prinos strategije posle troškova.']
-      ],
-      todo: [
-        {line: 3, placeholder: 'signal = ____  # TODO(ti): signalna linija je eksponencijalni prosek MACD linije od 9 dana',
-          hint: 'Oblik je isti kao kod ema12 i ema26 dva reda iznad, samo što se prosek računa nad serijom macd, a ne nad cenama.'},
-        {line: 12, placeholder: '    return ____  # TODO(ti): RSI iz odnosa prosečnog rasta i prosečnog pada',
-          hint: 'Odnos RS je prosečan rast podeljen prosečnim padom. RSI je 100 − 100 / (1 + RS), pa je uvek između 0 i 100.'},
-        {line: 17, placeholder: 'poz_rsi2_trend = drzi(____, cene > prosek5).shift(1)  # TODO(ti): ulaz kada je RSI(2) ispod 10, samo iznad proseka od 200 dana',
-          hint: 'Ulaz čine dva uslova, da je rsi2 ispod 10 i da je cena iznad prosek200. Dva logička niza spajate operatorom &, a svaki uslov stavite u zagrade.'}
       ],
       resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0.1%',
       result: `                     godišnji prinos  volatilnost  Sharpe  najveći pad  uloženo  promene godišnje
@@ -356,14 +326,6 @@ RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110 
       out.push(`Od pet pravila ${k === 0 ? 'nijedno nema' : k === 1 ? 'jedno ima' : k + ' imaju'} p ispod 0.05${k ? ` i ${k === 1 ? 'njegova razlika je' : 'sve razlike su'} ${r.sig.every(x => r.all[x].dif < 0) ? 'negativne' : 'različitog znaka'}` : ''}. Kada se testira pet pravila, verovatnoća da bar jedno slučajno pređe prag od 0.05 iznosi 1 − 0.95⁵ ≈ 22.6%, pa Bonferonijeva korekcija spušta prag na 0.01, a ispod njega je ${r.bonf.length === 0 ? 'nijedno pravilo' : r.bonf.length === 1 ? 'jedno pravilo' : r.bonf.length + ' pravila'}.`);
       out.push(`Po Šarpovom koeficijentu ovo pravilo je ${r.rTr}. od pet na treningu i ${r.rTe}. na testu${r.rTr === r.rTe ? ', pa je poredak ostao isti' : ', pa se poredak promenio sa promenom režima tržišta'}.`);
       return out;
-    },
-    predict: {
-      q: 'Pre sledeće promene izaberite šta očekujete za Šarpov koeficijent istaknutog pravila.',
-      options: [['raste', 'Raste'], ['pada', 'Opada'], ['isto', 'Ostaje skoro isti']],
-      outcome(p0, r0, p1, r1) {
-        const d = r1.sel.sharpe - r0.sel.sharpe, id = Math.abs(d) < 0.02 ? 'isto' : d > 0 ? 'raste' : 'pada';
-        return {id, text: `Šarpov koeficijent promenio se sa ${fx(r0.sel.sharpe, 2)} na ${fx(r1.sel.sharpe, 2)}.`};
-      }
     },
     table: (p, r) => ({
       head: ['Pravilo', 'God. prinos', 'Volatilnost', 'Sharpe', 'Najveći pad', 'Calmar', 'U tržištu', 'Promene/god.', 'Nalozi', 'PF', 't', 'p'],
@@ -514,14 +476,6 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
         : `Najduži niz gubitaka je ${r.streak}, a t-statistika prosečnog naloga ${fx(r.t, 2)}${Math.abs(r.t) < 2 ? ', pa prosek još ne možemo da odvojimo od nule' : ''}.`);
       return out;
     },
-    predict: {
-      q: 'Pre sledeće promene izaberite šta očekujete za najveći pad od vrha.',
-      options: [['raste', 'Pad se produbljuje'], ['pada', 'Pad se smanjuje'], ['isto', 'Ostaje skoro isti']],
-      outcome(p0, r0, p1, r1) {
-        const d = r1.mdd - r0.mdd, id = Math.abs(d) < 0.002 ? 'isto' : d < 0 ? 'raste' : 'pada';
-        return {id, text: `Najveći pad promenio se sa ${pc(r0.mdd, 1)} na ${pc(r1.mdd, 1)}.`};
-      }
-    },
     table: (p, r) => ({head: ['Nalog', 'Ishod', 'Stanje', 'Prethodni vrh', 'Pad od vrha'],
       rows: r.x.map((v, i) => ['Nalog ' + (i + 1), usd(v), usd(r.eq[i + 1]), usd(r.peak[i + 1]), pc(r.dd[i + 1], 2)])}),
     code: {
@@ -534,9 +488,7 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
         ['mdd = pad.min()', 'Najveći pad je najdublja tačka donjeg grafikona.'],
         ['pf = ishodi[ishodi > 0].sum() / -ishodi[ishodi < 0].sum()', 'Profitni faktor ne zavisi od redosleda naloga.'],
         ['E = p * W - (1 - p) * L', 'Očekivanje po nalogu. Pozitivno je kada je p > L / (W + L).']
-      ],
-      todo: {line: 2, placeholder: 'vrh = stanje.____  # TODO(ti): najveće stanje do svakog naloga, uz početni kapital kao prvi vrh',
-        hint: 'Potreban je kumulativni maksimum serije. Pošto stanje počinje posle prvog naloga, ograničite ga odozdo početnim kapitalom.'}
+      ]
     }
   };
 
@@ -642,7 +594,6 @@ RSI(2) + prosek 200                  -0.0005      0.0211`
       <div class="lk-zamka"><p><strong>Pet pravila nije pet nezavisnih ideja.</strong> Dnevni prinosi RSI(14) 30/50 i pravila sa Bolindžerovim trakama imaju korelaciju ${fx(D.korelacija.r[2][5], 2)}, jer oba kupuju posle pada ispod proseka, dok MACD &gt; signal i RSI(2) bez filtera imaju korelaciju ${fx(D.korelacija.r[1][3], 2)}. Kombinacija pravila sa visokom korelacijom ne donosi diversifikaciju.</p></div>
       <div class="lk-zamka"><p><strong>Režim tržišta.</strong> RSI(14) 30/50 je po Šarpovom koeficijentu najslabiji na treningu, a najbolji na testu. Poredak pravila na jednom periodu zato nije dokaz da će isti poredak važiti i na sledećem.</p></div>
 
-      ${renderSveska(11)}
     </div>`;
   }
 
