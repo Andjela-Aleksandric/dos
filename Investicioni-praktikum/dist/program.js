@@ -490,7 +490,7 @@ function dopunaPrimer() { return ''; }
 const postupakKljucevi = new Set(['termin-4', '2-5/c3', 'termin-11', 'p12-s2', 'p12-s3', 'p12-s4', 'p12-kombinacija']);
 /* Kratak Python kod uz formulu, otvoren po podrazumevanju */
 function kodBlok(kod) {
-  return `<details class="kod-blok" open><summary>${esc(kod.naslov || 'Python')}</summary><pre class="dos-code"><code>${esc(kod.tekst)}</code></pre><p class="napomena-tabele">Prikazan je samo deo koda koji se odnosi na pravilo trgovanja. Preuzimanje podataka, računanje metrika i crtanje nalaze se u svesci.</p></details>`;
+  return `<details class="kod-blok"><summary>${esc(kod.naslov || 'Python')}</summary><pre class="dos-code"><code>${esc(kod.tekst)}</code></pre><p class="napomena-tabele">Prikazan je samo deo koda koji se odnosi na pravilo trgovanja. Preuzimanje podataka, računanje metrika i crtanje nalaze se u svesci.</p></details>`;
 }
 function renderSteps(item, key) {
   const st = item.steps;
