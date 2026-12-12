@@ -358,7 +358,7 @@ const primeri = {
       ['Pravilo', 'Zapišite ga tako da nema mesta tumačenju. SPY držimo dok je MACD iznad signalne linije, a inače je novac u gotovini. Signal znamo na zatvaranju, a pozicija zarađuje prinos do narednog zatvaranja.'],
       ['Podaci i trošak', 'Pre prvog računa odvojite periode i odredite trošak. Strategiju razvijamo na podacima od 2016. do 2021, proveravamo je na periodu od 2022. do novembra 2024, a svaka promena pozicije košta 0.1%.'],
       ['Početni test', 'Pokrenite pravilo sa uobičajenim vrednostima. Sa 12 i 26 Šarpov koeficijent je 0.87 u periodu za razvoj i 0.37 na testu, dok Kupi i drži na testu ima 0.63.'],
-      ['Optimizacija', 'Druge vrednosti isprobajte samo na periodu za razvoj. Od 42 kombinacije najbolja je 8 i 40, sa Šarpovim koeficijentom 0.99.'],
+      ['Optimizacija', 'Druge vrednosti isprobajte samo na periodu za razvoj. Od 20 kombinacija najbolja je 8 i 40, sa Šarpovim koeficijentom 0.99.'],
       ['Provera i odluka', 'Izabrane vrednosti proverite na podacima koje niste gledali. Par 8 i 40 na testu daje 0.27, manje od početnog, pa ostajemo pri 12 i 26.',
         stubici('Šarpov koeficijent pre i posle optimizacije', [['12 i 26, razvoj', 0.87, '0.87', 'siva'], ['8 i 40, razvoj', 0.99, '0.99'], ['12 i 26, test', 0.37, '0.37', 'siva'], ['8 i 40, test', 0.27, '0.27', 'crvena']])]
     ],
@@ -375,12 +375,12 @@ const primeri = {
     zakljucak: 'Manji pad nije sam po sebi prednost ako se plaća velikim delom prinosa, pa se oba broja tumače zajedno.'
   },
   'op-trazenje': {
-    uvod: 'Tražimo parametre za MACD, brzi prosek od 6 do 16 i spori od 20 do 40 dana.',
+    uvod: 'Tražimo parametre za MACD, brzi prosek od 6, 8, 10, 12 i 16 i spori od 20, 26, 32 i 40 dana.',
     koraci: [
-      ['Šta menjamo', 'Brzi prosek ima 6 vrednosti, a spori 7, što daje 42 kombinacije, dok signalna linija ostaje 9 dana.'],
+      ['Šta menjamo', 'Brzi prosek ima 5 vrednosti, a spori 4, što daje 20 kombinacija, dok signalna linija ostaje 9 dana.'],
       ['Najbolje polje', 'Na treningu pobeđuje 8 i 40, sa Šarpovim koeficijentom 0.99.'],
-      ['Susedi najboljeg polja', 'Prosek tog polja i njegovih suseda je 0.85, pa mala promena parametara ne briše rezultat.',
-        stubici('Šarpov koeficijent na treningu', [['Najbolje polje, 8 i 40', 0.99, '0.99'], ['Prosek susedstva 3 × 3', 0.85, '0.85'], ['Početni parametri, 12 i 26', 0.87, '0.87', 'siva']])],
+      ['Susedi najboljeg polja', 'Prosek tog polja i njegovih suseda je 0.84, pa mala promena parametara ne briše rezultat.',
+        stubici('Šarpov koeficijent na treningu', [['Najbolje polje, 8 i 40', 0.99, '0.99'], ['Prosek susedstva 3 × 3', 0.84, '0.84'], ['Početni parametri, 12 i 26', 0.87, '0.87', 'siva']])],
       ['Zamrznite izbor', 'Zapisuju se izabrane vrednosti i broj isprobanih kombinacija, pre nego što se pogleda test.']
     ],
     zakljucak: 'Optimizacija daje kandidata, a ne dokaz, pa sledi provera na testu.'
@@ -390,10 +390,10 @@ const primeri = {
     koraci: [
       ['Pad na testu', 'Šarpov koeficijent pada sa 0.99 na 0.27, dok početni parametri na testu daju 0.37. Nije prošlo.',
         stubici('Šarpov koeficijent na testu', [['Izabrano, 8 i 40', 0.27, '0.27', 'crvena'], ['Početno, 12 i 26', 0.37, '0.37', 'siva']])],
-      ['Mesto na testu', 'Izabrana kombinacija bolja je od 45% kombinacija na testu, dakle nalazi se oko sredine. Nije prošlo.'],
-      ['Spirmanov koeficijent', 'Koeficijent iznosi −0.08, pa poredak sa treninga ne govori ništa o testu. Nije prošlo.'],
-      ['Stabilna oblast', 'Susedne kombinacije imaju prosek 0.85, pa je izbor u stabilnoj oblasti. Ovo je jedina provera koju prolazi.'],
-      ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.48 nije blizu Kupi i drži sa 0.93, pa zadržavamo 12 i 26.']
+      ['Mesto na testu', 'Izabrana kombinacija bolja je od 50% kombinacija na testu, dakle nalazi se na sredini. Nije prošlo.'],
+      ['Spirmanov koeficijent', 'Koeficijent iznosi 0.09, pa se poredak sa treninga gotovo ne ponavlja na testu. Nije prošlo.'],
+      ['Stabilna oblast', 'Susedne kombinacije imaju prosek 0.84, pa je izbor u stabilnoj oblasti. Ovo je jedina provera koju prolazi.'],
+      ['Odluka', 'Tri od četiri provere ne prolaze, a ni walk-forward sa 0.26 nije blizu Kupi i drži sa 0.78, pa zadržavamo 12 i 26.']
     ],
     zakljucak: 'Stabilna oblast sama nije dovoljna, jer i cela dobra oblast može da oslabi kada se tržište promeni.'
   }

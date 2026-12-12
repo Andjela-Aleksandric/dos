@@ -333,3 +333,11 @@ body[data-modul] .lesson-content{border-top:4px solid var(--mod)}
 .pg-skrol thead th { position: sticky; top: 0; background: var(--bg, #fff); }
 
 .napomena-tabele{font-size:.88rem;color:var(--muted);margin-top:6px}
+
+/* Kod uz formule u lekcijama o strategijama */
+.kod-blok{margin:12px 0}
+.kod-blok summary{cursor:pointer;font-weight:600;margin-bottom:6px}
+.gen{display:inline-block;min-width:1.6em;padding:1px 6px;border-radius:5px;text-align:center}
+.gen-a{background:rgba(9,103,160,.2)}
+.gen-b{background:rgba(217,130,43,.26)}
+.gen-m{background:rgba(224,162,58,.55);font-weight:600}

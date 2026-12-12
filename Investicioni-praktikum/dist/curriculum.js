@@ -187,10 +187,14 @@ function renderSveska(number) {
     <a class="secondary" href="sveske/${fajl}" download>Preuzmi svesku</a></p></div>`;
 }
 
-function renderSveskaStrategije() {
-  const fajl = 'DOS_strategije.ipynb';
-  return `<div class="sveska"><h3>Python sveska sa četiri strategije i njihovom optimizacijom</h3>
-    <p>Sveska ima ceo kod za svaku strategiju, sa idejom, pravilom, grafikonom signala i rezultatom, a zatim mape optimizacije i provere na testu. Sve ćelije su popunjene i rezultati su već prikazani.</p>
+function renderSveskaStrategije(vrsta = 'strategije') {
+  const opis = {
+    strategije: ['DOS_strategije.ipynb', 'Python sveska, četiri strategije', 'Sveska prati lekciju redom, od tabele pravila i malog primera, preko RSI, MACD, Bolindžerovih traka i kombinovane strategije, do poređenja na istim podacima. Sve ćelije su popunjene.'],
+    optimizacija: ['DOS_optimizacija.ipynb', 'Python sveska, optimizacija', 'Sveska koristi iste podatke i funkcije kao sveska o strategijama. Redom su izbor parametra, mape za sve četiri strategije, tri algoritma pod istim budžetom, nasumična pravila, četiri provere i walk-forward. Sve ćelije su popunjene.']
+  }[vrsta];
+  const fajl = opis[0];
+  return `<div class="sveska"><h3>${opis[1]}</h3>
+    <p>${opis[2]}</p>
     <p class="sveska-dugmad"><a class="cta" href="https://colab.research.google.com/github/Andjela-Aleksandric/dos/blob/main/Investicioni-praktikum/dist/sveske/${fajl}" target="_blank" rel="noopener">Otvori u Colab-u</a>
     <a class="secondary" href="sveske/${fajl}" download>Preuzmi svesku</a></p></div>`;
 }

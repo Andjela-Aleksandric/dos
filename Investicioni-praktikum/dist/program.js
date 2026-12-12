@@ -488,6 +488,10 @@ function dopunaTeorija(k) {
 function dopunaPrimer() { return ''; }
 /* Postupak po koracima ima smisla samo tamo gde se pravilo ili strategija zaista gradi korak po korak. */
 const postupakKljucevi = new Set(['termin-4', '2-5/c3', 'termin-11', 'p12-s2', 'p12-s3', 'p12-s4', 'p12-kombinacija']);
+/* Kratak Python kod uz formulu, otvoren po podrazumevanju */
+function kodBlok(kod) {
+  return `<details class="kod-blok" open><summary>${esc(kod.naslov || 'Python')}</summary><pre class="dos-code"><code>${esc(kod.tekst)}</code></pre></details>`;
+}
 function renderSteps(item, key) {
   const st = item.steps;
   const paras = xs => (xs || []).map(p => `<p>${akcent(p)}</p>`).join('');
@@ -498,7 +502,7 @@ function renderSteps(item, key) {
   /* Dodatni tekst iz prakse ulazi u objašnjenje, a samo kod strategija ostaje kao zaseban deo sa rezultatima. */
   const praksa = !postupak ? paras(st.practice) : '';
   return pgStepList([
-    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.rezultati ? `<p>${akcent(st.rezultati.tekst)}</p>` + renderTable(st.rezultati.table, item.title + ', rezultati') + `<p class="napomena-tabele">${fmt(st.rezultati.napomena)}</p>` : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
+    ['Pojmovi i formule', paras(st.theory) + dopunaTeorija(item.sourceKey) + formulas + (st.table ? renderTable(st.table, item.title) : '') + (st.table2 ? renderTable(st.table2, item.title + ', primer') : '') + (st.kod ? kodBlok(st.kod) : '') + (st.rezultati ? `<p>${akcent(st.rezultati.tekst)}</p>` + renderTable(st.rezultati.table, item.title + ', rezultati') + `<p class="napomena-tabele">${fmt(st.rezultati.napomena)}</p>` : '') + (st.flow ? pgFlowchart() : '') + praksa + (st.note ? `<p class="callout"><strong>Preciznija definicija.</strong> ${fmt(st.note)}</p>` : '')],
     ['Primer', (primeri[item.sourceKey] ? renderPrimer(item.sourceKey, '') : '') + (postupak ? paras(st.exampleIntro) + guided : '') + paras(st.experiment) + widget + (postupak ? paras(st.practice) : '')],
     ['Radna sveska', item.kraj ? item.kraj(key) : '']
   ], key);

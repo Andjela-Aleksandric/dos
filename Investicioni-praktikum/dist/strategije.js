@@ -40,6 +40,30 @@
     return au.map((u, i) => Number.isFinite(u) ? 100 - 100 / (1 + u / ad[i]) : NaN_);
   }
 
+  // Wilderov RSI kao u sveskama: prvi prosek je prost prosek prvih n promena, svaki naredni je rekurzivan
+  function rsiWilder(close, n = 14) {
+    const up = close.map((c, i) => i ? Math.max(c - close[i - 1], 0) : NaN_), dn = close.map((c, i) => i ? Math.max(close[i - 1] - c, 0) : NaN_);
+    const izravnaj = x => {
+      const out = new Array(x.length).fill(NaN_);
+      if (x.length <= n) return out;
+      out[n] = mean(x.slice(1, n + 1));
+      for (let i = n + 1; i < x.length; i++) out[i] = (out[i - 1] * (n - 1) + x[i]) / n;
+      return out;
+    };
+    const U = izravnaj(up), D = izravnaj(dn);
+    return U.map((u, i) => !Number.isFinite(u) ? NaN_ : (u === 0 && D[i] === 0) ? 50 : 100 * u / (u + D[i]));
+  }
+
+  // drziIzlaz(ulaz, izlaz): kao drzi, ali ako su istog dana ispunjena oba uslova, prednost ima izlaz
+  function drziIzlaz(ulaz, izlaz) {
+    const out = []; let s = 0;
+    for (let i = 0; i < ulaz.length; i++) {
+      if (izlaz[i]) s = 0; else if (ulaz[i]) s = 1;
+      out.push(s);
+    }
+    return out;
+  }
+
   // drzi(ulaz, izlaz): 1 na dan ulaza, 0 na dan izlaza, između se prenosi prethodno stanje
   function drzi(ulaz, izlaz) {
     const out = []; let s = 0;
@@ -186,5 +210,5 @@
     return {mu: m, sd: s, skew: m3 / m2 ** 1.5, kurt: m4 / m2 ** 2 - 3, acf1: c / (m2 * n)};
   }
 
-  root.ipStrat = {ewm, ewmSpan, sma, rstd, rsi, drzi, shift1, RULES, run, metrics, trades, tcdf, synthetic, moments, businessDays, mean, sd};
+  root.ipStrat = {ewm, ewmSpan, sma, rstd, rsi, rsiWilder, drzi, drziIzlaz, shift1, RULES, run, metrics, trades, tcdf, synthetic, moments, businessDays, mean, sd};
 })(typeof window !== 'undefined' ? window : globalThis);

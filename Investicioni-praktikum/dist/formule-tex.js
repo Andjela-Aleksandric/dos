@@ -291,5 +291,17 @@ window.formuleTex = {
 "P = Σₜ Cₜ / (1 + y)ᵗ + N / (1 + y)ⁿ": "P=\\sum_t\\dfrac{C_t}{(1+y)^t}+\\dfrac{N}{(1+y)^n}",
 "D = Σₜ t · PV(CFₜ) / P": "D=\\dfrac{\\sum_t t\\cdot PV(CF_t)}{P}",
 "D* = D / (1 + y)": "D^*=\\dfrac{D}{1+y}",
-"ΔP / P ≈ −D* · Δy": "\\dfrac{\\Delta P}{P}\\approx-D^*\\cdot\\Delta y"
+"ΔP / P ≈ −D* · Δy": "\\dfrac{\\Delta P}{P}\\approx-D^*\\cdot\\Delta y",
+"s_t = 1 ako je ulaz, 0 ako je izlaz, inače s_{t−1}": "s_t=\\begin{cases}1,&\\text{ulaz ispunjen}\\\\0,&\\text{izlaz ispunjen}\\\\s_{t-1},&\\text{inače}\\end{cases}",
+"p_t = s_{t−1}": "p_t=s_{t-1}",
+"r_t = (1 + p_t · R_t)(1 − c · |p_t − p_{t−1}|) − 1": "r_t=(1+p_t\\cdot R_t)\\,(1-c\\cdot|p_t-p_{t-1}|)-1",
+"Rast i pad: U_t = max(C_t − C_{t−1}, 0),  D_t = max(C_{t−1} − C_t, 0)": "\\begin{gathered}U_t=\\max(C_t-C_{t-1},0)\\\\ D_t=\\max(C_{t-1}-C_t,0)\\end{gathered}",
+"A_t = ((n − 1) · A_{t−1} + x_t) / n": "A_t=\\dfrac{(n-1)\\cdot A_{t-1}+x_t}{n}",
+"SMA_n(C_t) = (C_t + … + C_{t−n+1}) / n": "\\text{SMA}_n(C_t)=\\dfrac{C_t+C_{t-1}+\\dots+C_{t-n+1}}{n}",
+"H_t = MACD_t − S_t": "H_t=\\text{MACD}_t-S_t",
+"M_t = SMA_n(C_t),  σ_t = √( Σ (C_i − M_t)² / n )": "\\begin{gathered}M_t=\\text{SMA}_n(C_t)\\\\ \\sigma_t=\\sqrt{\\dfrac{1}{n}\\sum_{i=t-n+1}^{t}(C_i-M_t)^2}\\end{gathered}",
+"z_t = (C_t − M_t) / σ_t,  W_t = 2kσ_t / M_t": "\\begin{gathered}z_t=\\dfrac{C_t-M_t}{\\sigma_t}\\\\ W_t=\\dfrac{2k\\sigma_t}{M_t}\\end{gathered}",
+"EI(θ) = (μ − f* − ξ) Φ(z) + σ φ(z)": "\\text{EI}(\\theta)=(\\mu-f^{*}-\\xi)\\,\\Phi(z)+\\sigma\\,\\varphi(z),\\quad z=\\dfrac{\\mu-f^{*}-\\xi}{\\sigma}",
+"θ_dete = θ_roditelj sa verovatnoćom 1/2 po parametru": "\\theta^{\\text{dete}}_j=\\begin{cases}\\theta^{A}_j&\\text{sa verovatnoćom }1/2\\\\ \\theta^{B}_j&\\text{inače}\\end{cases}",
+"P = 1 − (1 − q)^B": "P=1-(1-q)^{B}"
 };

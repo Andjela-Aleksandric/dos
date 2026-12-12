@@ -83,14 +83,14 @@ const backtestSections = [
 
 /* ===== Strategija i optimizacija ===== */
 const optimizacijaSections = [
-  stepSection('p12-tok', 'Kako nastaje strategija', null, [], []),
+  stepSection('p12-tok', 'Četiri strategije i zajednički postupak', null, ['pregled_s2', 'pregled_s3', 'pregled_s4', 'pregled_s5'], []),
   stepSection('p12-s2', 'Strategija 1, RSI', null, ['pocetnaSim_s2', 'pocetnaStvarno_s2'], []),
   stepSection('p12-s3', 'Strategija 2, MACD', null, ['pocetnaSim_s3', 'pocetnaStvarno_s3'], []),
   stepSection('p12-s4', 'Strategija 3, Bolindžerove trake', null, ['pocetnaSim_s4', 'pocetnaStvarno_s4'], []),
   stepSection('p12-kombinacija', 'Strategija 4, trend, RSI i volatilnost', null, ['pocetnaSim_s5', 'pocetnaStvarno_s5'], []),
-  Object.assign(stepSection('p12-pregled', 'Četiri strategije uporedo, pravila i rezultati', null, ['pregled_s2', 'pregled_s3', 'pregled_s4', 'pregled_s5'], []), {slug: 'pregled'}),
-  Object.assign(stepSection('op-trazenje', 'Optimizacija 1, kako se traže parametri', null, ['pocetneStrategije', 'opGenetski'], []), {slug: 'trazenje'}),
-  Object.assign(stepSection('op-provera', 'Optimizacija 2, da li rezultatu verovati', null, ['opSreca', 'opWf'], [], [], () => renderSveskaStrategije() + renderSveska(12)), {slug: 'provera'})
+  Object.assign(stepSection('p12-pregled', 'Poređenje četiri strategije na istim podacima', null, ['pregledKapital'], [], [], () => renderSveskaStrategije('strategije')), {slug: 'pregled'}),
+  Object.assign(stepSection('op-trazenje', 'Optimizacija, kako se biraju parametri', null, ['pocetneStrategije', 'opGeneracija', 'opBajes', 'opAlgoritmi'], []), {slug: 'trazenje'}),
+  Object.assign(stepSection('op-provera', 'Provera izbora, da li rezultatu verovati', null, ['opProzor', 'opSreca', 'opWf'], [], [], () => renderSveskaStrategije('optimizacija')), {slug: 'provera'})
 ];
 
 /* ===== Dokumentacija ===== */

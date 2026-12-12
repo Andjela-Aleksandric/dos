@@ -99,7 +99,7 @@ const course = [
 
   combinedLesson('optimizacija','Strategija i optimizacija',
     'Četiri strategije opisane po istom obrascu, a zatim optimizacija njihovih parametara i provera da li izabrane vrednosti rade i na periodu koji nismo koristili.',
-    optimizacijaSections, 'Izaberite kombinaciju parametara sa mape, zapišite njen rezultat i rezultate dve susedne kombinacije, i tek nakon toga otkrijte rezultat testa.'),
+    optimizacijaSections, 'Strategija se razvija na jednom periodu, a proverava na drugom, pa se bolji rezultat optimizacije ne čita kao dokaz bolje strategije.'),
 
   combinedLesson('rizik','Plan trgovine i rizik',
     'Ideju o ulaganju u akciju pretvaramo u odluku sa procenjenim ishodima, veličinom pozicije i jasno definisanim uslovom za promenu plana.',[
@@ -114,7 +114,7 @@ const course = [
     dokumentacijaSections, 'Predajte dokumentaciju svoje strategije sa šest poglavlja opisanih u lekciji.')
 ];
 
-/* Stare numerisane adrese. Sa celinom 'Četiri strategije uporedo' c6 i c7 postale su jedna, pa c8 i c9 nose nove nazive. */
+/* Stare numerisane adrese. Sa celinom 'Poređenje četiri strategije' c6 i c7 postale su jedna, pa c8 i c9 nose nove nazive. */
 const staraAdresa = {
   'optimizacija/c6':'optimizacija/pregled', 'optimizacija/c7':'optimizacija/pregled',
   'optimizacija/c8':'optimizacija/trazenje', 'optimizacija/c9':'optimizacija/provera'
