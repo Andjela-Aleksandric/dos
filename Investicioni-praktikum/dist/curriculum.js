@@ -172,22 +172,10 @@ function renderPythonPractice(number,key) {
     ${number===2?renderFormulaCalculator('return','formula-'+key+'/formule'):''}
     ${number===11?renderFormulaCalculator('drawdown','formula-'+key+'/formule'):''}
     ${renderPythonLab(number)}
-    ${renderSveska(number)}
     `;
 }
 
-// Studentske sveske za Colab. Ključni red u nekoliko ćelija je prazan i označen sa TODO(ti).
-// Kartice sa studentskim sveskama (TODO polja) više se ne prikazuju na sajtu, fajlovi ostaju u folderu sveske.
-const sveske = {};
-function renderSveska(number) {
-  const fajl = sveske[number];
-  if (!fajl) return '';
-  return `<div class="sveska"><h3>${number===11?'Python sveska za backtest, studentska verzija':'Python sveska za optimizaciju, studentska verzija'}</h3>
-    <p>Tekst i pomoćni kod isti su kao na času. U sedam ćelija jedan red je prazan i označen sa <code>TODO(ti)</code>. Popunite ga, pokrenite ćeliju i uporedite rezultat sa tekstom iznad nje. Ispod takve ćelije je nagoveštaj koji se otvara klikom.</p>
-    <p class="sveska-dugmad"><a class="cta" href="https://colab.research.google.com/github/Andjela-Aleksandric/dos/blob/main/Investicioni-praktikum/dist/sveske/${fajl}" target="_blank" rel="noopener">Otvori u Colab-u</a>
-    <a class="secondary" href="sveske/${fajl}" download>Preuzmi svesku</a></p></div>`;
-}
-
+// Sveske uz lekcije o strategijama i optimizaciji, sve ćelije su popunjene.
 function renderSveskaStrategije(vrsta = 'strategije') {
   const opis = {
     strategije: ['DOS_strategije.ipynb', 'Python sveska, četiri strategije', 'Sveska prati lekciju redom, od tabele pravila i malog primera, preko RSI, MACD, Bolindžerovih traka i kombinovane strategije, do poređenja na istim podacima. Sve ćelije su popunjene.'],

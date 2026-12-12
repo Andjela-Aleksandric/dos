@@ -103,7 +103,7 @@ Napredak, mapa znanja i beleške čuvaju se samo u `localStorage` pregledača na
 
 Folder `materijali/` je izvan Git-a i ništa iz njega se ne objavljuje bez potvrde autorke. Pre objave se heš svakog fajla iz `dist` poredi sa fajlovima iz `materijali/` i sa slikama izvučenim iz docx i pptx fajlova.
 
-Studentske verzije svezaka za termine 11 i 12 su u `dist/sveske/`, sa dugmadima „Otvori u Colab-u“ i „Preuzmi svesku“ u lekcijama o testiranju i optimizaciji. U sedam ćelija svake sveske ključni red je prazan i označen sa `TODO(ti)`. Generator i rešenja su samo u `materijali/alati/`. Isti redovi se ni na sajtu ne prikazuju, već stoje kao prazan red sa nagoveštajem.
+Sveske uz lekcije o strategijama i optimizaciji (`DOS_strategije.ipynb`, `DOS_optimizacija.ipynb`) su u `dist/sveske/`, sa dugmadima „Otvori u Colab-u“ i „Preuzmi svesku“ na kraju odgovarajućih celina. Sve ćelije su popunjene.
 
 **MQL4 je isključen.** Termini V5 do V10 su na predmetu rađeni u jeziku MQL4. Sintaksa, kod, indikatori, skripte i Expert Advisor-i u MQL4 nisu deo aplikacije, a opšti koncepti su obrađeni jezički neutralno. Gde su slajdovi bili neprecizni, lekcija sadrži napomenu sa ispravnom formulacijom.
 
