@@ -341,3 +341,6 @@ body[data-modul] .lesson-content{border-top:4px solid var(--mod)}
 .gen-a{background:rgba(9,103,160,.2)}
 .gen-b{background:rgba(217,130,43,.26)}
 .gen-m{background:rgba(224,162,58,.55);font-weight:600}
+
+.tabela-klik{margin:10px 0}
+.tabela-klik>summary{cursor:pointer;font-weight:600;margin-bottom:8px}

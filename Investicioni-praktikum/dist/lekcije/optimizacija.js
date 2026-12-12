@@ -99,6 +99,14 @@ stepWidgets.optimizacija2d = {
 Object.assign(dopuna, {
 });
 
+/* Tabele u simulacijama su zatvorene dok korisnik ne klikne, a otvoreno stanje ostaje pri ponovnom crtanju */
+function tabelaNaKlik(el, html) {
+  const stara = el.querySelector('details')
+  const otvoreno = stara && stara.open
+  const m = html.match(/<caption>([\s\S]*?)<\/caption>/)
+  el.innerHTML = `<details class="tabela-klik"${otvoreno ? ' open' : ''}><summary>${m ? 'Tabela: ' + m[1] : 'Prikaži tabelu'}</summary>${html}</details>`
+}
+
 /* ===== Strategije i optimizacija, tekst po redosledu: šira slika, zajednički postupak, pojedinačne strategije, poređenje, optimizacija i provera ===== */
 Object.assign(koraci, {
   'p12-tok': {
@@ -106,7 +114,7 @@ Object.assign(koraci, {
       "**Strategija trgovanja** je skup pravila koji unapred određuje kada se hartija kupuje, a kada prodaje. Pravila moraju biti toliko određena da dve osobe, polazeći od istih podataka, dobiju iste trgovine. Rečenica „kupujem kada cena mnogo padne“ to ne ispunjava, jer ne kaže koliki je pad veliki. Rečenica „kupujem kada RSI(14) na zatvaranju padne ispod 30“ može se proveriti.",
       "U ovoj lekciji prate se četiri strategije na istim dnevnim cenama fonda SPY, koji prati indeks S&P 500. Svaka polazi od jedne od dve pretpostavke o tržištu. **Praćenje trenda** pretpostavlja da će se započeto kretanje cene još neko vreme nastaviti, pa se kupuje pošto je rast već počeo. **Povratak ka proseku** pretpostavlja da je veliko udaljavanje cene od uobičajenog nivoa privremeno, pa se kupuje posle pada.",
       "MACD prati trend, a RSI i Bolindžerove trake kupuju posle pada. Četvrta strategija spaja oba pristupa, jer kupuje posle pada, ali samo kada je dugoročni trend rastući, a tržište mirno. Grafikoni u delu Primer prikazuju sva četiri pravila na istim dvema godinama podataka, 2022. i 2023, sa označenim kupovinama i prodajama. Formule za sada nisu potrebne, dovoljno je videti kada koje pravilo reaguje.",
-      "Sve četiri strategije grade se istim lancem, pa ga treba razumeti pre pojedinačnih pravila.",
+      "Sve četiri strategije grade se istim tokom izgradnje, pa ga treba razumeti pre pojedinačnih pravila.",
       "**Tržišni podaci.** Dnevne cene zatvaranja fonda SPY, prilagođene za dividende i podele.",
       "**Indikatori.** Iz cena se računa veličina koju je lakše čitati nego samu cenu, na primer RSI, MACD ili Bolindžerove trake.",
       "**Uslovi ulaza i izlaza.** Indikator se poredi sa pragom, pa za svaki dan znamo da li je ulaz ispunjen i da li je izlaz ispunjen.",
@@ -114,12 +122,10 @@ Object.assign(koraci, {
       "**Izvršenje.** Signal određen na zatvaranju dana t postaje pozicija koja zarađuje prinos od tog zatvaranja do zatvaranja dana t + 1. Svaka promena pozicije košta 0.1%.",
       "**Prinos.** Dnevni prinos strategije je prinos cene pomnožen pozicijom, umanjen za trošak promene.",
       "**Vrednovanje.** Iz niza dnevnih prinosa računaju se godišnji prinos, volatilnost, Šarpov koeficijent i najveći pad.",
-      "Strategija je zato **dinamički sistem odlučivanja**, jer odluka za danas zavisi i od jučerašnjeg stanja. Treba razlikovati četiri pojma. **Indikator** je broj izračunat iz cena. **Signal** je ciljna pozicija koju strategija odredi na zatvaranju dana, 1 za SPY i 0 za gotovinu. **Pozicija** je ono što se stvarno drži narednog dana, pa je to signal pomeren za jedan dan. **Nalog** je promena pozicije, koja se dešava samo kada se signal promeni i koja se plaća.",
+      "Strategija je zato **dinamički sistem odlučivanja**, jer odluka za danas zavisi i od jučerašnjeg stanja. Treba razlikovati četiri pojma. **Indikator** je broj izračunat iz cena. **Signal** je ciljna pozicija koju strategija odredi na zatvaranju dana, 1 znači da se SPY drži, a 0 da se ne drži. **Pozicija** je ono što se stvarno drži narednog dana, pa je to signal pomeren za jedan dan. **Nalog** je promena pozicije, koja se dešava samo kada se signal promeni i koja se plaća.",
       "Signal ostaje isti dok se ne ispuni uslov za promenu. RSI može da padne ispod 30 jednog dana, a narednih dana da raste kroz 35, 42 i 55. Ni uslov za ulaz ni uslov za izlaz tada nisu ispunjeni, ali se SPY i dalje drži, sve dok RSI ne pređe 70. Zato u kodu postoji funkcija zadrzi, koja prenosi prethodno stanje. Ako se istog dana ispune oba uslova, prednost ima izlaz.",
-      "Mali primer pokazuje ceo lanac na šest dana. Cene su 100, 98, 96, 99, 102 i 103, a RSI 45, 28, 23, 42, 72 i 75. Drugog dana RSI pada ispod 30, signal postaje 1 i ostaje 1 sve do petog dana, kada RSI prelazi 70.",
-      "Pozicija počinje tek trećeg dana, jer signal nastaje na zatvaranju drugog dana. Ulazi se po ceni 98, a prvi prinos pozicije je pad od 2.04% uz trošak ulaska od 0.1%. Signal za izlaz nastaje petog dana, pa pozicija postaje 0 šestog dana, kada se plaća trošak izlaska. Kapital na kraju je 1.0387, a da je SPY samo držan, bio bi 1.03.",
       "Kada bi se signal sa zatvaranja dana t primenio na prinos istog dana, strategija bi koristila cenu koju u trenutku odluke još ne zna. Ta greška se naziva look-ahead pristrasnost. Kod MACD strategije na SPY isti signal bez pomeranja daje 23.32% godišnje, a pravilno pomeren 6.78%. Prvi broj ne može da se ostvari.",
-      "Podaci počinju 2. januara 2015, da bi indikatori imali vremena da se zagreju. Strategije se razvijaju i biraju na periodu od 2016. do 2021, a nezavisno proveravaju na periodu od 2022. do 29. novembra 2024. Pozicija otvorena krajem 2015. prenosi se u 2016, pa se ulazi broje od 2016.",
+      "Podaci počinju 2. januara 2015, da bi indikatori do početka perioda razvoja imali dovoljno podataka za računanje. Strategije se razvijaju i biraju na periodu od 2016. do 2021, a nezavisno proveravaju na periodu od 2022. do 29. novembra 2024. Pozicija otvorena krajem 2015. prenosi se u 2016, pa se ulazi broje od 2016.",
       "Račun pretpostavlja da je nalog izvršen po ceni zatvaranja na kojoj je signal nastao. To je pojednostavljenje, jer se konačna cena zatvaranja zna tek kada berza zatvori. Strožiji model izvršava nalog po narednom otvaranju, i taj model koristi lekcija o testiranju na simuliranim OHLC podacima.",
       "Šarpov koeficijent je godišnji, računat kao √252 puta prosek dnevnih prinosa podeljen njihovom standardnom devijacijom, bez bezrizične stope. To je uobičajeno pojednostavljenje za dnevne podatke, a ne tačna godišnja procena."
     ],
@@ -129,14 +135,6 @@ Object.assign(koraci, {
       ["Bolindžerove trake, 20 i 2", "povratak ka proseku", "cena padne ispod donje trake", "cena pređe prosek"],
       ["Trend, RSI i volatilnost, 45 i 65", "kratak pad u mirnom rastu", "ispunjena su sva tri uslova", "RSI pređe 65 ili volatilnost pređe 25%"]
     ]},
-    table2: {"headers": ["Dan", "Cena", "RSI", "Ulaz", "Izlaz", "Signal", "Pozicija", "Prinos cene", "Prinos strategije", "Kapital"], "rows": [
-      ["1", "100", "45", "ne", "ne", "0", "0", "0.00%", "0.00%", "1.0000"],
-      ["2", "98", "28", "da", "ne", "1", "0", "−2.00%", "0.00%", "1.0000"],
-      ["3", "96", "23", "da", "ne", "1", "1", "−2.04%", "−2.14%", "0.9786"],
-      ["4", "99", "42", "ne", "ne", "1", "1", "3.13%", "3.13%", "1.0092"],
-      ["5", "102", "72", "ne", "da", "0", "1", "3.03%", "3.03%", "1.0398"],
-      ["6", "103", "75", "ne", "da", "0", "0", "0.98%", "−0.10%", "1.0387"]
-    ]},
     kod: {naslov: "Python, stanje, pozicija i prinos", tekst: `def zadrzi(ulaz, izlaz):
     # Izlaz ima prednost ako se oba uslova ispune
     stanje = pd.Series(np.nan, index=ulaz.index)
@@ -144,11 +142,11 @@ Object.assign(koraci, {
     stanje.loc[izlaz] = 0
     return stanje.ffill().fillna(0)
 
-primer["signal"] = zadrzi(primer["ulaz"], primer["izlaz"])
-primer["pozicija"] = primer["signal"].shift(1).fillna(0)
-promena = primer["pozicija"].diff().abs().fillna(primer["pozicija"])
-primer["neto prinos"] = (1 + primer["pozicija"] * primer["prinos cene"]) * (1 - TROSAK * promena) - 1
-primer["kapital"] = (1 + primer["neto prinos"]).cumprod()`},
+signal = zadrzi(ulaz, izlaz)
+pozicija = signal.shift(1).fillna(0)
+promena = pozicija.diff().abs().fillna(pozicija)
+prinos = (1 + pozicija * prinos_cene) * (1 - TROSAK * promena) - 1
+kapital = (1 + prinos).cumprod()`},
     formulas: [
       ['Signal sa pamćenjem stanja', 's_t = 1 ako je ulaz, 0 ako je izlaz, inače s_{t−1}', 'ulaz i izlaz su uslovi izračunati na zatvaranju dana t, a izlaz ima prednost'],
       ['Pozicija', 'p_t = s_{t−1}', 'pozicija dana t zavisi samo od signala iz ranijih dana'],
@@ -163,14 +161,9 @@ primer["kapital"] = (1 + primer["neto prinos"]).cumprod()`},
       "Prvi prosek rasta i prosek pada uzmite kao proste proseke prvih 14 vrednosti, a svaki naredni izravnajte Wilderovim postupkom.",
       "Iz količnika dva proseka izračunajte RS, a zatim RSI.",
       "Kada RSI na zatvaranju padne ispod 30, signal postaje 1, pa se SPY drži od narednog dana.",
-      "Držite sve dok RSI ne pređe 70, kada signal postaje 0. Ako nijedan uslov nije ispunjen, ostaje prethodno stanje.",
-      "Primer sa skraćenim prozorom od 3 dana pokazuje ceo račun. Prvi prosek rasta je (1 + 0 + 1) / 3 = 0.667, a prvi prosek pada (0 + 2 + 0) / 3 = 0.667, pa je RSI četvrtog dana 50. Petog dana prosek rasta je (2 · 0.667 + 2) / 3 = 1.111, a prosek pada (2 · 0.667 + 0) / 3 = 0.444, pa je RS = 2.5, a RSI = 100 − 100 / 3.5 = 71.4. Sa prozorom od 14 dana postupak je isti, samo je prvi RSI dostupan tek petnaestog dana."
+      "Držite sve dok RSI ne pređe 70, kada signal postaje 0. Ako nijedan uslov nije ispunjen, ostaje prethodno stanje."
     ],
     table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Dužina RSI", "14 dana", "ne menja se"], ["Donji prag za kupovinu", "30", "20, 25, 30, 35 i 40"], ["Gornji prag za prodaju", "70", "50, 60, 65, 70 i 75"]]},
-    table2: {"headers": ["Dan", "Cena", "Promena", "Rast", "Pad", "Prosek rasta", "Prosek pada", "RSI"], "rows": [
-      ["1", "100", "", "", "", "", "", ""], ["2", "101", "+1", "1", "0", "", "", ""], ["3", "99", "−2", "0", "2", "", "", ""],
-      ["4", "100", "+1", "1", "0", "0.667", "0.667", "50.0"], ["5", "102", "+2", "2", "0", "1.111", "0.444", "71.4"], ["6", "101", "−1", "0", "1", "0.741", "0.630", "54.1"]
-    ]},
     kod: {naslov: "Python, RSI i pravilo trgovanja", tekst: `def indeks_rsi(n=14):
     d = c.diff()
     rast = d.clip(lower=0)
@@ -210,15 +203,9 @@ def rsi(donji=30, gornji=70):
       "Oduzmite dugi prosek od kratkog i tako dobijate MACD.",
       "Nad dobijenim vrednostima izračunajte eksponencijalni prosek od 9 dana, odnosno signalnu liniju.",
       "Kada MACD pređe iznad signalne linije, signal postaje 1 i SPY se drži od narednog dana.",
-      "Kada MACD siđe na signalnu liniju ili ispod nje, signal postaje 0.",
-      "Primer sa skraćenim prosecima od 2 i 4 dana i signalnom linijom od 3 dana. Prvi EMA jednak je prvoj ceni, a zatim je α = 2 / (n + 1), odnosno 2/3, 2/5 i 1/2. Drugog dana kratki EMA je 2/3 · 102 + 1/3 · 100 = 101.333, a dugi 0.4 · 102 + 0.6 · 100 = 100.8, pa je MACD 0.533 i iznad signalne linije od 0.267. Trećeg dana histogram je negativan, pa signal prelazi na 0."
+      "Kada MACD siđe na signalnu liniju ili ispod nje, signal postaje 0."
     ],
     table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Kratki prosek", "12 dana", "6, 8, 10, 12 i 16"], ["Dugi prosek", "26 dana", "20, 26, 32 i 40"], ["Signalna linija", "9 dana", "ne menja se"]]},
-    table2: {"headers": ["Dan", "Cena", "Kratki EMA", "Dugi EMA", "MACD", "Signalna linija", "Histogram", "Signal"], "rows": [
-      ["1", "100", "100.000", "100.000", "0.000", "0.000", "0.000", "0"], ["2", "102", "101.333", "100.800", "0.533", "0.267", "0.267", "1"],
-      ["3", "101", "101.111", "100.880", "0.231", "0.249", "−0.018", "0"], ["4", "104", "103.037", "102.128", "0.909", "0.579", "0.330", "1"],
-      ["5", "106", "105.012", "103.677", "1.336", "0.957", "0.378", "1"], ["6", "105", "105.004", "104.206", "0.798", "0.878", "−0.080", "0"]
-    ]},
     kod: {naslov: "Python, MACD i pravilo trgovanja", tekst: `def macd_linije(brzi=12, spori=26, sig=9):
     m = c.ewm(span=brzi, adjust=False).mean() - c.ewm(span=spori, adjust=False).mean()
     return m, m.ewm(span=sig, adjust=False).mean()
@@ -248,14 +235,9 @@ def macd(brzi=12, spori=26, sig=9):
       "Izračunajte standardnu devijaciju istih 20 cena.",
       "Od proseka oduzmite dve devijacije i tako dobijate donju traku.",
       "Kada zatvaranje padne ispod donje trake, signal postaje 1 i SPY se drži od narednog dana.",
-      "Kada zatvaranje pređe prosek, signal postaje 0.",
-      "Primer sa prozorom od 5 dana i k = 1.5, radi preglednosti. Poslednjih pet zatvaranja je 101, 100, 102, 101 i 94. Prosek je 99.6, standardna devijacija 2.87, a donja traka 99.6 − 1.5 · 2.87 = 95.29. Cena 94 je ispod donje trake, jer je z = (94 − 99.6) / 2.87 = −1.95, što je manje od −1.5, pa je uslov za ulaz ispunjen. Širina traka je 2 · 1.5 · 2.87 / 99.6 = 8.6%."
+      "Kada zatvaranje pređe prosek, signal postaje 0."
     ],
     table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Dužina proseka n", "20 dana", "10, 15, 20, 25, 30, 40 i 50"], ["Širina trake k", "2", "1, 1.5, 2 i 2.5"]]},
-    table2: {"headers": ["Veličina", "Vrednost"], "rows": [
-      ["Poslednjih pet zatvaranja", "101, 100, 102, 101, 94"], ["Srednja linija", "99.60"], ["Standardna devijacija, deli se sa n", "2.87"],
-      ["Donja traka, k = 1.5", "95.29"], ["Standardizovano odstupanje z", "−1.95"], ["Širina traka", "8.6%"], ["Uslov za ulaz", "94 < 95.29, ispunjen"]
-    ]},
     kod: {naslov: "Python, Bolindžerove trake i pravilo trgovanja", tekst: `def trake(n=20, k=2):
     sredina = c.rolling(n).mean()
     sigma = c.rolling(n).std(ddof=0)
@@ -280,14 +262,9 @@ def macd(brzi=12, spori=26, sig=9):
       "Proverite da li je RSI ispod 45.",
       "Izračunajte volatilnost, odnosno standardnu devijaciju poslednjih 20 dnevnih prinosa preračunatu na godinu, i proverite da li je ispod 25%.",
       "Ako su sva tri uslova ispunjena, signal postaje 1 i SPY se drži od narednog dana.",
-      "Signal postaje 0 pošto RSI pređe 65 ili volatilnost pređe 25%.",
-      "Primer sa dva stvarna dana. Dana 21. februara 2023. SPY je zatvorio na 380.66, iznad proseka od 200 dana (372.81), RSI je 44.4, ispod 45, a volatilnost 16.7%, ispod 25%. Sva tri uslova su ispunjena, pa signal postaje 1. Dana 2. juna 2023. RSI je 66.5, iznad 65, pa je uslov za izlaz ispunjen i signal prelazi na 0."
+      "Signal postaje 0 pošto RSI pređe 65 ili volatilnost pređe 25%."
     ],
     table: {"headers": ["Parametar", "Početna vrednost", "Vrednosti pri optimizaciji"], "rows": [["Prosek za trend", "200 dana", "ne menja se"], ["Dužina RSI", "14 dana", "ne menja se"], ["RSI za ulaz", "45", "35, 40, 45 i 50"], ["RSI za izlaz", "65", "55, 60, 65, 70 i 75"], ["Granica volatilnosti za 20 dana", "25%", "ne menja se"]]},
-    table2: {"headers": ["Datum", "Cena", "Prosek 200 dana", "RSI", "Volatilnost", "Ulaz", "Izlaz"], "rows": [
-      ["21.02.2023.", "380.66", "372.81", "44.4", "16.7%", "da, sva tri uslova", "ne"],
-      ["02.06.2023.", "409.71", "377.80", "66.5", "13.1%", "ne, RSI nije ispod 45", "da, RSI iznad 65"]
-    ]},
     kod: {naslov: "Python, kombinovano pravilo", tekst: `def volatilnost(dana=20):
     return c.pct_change().rolling(dana).std() * np.sqrt(252)
 
@@ -330,7 +307,7 @@ def kombinacija(ulaz_rsi=45, izlaz_rsi=65, granica=0.25, trend=True, mir=True):
       "Četiri strategije porede se na istim podacima, uz iste troškove i iste definicije merila. Kao merilo služi strategija **kupi i drži**, koja kupuje SPY na početku i drži ga do kraja bez ikakvih promena."
     ],
     rezultati: {
-      tekst: "Na test periodu nijedna strategija nije imala veći godišnji prinos od strategije kupi i drži, a sve četiri imale su manji najveći pad. Manji pad delom potiče od toga što strategije dobar deo vremena provode u gotovini, od 17% do 53% dana u tržištu, pa ga ne treba tumačiti kao dokaz da pravilo bira dobre trenutke. Po Šarpovom koeficijentu na treningu bolja je samo kombinacija (1.09 prema 0.98), a na testu samo Bolindžerove trake (0.71 prema 0.63). Nijedna strategija nije bolja na oba perioda.",
+      tekst: "Na test periodu nijedna strategija nije imala veći godišnji prinos od strategije kupi i drži, a sve četiri imale su manji najveći pad. Manji pad delom potiče od toga što strategije dobar deo vremena provode van pozicije, od 17% do 53% dana u tržištu, pa ga ne treba tumačiti kao dokaz da pravilo bira dobre trenutke. Po Šarpovom koeficijentu na treningu bolja je samo kombinacija (1.09 prema 0.98), a na testu samo Bolindžerove trake (0.71 prema 0.63). Nijedna strategija nije bolja na oba perioda.",
       table: {
         headers: ['Strategija', 'Šarp na treningu', 'Godišnji prinos na testu', 'Šarp na testu', 'Najveći pad na testu', 'Ulaza na testu'],
         rows: [
@@ -375,7 +352,7 @@ def kombinacija(ulaz_rsi=45, izlaz_rsi=65, granica=0.25, trend=True, mir=True):
     theory: [
       "Parametri su izabrani tako da odgovaraju periodu za razvoj, pa je rezultat u tom periodu po pravilu bolji od onoga što se može očekivati kasnije. Nezavisnu ocenu daje test period, koji se gleda jednom i posle kog se pravilo ne menja. Pronalaženje najboljeg rešenja na treningu i njegova generalizacija na buduće podatke su dve različite stvari. Bolji rezultat optimizacije nije dokaz bolje strategije, nego samo bolje prilagođene prošlosti.",
       "**Prekomerno prilagođavanje** znači da izabrani parametar prati slučajnosti perioda za razvoj, a ne pravilnost koja će se ponoviti. Najjednostavnije se vidi na izboru dužine prozora Bolindžerovih traka sa k = 2. Na treningu je najbolji prozor 35 dana (Šarp 0.32), a na testu isti prozor daje 0.51. Najbolji prozor na testu je 30 dana (0.90). Linije treninga i testa nemaju isti oblik, pa najbolji parametar na jednom periodu nije svojstvo pravila nego tog perioda. Izbor na celom periodu daje prozor 30 i na testu 0.90, ali takav izbor ne bi mogao da se napravi u januaru 2022, jer je gledao i dane posle te tačke.",
-      "Koliko sreće donosi sam izbor najboljeg, vidi se na pravilima bez ikakve veze sa tržištem. Napravljeno je 1000 pravila koja svakih 20 dana nasumično drže SPY ili gotovinu. Kada se od N takvih pravila uzme ono sa najboljim Šarpovim koeficijentom na treningu, trening raste sa N, a test ne raste. Za N = 1 u proseku je 0.64 na treningu i 0.38 na testu, a za N = 500 je 1.64 na treningu i 0.46 na testu. Prosek svih 1000 pravila je 0.66 na treningu i 0.40 na testu. Svaki broj je prosek 100 ponavljanja.",
+      "Koliko sreće donosi sam izbor najboljeg, vidi se na pravilima bez ikakve veze sa tržištem. Napravljeno je 1000 pravila koja svakih 20 dana nasumično ulaze u poziciju u SPY-u ili izlaze iz nje. Kada se od N takvih pravila uzme ono sa najboljim Šarpovim koeficijentom na treningu, trening raste sa N, a test ne raste. Za N = 1 u proseku je 0.64 na treningu i 0.38 na testu, a za N = 500 je 1.64 na treningu i 0.46 na testu. Prosek svih 1000 pravila je 0.66 na treningu i 0.40 na testu. Svaki broj je prosek 100 ponavljanja.",
       "Zato se izbor proverava na četiri načina. Da li izabrana kombinacija na testu daje više od početne? Od kolikog je dela isprobanih kombinacija bolja na testu? Da li se poredak kombinacija iz perioda za razvoj ponavlja na testu? Da li su i susedne kombinacije bile dobre?",
       "Treće pitanje meri **Spirmanov koeficijent korelacije rangova**. Vrednost blizu 1 znači da je poredak ostao isti, a blizu 0 da poredak sa treninga ne govori mnogo o testu. Mreže imaju 20 do 28 kombinacija, a susedna polja nisu nezavisna, pa se koeficijent manji od približno 0.4 po apsolutnoj vrednosti ne razlikuje pouzdano od nule. To je grubo merilo, a ne test značajnosti.",
       "**Walk-forward provera** ponavlja ceo postupak kroz vreme. Za svaku godinu parametri se biraju na prethodne tri godine, a zatim se tom godinom trguje izabranim parametrima. Spojene godine čine jednu putanju pozicije, a trošak se računa i na prelazima između godina, kada se parametri menjaju. Za Bolindžerove trake i 28 kombinacija od 2020. do novembra 2024. izbori su 30 i 2.5, 50 i 1, 50 i 1, 15 i 2, 15 i 2. Walk-forward daje Šarpov koeficijent 0.02, fiksni početni parametri 20 i 2 daju 0.32, a Kupi i drži 0.78.",
@@ -438,7 +415,7 @@ stepWidgets.pocetneStrategije = {
       }).join('')).join('');
     root.querySelector('[data-mikro]').textContent = 'Žuti okvir označava najbolje polje na treningu, a isprekidani okvir početne parametre. Što je polje tamnije, to je veća vrednost.';
     const re = (n, m) => `<tr><th scope="row">${n}</th><td>${(m[0] * 100).toFixed(1)}%</td><td>${fmt(m[1])}</td><td>${(m[2] * 100).toFixed(1)}%</td><td>${Math.round(m[3] * 100)}%</td><td>${m[4]}</td></tr>`;
-    root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th scope="col">Period, početni parametri</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening', S.res.trening)}${re('Test', S.res.test)}${re('Kupi i drži · test', D.bh.test)}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-t]'), `<table><thead><tr><th scope="col">Period, početni parametri</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening', S.res.trening)}${re('Test', S.res.test)}${re('Kupi i drži · test', D.bh.test)}</tbody></table>`);
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Najbolje na treningu', S.najbolji.join(' i ') + ', Šarp ' + fmt(S.najboljiTrening)],
       ['Isto polje na testu', fmt(S.najboljiTest)],
@@ -480,7 +457,7 @@ const pocDef = {
       ];
     },
     tekst(c, s, t, ind, sig) {
-      if (!Number.isFinite(ind.r[t])) return `Dan ${t + 1}. RSI još nema dovoljno dana, pa ostajete u gotovini.`;
+      if (!Number.isFinite(ind.r[t])) return `Dan ${t + 1}. RSI još nema dovoljno dana, pa se ne ulazi u poziciju.`;
       return `Dan ${t + 1}. RSI ${pocF(ind.r[t], 1)}, pa ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
     }
   },
@@ -513,7 +490,7 @@ const pocDef = {
       return [{weight: 3, label: 'Cena, srednja linija i donja traka', lines: [{values: cut(c), color: pgPalette.d, width: 1.4, name: 'Cena C'}, {values: cut(ind.sred), color: pgPalette.a, name: `SMA(${s.n})`}, {values: cut(ind.donja), color: pgPalette.b, name: 'Donja traka'}]}];
     },
     tekst(c, s, t, ind, sig) {
-      if (!Number.isFinite(ind.donja[t])) return `Dan ${t + 1}. Trake još nemaju dovoljno dana, pa ostajete u gotovini.`;
+      if (!Number.isFinite(ind.donja[t])) return `Dan ${t + 1}. Trake još nemaju dovoljno dana, pa se ne ulazi u poziciju.`;
       return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, donja traka ${pocF(ind.donja[t])}, srednja linija ${pocF(ind.sred[t])}. Ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
     }
   },
@@ -533,7 +510,7 @@ const pocDef = {
       ];
     },
     tekst(c, s, t, ind, sig) {
-      if (!Number.isFinite(ind.s200[t])) return `Dan ${t + 1}. Prosek od 200 dana još nema dovoljno podataka, pa ostajete u gotovini.`;
+      if (!Number.isFinite(ind.s200[t])) return `Dan ${t + 1}. Prosek od 200 dana još nema dovoljno podataka, pa se ne ulazi u poziciju.`;
       return `Dan ${t + 1}. Cena ${c[t] > ind.s200[t] ? 'je iznad' : 'nije iznad'} proseka od 200 dana, RSI je ${pocF(ind.r[t], 1)}, a volatilnost ${pocF(ind.vol[t] * 100, 1)}%. Ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
     }
   }
@@ -597,19 +574,19 @@ const pocSim = id => ({
     for (let i = 1; i <= t; i++) { if (sig[i] === 1 && sig[i - 1] === 0) buyM.push({i, y: c[i], type: 'up', color: pgPalette.a}); if (sig[i] === 0 && sig[i - 1] === 1) sellM.push({i, y: c[i], type: 'down', color: pgPalette.b}); }
     const paneli = def.paneli(c, s, id, ind, cut);
     paneli[0].markers = [...buyM, ...sellM, {i: t, y: c[t], type: 'circle', r: 5, color: pgPalette.gold}];
-    paneli.push({weight: 0.9, label: 'Signal na zatvaranju (1 držite, 0 gotovina)', min: -0.2, max: 1.2, lines: [{values: cut(sig.map(x => x)), color: pgPalette.d, width: 2, name: 'Signal'}]});
+    paneli.push({weight: 0.9, label: 'Signal na zatvaranju (1 u poziciji, 0 van pozicije)', min: -0.2, max: 1.2, lines: [{values: cut(sig.map(x => x)), color: pgPalette.d, width: 2, name: 'Signal'}]});
     root.querySelector('[data-c]').xAt = pgChart(root.querySelector('[data-c]'), {height: window.innerWidth < 600 ? 360 : 420, n: N, panels: paneli, xLabel: 'Dan', xTick: i => String(i + 1)}).xAt;
     root.sig = sig;
     const prom = sig[t] !== (t ? sig[t - 1] : 0) ? `Signal se promenio sa ${t ? sig[t - 1] : 0} na ${sig[t]}, pa se dana ${t + 2} ${sig[t] ? 'kupuje' : 'prodaje'}, uz trošak 0.1%.` : `Signal je isti kao prethodnog dana, pa se pozicija ne menja.`;
     root.querySelector('[data-f]').textContent = def.tekst(c, s, t, ind, sig) + ' ' + prom;
     root.querySelector('[data-read]').innerHTML = pgReadout([
-      ['Pozicija na dan t', pos[t] ? '1, držite' : '0, gotovina'], ['Pozicija sutra', sig[t] ? '1, držite' : '0, gotovina'],
+      ['Pozicija na dan t', pos[t] ? '1, u poziciji' : '0, van pozicije'], ['Pozicija sutra', sig[t] ? '1, u poziciji' : '0, van pozicije'],
       ['Kupovina do dana t', String(buys)], ['Kapital strategije', pocF(cap * 100, 1)], ['Kapital kupi i drži', pocF(bh * 100, 1)]
     ]);
     const D = window.strategijeSeminar;
     if (D && D[id]) {
       const S = D[id], re = (n, m) => `<tr><th scope="row">${n}</th><td>${pocF(m[0] * 100, 1)}%</td><td>${pocF(m[1])}</td><td>${pocF(m[2] * 100, 1)}%</td><td>${Math.round(m[3] * 100)}%</td><td>${m[4]}</td></tr>`;
-      root.querySelector('[data-t]').innerHTML = `<table><caption>Rezultati na SPY, početni parametri ${esc(S.pocetni.join(' i '))}</caption><thead><tr><th scope="col">Period</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening 2016–2021', S.res.trening)}${re('Test 2022–2024', S.res.test)}${re('Kupi i drži, test', D.bh.test)}</tbody></table>`;
+      tabelaNaKlik(root.querySelector('[data-t]'), `<table><caption>Rezultati na SPY, početni parametri ${esc(S.pocetni.join(' i '))}</caption><thead><tr><th scope="col">Period</th><th scope="col">Godišnji prinos</th><th scope="col">Šarp</th><th scope="col">Najveći pad</th><th scope="col">U tržištu</th><th scope="col">Kupovina</th></tr></thead><tbody>${re('Trening 2016–2021', S.res.trening)}${re('Test 2022–2024', S.res.test)}${re('Kupi i drži, test', D.bh.test)}</tbody></table>`);
     }
   }))
 });
@@ -645,7 +622,7 @@ const serSe = id => ({
       panels: [
         {weight: 1.7, label: 'Kapital (početak = 1)', lines: [{values: S.kapital, color: pgPalette.a, width: 2.4, name: 'Strategija'}, {values: S.bh, color: pgPalette.b, width: 1.8, name: 'Kupi i drži'}], markers: mk},
         {weight: 0.9, label: 'Pad od prethodnog vrha', min: Math.floor(Math.min(...S.padBh) * 10) / 10, max: 0.02, fmt: v => (v * 100).toFixed(0) + '%', lines: [{values: S.padBh, color: pgPalette.b, width: 1.6, name: 'Kupi i drži'}, {values: S.pad, color: pgPalette.a, width: 2.2, name: 'Strategija'}]},
-        {weight: 0.55, label: 'Pozicija (1 drži, 0 gotovina)', min: -0.2, max: 1.2, fmt: v => (Math.abs(v) < 0.05 || Math.abs(v - 1) < 0.05) ? v.toFixed(0) : '', lines: [{values: pos, color: pgPalette.d, width: 2, name: 'Pozicija'}]}
+        {weight: 0.55, label: 'Pozicija (1 u poziciji, 0 van pozicije)', min: -0.2, max: 1.2, fmt: v => (Math.abs(v) < 0.05 || Math.abs(v - 1) < 0.05) ? v.toFixed(0) : '', lines: [{values: pos, color: pgPalette.d, width: 2, name: 'Pozicija'}]}
       ]
     });
     const sve = S.trgovine, t = sve.filter(x => x[0] >= D.od), preneta = sve.length - t.length, w = t.filter(x => x[2] > 0).length, pr = t.map(x => x[2]), dn = t.map(x => x[3]);
@@ -657,8 +634,8 @@ const serSe = id => ({
       ['Najveći pad strategije, Kupi i drži', `${f(Math.min(...S.pad), 1)}, ${f(Math.min(...S.padBh), 1)}`]
     ]);
     root.querySelector('[data-f]').textContent = `Kapital od 1 narastao je do ${S.kapital[n - 1].toFixed(2)} za strategiju i do ${S.bh[n - 1].toFixed(2)} za Kupi i drži. Nedeljna tačka pokazuje stanje na kraju nedelje, a pozicija u donjem panelu je 1 kada se drži SPY. Pređite mišem preko grafikona da biste videli vrednosti.`;
-    root.querySelector('[data-god]').innerHTML = `<table><caption>Prinos po godinama posle troškova</caption><thead><tr><th scope="col">Godina</th><th scope="col">Strategija</th><th scope="col">Kupi i drži</th><th scope="col">Razlika</th><th scope="col">Dana u tržištu</th></tr></thead><tbody>${Object.entries(S.godine).map(([y, v]) => `<tr><th scope="row">${y}</th><td>${f(v[0])}</td><td>${f(v[1])}</td><td>${f(v[0] - v[1])}</td><td>${Math.round(v[2] * 100)}%</td></tr>`).join('')}</tbody></table>`;
-    root.querySelector('[data-trg]').innerHTML = `<table><caption>Sve trgovine, redom, prinos posle troškova obe strane</caption><thead><tr><th scope="col">Ulaz</th><th scope="col">Izlaz</th><th scope="col">Dana</th><th scope="col">Prinos</th></tr></thead><tbody>${sve.map(x => `<tr><td>${x[0] < D.od ? x[0] + ' (iz 2015)' : x[0]}</td><td>${x[1] || 'još otvorena'}</td><td>${x[3]}</td><td>${f(x[2], 2)}</td></tr>`).join('')}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-god]'), `<table><caption>Prinos po godinama posle troškova</caption><thead><tr><th scope="col">Godina</th><th scope="col">Strategija</th><th scope="col">Kupi i drži</th><th scope="col">Razlika</th><th scope="col">Dana u tržištu</th></tr></thead><tbody>${Object.entries(S.godine).map(([y, v]) => `<tr><th scope="row">${y}</th><td>${f(v[0])}</td><td>${f(v[1])}</td><td>${f(v[0] - v[1])}</td><td>${Math.round(v[2] * 100)}%</td></tr>`).join('')}</tbody></table>`);
+    tabelaNaKlik(root.querySelector('[data-trg]'), `<table><caption>Sve trgovine, redom, prinos posle troškova obe strane</caption><thead><tr><th scope="col">Ulaz</th><th scope="col">Izlaz</th><th scope="col">Dana</th><th scope="col">Prinos</th></tr></thead><tbody>${sve.map(x => `<tr><td>${x[0] < D.od ? x[0] + ' (iz 2015)' : x[0]}</td><td>${x[1] || 'još otvorena'}</td><td>${x[3]}</td><td>${f(x[2], 2)}</td></tr>`).join('')}</tbody></table>`);
   })
 });
 ['s2', 's3', 's4', 's5'].forEach(id => { stepWidgets['pocetnaStvarno_' + id] = serSe(id); });
@@ -752,7 +729,7 @@ stepWidgets.opProzor = {
       ['Izbor na treningu', `${P[it]} dana, ${pocF(tr[it])}`], ['Isti prozor na testu', pocF(te[it])],
       ['Najbolji prozor na testu', `${P[ib]} dana, ${pocF(te[ib])}`], ['Izbor na celom periodu', `${P[ic]} dana, test ${pocF(te[ic])}`]]);
     root.querySelector('[data-f]').textContent = `Najbolji prozor na treningu je ${P[it]} dana, a najbolji na testu ${P[ib]} dana. Linije treninga i testa nemaju isti oblik, pa najbolji parametar na jednom periodu nije svojstvo pravila nego tog perioda.${s.ceo ? ` Izbor na celom periodu daje ${P[ic]} dana i na testu ${pocF(te[ic])}, ali takav izbor ne bi mogao da se napravi u januaru 2022, jer gleda i dane posle te tačke.` : ''}`;
-    root.querySelector('[data-t]').innerHTML = `<table><caption>Šarpov koeficijent po dužini prozora</caption><thead><tr><th scope="col">Prozor</th><th scope="col">Trening</th><th scope="col">Test</th><th scope="col">Ceo period</th></tr></thead><tbody>${P.map((p, i) => `<tr><th scope="row">${p}</th><td>${pocF(tr[i])}</td><td>${pocF(te[i])}</td><td>${pocF(ce[i])}</td></tr>`).join('')}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-t]'), `<table><caption>Šarpov koeficijent po dužini prozora</caption><thead><tr><th scope="col">Prozor</th><th scope="col">Trening</th><th scope="col">Test</th><th scope="col">Ceo period</th></tr></thead><tbody>${P.map((p, i) => `<tr><th scope="row">${p}</th><td>${pocF(tr[i])}</td><td>${pocF(te[i])}</td><td>${pocF(ce[i])}</td></tr>`).join('')}</tbody></table>`);
   })
 };
 
@@ -774,8 +751,8 @@ stepWidgets.opSreca = {
     root.querySelector('[data-read]').innerHTML = pgReadout([
       ['Pravila u skupu', String(R.n)], ['Ponavljanja po vrednosti N', String(R.ponavljanja)],
       [`N = ${zadnji[0]}, trening`, pocF(zadnji[1])], [`N = ${zadnji[0]}, test`, pocF(zadnji[2])]]);
-    root.querySelector('[data-f]').textContent = `Pravila drže SPY ili gotovinu u nasumičnim blokovima od 20 dana i nemaju nikakvu vezu sa tržištem. Ipak, najbolje od ${zadnji[0]} pravila ima na treningu u proseku ${pocF(zadnji[1])}, a isto pravilo na testu ${pocF(zadnji[2])}, što je blizu proseka svih pravila. Trening raste sa brojem isprobanih pravila, a test ne.`;
-    root.querySelector('[data-t]').innerHTML = `<table><thead><tr><th scope="col">Broj pravila N</th><th scope="col">Trening</th><th scope="col">Test</th></tr></thead><tbody>${red.map(r => `<tr><th scope="row">${r[0]}</th><td>${pocF(r[1])}</td><td>${pocF(r[2])}</td></tr>`).join('')}</tbody></table>`;
+    root.querySelector('[data-f]').textContent = `Pravila nasumično ulaze u poziciju u SPY-u ili izlaze iz nje u blokovima od 20 dana i nemaju nikakvu vezu sa tržištem. Ipak, najbolje od ${zadnji[0]} pravila ima na treningu u proseku ${pocF(zadnji[1])}, a isto pravilo na testu ${pocF(zadnji[2])}, što je blizu proseka svih pravila. Trening raste sa brojem isprobanih pravila, a test ne.`;
+    tabelaNaKlik(root.querySelector('[data-t]'), `<table><thead><tr><th scope="col">Broj pravila N</th><th scope="col">Trening</th><th scope="col">Test</th></tr></thead><tbody>${red.map(r => `<tr><th scope="row">${r[0]}</th><td>${pocF(r[1])}</td><td>${pocF(r[2])}</td></tr>`).join('')}</tbody></table>`);
   })
 };
 
@@ -814,7 +791,7 @@ stepWidgets.opGeneracija = {
     const G = D.genetski.generacije[Number(s.g) - 1], kom = x => x.join(' / ');
     const roditelji = new Set(G.roditelji.map(x => x.join(',')));
     const poredak = [...G.populacija].sort((a, b) => b[1] - a[1]);
-    root.querySelector('[data-pop]').innerHTML = `<table><caption>Populacija od ${G.populacija.length} kombinacija, poređana po Šarpovom koeficijentu</caption><thead><tr><th scope="col">Rang</th><th scope="col">Kombinacija</th><th scope="col">Šarp na treningu</th><th scope="col">Selekcija</th></tr></thead><tbody>${poredak.map(([x, v], i) => `<tr><th scope="row">${i + 1}</th><td>${kom(x)}</td><td>${pocF(v, 3)}</td><td>${roditelji.has(x.join(',')) ? 'roditelj' : 'otpada'}</td></tr>`).join('')}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-pop]'), `<table><caption>Populacija od ${G.populacija.length} kombinacija, poređana po Šarpovom koeficijentu</caption><thead><tr><th scope="col">Rang</th><th scope="col">Kombinacija</th><th scope="col">Šarp na treningu</th><th scope="col">Selekcija</th></tr></thead><tbody>${poredak.map(([x, v], i) => `<tr><th scope="row">${i + 1}</th><td>${kom(x)}</td><td>${pocF(v, 3)}</td><td>${roditelji.has(x.join(',')) ? 'roditelj' : 'otpada'}</td></tr>`).join('')}</tbody></table>`);
     let mut = 0;
     const red = G.deca.map((d, i) => {
       const a = G.roditelji[d.a], b = G.roditelji[d.b];
@@ -826,7 +803,7 @@ stepWidgets.opGeneracija = {
       if (d.mutacija) mut++;
       return `<tr><th scope="row">${i + 1}</th><td>${kom(a)}</td><td>${kom(b)}</td>${[0, 1, 2].map(gen).join('')}<td>${pocF(d.ocena, 3)}</td><td>${d.zamena ? 'dete već postoji, zamenjeno neisprobanom kombinacijom' : d.mutacija ? 'mutacija' : ''}</td></tr>`;
     });
-    root.querySelector('[data-deca]').innerHTML = `<table><caption>Pet dece, svako od dva različita roditelja</caption><thead><tr><th scope="col">Dete</th><th scope="col">Prvi roditelj</th><th scope="col">Drugi roditelj</th><th scope="col">Brzi</th><th scope="col">Spori</th><th scope="col">Signalna</th><th scope="col">Šarp na treningu</th><th scope="col">Napomena</th></tr></thead><tbody>${red.join('')}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-deca]'), `<table><caption>Pet dece, svako od dva različita roditelja</caption><thead><tr><th scope="col">Dete</th><th scope="col">Prvi roditelj</th><th scope="col">Drugi roditelj</th><th scope="col">Brzi</th><th scope="col">Spori</th><th scope="col">Signalna</th><th scope="col">Šarp na treningu</th><th scope="col">Napomena</th></tr></thead><tbody>${red.join('')}</tbody></table>`);
     const najDete = Math.max(...G.deca.map(d => d.ocena)), najRod = Math.max(...G.populacija.map(p => p[1]));
     root.querySelector('[data-f]').textContent = `Selekcija zadržava pet najboljih kombinacija kao roditelje, a ostalih pet otpada. Svako dete uzima svaki parametar od jednog od dva roditelja, a ${mut === 0 ? 'u ovoj generaciji nijedno dete nije mutirano' : mut === 1 ? 'jedno dete je mutirano' : mut + ' dece je mutirano'}. Najbolje dete ima ${pocF(najDete, 3)}, a najbolji roditelj ${pocF(najRod, 3)}, pa deca ${najDete > najRod ? 'su ovog puta popravila' : 'nisu popravila'} najbolji rezultat. U sledećoj generaciji populaciju čine pet roditelja i pet dece.`;
   })
@@ -848,7 +825,7 @@ stepWidgets.opBajes = {
       panels: [{label: 'Šarpov koeficijent', lines: [{values: B.ocene, color: pgPalette.a, width: 1.4, name: 'Isprobana kombinacija'}, {values: naj, color: pgPalette.b, width: 2.4, name: 'Najbolje do sada'}],
         markers: [{i: faza.evaluacija, y: B.ocene[faza.evaluacija], color: pgPalette.gold, r: 6}]}]});
     const f = x => pocF(x, 3);
-    root.querySelector('[data-t]').innerHTML = `<table><caption>Pet kombinacija sa najvećim očekivanim poboljšanjem posle ${faza.evaluacija} evaluacija, najbolja do sada f* = ${f(faza.najbolji)}</caption><thead><tr><th scope="col">Kombinacija</th><th scope="col">μ, predviđeni Šarp</th><th scope="col">σ, neizvesnost</th><th scope="col">μ − f* − ξ</th><th scope="col">EI</th><th scope="col">Stvarni Šarp</th></tr></thead><tbody>${faza.kandidati.map((k, i) => `<tr><th scope="row">${k.x.join(' / ')}${i === 0 ? ' (izabrana)' : ''}</th><td>${f(k.mu)}</td><td>${f(k.sigma)}</td><td>${f(k.razlika)}</td><td>${pocF(k.ei, 4)}</td><td>${f(k.stvarno)}</td></tr>`).join('')}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-t]'), `<table><caption>Pet kombinacija sa najvećim očekivanim poboljšanjem posle ${faza.evaluacija} evaluacija, najbolja do sada f* = ${f(faza.najbolji)}</caption><thead><tr><th scope="col">Kombinacija</th><th scope="col">μ, predviđeni Šarp</th><th scope="col">σ, neizvesnost</th><th scope="col">μ − f* − ξ</th><th scope="col">EI</th><th scope="col">Stvarni Šarp</th></tr></thead><tbody>${faza.kandidati.map((k, i) => `<tr><th scope="row">${k.x.join(' / ')}${i === 0 ? ' (izabrana)' : ''}</th><td>${f(k.mu)}</td><td>${f(k.sigma)}</td><td>${f(k.razlika)}</td><td>${pocF(k.ei, 4)}</td><td>${f(k.stvarno)}</td></tr>`).join('')}</tbody></table>`);
     const k0 = faza.kandidati[0];
     root.querySelector('[data-f]').textContent = `Posle ${faza.evaluacija} evaluacija model u proseku pripisuje neisprobanim kombinacijama neizvesnost ${f(faza.prosekSigma)}, a najveći predviđeni Šarp je ${f(faza.najveciMu)}, ispod najboljeg poznatog ${f(faza.najbolji)}. Zato je poboljšanje malo verovatno, ali je EI najveći za kombinaciju ${k0.x.join(' / ')}, koja ima visok μ (${f(k0.mu)}) i neizvesnost ${f(k0.sigma)}. Izabrana je i izračunata, a njen stvarni Šarp ${f(k0.stvarno)} algoritam saznaje tek tada. Stvarni Šarp u tabeli je prikazan radi pouke, algoritam ga pre računanja ne zna.`;
   })
@@ -871,7 +848,7 @@ stepWidgets.opWf = {
       ['Šarp, walk-forward', f(M.wf[1])], ['Šarp, fiksni 20 i 2', f(M.fiksni[1])], ['Šarp, Kupi i drži', f(M.bh[1])],
       ['Najveći pad, walk-forward', pr(M.wf[2])], ['Različitih izbora u 5 godina', String(new Set(Object.values(W.izbori).map(v => v.join('/'))).size)]]);
     root.querySelector('[data-f]').textContent = 'Svake godine parametri se biraju na prethodne tri godine, pa se tom godinom trguje. Godine se spajaju u jednu putanju pozicije, a trošak se računa i na prelazima između godina. Izbor se menja iz godine u godinu, a ponovljena optimizacija ovde ne daje bolji rezultat od fiksnih parametara.';
-    root.querySelector('[data-t]').innerHTML = `<table><caption>Prinos po godinama</caption><thead><tr><th scope="col">Godina</th><th scope="col">Izbor, n i k</th><th scope="col">Walk-forward</th><th scope="col">Fiksni 20 i 2</th><th scope="col">Kupi i drži</th></tr></thead><tbody>${W.godine.map((g, i) => `<tr><th scope="row">${g}</th><td>${W.izbori[g].join(' i ')}</td><td>${pr(W.prinosGodina.wf[i])}</td><td>${pr(W.prinosGodina.fiksni[i])}</td><td>${pr(W.prinosGodina.bh[i])}</td></tr>`).join('')}</tbody></table>`;
+    tabelaNaKlik(root.querySelector('[data-t]'), `<table><caption>Prinos po godinama</caption><thead><tr><th scope="col">Godina</th><th scope="col">Izbor, n i k</th><th scope="col">Walk-forward</th><th scope="col">Fiksni 20 i 2</th><th scope="col">Kupi i drži</th></tr></thead><tbody>${W.godine.map((g, i) => `<tr><th scope="row">${g}</th><td>${W.izbori[g].join(' i ')}</td><td>${pr(W.prinosGodina.wf[i])}</td><td>${pr(W.prinosGodina.fiksni[i])}</td><td>${pr(W.prinosGodina.bh[i])}</td></tr>`).join('')}</tbody></table>`);
   })
 };
 
@@ -880,43 +857,40 @@ Object.assign(raspored, {
   'p12-tok': [
     ['Strategija kao skup pravila', 'p0'],
     ['Četiri strategije i njihove razlike', 'p1', 'o0', 'p2'],
-    ['Isti lanac za sve četiri', 'p3', '#p4 p5 p6 p7 p8 p9 p10'],
+    ['Isti tok izgradnje za sve četiri', 'p3', '#p4 p5 p6 p7 p8 p9 p10'],
     ['Strategija kao dinamički sistem odlučivanja', 'p11 p12', 'f0 f1 f2'],
-    ['Mali primer, od cene do prinosa', 'p13', 'o1', 'p14', 'o2', 'p15'],
-    ['Podaci i pretpostavke provere', 'p16 p17 p18']
+    ['Python, stanje, pozicija i prinos', 'o1'],
+    ['Greška gledanja unapred', 'p13'],
+    ['Podaci i pretpostavke provere', 'p14 p15 p16']
   ],
   'p12-s2': [
     ['Ideja i teorijska osnova', 'p0 p1'],
     ['Parametri', 'o0'],
     ['Kako se gradi', '#p2 p3 p4 p5 p6'],
     ['Formule', 'f0 f1 f2 f3 f4'],
-    ['Mali primer', 'p7', 'o1'],
-    ['Python', 'o2']
+    ['Python', 'o1']
   ],
   'p12-s3': [
     ['Ideja i teorijska osnova', 'p0 p1 p2'],
     ['Parametri', 'o0'],
     ['Kako se gradi', '#p3 p4 p5 p6 p7'],
     ['Formule', 'f0 f1 f2 f3 f4'],
-    ['Mali primer', 'p8', 'o1'],
-    ['Python', 'o2']
+    ['Python', 'o1']
   ],
   'p12-s4': [
     ['Ideja i teorijska osnova', 'p0 p1 p2'],
     ['Parametri', 'o0'],
     ['Kako se gradi', '#p3 p4 p5 p6 p7'],
     ['Formule', 'f0 f1 f2 f3'],
-    ['Mali primer', 'p8', 'o1'],
-    ['Python', 'o2']
+    ['Python', 'o1']
   ],
   'p12-kombinacija': [
     ['Ideja, sistem sa više kriterijuma', 'p0 p1'],
     ['Parametri', 'o0'],
     ['Kako se gradi', '#p2 p3 p4 p5 p6'],
     ['Formule', 'f0 f1 f2'],
-    ['Mali primer', 'p7', 'o1'],
-    ['Python', 'o2'],
-    ['Uloga svakog filtera', 'p8', 'o3', 'p9']
+    ['Python', 'o1'],
+    ['Uloga svakog filtera', 'p7', 'o2', 'p8']
   ],
   'p12-pregled': [
     ['Kako se porede', 'p0'],
