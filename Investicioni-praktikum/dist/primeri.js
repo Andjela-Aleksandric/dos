@@ -220,7 +220,7 @@ const primeri = {
       ['Stope rasta', 'Prihodi su porasli 10%, a potraživanja (25 − 15) / 15 ≈ 67%.',
         stubici('Šta je brže raslo', [['Prihodi', 10, '+10%'], ['Potraživanja', 67, '+67%', 'crvena']])],
       ['Zašto je to upozorenje', 'Kada potraživanja rastu mnogo brže od prodaje, moguće je da kupci sporije plaćaju ili da su prihodi priznati prerano.'],
-      ['Kako se proverava', 'Pregledate naplatu po starosti potraživanja i izračunate DSO, prosečan broj dana do naplate, za koji su potrebni početno i završno stanje potraživanja i isti vremenski period za prihode.']
+      ['Kako se proverava', 'Pregledajte naplatu po starosti potraživanja i izračunajte DSO, prosečan broj dana do naplate, za koji su potrebni početno i završno stanje potraživanja i isti vremenski period za prihode.']
     ],
     zakljucak: 'Nesklad sam po sebi ne dokazuje problem, ali opravdava detaljnu proveru.'
   },
@@ -355,7 +355,7 @@ const primeri = {
     uvod: 'Od ideje do odluke ide se u šest koraka, a uz svaki stoji primer strategije koja koristi MACD i signalnu liniju.',
     koraci: [
       ['Pretpostavka', 'Recite jednom rečenicom zašto bi pravilo moglo da zaradi. Ovde pretpostavljamo da će se kretanje cene koje jača još neko vreme nastaviti.'],
-      ['Pravilo', 'Zapišite ga tako da nema mesta tumačenju. SPY držimo dok je MACD iznad signalne linije, a inače je novac u gotovini. Signal znamo na zatvaranju, a pozicija zarađuje prinos do narednog zatvaranja.'],
+      ['Pravilo', 'Zapišite ga tako da nema mesta tumačenju. SPY držimo dok je MACD iznad signalne linije, a inače smo van tržišta. Signal znamo na zatvaranju, a pozicija zarađuje prinos do narednog zatvaranja.'],
       ['Podaci i trošak', 'Pre prvog računa odvojite periode i odredite trošak. Strategiju razvijamo na podacima od 2016. do 2021, proveravamo je na periodu od 2022. do novembra 2024, a svaka promena pozicije košta 0.1%.'],
       ['Početni test', 'Pokrenite pravilo sa uobičajenim vrednostima. Sa 12 i 26 Šarpov koeficijent je 0.87 u periodu za razvoj i 0.37 na testu, dok Kupi i drži na testu ima 0.63.'],
       ['Optimizacija', 'Druge vrednosti isprobajte samo na periodu za razvoj. Od 20 kombinacija najbolja je 8 i 40, sa Šarpovim koeficijentom 0.99.'],
@@ -369,7 +369,7 @@ const primeri = {
     koraci: [
       ['Godišnji prinos', 'Najveći prinos ima Kupi i drži, a najbliže su mu RSI i Bolindžerove trake.',
         stubici('Godišnji prinos na testu', [['RSI', 8, '8.0%'], ['MACD', 3.7, '3.7%'], ['Bolindžer', 7.5, '7.5%'], ['Kombinacija', 4.4, '4.4%'], ['Kupi i drži', 10.1, '10.1%', 'siva']])],
-      ['Najveći pad', 'Sve četiri strategije imaju manji pad, delom zato što dobar deo vremena provode u gotovini.',
+      ['Najveći pad', 'Sve četiri strategije imaju manji pad, delom zato što dobar deo vremena provode van tržišta.',
         stubici('Najveći pad na testu', [['RSI', -20.6, '−20.6%', 'plava'], ['MACD', -15.2, '−15.2%', 'plava'], ['Bolindžer', -9.2, '−9.2%', 'plava'], ['Kombinacija', -13.8, '−13.8%', 'plava'], ['Kupi i drži', -24.5, '−24.5%', 'siva']])]
     ],
     zakljucak: 'Manji pad nije sam po sebi prednost ako se plaća velikim delom prinosa, pa se oba broja tumače zajedno.'

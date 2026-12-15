@@ -99,7 +99,7 @@
         + (r.idleZ.length ? ` Izlaz na ${dayList(r.idleZ)} takođe ne menja ništa, jer pozicija tada nije otvorena.` : '')
         + (r.both.length ? ` Na ${dayList(r.both)} važe oba uslova, a where() zadržava vrednost iz niza ulaz, pa prednost ima ulaz.` : ''));
       if (p.shift === 'sa') {
-        out.push(`Sa shift(1) pozicija zarađuje prinos tek od dana posle signala, pa strategija donosi ${pc(r.a.total, 2)} uz ${r.a.ch} promena pozicije i trošak od 0.1% po promeni.`);
+        out.push(`Sa shift(1) pozicija zarađuje prinos tek od dana posle signala, pa strategija donosi ${pc(r.a.total, 2)} uz ${r.a.ch} ${(r.a.ch % 10 === 1 && r.a.ch % 100 !== 11) ? 'promenu' : (r.a.ch % 10 >= 2 && r.a.ch % 10 <= 4 && (r.a.ch % 100 < 12 || r.a.ch % 100 > 14)) ? 'promene' : 'promena'} pozicije i trošak od 0.1% po promeni.`);
       } else {
         out.push(`Bez shift(1) pozicija već na dan signala dobija prinos tog dana, iako je upravo zatvaranje tog dana proizvelo signal. Rezultat se zato menja sa ${pc(r.a.total, 2)} na ${pc(r.b.total, 2)}, a razlika od ${ppt(r.b.total - r.a.total)} nije ostvariva, već je posledica korišćenja podatka iz budućnosti (look-ahead bias).`);
       }
@@ -271,12 +271,12 @@
       ],
       resultLabel: 'Rezultat u notebook-u na SPY, ceo period, trošak 0.1%',
       result: `                     godišnji prinos  volatilnost  Sharpe  najveći pad  uloženo  promene godišnje
-kupi i drži                    0.149        0.179   0.866       -0.337    1 000             0.000
-MACD > signal                  0.068        0.104   0.686       -0.162    0.528            21 375
-MACD > 0                       0.091        0.110   0.840       -0.182    0.730             7 312
-RSI 30/50                      0.013        0.110   0.175       -0.287    0.065             2 475
-Bolindžer                      0.040        0.128   0.371       -0.293    0.171             8 325
-RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110            16 200`
+kupi i drži                    0.149        0.179   0.866       -0.337    1.000             0.000
+MACD > signal                  0.068        0.104   0.686       -0.162    0.528            21.375
+MACD > 0                       0.091        0.110   0.840       -0.182    0.730             7.312
+RSI 30/50                      0.013        0.110   0.175       -0.287    0.065             2.475
+Bolindžer                      0.040        0.128   0.371       -0.293    0.171             8.325
+RSI(2) + prosek 200            0.023        0.062   0.402       -0.139    0.110            16.200`
     }
   };
 

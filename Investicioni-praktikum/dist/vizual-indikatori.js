@@ -54,7 +54,7 @@
       explain(p, r) {
         if (!r.valid) return [`Brzi EMA (${p.fast}) nije kraći od sporog (${p.slow}), pa MACD gubi smisao. Kada je brzi prosek sporiji, znak MACD-a se obrće i pravilo kupuje posle pada umesto posle rasta. Zato i funkcija u notebook-u za takvu kombinaciju vraća None.`];
         const out = [`U ovih ${r.W} dana MACD menja znak ${r.zero} ${put(r.zero)}, a sa signalnom linijom se seče ${r.cross} ${put(r.cross)}. Signal je EMA same MACD linije, pa kasni za njom i svaki presek dolazi tek pošto se MACD već okrenuo.`];
-        out.push(`Sa signalnim prosekom od ${p.sig} dana histogram je pozitivan ${r.pos} od ${r.W} dana. Kraći signalni prosek brže prati MACD i daje više preseka, a svaki presek je u pravilu MACD > signal jedna promena pozicije i jedan trošak.`);
+        out.push(`Sa signalnim prosekom od ${p.sig} dana histogram je pozitivan ${r.pos} od ${r.W} dana. Kraći signalni prosek brže prati MACD i daje više preseka, a uz pravilo MACD > signal svaki presek znači jednu promenu pozicije i jedan trošak.`);
         if (p.win === 'bocno') out.push('U bočnom kretanju razmak između dva EMA je mali, pa MACD osciluje oko nule i preseci su najčešći, a najmanje informativni.');
         return out;
       },
