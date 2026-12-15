@@ -370,14 +370,20 @@ def kombinacija(ulaz_rsi=45, izlaz_rsi=65, granica=0.25, trend=True, mir=True):
   },
   'op-provera': {
     theory: [
-      "Parametri su izabrani tako da odgovaraju trening periodu, pa je rezultat u tom periodu po pravilu bolji od onoga što se može očekivati kasnije. Nezavisnu ocenu daje test period, koji se gleda jednom i posle kog se pravilo ne menja. Pronalaženje najboljeg rešenja na treningu i njegova generalizacija na buduće podatke su dve različite stvari. Bolji rezultat optimizacije ne mora biti dokaz bolje strategije, jer često znači samo bolju prilagođenost prošlosti.",
-      "**Prekomerno prilagođavanje** znači da izabrani parametar prati slučajnosti trening perioda, a ne pravilnost koja će se ponoviti. Najjednostavnije se vidi na izboru dužine prozora Bolindžerovih traka sa k = 2. Na treningu je najbolji prozor 35 dana (Šarp 0.32), a na testu isti prozor daje 0.51. Najbolji prozor na testu je 30 dana (0.90). Linije treninga i testa nemaju isti oblik, pa najbolji parametar na jednom periodu nije svojstvo pravila nego tog perioda. Izbor na celom periodu daje prozor 30 i na testu 0.90, ali takav izbor ne bi mogao da se napravi u januaru 2022, jer je gledao i dane posle te tačke.",
-      "Koliko sreće donosi sam izbor najboljeg, vidi se na pravilima bez ikakve veze sa tržištem. Napravljeno je 1000 pravila koja svakih 20 dana nasumično ulaze u poziciju u SPY-u ili izlaze iz nje. Kada se od N takvih pravila uzme ono sa najboljim Šarpovim koeficijentom na treningu, trening raste sa N, a test ne raste. Za N = 1 u proseku je 0.64 na treningu i 0.38 na testu, a za N = 500 je 1.64 na treningu i 0.46 na testu. Prosek svih 1000 pravila je 0.66 na treningu i 0.40 na testu. Svaki broj je prosek 100 ponavljanja.",
-      "Zato se izbor proverava na četiri načina. Prve tri koriste test period koji je u ovoj lekciji već otvoren, pa su **retrospektivna dijagnostika**, a ne nezavisna validacija. Da li izabrana kombinacija na testu daje više od početne? Od kolikog je dela isprobanih kombinacija bolja na testu? Da li se poredak kombinacija iz trening perioda ponavlja na testu? Četvrta provera koristi samo trening period i pita da li su i susedne kombinacije bile dobre.",
-      "Treće pitanje meri **Spirmanov koeficijent korelacije rangova**. Vrednost blizu 1 znači da je poredak ostao isti, blizu 0 da poredak sa treninga ne govori mnogo o testu, a negativna vrednost da se poredak delom obrnuo. Mreže imaju 20 do 28 kombinacija, a susedna polja nisu nezavisna, pa se koeficijent čita kao opis ovog uzorka. Ovde mu ne određujemo prag, niti ga koristimo kao test značajnosti.",
-      "**Walk-forward provera** ponavlja ceo postupak kroz vreme. Za svaku godinu parametri se biraju na prethodne tri godine, a zatim se tom godinom trguje izabranim parametrima. Spojene godine čine jednu putanju pozicije, a trošak se računa i na prelazima između godina, kada se parametri menjaju. Za Bolindžerove trake i 28 kombinacija od 2020. do novembra 2024. izbori su 30 i 2.5, 50 i 1, 50 i 1, 15 i 2, 15 i 2. Walk-forward daje Šarpov koeficijent 0.02, fiksni početni parametri 20 i 2 daju 0.32, a Kupi i drži 0.78.",
-      "Za Bolindžerove trake izabrane vrednosti 50 i 1 daju na testu 0.13, a početne 20 i 2 daju 0.71. Izabrana kombinacija bolja je od 29% kombinacija na testu, a Spirmanov koeficijent je 0.44, pa se poredak delimično ponavlja. Susedna polja na treningu imaju prosek 0.32, blizu izabranih 0.36, pa izbor nije usamljen vrh. Svaka provera odgovara na svoje pitanje, pa se ne sabiraju u jednu ocenu i ne broji se koliko ih je prošlo. Najvažnije je da izabrani parametri na testu zaostaju za početnim. To je retrospektivno zapažanje, jer je test već korišćen. Takav rezultat se navodi zajedno sa brojem isprobanih kombinacija.",
-      "U ovoj lekciji test je otvoren za sve četiri strategije da bi se prikazale provere, pa više ne može da posluži kao nezavisna validacija. U pravom istraživanju parametri se posle otvaranja testa ne bi više birali. Walk-forward je bliži nezavisnoj proveri, jer se u svakoj godini parametri biraju samo na prethodnim podacima, iako je mreža parametara unapred zadata."
+      "Parametri su izabrani tako da daju najbolji rezultat na trening periodu, pa je taj rezultat po pravilu bolji od onoga što se može očekivati na novim podacima. Deo uspeha na treningu potiče od stvarne pravilnosti tržišta, a deo od slučajnosti tog perioda, koja se neće ponoviti. Zato se izabrani parametri ocenjuju na **test periodu**, delu podataka koji nije korišćen pri izboru. Sposobnost strategije da zadrži rezultat na novim podacima naziva se **generalizacija**. Koliko je rezultat oslabio, meri **pad rezultata** D, odnosno relativno smanjenje Šarpovog koeficijenta sa treninga na test.",
+      "Podela na trening i test prati četiri pravila. **Prvo**, vremenska serija deli se po vremenu, a ne nasumično, pa test uvek dolazi posle treninga, jer se strategija primenjuje na budućnost. **Drugo**, test obično obuhvata 20% do 35% podataka i dobro je da sadrži drugačije tržišne uslove od treninga. **Treće**, sve odluke donose se na treningu, i izbor parametara i izbor same strategije. **Četvrto**, test se gleda jednom, na kraju. Ako se posle pogleda na test promene parametri, test je postao deo treninga i njegov rezultat više nije nezavisna ocena.",
+      "**Prekomerno prilagođavanje** (eng. overfitting) znači da izabrani parametri prate slučajnosti trening perioda, a ne pravilnost koja će se ponoviti. Na SPY se to vidi već pri izboru jednog parametra, dužine prozora Bolindžerovih traka uz k = 2. Na treningu je najbolji prozor od 35 dana, sa Šarpovim koeficijentom 0.32, a na testu isti prozor daje 0.51. Najbolji prozor na testu je 30 dana, sa 0.90. Krive treninga i testa nemaju isti oblik, pa najbolji parametar na jednom periodu nije svojstvo pravila, nego tog perioda. Izbor na celom periodu takođe daje prozor od 30 dana i 0.90 na testu, ali takav izbor nije bio moguć u januaru 2022, jer koristi i podatke posle tog trenutka. To je **curenje podataka** iz testa u trening.",
+      "Koliko sam izbor najboljeg doprinosi rezultatu, vidi se na pravilima koja nemaju nikakvu vezu sa tržištem. Napravljeno je 1000 pravila koja svakih 20 dana nasumično ulaze u SPY ili izlaze iz njega. Kada se od N takvih pravila izabere ono sa najvećim Šarpovim koeficijentom na treningu, rezultat na treningu raste sa N, a rezultat na testu ostaje blizu proseka. Za N = 1 izabrano pravilo u proseku ima 0.64 na treningu i 0.38 na testu, a za N = 500 ima 1.64 na treningu i 0.46 na testu, dok je prosek svih 1000 pravila 0.66 na treningu i 0.40 na testu. Svaki broj je prosek 100 ponavljanja. Što se više kombinacija isproba, to je najbolji rezultat na treningu više precenjen.",
+      "Izbor parametara proverava se sa četiri pitanja. Prve tri provere koriste test period, a četvrta samo trening. U ovoj lekciji test je već otvoren za sve četiri strategije, pa su prve tri provere **retrospektivna dijagnostika**, a ne nezavisna ocena.",
+      "**Provera 1, pad na testu.** Da li izabrana kombinacija i na testu daje veći Šarpov koeficijent od početnih parametara? Ako ne daje, optimizacija na novim podacima nije donela ništa.",
+      "**Provera 2, mesto na testu.** Od kolikog dela isprobanih kombinacija je izabrana kombinacija bolja na testu? Ako je bolja od većine, izbor ima smisla, a ako je oko sredine, nije bolji od nasumičnog izbora.",
+      "**Provera 3, poredak.** Da li se redosled kombinacija sa treninga ponavlja na testu? Ako su dobre kombinacije na treningu ostale relativno dobre i na testu, trening nosi informaciju o budućnosti.",
+      "**Provera 4, stabilna oblast.** Da li su na treningu i susedne kombinacije bile dobre, ili je izabrana kombinacija usamljen vrh? Kombinacija u sredini dobre oblasti pouzdanija je od usamljenog vrha.",
+      "Treća provera koristi **Spirmanov koeficijent korelacije rangova**, koji meri koliko se poklapaju poreci kombinacija na treningu i na testu. Vrednost blizu 1 znači da je poredak ostao isti, vrednost blizu 0 da poredak sa treninga ne govori mnogo o testu, a negativna vrednost da se poredak delom obrnuo. Mreže imaju 20 do 28 kombinacija, a susedna polja nisu nezavisna, pa se koeficijent čita samo kao opis ovog uzorka, bez praga i bez testa značajnosti.",
+      "Kod Bolindžerovih traka izabrane vrednosti 50 i 1 daju na testu Šarpov koeficijent 0.13, a početne 20 i 2 daju 0.71. Izabrana kombinacija bolja je na testu od samo 29% kombinacija. Spirmanov koeficijent je 0.44, pa se poredak delimično ponavlja, a susedna polja na treningu imaju prosek 0.32, blizu izabranih 0.36, pa izbor nije usamljen vrh. Ipak, najvažnije je da izabrani parametri na testu zaostaju za početnim.",
+      "**Walk-forward provera** ponavlja podelu na trening i test kroz vreme. Parametri se za svaku godinu biraju na prethodne tri godine, a zatim se tom godinom trguje izabranim parametrima. Prozor se potom pomera za godinu dana i postupak se ponavlja. Trgovane godine spajaju se u jednu putanju, pa je svaki dan trgovan parametrima izabranim bez znanja o tom danu. Trošak se računa i na prelazima između godina, kada se parametri menjaju. Rezultat se poredi sa fiksnim početnim parametrima na istim godinama.",
+      "Za Bolindžerove trake sa 28 kombinacija, od 2020. do novembra 2024, izabrani su redom parametri 30 i 2.5, 50 i 1, 50 i 1, 15 i 2 i 15 i 2. Walk-forward daje Šarpov koeficijent 0.02, fiksni početni parametri 20 i 2 daju 0.32, a Kupi i drži 0.78. Izabrani parametri menjaju se iz godine u godinu, što pokazuje da najbolji parametar ovde nije stabilna osobina tržišta.",
+      "Provere se ne sabiraju u jednu ocenu, jer svaka odgovara na drugo pitanje. Najvažnija je prva, jer pokazuje da li je optimizacija na novim podacima donela išta u odnosu na početne parametre. Ako optimizovani parametri na testu ne nadmašuju početne, a ni walk-forward nije bolji od fiksnih parametara, zadržavaju se početni parametri, a uz rezultat se navodi i broj isprobanih kombinacija. U ovoj lekciji test je otvoren da bi se provere prikazale, pa više ne može da posluži kao nezavisna ocena. U pravom istraživanju parametri se posle otvaranja testa više ne biraju. Walk-forward je bliži nezavisnoj proveri, jer se u svakoj godini parametri biraju samo na prethodnim podacima, iako je mreža parametara zadata unapred."
     ],
     formulas: [
       ['Pad rezultata', 'D = 1 − S_test / S_trening', 'S je Šarpov koeficijent'],
@@ -388,10 +394,10 @@ def kombinacija(ulaz_rsi=45, izlaz_rsi=65, granica=0.25, trend=True, mir=True):
       rows: [
         ['Izabrano u trening periodu', '40 i 75', '8 i 40', '50 i 1', '45 i 65'],
         ['Šarpov koeficijent, trening pa test', '0.87 pa 0.52', '0.99 pa 0.27', '0.36 pa 0.13', '1.09 pa 0.50'],
-        ['1. Bolje od početnih na testu', 'ne (0.60)', 'ne (0.37)', 'ne (0.71)', 'isto kao početni'],
-        ['2. Od kolikog dela kombinacija je bolje na testu', '36%', '50%', '29%', '50%'],
-        ['3. Spirmanov koeficijent', '−0.03', '0.09', '0.44', '0.14'],
-        ['4. Prosek suseda u trening periodu', '0.69', '0.84', '0.32', '0.81'],
+        ['1. Pad na testu, bolje od početnih', 'ne (0.60)', 'ne (0.37)', 'ne (0.71)', 'isto kao početni'],
+        ['2. Mesto na testu, bolja od datog udela kombinacija', '36%', '50%', '29%', '50%'],
+        ['3. Poredak, Spirmanov koeficijent', '−0.03', '0.09', '0.44', '0.14'],
+        ['4. Stabilna oblast, prosek suseda na treningu', '0.69', '0.84', '0.32', '0.81'],
         ['Walk-forward, Šarp od 2020. (Kupi i drži 0.78)', '0.51', '0.26', '0.02', '0.65'],
         ['Fiksni početni parametri, isti period', '0.38', '0.60', '0.32', '1.25']
       ]
@@ -937,11 +943,14 @@ Object.assign(raspored, {
     ['Poređenje pod istim budžetom', 'p11']
   ],
   'op-provera': [
-    ['Trening i generalizacija', 'p0', 'f0'],
-    ['Prekomerno prilagođavanje', 'p1'],
-    ['Koliko sreće donosi izbor', 'p2'],
-    ['Četiri provere', 'p3 p4', 'f1', 'o0'],
-    ['Walk-forward provera', 'p5'],
-    ['Odluka i ograničenja', 'p6 p7']
+    ['Zašto je potrebna provera na testu', 'p0', 'f0'],
+    ['Pravila podele na trening i test', 'p1'],
+    ['Prekomerno prilagođavanje', 'p2'],
+    ['Koliko sreće donosi izbor najboljeg', 'p3'],
+    ['Četiri provere izbora', 'p4 p5 p6 p7 p8'],
+    ['Spirmanov koeficijent', 'p9', 'f1'],
+    ['Rezultati provera', 'o0', 'p10'],
+    ['Walk-forward provera', 'p11 p12'],
+    ['Zaključak i ograničenja', 'p13']
   ]
 });
