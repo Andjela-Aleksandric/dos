@@ -304,7 +304,7 @@ def kombinacija(ulaz_rsi=45, izlaz_rsi=65, granica=0.25, trend=True, mir=True):
       ['Izlaz', 'RSI > 65  ∨  σ > 25%']
     ],
     rezultati: {
-      tekst: "Uloga svakog filtera vidi se kada se dodaju jedan po jedan. Prve tri kolone su na periodu za razvoj, a poslednja pokazuje isto pravilo na testu.",
+      tekst: "Uloga svakog filtera vidi se kada se dodaju jedan po jedan. Prve četiri kolone odnose se na period za razvoj, a poslednja pokazuje isto pravilo na testu.",
       table: {
         headers: ['Varijanta', 'Godišnji prinos', 'Volatilnost', 'Šarpov koeficijent', 'Najveći pad', 'Šarp na testu'],
         rows: [
@@ -318,7 +318,7 @@ def kombinacija(ulaz_rsi=45, izlaz_rsi=65, granica=0.25, trend=True, mir=True):
     },
     experiment: ["Pomerajte izabrani dan i pročitajte ispod grafikona koji uslov nije ispunjen."],
     practice: [
-      "Od 2016. do novembra 2024. bilo je 27 ulaza i 27 zatvorenih trgovina, od kojih 24 dobitna. Pozicija otvorena 10. decembra 2015. prenosi se u 2016, ali nije uračunata, sa prosečnim prinosom od 3.0%. Najveći pad na treningu je 18.15%, a strategija je u tržištu 36% dana. Šarpov koeficijent je 1.09 na treningu i 0.50 na testu. Zbog tri uslova ulazi su retki, na testu ih je samo 5."
+      "Od 2016. do novembra 2024. bilo je 27 ulaza i 27 zatvorenih trgovina, od kojih 24 dobitna, sa prosečnim prinosom od 3.0%. Pozicija otvorena 10. decembra 2015. prenosi se u 2016, ali nije uračunata. Najveći pad na treningu je 18.15%, a strategija je u tržištu 36% dana. Šarpov koeficijent je 1.09 na treningu i 0.50 na testu. Zbog tri uslova ulazi su retki, na testu ih je samo 5."
     ]
   },
   'p12-pregled': {
@@ -461,6 +461,13 @@ const pocSh = (a, k = 1) => [...new Array(k).fill(NaN), ...a.slice(0, a.length -
 const pocMax = (a, n) => a.map((_, i) => i + 1 < n ? NaN : Math.max(...a.slice(i - n + 1, i + 1)));
 const pocMin = (a, n) => a.map((_, i) => i + 1 < n ? NaN : Math.min(...a.slice(i - n + 1, i + 1)));
 const pocF = (v, d = 2) => Number.isFinite(v) ? v.toFixed(d) : '–';
+const uslovi = (ulaz, izlaz, veliko = false) => {
+  const t = ulaz && izlaz ? 'ispunjeni su i uslov ulaza i uslov izlaza'
+    : ulaz ? 'ispunjen je uslov ulaza, a uslov izlaza nije'
+    : izlaz ? 'ispunjen je uslov izlaza, a uslov ulaza nije'
+    : 'nije ispunjen ni uslov ulaza ni uslov izlaza';
+  return veliko ? t[0].toUpperCase() + t.slice(1) : t;
+};
 
 const pocDef = {
   s2: {
@@ -478,7 +485,7 @@ const pocDef = {
     },
     tekst(c, s, t, ind, sig) {
       if (!Number.isFinite(ind.r[t])) return `Dan ${t + 1}. RSI još nema dovoljno dana, pa se ne ulazi u poziciju.`;
-      return `Dan ${t + 1}. RSI ${pocF(ind.r[t], 1)}, pa ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
+      return `Dan ${t + 1}. RSI ${pocF(ind.r[t], 1)}, pa ${uslovi(ind.ulaz[t], ind.izlaz[t])}. Signal je ${sig[t]}.`;
     }
   },
   s3: {
@@ -511,7 +518,7 @@ const pocDef = {
     },
     tekst(c, s, t, ind, sig) {
       if (!Number.isFinite(ind.donja[t])) return `Dan ${t + 1}. Trake još nemaju dovoljno dana, pa se ne ulazi u poziciju.`;
-      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, donja traka ${pocF(ind.donja[t])}, srednja linija ${pocF(ind.sred[t])}. Ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
+      return `Dan ${t + 1}. Zatvaranje ${pocF(c[t])}, donja traka ${pocF(ind.donja[t])}, srednja linija ${pocF(ind.sred[t])}. ${uslovi(ind.ulaz[t], ind.izlaz[t], true)}. Signal je ${sig[t]}.`;
     }
   },
   s5: {
@@ -531,7 +538,7 @@ const pocDef = {
     },
     tekst(c, s, t, ind, sig) {
       if (!Number.isFinite(ind.s200[t])) return `Dan ${t + 1}. Prosek od 200 dana još nema dovoljno podataka, pa se ne ulazi u poziciju.`;
-      return `Dan ${t + 1}. Cena ${c[t] > ind.s200[t] ? 'je iznad' : 'nije iznad'} proseka od 200 dana, RSI je ${pocF(ind.r[t], 1)}, a volatilnost ${pocF(ind.vol[t] * 100, 1)}%. Ulaz ${ind.ulaz[t] ? 'je' : 'nije'} ispunjen, a izlaz ${ind.izlaz[t] ? 'je' : 'nije'}. Signal je ${sig[t]}.`;
+      return `Dan ${t + 1}. Cena ${c[t] > ind.s200[t] ? 'je iznad' : 'nije iznad'} proseka od 200 dana, RSI je ${pocF(ind.r[t], 1)}, a volatilnost ${pocF(ind.vol[t] * 100, 1)}%. ${uslovi(ind.ulaz[t], ind.izlaz[t], true)}. Signal je ${sig[t]}.`;
     }
   }
 };
@@ -723,8 +730,8 @@ stepWidgets.pregledKapital = {
         ...ids.map(([id, ime, boja]) => ({values: D[id].kapital, color: boja, width: 1.8, name: ime})),
         {values: D.s2.bh, color: '#8a99a6', width: 2.2, name: 'Kupi i drži'}]}]
     });
-    const kraj = ids.map(([id, ime]) => `${ime} ${D[id].kapital[n - 1].toFixed(2)}`).join(', ');
-    root.querySelector('[data-f]').textContent = `Na kraju perioda kapital je ${kraj}, a Kupi i drži ${D.s2.bh[n - 1].toFixed(2)}. Veći konačni kapital ne znači bolje pravilo ako se plaća većim padom, pa se kapital čita zajedno sa tabelom iznad.`;
+    const kraj = ids.map(([id, ime]) => `${D[id].kapital[n - 1].toFixed(2)} za strategiju ${ime}`).join(', ');
+    root.querySelector('[data-f]').textContent = `Na kraju perioda kapital iznosi ${kraj}, a za Kupi i drži ${D.s2.bh[n - 1].toFixed(2)}. Veći konačni kapital ne znači bolje pravilo ako se plaća većim padom, pa se kapital čita zajedno sa tabelom iznad.`;
   })
 };
 
@@ -825,7 +832,7 @@ stepWidgets.opGeneracija = {
     });
     tabelaNaKlik(root.querySelector('[data-deca]'), `<table><caption>Pet dece, svako od dva različita roditelja</caption><thead><tr><th scope="col">Dete</th><th scope="col">Prvi roditelj</th><th scope="col">Drugi roditelj</th><th scope="col">Brzi</th><th scope="col">Spori</th><th scope="col">Signalna</th><th scope="col">Šarp na treningu</th><th scope="col">Napomena</th></tr></thead><tbody>${red.join('')}</tbody></table>`);
     const najDete = Math.max(...G.deca.map(d => d.ocena)), najRod = Math.max(...G.populacija.map(p => p[1]));
-    root.querySelector('[data-f]').textContent = `Selekcija zadržava pet najboljih kombinacija kao roditelje, a ostalih pet otpada. Svako dete uzima svaki parametar od jednog od dva roditelja, a ${mut === 0 ? 'u ovoj generaciji nijedno dete nije mutirano' : mut === 1 ? 'jedno dete je mutirano' : mut + ' dece je mutirano'}. Najbolje dete ima ${pocF(najDete, 3)}, a najbolji roditelj ${pocF(najRod, 3)}, pa deca ${najDete > najRod ? 'su ovog puta popravila' : 'nisu popravila'} najbolji rezultat. U sledećoj generaciji populaciju čine pet roditelja i pet dece.`;
+    root.querySelector('[data-f]').textContent = `Selekcija zadržava pet najboljih kombinacija kao roditelje, a ostalih pet otpada. Svako dete uzima svaki parametar od jednog od dva roditelja, a ${mut === 0 ? 'u ovoj generaciji nijedno dete nije mutirano' : mut === 1 ? 'jedno dete je mutirano' : (['', '', 'dvoje', 'troje', 'četvoro', 'petoro'][mut] || mut) + ' dece je mutirano'}. Najbolje dete ima ${pocF(najDete, 3)}, a najbolji roditelj ${pocF(najRod, 3)}, pa deca ${najDete > najRod ? 'su ovog puta popravila' : 'nisu popravila'} najbolji rezultat. U sledećoj generaciji populaciju čine pet roditelja i pet dece.`;
   })
 };
 

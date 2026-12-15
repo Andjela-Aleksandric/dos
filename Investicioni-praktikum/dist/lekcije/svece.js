@@ -184,7 +184,7 @@ Object.assign(koraci, {
       "Izaberite prvi scenario, ostavite rok od pet sesija i bez dodatnog razmaka otkrivajte sveće do potvrde ili poništenja. Zatim isto uradite sa drugim scenarijom, čiji su podaci do hammer sveće isti, i zapišite prvu sveću na kojoj se dve putanje razlikuju i šta ste u tom trenutku mogli da znate."
     ],
     practice: [
-      "Kod metoda **sveću po sveću** grafikon zaustavite na trenutku odluke, zapišete plan sa ulazom, stopom i ciljem i tek tada otkrijete nastavak. Isti princip važi za proveru automatskih strategija, koje se simuliraju bar po bar i u svakom trenutku vide samo završene sveće."
+      "Kod metoda **sveću po sveću** grafikon zaustavite na trenutku odluke, zapišite plan sa ulazom, stopom i ciljem i tek tada otkrijte nastavak. Isti princip važi za proveru automatskih strategija, koje se simuliraju bar po bar i u svakom trenutku vide samo završene sveće."
     ]
   },
   'p7-skener': {
@@ -434,7 +434,7 @@ stepWidgets.proboj = {
   render: key => pgShell(key, 'Pravilo proboja otpora', 'zona od 104 do 105', [
     ['select', 'pravilo', 'Šta se računa kao proboj', [['dodir', 'Maksimum iznad 105'], ['zatv', 'Zatvaranje iznad 105'], ['filter', 'Zatvaranje iznad 105 uz filter']], 'zatv'],
     ['range', 'f', 'Filter iznad zone', 0, 0.01, 0.001, 0.003, 'pct'],
-    ['check', 'obim', 'Traži relativni obim od najmanje 1.5', false]
+    ['check', 'obim', 'Uslov: relativni obim od najmanje 1.5', false]
   ], `<canvas class="ta-canvas" data-c aria-label="Sveće sa zonom otpora i signalima proboja"></canvas>
      ${pgLegend([['Zona otpora', 'rgba(224,162,58,.45)'], ['Proboj koji se održao', pgPalette.up], ['Lažni proboj', pgPalette.down], ['Relativni obim od najmanje 1.5', pgPalette.a]])}
      <div class="ta-readout" data-read></div><p class="ta-feedback" data-f></p>`),
