@@ -4,7 +4,7 @@ window.formuleTex = {
 "MACD = EMA₁₂(C) − EMA₂₆(C),  S = EMA₉(MACD)": "\\begin{gathered}\\text{MACD}=\\text{EMA}_{12}(C)-\\text{EMA}_{26}(C)\\\\ S=\\text{EMA}_9(\\text{MACD})\\end{gathered}",
 "signal_t = 1 ako je MACD > S, inače 0": "\\text{signal}_t=\\begin{cases}1,&\\text{MACD}>S\\\\0,&\\text{inače}\\end{cases}",
 "θ* = argmax S(θ)": "\\theta^*=\\arg\\max_{\\theta}S(\\theta)",
-"D = 1 − S_test / S_razvoj": "D=1-\\dfrac{S_{\\text{test}}}{S_{\\text{razvoj}}}",
+"D = 1 − S_test / S_trening": "D=1-\\dfrac{S_{\\text{test}}}{S_{\\text{trening}}}",
 "ρ = 1 − 6 Σ dᵢ² / (m (m² − 1))": "\\rho=1-\\dfrac{6\\sum d_i^2}{m\\,(m^2-1)}",
 "EMAₜ = α × Cₜ + (1 − α) × EMAₜ₋₁": "\\text{EMA}_t=\\alpha\\times C_t+(1-\\alpha)\\times\\text{EMA}_{t-1}",
 "MACD = EMA(12) − EMA(26)": "\\text{MACD}=\\text{EMA}(12)-\\text{EMA}(26)",

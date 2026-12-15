@@ -20,8 +20,8 @@ const technicalLabLesson = {
     s('Pretvorite ideju u pravilo i testirajte je', [
       'Strategija praćenja trenda zasniva se na stanju „MACD iznad signalne linije“ ili na preseku brzog i sporog proseka. Strategija povratka ka proseku, nasuprot tome, definiše odvojen uslov ulaza i uslov izlaza i između njih pamti otvorenu poziciju, tako da RSI može otvoriti poziciju posle pada ispod praga i zatvoriti je kada pređe 50, dok kod Bolindžerovih traka ulaz može biti zatvaranje ispod donje trake, a izlaz zatvaranje iznad SMA(20). Kombinacija RSI(2) i SMA(200) spaja kratkoročni pad sa dugoročnim filterom trenda, kao u sledećem odeljku.',
       'Signal se računa na osnovu zatvorene sveće t, a izvršenje se modelira na otvaranju sveće t+1. Strategija može samo da drži kupovnu poziciju ili da bude van tržišta, a procenat troška naplaćuje se pri svakoj promeni pozicije. U prozoru za procenu obe serije počinju od 100, a strategija „kupi i drži“ kupuje na prvom otvaranju. Otvorene pozicije na kraju vrednujemo po poslednjem zatvaranju, bez prinudne prodaje, najveći pad merimo na zatvaranjima, a udeo vremena u tržištu po sesijama u kojima je pozicija bila otvorena.',
-      'Ovde parametre biramo na ranijem periodu, a zatim zamrzavamo pravila. Razvojni i test prozor koriste različite delove iste serije, sa zajedničkom istorijom potrebnom za izračunavanje indikatora, a evaluacija u oba prozora počinje van tržišta, uz mogućnost naloga formiranog na prethodnom zatvaranju. Uporedite prinos, najveći pad i broj naloga, imajući na umu da manji broj naloga ili dana u tržištu može objasniti razliku. Ako parametre promenite nakon što ste videli rezultat testa, taj prozor je postao deo izbora, pa je za nezavisnu proveru potreban novi period.'
-    ], 'Na razvojnom periodu uporedite MACD i Bolindžerove trake, izaberite jedno pravilo, zamrznite njegove parametre i tek tada otkrijte test. Kada zatim povećate trošak, veći efekat trpi pravilo sa više naloga, jer se trošak naplaćuje pri svakoj promeni pozicije.', 'Ovi OHLCV scenariji namerno su konstruisani za potrebe učenja, pa njihovi prinosi i učestalost obrazaca ne predstavljaju procenu ponašanja stvarnih akcija. Za empirijsku proveru ista pravila primenite na više istorijskih instrumenata, uz dosledne korekcije OHLC podataka za korporativne događaje.', [
+      'Ovde parametre biramo na ranijem periodu, a zatim zamrzavamo pravila. Trening i test prozor koriste različite delove iste serije, sa zajedničkom istorijom potrebnom za izračunavanje indikatora, a evaluacija u oba prozora počinje van tržišta, uz mogućnost naloga formiranog na prethodnom zatvaranju. Uporedite prinos, najveći pad i broj naloga, imajući na umu da manji broj naloga ili dana u tržištu može objasniti razliku. Ako parametre promenite nakon što ste videli rezultat testa, taj prozor je postao deo izbora, pa je za nezavisnu proveru potreban novi period.'
+    ], 'Na trening periodu uporedite MACD i Bolindžerove trake, izaberite jedno pravilo, zamrznite njegove parametre i tek tada otkrijte test. Kada zatim povećate trošak, veći efekat trpi pravilo sa više naloga, jer se trošak naplaćuje pri svakoj promeni pozicije.', 'Ovi OHLCV scenariji namerno su konstruisani za potrebe učenja, pa njihovi prinosi i učestalost obrazaca ne predstavljaju procenu ponašanja stvarnih akcija. Za empirijsku proveru ista pravila primenite na više istorijskih instrumenata, uz dosledne korekcije OHLC podataka za korporativne događaje.', [
     ], {strategyLab:true})
   ]
 };
@@ -486,7 +486,7 @@ function bindStrategyLab() {
     const config={rule,threshold:numeric('threshold',rule==='rsi2'?10:30),exit:numeric('exit',50),
       width:numeric('width',2),cost:numeric('cost',10),trend:get('trend').checked,volume:get('volume').checked};
     dataForCharts = [[simulateStrategy(rows,indicators,205,285,config),205]];
-    const results=[renderStrategyResult('Razvoj · sesije od 206 do 285',dataForCharts[0][0])];
+    const results=[renderStrategyResult('Trening · sesije od 206 do 285',dataForCharts[0][0])];
     if (locked) {
       dataForCharts.push([simulateStrategy(rows,indicators,285,marketTotal,config),285]);
       results.push(renderStrategyResult('Test · sesije od 286 do 365',dataForCharts[1][0]));
@@ -495,8 +495,8 @@ function bindStrategyLab() {
     get('lock').hidden=locked;
     get('reset').hidden=!locked;
     get('status').textContent=locked
-      ? 'Isti parametri važe i na razvojnom i na test periodu. Ako ovaj test ponovo upotrebite za izbor parametara, tretirajte ga kao razvojni period.'
-      : 'Test period je sakriven. Na razvojnom periodu možete menjati pravilo, pragove, filtere i trošak. Pritom 10 baznih poena odgovara trošku od 0.10% po nalogu.';
+      ? 'Isti parametri važe i na trening i na test periodu. Ako ovaj test ponovo upotrebite za izbor parametara, tretirajte ga kao trening period.'
+      : 'Test period je sakriven. Na trening periodu možete menjati pravilo, pragove, filtere i trošak. Pritom 10 baznih poena odgovara trošku od 0.10% po nalogu.';
     get('results').innerHTML=results.join('');
     draw();
   }
