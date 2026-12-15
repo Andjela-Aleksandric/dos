@@ -357,10 +357,10 @@ const primeri = {
       ['Pretpostavka', 'Recite jednom rečenicom zašto bi pravilo moglo da zaradi. Ovde pretpostavljamo da će se kretanje cene koje jača još neko vreme nastaviti.'],
       ['Pravilo', 'Zapišite ga tako da nema mesta tumačenju. SPY držimo dok je MACD iznad signalne linije, a inače smo van tržišta. Signal znamo na zatvaranju, a pozicija zarađuje prinos do narednog zatvaranja.'],
       ['Podaci i trošak', 'Pre prvog računa odvojite periode i odredite trošak. Strategiju razvijamo na podacima od 2016. do 2021, proveravamo je na periodu od 2022. do novembra 2024, a svaka promena pozicije košta 0.1%.'],
-      ['Početni test', 'Pokrenite pravilo sa uobičajenim vrednostima. Sa 12 i 26 Šarpov koeficijent je 0.87 u periodu za razvoj i 0.37 na testu, dok Kupi i drži na testu ima 0.63.'],
-      ['Optimizacija', 'Druge vrednosti isprobajte samo na periodu za razvoj. Od 20 kombinacija najbolja je 8 i 40, sa Šarpovim koeficijentom 0.99.'],
+      ['Početni test', 'Pokrenite pravilo sa uobičajenim vrednostima. Sa 12 i 26 Šarpov koeficijent je 0.87 u trening periodu i 0.37 na testu, dok Kupi i drži na testu ima 0.63.'],
+      ['Optimizacija', 'Druge vrednosti isprobajte samo na trening periodu. Od 20 kombinacija najbolja je 8 i 40, sa Šarpovim koeficijentom 0.99.'],
       ['Provera i odluka', 'Izabrane vrednosti proverite na podacima koje niste gledali. Par 8 i 40 na testu daje 0.27, manje od početnog, pa ostajemo pri 12 i 26.',
-        stubici('Šarpov koeficijent pre i posle optimizacije', [['12 i 26, razvoj', 0.87, '0.87', 'siva'], ['8 i 40, razvoj', 0.99, '0.99'], ['12 i 26, test', 0.37, '0.37', 'siva'], ['8 i 40, test', 0.27, '0.27', 'crvena']])]
+        stubici('Šarpov koeficijent pre i posle optimizacije', [['12 i 26, trening', 0.87, '0.87', 'siva'], ['8 i 40, trening', 0.99, '0.99'], ['12 i 26, test', 0.37, '0.37', 'siva'], ['8 i 40, test', 0.27, '0.27', 'crvena']])]
     ],
     zakljucak: 'Optimizacija je popravila rezultat na starim podacima, ali ne i na novim. Ni početna strategija na testu nije bila bolja od kupovine i držanja, i to treba otvoreno reći.'
   },

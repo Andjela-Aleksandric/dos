@@ -33,11 +33,11 @@ Object.assign(koraci, {
   },
   '2-5/c3': {
     theory: [
-      "Pravilo zapisujete do kraja, zajedno sa izvršenjem i troškom. Parametre birate **samo na razvojnom periodu**, a skriveni test otkrivate jednom, kada su parametri zamrznuti.",
+      "Pravilo zapisujete do kraja, zajedno sa izvršenjem i troškom. Parametre birate **samo na trening periodu**, a skriveni test otkrivate jednom, kada su parametri zamrznuti.",
       "Pravila se mogu zasnivati **na stanju ili na događaju**. Kod pravila zasnovanog na stanju pozicija je otvorena dokle god važi uslov, na primer dok je MACD iznad signalne linije ili dok je SMA(5) iznad SMA(20). Takva pravila prirodno prate trend. Kod pravila zasnovanog na događaju ulaz i izlaz su odvojeni uslovi, na primer ulaz kada RSI padne ispod 30 i izlaz kada pređe 50, pa pravilo između njih pamti otvorenu poziciju. Ova pravila češće služe za povratak ka proseku.",
       "Pravilo je potpuno tek kada odgovara na **pet pitanja**. To su uslov ulaza, uslov izlaza, trenutak izvršenja, trošak i postupak sa pozicijom koja je otvorena na kraju perioda. U simulaciji se signal računa na zatvorenoj sveći t, nalog se izvršava na otvaranju sveće t + 1, a strategija može samo da drži kupovnu poziciju ili da bude van tržišta. Pozicija otvorena na kraju vrednuje se po poslednjem zatvaranju, bez prinudne prodaje.",
       "**Filter je dodatni uslov za ulaz**. Filter trenda dopušta kupovinu samo dok je zatvaranje iznad SMA(200), a filter obima samo kada je relativni obim najmanje 1.2. Filter smanjuje broj naloga i često i najveći pad, ali može izbaciti upravo dobre ulaze, pa se njegova korist meri, a ne pretpostavlja.",
-      "**Razvojni period** služi za izbor pravila i parametara. Test period se ne gleda dok izbor nije završen, jer svaki pogled na test i njega pretvara u razvojni period. Ako posle otkrivanja testa promenite pravilo, za poštenu proveru vam treba novi, kasniji period. Na testu od nekoliko desetina sesija i sa malo naloga razlika između pravila često je slučajna, pa uz rezultat uvek navodite i broj naloga.",
+      "**Trening period** služi za izbor pravila i parametara. Test period se ne gleda dok izbor nije završen, jer svaki pogled na test i njega pretvara u trening period. Ako posle otkrivanja testa promenite pravilo, za poštenu proveru vam treba novi, kasniji period. Na testu od nekoliko desetina sesija i sa malo naloga razlika između pravila često je slučajna, pa uz rezultat uvek navodite i broj naloga.",
       "Svako pravilo se poredi sa strategijom **kupi i drži** na istom periodu i uz isti trošak. Pravilo ima smisla ako donosi veći prinos uz isti rizik ili isti prinos uz manji rizik, pa se pored prinosa prate najveći pad od vrha i udeo vremena provedenog u tržištu."
     ],
     formulas: [
@@ -204,7 +204,7 @@ print("godišnje", (1 + neto).prod() ** (252 / len(neto)) - 1)`;
   })
 };
 
-/* Deo 2. Simulator pravila sa razvojnim i skrivenim test periodom */
+/* Deo 2. Simulator pravila sa trening i skrivenim test periodom */
 function btPozicije(fills, start, end) {
   const out = []; let p = 0, f = 0;
   for (let i = start; i < end; i++) {
@@ -214,7 +214,7 @@ function btPozicije(fills, start, end) {
   return out;
 }
 stepWidgets.pravilaTest = {
-  render: key => pgShell(key, 'Simulator pravila', 'simulirani dnevni podaci, razvoj i skriveni test', [
+  render: key => pgShell(key, 'Simulator pravila', 'simulirani dnevni podaci, trening i skriveni test', [
     ['select', 'serija', 'Serija', [[0, 'Hammer · oporavak'], [1, 'Hammer · nastavak pada'], [2, 'Shooting star · zaokret naniže'], [3, 'Bočno kretanje · lažni prelazi']], 3],
     ['select', 'pravilo', 'Pravilo', Object.entries(strategyRules).map(([k, v]) => [k, v.label]), 'macd'],
     ['range', 'prag', 'RSI prag ulaza', 5, 40, 5, 30, 'raw'],
@@ -258,22 +258,22 @@ stepWidgets.pravilaTest = {
       const poz = [...btPozicije(dev.fills, 205, 285), ...(test ? btPozicije(test.fills, 285, marketTotal) : [])];
       pgChart(root.querySelector('[data-c]'), {height: 330, n: strat.length, xTick: i => String(206 + i), xLabel: 'Sesija',
         shade: test ? {from: 80, to: strat.length - 1} : null,
-        panels: [{fmt: v => pgFix(v, 0), label: test ? 'Kapital, test je osenčen' : 'Kapital na razvojnom periodu', lines: [
+        panels: [{fmt: v => pgFix(v, 0), label: test ? 'Kapital, test je osenčen' : 'Kapital na trening periodu', lines: [
           {values: bh, color: pgPalette.b, dash: [5, 4], name: 'Kupi i drži'}, {values: strat, color: pgPalette.a, name: 'Pravilo'}]},
         {weight: 0.25, min: 0, max: 1, fmt: v => v === 0 || v === 1 ? String(v) : '', bars: {values: poz, name: 'U poziciji', color: () => pgPalette.c}}]});
       const red = (ime, d) => [[ime + ', pravilo', pgPct(d.equity.at(-1) / 100 - 1, 2), d.equity.at(-1) < d.benchmark.at(-1) ? 'neg' : 'pos'], [ime + ', kupi i drži', pgPct(d.benchmark.at(-1) / 100 - 1, 2)],
         [ime + ', najveći pad', pgPct(d.maxDraw, 2)], [ime + ', nalozi', String(d.count)], [ime + ', u tržištu', pgPct(d.exposure, 1)]];
-      root.querySelector('[data-r]').innerHTML = pgReadout([...red('Razvoj', dev), ...(test ? red('Test', test) : [])]);
+      root.querySelector('[data-r]').innerHTML = pgReadout([...red('Trening', dev), ...(test ? red('Test', test) : [])]);
       root.querySelector('[data-st]').textContent = otkriven
-        ? 'Na testu obe linije nastavljaju od vrednosti na kraju razvoja, a brojevi ispod mere svaki period posebno, od 100. Ako ovaj test iskoristite za novi izbor, on postaje razvojni period.'
-        : 'Test period od sesije 286 do 365 je sakriven. Menjajte pravilo, pragove, filtere i trošak samo na razvojnom periodu, od sesije 206 do 285.';
+        ? 'Na testu obe linije nastavljaju od vrednosti na kraju treninga, a brojevi ispod mere svaki period posebno, od 100. Ako ovaj test iskoristite za novi izbor, on postaje trening period.'
+        : 'Test period od sesije 286 do 365 je sakriven. Menjajte pravilo, pragove, filtere i trošak samo na trening periodu, od sesije 206 do 285.';
       const rp = dev.equity.at(-1) / 100 - 1, rb = dev.benchmark.at(-1) / 100 - 1;
       root.querySelector('[data-f]').textContent = (test
-        ? `Na razvoju pravilo ima ${pgPct(rp, 2)} naspram ${pgPct(rb, 2)}, a na testu ${pgPct(test.equity.at(-1) / 100 - 1, 2)} naspram ${pgPct(test.benchmark.at(-1) / 100 - 1, 2)}. `
-          + ((rp > rb) === (test.equity.at(-1) > test.benchmark.at(-1)) ? 'Odnos prema kupi i drži je isti na oba perioda.' : 'Odnos prema kupi i drži se na testu promenio, pa razvojni rezultat nije izdržao proveru.')
+        ? `Na treningu pravilo ima ${pgPct(rp, 2)} naspram ${pgPct(rb, 2)}, a na testu ${pgPct(test.equity.at(-1) / 100 - 1, 2)} naspram ${pgPct(test.benchmark.at(-1) / 100 - 1, 2)}. `
+          + ((rp > rb) === (test.equity.at(-1) > test.benchmark.at(-1)) ? 'Odnos prema kupi i drži je isti na oba perioda.' : 'Odnos prema kupi i drži se na testu promenio, pa rezultat sa treninga nije izdržao proveru.')
         : `Pravilo ima ${dev.count} naloga i ${pgPct(rp, 2)} prinosa naspram ${pgPct(rb, 2)} kod kupi i drži. Trošak od ${s.trosak} baznih poena po nalogu ukupno odnosi oko ${pgFix(dev.count * s.trosak / 100, 2)} procentnih poena.`);
       const tabela = (ime, d) => d.fills.map(f => `<tr><td>${ime}</td><td>${f.signal}</td><td>${f.day}</td><td>${f.side}</td><td>${pgFix(f.price, 2)}</td></tr>`).join('');
-      const redovi = tabela('Razvoj', dev) + (test ? tabela('Test', test) : '');
+      const redovi = tabela('Trening', dev) + (test ? tabela('Test', test) : '');
       root.querySelector('[data-nalozi]').innerHTML = redovi ? `<div class="table-wrap"><table><thead><tr><th scope="col">Period</th><th scope="col">Sesija odluke</th><th scope="col">Sesija naloga</th><th scope="col">Nalog</th><th scope="col">Otvaranje</th></tr></thead><tbody>${redovi}</tbody></table></div>` : '<p>U ovom periodu nema izvršenih naloga.</p>';
     });
     const osvezi = () => root.querySelector('[data-k]').dispatchEvent(new Event('input'));
@@ -328,7 +328,7 @@ Object.assign(dopuna, {
     },
     citanje: [
       'Gornji panel prikazuje kapital pravila punom linijom i kupi i drži isprekidanom linijom, obe od 100. Donji panel stubićima označava sesije u kojima je pravilo u poziciji.',
-      'Pre otkrivanja vidite samo razvojni period. Posle otkrivanja test je osenčen, a linije na njemu nastavljaju od vrednosti na kraju razvoja.',
+      'Pre otkrivanja vidite samo trening period. Posle otkrivanja test je osenčen, a linije na njemu nastavljaju od vrednosti na kraju treninga.',
       'U tabeli naloga sesija odluke je sveća na kojoj je signal izračunat, a sesija naloga sledeća sveća, na čijem otvaranju se nalog izvršava.'
     ]
   },
@@ -467,7 +467,7 @@ Object.assign(raspored, {
     ['Stanje i događaj', 'p1'],
     ['Pet pitanja koja pravilo mora da reši', 'p2', 'f0 f1 f2'],
     ['Filteri', 'p3'],
-    ['Razvojni i test period', 'p4'],
+    ['Trening i test period', 'p4'],
     ['Poređenje sa strategijom kupi i drži', 'p5', 'f3 f4']
   ],
   'termin-11': [
